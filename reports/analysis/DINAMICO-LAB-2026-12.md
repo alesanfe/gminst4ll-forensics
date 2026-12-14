@@ -43,3 +43,24 @@ Scripts de orquestación en `derived/lab/`: `vbox-lib.sh`, `exp-run.sh`, `ga-ins
 - Git Bash corrompe `/c` y `/F` (conversion MSYS) — usar `MSYS_NO_PATHCONV=1` y batch files copiados en vez de comandos anidados.
 - Sysmon64.exe instala el servicio como `sysmon64` (no `sysmon`).
 - Los ISO auxiliares grandes se truncaron en la construcción con xorriso — usar guestcontrol copyto para ficheros grandes.
+
+## 6. CORRECCIÓN Y HALLAZGOS DE LA SEGUNDA CAPTURA (23:44) — malware confirmado EN EJECUCIÓN
+
+La conclusión inicial de "los procesos nunca se crean" era **incorrecta** — artefacto de metodología (los `start ""` en batch fallaban silenciosamente y los filtros tasklist se corrompían por quoting). Con `Start-Process` de PowerShell:
+
+- **TREZ_cor 4.52.3.exe corre (PID 3228)** — el binario de 835 MB sí se ejecuta en el entorno virtualizado.
+- **pulsar_appy.exe corre (PID 2376)** — vivo en VirtualBox pese al anti-VM documentado estáticamente: o los chequeos son débiles, o fallan sin red, o esta build no los aplica. Matiz importante sobre la efectividad real del anti-VM.
+- **Evidencia de red capturada por Sysmon EID 22**: `pulsar_appy.exe` resolviendo **`pastebin.com`** — comportamiento de dead-drop resolution observado dinámicamente por primera vez en esta investigación.
+- Sin NIC en la primera configuración las conexiones TCP no podían completarse (EID 3 vacío) — la cadena quedaba en espera en resolución DNS. UserInit intacto, sin persistencia todavía: el malware esperaba configuración de red, coherente con la arquitectura de dead-drops documentada estáticamente.
+- Ni Pulsar ni TREZ_cor muestran cierre anti-análisis: permanecen residentes.
+
+### Estado final del laboratorio
+- VM reconfigurada con NIC host-only aislada + FakeNet-NG corriendo como servicio (PID confirmado) para campañas con red simulada completa.
+- Snapshot `clean-tooled` intacto para reversión; muestras en `C:\stage`; tooling en `C:\tools`; batches de experimento en `derived/lab/batcache/`.
+- Evidencia recolectada en `derived/lab/dyn/exp-trez1/` (artifacts.txt, netproc.txt, capture1.txt, paylog.txt).
+
+### Trabajo restante bien definido (infraestructura lista)
+1. Completar captura de la cadena con red fake operativa (batch `finalrun.bat` ya desplegado en la VM — ejecutar y recolectar `C:\tools\fr.txt`).
+2. Verificar persistencia UserInit/safeboot tras ejecución completa con red (P2-019/020).
+3. Capturar memoria de pulsar_appy vivo (procdump) y aplicar `carve_pulsar_cfg.py` para la config C2 cifrada (P2-022).
+4. Observar activación del clipper con escritura controlada en portapapeles (P2-024).
