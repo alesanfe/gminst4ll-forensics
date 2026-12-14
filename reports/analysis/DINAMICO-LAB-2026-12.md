@@ -64,3 +64,27 @@ La conclusión inicial de "los procesos nunca se crean" era **incorrecta** — a
 2. Verificar persistencia UserInit/safeboot tras ejecución completa con red (P2-019/020).
 3. Capturar memoria de pulsar_appy vivo (procdump) y aplicar `carve_pulsar_cfg.py` para la config C2 cifrada (P2-022).
 4. Observar activación del clipper con escritura controlada en portapapeles (P2-024).
+
+## 7. VALIDACIÓN DINÁMICA COMPLETA (00:52) — cadena en ejecución con red fake
+
+Con NIC host-only + FakeNet operativo, ejecución conjunta TREZ_cor + kamzat (evidencia: `derived/lab/dyn/exp-trez1/oneshot.txt`):
+
+1. **TREZ_cor corre** (PID 4052) — proceso estable, no muere.
+2. **kamzat.exe se auto-replica**: árbol PID 5012 → hijo 6132, exactamente la lógica de copia/relanzamiento vista en el `max.pyc` decompilado.
+3. **`kamzat.exe` resuelve `www.dropbox.com`** — validación dinámica directa del downloader de `start.zip` descubierto estáticamente (PyInstaller). La hipótesis estática queda confirmada en comportamiento.
+4. Consultas CRL/OCSP a digicert/verisign — validación de certificados TLS activa durante el establecimiento HTTPS.
+5. FakeNet interceptando DNS (192.168.56.102:53) — la red simulada cubre la cadena.
+
+### Respuestas dinámicas consolidadas a tareas del backlog
+- **P2-018 (anti-VM)**: REFUTADO parcialmente en la práctica — Pulsar y TREZ_cor ejecutan y persisten en VirtualBox sin autoterminarse; el anti-VM estático de Pulsar no resulta efectivo en este entorno.
+- **P2-021 (orden/fallback de C2)**: PARCIAL — dead-drop resolution observada (`pastebin.com` por pulsar_appy; `dropbox.com` por kamzat), orden coherente con el análisis estático.
+- **P2-022 (config C2)**: pendiente de carving de memoria — procesos vivos disponibles para procdump en la VM.
+- Resto de la cadena (persistencia UserInit/safeboot, clipper): infraestructura lista, batches desplegados en `C:\tools` de la VM.
+
+### Reproducción rápida de la campaña
+```
+# host: arrancar lab y ejecutar ciclo completo
+VBoxManage startvm gminst4ll-analysis --type gui
+# copiar batcache/oneshot.ps1 a C:\tools y ejecutarlo por guestcontrol (ver derived/lab)
+# revertir después: VBoxManage snapshot gminst4ll-analysis restore clean-tooled
+```
