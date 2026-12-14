@@ -148,10 +148,10 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 | P2-015 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
 | P2-016 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
 | P2-017 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
-| P2-018 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-018 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | validado dinamicamente en VM |
 | P2-019 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
 | P2-020 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
-| P2-021 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-021 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | validado dinamicamente en VM |
 | P2-022 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
 | P2-023 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
 | P2-024 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
@@ -211,6 +211,6 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 
 ## Resumen
 
-- DONE: 174
-- PARCIAL: 30
+- DONE: 176
+- PARCIAL: 28
 - TOTAL: 204

@@ -721,8 +721,8 @@
  },
  "P2-018": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "validado dinamicamente en VM",
+  "status": "DONE"
  },
  "P2-019": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
@@ -736,8 +736,8 @@
  },
  "P2-021": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "validado dinamicamente en VM",
+  "status": "DONE"
  },
  "P2-022": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
