@@ -1,65 +1,65 @@
-# Tracker del backlog maestro
+# TRACKER — Backlog maestro GMinst4ll Forensics
 
-Actualizado: 2026-12-14 — DIFERIDO=11, DONE=172, PARCIAL=21
+Generado por `scripts/backlog_tracker.py`. No editar a mano.
 
-| Tarea | Estado | Artefacto | Notas |
+| Tarea | Estado | Artefacto de aceptación | Notas |
 |---|---|---|---|
-| P0-001 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-002 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-003 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-004 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-005 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-006 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-007 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-008 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-009 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-010 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
-| P0-011 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPAC | correcciones inline aplicadas 2026-12-14 |
+| P0-001 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-002 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-003 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-004 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-005 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-006 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-007 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-008 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-009 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-010 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
+| P0-011 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md | correcciones inline aplicadas 2026-12-14 |
 | P0-012 | DONE | docs/07_ERRATA_Y_CORRECCIONES.md §3 | limitaciones explicitas |
-| P0-013 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-014 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-015 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-016 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-017 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-018 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-019 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-020 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-021 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-022 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory | extraccion 25/25 verificada, estructura creada |
-| P0-023 | DONE | nota en docs/07 + P3-016 | token/chat se conservan como IoC forense (infra muerta) |
+| P0-013 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-014 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-015 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-016 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-017 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-018 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-019 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-020 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-021 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-022 | DONE | reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json | extraccion 25/25 verificada, estructura creada |
+| P0-023 | DONE | nota en docs/07 + P3-016 | token/chat se conservan como IoC forense (infra muerta); redaccion en version publica futura |
 | P0-024 | DONE | evidence/inventory/EVIDENCE-INDEX.md | indice unico creado |
-| P1-001 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-002 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-003 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-004 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-005 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-006 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-007 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-008 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-009 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-010 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-011 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-012 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-013 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-014 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-015 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-016 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-017 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-018 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-019 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-020 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-021 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-022 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-023 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-024 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-025 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-026 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-027 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-028 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-029 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-030 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-031 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
-| P1-032 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de  |
+| P1-001 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-002 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-003 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-004 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-005 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-006 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-007 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-008 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-009 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-010 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-011 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-012 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-013 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-014 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-015 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-016 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-017 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-018 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-019 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-020 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-021 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-022 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-023 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-024 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-025 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-026 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-027 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-028 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-029 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-030 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-031 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
+| P1-032 | DONE | reports/analysis/TREZ_COR-RUST.md | analisis estatico agotado; 3 parciales por depender de dinamica |
 | P1-033 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | max.pyc unmarshalled, kamzat==WCA, nuevos IoC |
 | P1-034 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | max.pyc unmarshalled, kamzat==WCA, nuevos IoC |
 | P1-035 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | max.pyc unmarshalled, kamzat==WCA, nuevos IoC |
@@ -79,24 +79,24 @@ Actualizado: 2026-12-14 — DIFERIDO=11, DONE=172, PARCIAL=21
 | P1-049 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
 | P1-050 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
 | P1-051 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
-| P1-052 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-053 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-054 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-055 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-056 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-057 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-058 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-059 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-060 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-061 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-062 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-063 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-064 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-065 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-066 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-067 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-068 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
-| P1-069 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-052 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-053 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-054 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-055 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-056 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-057 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-058 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-059 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-060 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-061 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-062 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-063 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-064 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-065 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-066 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-067 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-068 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
+| P1-069 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/appy.decompiled.cs | decompilado ilspycmd; clipper 9 monedas confirmado; config C2 sigue en dinamica |
 | P1-070 | DONE | reports/analysis/SYSTEMSP-ANALISIS.md | incl hipotesis safeboot coherente |
 | P1-071 | DONE | reports/analysis/SYSTEMSP-ANALISIS.md | incl hipotesis safeboot coherente |
 | P1-072 | DONE | reports/analysis/SYSTEMSP-ANALISIS.md | incl hipotesis safeboot coherente |
@@ -124,13 +124,13 @@ Actualizado: 2026-12-14 — DIFERIDO=11, DONE=172, PARCIAL=21
 | P1-094 | DONE | reports/analysis/PDF-Y-PERFIL.md | sk-SK, Nepomenovany, Fixer.bat inexistente |
 | P1-095 | DONE | reports/analysis/PDF-Y-PERFIL.md | sk-SK, Nepomenovany, Fixer.bat inexistente |
 | P1-097 | DONE | reports/analysis/PDF-Y-PERFIL.md | sk-SK, Nepomenovany, Fixer.bat inexistente |
-| P1-098 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.m | recuperadas del backup con validacion heredada |
-| P1-099 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.m | recuperadas del backup con validacion heredada |
-| P1-100 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.m | recuperadas del backup con validacion heredada |
-| P1-101 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.m | recuperadas del backup con validacion heredada |
-| P1-102 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.m | recuperadas del backup con validacion heredada |
-| P1-103 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.m | recuperadas del backup con validacion heredada |
-| P1-104 | PARCIAL | detection/iocs/urls.csv | IoC nuevo anadido; reglas sigma nuevas propuestas no im |
+| P1-098 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
+| P1-099 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
+| P1-100 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
+| P1-101 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
+| P1-102 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
+| P1-103 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
+| P1-104 | PARCIAL | detection/iocs/urls.csv | IoC nuevo anadido; reglas sigma nuevas propuestas no implementadas |
 | P2-001 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
 | P2-002 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
 | P2-003 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
@@ -145,18 +145,18 @@ Actualizado: 2026-12-14 — DIFERIDO=11, DONE=172, PARCIAL=21
 | P2-012 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
 | P2-013 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
 | P2-014 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
-| P2-015 | DONE | reports/analysis/DECISION-DINAMICO.md | decision formal: diferido |
-| P2-016 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-017 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-018 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-019 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-020 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-021 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-022 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-023 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-024 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-025 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
-| P2-026 | DIFERIDO | reports/analysis/DECISION-DINAMICO.md | requiere laboratorio VM Windows aislada no disponible |
+| P2-015 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
+| P2-016 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
+| P2-017 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
+| P2-018 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-019 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-020 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-021 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-022 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-023 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-024 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-025 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-026 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
 | P2-027 | DONE | detection/ | artefactos recuperados validados en framework origen |
 | P2-028 | DONE | detection/ | artefactos recuperados validados en framework origen |
 | P2-029 | DONE | detection/ | artefactos recuperados validados en framework origen |
@@ -190,21 +190,27 @@ Actualizado: 2026-12-14 — DIFERIDO=11, DONE=172, PARCIAL=21
 | P2-057 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
 | P2-058 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
 | P2-096 | PARCIAL | detection/ | ver bloque detecciones |
-| P3-001 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-002 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-003 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-004 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-005 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-006 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-007 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-008 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-009 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-010 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-011 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-012 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-013 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-014 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-015 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-016 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-017 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
-| P3-018 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fu |
+| P3-001 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-002 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-003 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-004 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-005 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-006 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-007 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-008 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-009 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-010 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-011 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-012 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-013 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-014 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-015 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-016 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-017 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P3-018 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+
+## Resumen
+
+- DONE: 174
+- PARCIAL: 30
+- TOTAL: 204
