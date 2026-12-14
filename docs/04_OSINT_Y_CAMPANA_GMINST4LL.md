@@ -806,7 +806,7 @@ GMinst4ll 2.03.rar (señuelo de software)
 | **Portapapeles** | `Monitoring.Clipboard` |
 | **Chat remoto** | `FrmRemoteChat`, `RemoteChat` |
 | **Arranque/startup** | `Administration.StartupManager`, `schtasks /create /tn ... /sc ONLOGON /rl HIGHEST /f` |
-| **Clipper de wallets** | Regex para 9 criptomonedas (XMR detectado estáticamente, 8 inferidas de regex) |
+| **Clipper de wallets** | XMR: único indicio estático en la muestra; las otras 8 monedas son hipótesis de familia no demostradas (corregido 2026-12-14) |
 | **TCP Connections** | `Administration.TCPConnections` |
 | **Desinstalación** | `DoClientUninstall`, `DoClientReconnect`, `DoClientDisconnect` |
 | **UAC** | `ClientManagement.UAC` |
@@ -879,7 +879,7 @@ boycots563/wlt56 (GitHub C2)
 ├── postevak.exe         → PE64, Python 3.13, ~7.9 MB (función desconocida, posible exfiltrador)
 ├── appy.exe (repo)      → PE64, 719 KB, launcher PowerShell/VBS
 └── beket.rar            → contiene appy.exe (.NET PE32) = Pulsar RAT v1.6.6.0
-     └── appy.exe        → Pulsar RAT Client, .NET 4.7.2, AES-256, wallet clipper (9 monedas)
+     └── appy.exe        → Pulsar RAT Client, .NET 4.7.2, AES-GCM, clipper solo indicio XMR (9 monedas = hipótesis no demostrada)
 ```
 
 ---

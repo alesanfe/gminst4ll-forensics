@@ -38,7 +38,7 @@
 
 ## 1. Resumen Ejecutivo
 
-La muestra presenta **artefactos estáticos compatibles con un InfoStealer** orientado al robo de credenciales, wallets y tokens, con posible uso de servicios legítimos para configuración, distribución y exfiltración. Algunas capacidades requieren validación dinámica y de reversing adicional.
+La muestra presenta **artefactos estáticos compatibles con un InfoStealer** orientado al robo de tokens de Discord, cookies/sesiones de navegador y credenciales de acceso web, con posible uso de servicios legítimos para configuración, distribución y exfiltración. Algunas capacidades requieren validación dinámica y de reversing adicional.
 
 **Riesgo:** Alto (basado en capacidades inferidas con alta confianza)  
 **Sistemas objetivo:** Windows (x64)  
@@ -179,14 +179,11 @@ mindmap
         Brave
         Opera
         Firefox
-      Wallets
-        Metamask
-        Trust Wallet
-        Atomic
+      Discord tokens
+      Cookies y sesiones
     Evasión
-      Anti-VM
-      Anti-debugging
-      Killer AV
+      Killer AV (SystemSP)
+      Anti-VM/Anti-debug (solo Pulsar)
 ```
 
 ### Persistencia
@@ -199,21 +196,25 @@ mindmap
 ### Exfiltración
 
 - **Canales:** Telegram Bot API (confirmado), Reddit (posible)
-- **Evidencia:** Token de bot embebido, función sendDocument en strings
+- **Evidencia:** endpoint `sendDocument` embebido en strings; el token completo y el chat ID NO están en el binario — se obtienen dinámicamente del dead drop de Pastebin (ver `04_OSINT`, §9.1)
 - **Nivel de confianza:** Media (strings)
 - **Validación requerida:** Dinámica + Reversing
 
 ### Robo de Información
 
-- **Navegadores:** Chrome, Edge, Brave, Opera, Firefox
-- **Wallets:** Metamask, Trust Wallet, Atomic
-- **Nivel de confianza:** Baja (strings)
+- **Navegadores:** Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Firefox (rutas LevelDB/Local Storage en strings)
+- **Discord:** tokens (regex JWT) y niveldb de Discord/PTB/Canary
+- **Cookies/sesiones:** acceso a `Local Storage\leveldb` y `os_crypt/encrypted_key` de Chrome
+- **Wallets:** NO confirmado en GMinst4ll — los strings `trust` corresponden a autoridades de certificación SSL, no a wallets (corregido 2026-12-14, ver `07_ERRATA_Y_CORRECCIONES.md`)
+- **Contraseñas guardadas:** NO confirmado — la evidencia respalda robo de cookies/tokens, no extracción probada de contraseñas
+- **Nivel de confianza:** Media-Alta para cookies/tokens/Discord (strings + rutas concretas); no evaluado para passwords/wallets
 - **Validación requerida:** Dinámica con señuelos
 
 ### Evasión
 
-- **Anti-VM:** Matches YARA para `vmdetect`, `anti_dbg`
-- **Nivel de confianza:** Desconocida
+- **GMinst4ll (TREZ_cor):** NO hay evidencia de anti-VM propio — los strings VirtualBox son MIME types de librerías, no código de detección (corregido 2026-12-14). La evasión de GMinst4ll es el empaquetado/camuflaje.
+- **SystemSP:** killer AV + hosts poisoning + sabotaje Windows Update (confirmado en scripts).
+- **Pulsar RAT:** 25+ checks anti-VM/anti-debug (strings desofuscados) — componente separado.
 - **Validación requerida:** Dinámica con variaciones
 
 ---
@@ -378,7 +379,7 @@ Se han desarrollado reglas YARA para detección de:
 
 - **Capacidad de robo:** Alta (navegadores, wallets, tokens)
 - **Capacidad de persistencia:** Alta (modificación de registry)
-- **Capacidad de evasión:** Media (strings de AV, posible anti-VM)
+- **Capacidad de evasión:** Alta para SystemSP (AV-killer confirmado en scripts); anti-VM solo en Pulsar RAT, no en GMinst4ll (corregido 2026-12-14)
 - **Capacidad de exfiltración:** Alta (múltiples canales C2)
 
 ### Impacto Operativo
@@ -391,7 +392,7 @@ Se han desarrollado reglas YARA para detección de:
 
 | Dimensión | Estado | Descripción |
 |-----------|--------|-------------|
-| **Confidencialidad** | Afectada | Robo de credenciales, wallets, tokens |
+| **Confidencialidad** | Afectada | Robo de tokens Discord, cookies/sesiones de navegador; sin evidencia de wallets (corregido 2026-12-14) |
 | **Integridad** | Afectada | Modificación de registry, archivos del sistema |
 | **Disponibilidad** | No evaluable | No se observaron evidencias suficientes de impacto directo en la disponibilidad con la evidencia actual |
 
@@ -449,7 +450,7 @@ Se recomienda priorizar la contención, bloqueo de IoCs y búsqueda retrospectiv
 - Audio capture — NAudio library
 - Clipboard manager
 - Remote desktop
-- Wallet clipper (XMR detectado en strings, 9 criptomonedas inferidas de regex)
+- Wallet clipper: solo un string con referencia XMR detectado estáticamente; las 9 criptomonedas documentadas inicialmente son capacidad de familia/inferencia NO demostrada en esta muestra (corregido 2026-12-14)
 - Anti-evasion (25+ checks anti-VM/anti-debug)
 
 ### Estado de Extracción C2

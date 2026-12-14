@@ -1,0 +1,23 @@
+title: GMinst4ll Stealer - Suspicious WScript Execution
+id: 0bee22ab-51a0-46d1-88e7-8dba02d6541d
+status: experimental
+description: Detecta ejecución de wscript.exe desde ubicaciones inusuales
+author: Malware Analyst
+date: 2026-06-11
+references:
+    - Análisis de Malware GMinst4ll 2.03.rar
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image: 'C:\Windows\System32\wscript.exe'
+        CommandLine|contains: 'max.vbs'
+    condition: selection
+falsepositives:
+    - Scripts legítimos de administración
+level: high
+tags:
+    - attack.execution
+    - attack.t1059.005

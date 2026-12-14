@@ -197,3 +197,18 @@ graph TD
 **Para continuar el análisis:**
 → Seguir `05_PENDIENTES_Y_PLAN_GMINST4LL.md`
 
+## Documentos añadidos 2026-12-14 (backlog maestro)
+
+- `docs/07_ERRATA_Y_CORRECCIONES.md` — errata P0, convención de certeza, limitaciones
+- `docs/08_MATRIZ_CAPACIDADES.md` — matriz componente→capacidad→evidencia→confianza
+- `docs/backlog/TRACKER.md` — estado de las 204 tareas del backlog
+- `reports/analysis/EXTRACCION-RAR.md` — extracción verificada 25/25, discrepancia 19/25
+- `reports/analysis/PYINSTALLER-PAYLOADS.md` — reversing PyInstaller (kamzat≡WCA, postevak, WCA-Host)
+- `reports/analysis/TREZ_COR-RUST.md` — reversing Rust consolidado
+- `reports/analysis/SYSTEMSP-ANALISIS.md` — los 4 scripts como operación única
+- `reports/analysis/PDF-Y-PERFIL.md` — PDF señuelo y profile1.ini
+- `reports/analysis/PULSAR-NET.md` — Pulsar .NET consolidado
+- `reports/analysis/TIMELINE-Y-OSINT.md` — cronología UTC y atribución
+- `reports/analysis/DECISION-DINAMICO.md` — decisión formal dinámica diferida
+- `reports/analysis/DETECCIONES-Y-FRAMEWORK.md` — detecciones recuperadas + decisión framework
+- `detection/` — reglas YARA/Sigma/Suricata/STIX/IoCs recuperadas del framework

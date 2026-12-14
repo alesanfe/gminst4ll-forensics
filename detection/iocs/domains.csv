@@ -1,0 +1,7 @@
+domain,role,detail
+pastebin.com,C2 config dead-drop,raw/FgUMQ9vE raw/E3s5iTTz
+www.dropbox.com,payload staging,scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar
+api.telegram.org,exfiltration,bot7675556882 sendDocument/getUpdates
+www.reddit.com,IOC dead-drop,u/Over_Media6257 miks
+github.com,C2 payload host,boycots563/wlt56 (deleted/private)
+mediafire.com,distribution,GMinst4ll 2.03.rar lure

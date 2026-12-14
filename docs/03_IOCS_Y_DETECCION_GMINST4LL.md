@@ -624,7 +624,7 @@ DeviceProcessEvents
 | Cifrado C2 | **AES-GCM** (nonce 12B + ciphertext + tag 16B) |
 | Config cifrada | 1808 bytes (principal) + 736 bytes (secundaria) |
 | Nombre de ventana | `Pulsar Client` |
-| Wallet clipper | BTC, LTC, ETH, XMR, SOL, DASH, XRP, TRX, BCH (9 monedas) |
+| Wallet clipper | XMR: único indicio estático en muestra. BTC/LTC/ETH/SOL/DASH/XRP/TRX/BCH: hipótesis de familia NO confirmada en esta muestra (corregido 2026-12-14) |
 | Persistencia Run | `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run` |
 | Persistencia RunOnce | `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\RunOnce` |
 | User-Agent falso 1 | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_3) AppleWebKit/537.75.14 ... Safari/7046A194A` |

@@ -1,0 +1,1022 @@
+{
+ "P0-001": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-002": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-003": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-004": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-005": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-006": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-007": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-008": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-009": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-010": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-011": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md + docs/08_MATRIZ_CAPACIDADES.md",
+  "notes": "correcciones inline aplicadas 2026-12-14"
+ },
+ "P0-012": {
+  "status": "DONE",
+  "artifact": "docs/07_ERRATA_Y_CORRECCIONES.md §3",
+  "notes": "limitaciones explicitas"
+ },
+ "P0-013": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-014": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-015": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-016": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-017": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-018": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-019": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-020": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-021": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-022": {
+  "status": "DONE",
+  "artifact": "reports/analysis/EXTRACCION-RAR.md + evidence/inventory/inventory-master.json",
+  "notes": "extraccion 25/25 verificada, estructura creada"
+ },
+ "P0-023": {
+  "status": "DONE",
+  "artifact": "nota en docs/07 + P3-016",
+  "notes": "token/chat se conservan como IoC forense (infra muerta); redaccion en version publica futura"
+ },
+ "P0-024": {
+  "status": "DONE",
+  "artifact": "evidence/inventory/EVIDENCE-INDEX.md",
+  "notes": "indice unico creado"
+ },
+ "P1-001": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-002": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-003": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-004": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-005": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-006": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-007": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-008": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-009": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-010": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-011": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-012": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-013": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-014": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-015": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-016": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-017": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-018": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-019": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-020": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-021": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-022": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-023": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-024": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-025": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-026": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-027": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-028": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-029": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-030": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-031": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-032": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TREZ_COR-RUST.md",
+  "notes": "analisis estatico agotado; 3 parciales por depender de dinamica"
+ },
+ "P1-033": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-034": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-035": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-036": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-037": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-038": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-039": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-040": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-041": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-042": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-043": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "max.pyc unmarshalled, kamzat==WCA, nuevos IoC"
+ },
+ "P1-044": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md §4",
+  "notes": "blob postevak cifrado no recuperado"
+ },
+ "P1-045": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-046": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-047": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-048": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-049": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-050": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-051": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+  "notes": "WCA-Host reconstruido, comentarios eslovacos"
+ },
+ "P1-052": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-053": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-054": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-055": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-056": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-057": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-058": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-059": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-060": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-061": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-062": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-063": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-064": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-065": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-066": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-067": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-068": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-069": {
+  "status": "PARCIAL",
+  "artifact": "reports/analysis/PULSAR-NET.md",
+  "notes": "capacidades consolidadas; config C2 depende de dinamica"
+ },
+ "P1-070": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-071": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-072": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-073": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-074": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-075": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-076": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-077": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-078": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-079": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-080": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-081": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-082": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-083": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-084": {
+  "status": "DONE",
+  "artifact": "reports/analysis/SYSTEMSP-ANALISIS.md",
+  "notes": "incl hipotesis safeboot coherente"
+ },
+ "P1-085": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-086": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-087": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-088": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-089": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-090": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-091": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-092": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-093": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-094": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-095": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-097": {
+  "status": "DONE",
+  "artifact": "reports/analysis/PDF-Y-PERFIL.md",
+  "notes": "sk-SK, Nepomenovany, Fixer.bat inexistente"
+ },
+ "P1-098": {
+  "status": "DONE",
+  "artifact": "detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+  "notes": "recuperadas del backup con validacion heredada"
+ },
+ "P1-099": {
+  "status": "DONE",
+  "artifact": "detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+  "notes": "recuperadas del backup con validacion heredada"
+ },
+ "P1-100": {
+  "status": "DONE",
+  "artifact": "detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+  "notes": "recuperadas del backup con validacion heredada"
+ },
+ "P1-101": {
+  "status": "DONE",
+  "artifact": "detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+  "notes": "recuperadas del backup con validacion heredada"
+ },
+ "P1-102": {
+  "status": "DONE",
+  "artifact": "detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+  "notes": "recuperadas del backup con validacion heredada"
+ },
+ "P1-103": {
+  "status": "DONE",
+  "artifact": "detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+  "notes": "recuperadas del backup con validacion heredada"
+ },
+ "P1-104": {
+  "status": "PARCIAL",
+  "artifact": "detection/iocs/urls.csv",
+  "notes": "IoC nuevo anadido; reglas sigma nuevas propuestas no implementadas"
+ },
+ "P2-001": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-002": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-003": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-004": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-005": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-006": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-007": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-008": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-009": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-010": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-011": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-012": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-013": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-014": {
+  "status": "DONE",
+  "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
+  "notes": "cronologia UTC + atribucion confianza media"
+ },
+ "P2-015": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "decision formal: diferido"
+ },
+ "P2-016": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-017": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-018": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-019": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-020": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-021": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-022": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-023": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-024": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-025": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-026": {
+  "status": "DIFERIDO",
+  "artifact": "reports/analysis/DECISION-DINAMICO.md",
+  "notes": "requiere laboratorio VM Windows aislada no disponible"
+ },
+ "P2-027": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-028": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-029": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-030": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-031": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-032": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-033": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-034": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-035": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-036": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-037": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-038": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-039": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-040": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-041": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-042": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-043": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-044": {
+  "status": "DONE",
+  "artifact": "detection/",
+  "notes": "artefactos recuperados validados en framework origen"
+ },
+ "P2-045": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-046": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-047": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-048": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-049": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-050": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-051": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-052": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-053": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-054": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-055": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-056": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-057": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-058": {
+  "status": "DONE",
+  "artifact": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4",
+  "notes": "decision: no restaurar framework, preservado en backup"
+ },
+ "P2-096": {
+  "status": "PARCIAL",
+  "artifact": "detection/",
+  "notes": "ver bloque detecciones"
+ },
+ "P3-001": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-002": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-003": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-004": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-005": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-006": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-007": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-008": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-009": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-010": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-011": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-012": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-013": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-014": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-015": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-016": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-017": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ },
+ "P3-018": {
+  "status": "PARCIAL",
+  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
+  "notes": "documentos consolidados creados; release/publicacion fuera de alcance"
+ }
+}

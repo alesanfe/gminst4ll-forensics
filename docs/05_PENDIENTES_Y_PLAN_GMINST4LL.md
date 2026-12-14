@@ -762,14 +762,16 @@ cd /opt/ghidra
 
 ### Conclusión
 
-**Todas las tareas estáticas posibles han sido completadas.** Las tareas restantes requieren:
+**NOTA 2026-12-14 — afirmación corregida:** esta conclusión era incorrecta. Quedaban tareas estáticas sin realizar (reversing Rust de TREZ_cor, extracción/decompilación PyInstaller de los 4 payloads, reversing .NET dirigido de Pulsar, análisis estructural del PDF y de `profile1.ini`), recogidas en el backlog maestro (`docs/backlog/`). El texto original se conserva a continuación solo como registro histórico.
+
+~~Todas las tareas estáticas posibles han sido completadas.~~ Las tareas restantes requieren:
 
 1. **VM Windows con GUI funcional** - Para análisis dinámico (Fases 12-14)
 2. **Volatility3** - Para análisis de memoria (P6)
 3. **INetSim/FakeNet-NG** - Para emulación de red (P4, P8)
 4. **Ghidra reversing avanzado** - Para detección VM (P7) - Posible estático pero complejo
 
-No hay más tareas estáticas pendientes que se puedan realizar sin VM Windows.
+~~No hay más tareas estáticas pendientes que se puedan realizar sin VM Windows.~~ (Corregido 2026-12-14: sí las había — reversing Rust/PyInstaller/.NET estático, ver backlog maestro)
 
 ---
 

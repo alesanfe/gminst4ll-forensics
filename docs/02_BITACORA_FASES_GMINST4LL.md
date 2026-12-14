@@ -316,7 +316,7 @@ Analizar metadatos del ejecutable y estructura PE.
 **Strings Notables:**
 - Referencias a Qt5 framework
 - Rutas de navegadores (Chrome, Edge, Brave, Opera, Firefox)
-- Referencias a wallets (Metamask, Trust Wallet, Atomic)
+- Referencias a wallets (Metamask, Trust Wallet, Atomic) — NOTA 2026-12-14: corrección posterior demostró que estos strings son CAs SSL, no wallets; ver docs/07
 - Token de bot Telegram
 
 ### Comandos y Opciones

@@ -1,0 +1,23 @@
+title: GMinst4ll Stealer - Winlogon UserInit Modification
+id: fd254c7c-1ada-469d-809f-79b47a2d8925
+status: experimental
+description: Detecta modificación de Winlogon UserInit por GMinst4ll Stealer
+author: Malware Analyst
+date: 2026-06-11
+references:
+    - Análisis de Malware GMinst4ll 2.03.rar
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 13
+        TargetObject: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\UserInit'
+        Details|contains: 'wscript.exe'
+    condition: selection
+falsepositives:
+    - Configuración legítima de UserInit (rara)
+level: high
+tags:
+    - attack.persistence
+    - attack.t1547.001

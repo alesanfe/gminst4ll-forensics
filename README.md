@@ -12,7 +12,7 @@ Este proyecto contiene el análisis forense completo de la muestra de malware **
 
 ### Características Principales del Malware
 - **Persistencia:** Winlogon UserInit, tareas programadas, RunOnce
-- **Evasión:** Anti-VM, anti-debugging, deshabilitación de AV
+- **Evasión:** deshabilitación de AV (SystemSP); anti-VM/anti-debug solo en Pulsar RAT, no en GMinst4ll (corregido 2026-12-14)
 - **Exfiltración:** Telegram API, Pastebin C2, Dropbox
 - **Payloads:** Pulsar RAT (.NET), SystemSP (VBScript/Batch), GitHub C2 (Python/Rust)
 - **Bloqueo AV:** Modificación de hosts file, detención de servicios, exclusiones Defender
@@ -202,8 +202,8 @@ virus/
 ### GMinst4ll (Loader Principal)
 - **Persistencia:** Winlogon UserInit, tareas programadas
 - **Exfiltración:** Telegram Bot API, Pastebin C2, Dropbox
-- **Robo de información:** Navegadores (Chrome, Edge, Brave, Opera, Firefox), wallets (Metamask, Trust Wallet, Atomic)
-- **Evasión:** Anti-VM, anti-debugging
+- **Robo de información:** tokens/cookies/sesiones de navegadores (Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, Firefox) y Discord. Sin evidencia de wallets en GMinst4ll (los strings `trust` son CAs SSL — corregido 2026-12-14)
+- **Evasión:** anti-debugging; anti-VM no confirmado en GMinst4ll (corregido 2026-12-14)
 
 ### SystemSP (Payload Secundario)
 - **Killer AV:** Detiene 14 servicios AV, destruye 34 suites de seguridad
@@ -218,7 +218,7 @@ virus/
 - **Audio capture:** NAudio library (Core, Wasapi, WinMM)
 - **Clipboard manager:** Hijacking de portapapeles
 - **Remote desktop:** Escritorio remoto completo
-- **Wallet clipper:** XMR detectado estáticamente (9 criptomonedas inferidas de regex)
+- **Wallet clipper:** solo referencia XMR en strings; las 9 monedas son hipótesis de familia no demostrada en la muestra (corregido 2026-12-14)
 - **Anti-evasion:** 25+ checks anti-VM/anti-debug
 
 ---
@@ -253,13 +253,13 @@ virus/
 ### Impacto Técnico
 - **Capacidad de robo:** Alta (navegadores, wallets, tokens)
 - **Capacidad de persistencia:** Alta (modificación de registry)
-- **Capacidad de evasión:** Media (strings de AV, anti-VM)
+- **Capacidad de evasión:** Alta para SystemSP (AV-killer); anti-VM solo en Pulsar (corregido 2026-12-14)
 - **Capacidad de exfiltración:** Alta (múltiples canales C2)
 
 ### Impacto por Dimensión
 | Dimensión | Estado | Descripción |
 |-----------|--------|-------------|
-| Confidencialidad | Afectada | Robo de credenciales, wallets, tokens |
+| Confidencialidad | Afectada | Robo de tokens/cookies/sesiones; sin evidencia de wallets (corregido 2026-12-14) |
 | Integridad | Afectada | Modificación de registry, archivos del sistema |
 | Disponibilidad | No evaluable | No se observaron evidencias suficientes |
 
@@ -405,7 +405,7 @@ graph TD
 ### Análisis Estático Completado (2026-06-13)
 - 14 archivos .txt de análisis detallado generados
 - Capacidades de Pulsar RAT validadas (HVNC, Keylogger, Webcam, Audio, Clipboard, Remote desktop)
-- Wallet clipper: Solo XMR detectado estáticamente (9 criptomonedas inferidas de regex)
+- Wallet clipper: solo referencia XMR estática; las 9 monedas son hipótesis de familia no demostrada en la muestra (corregido 2026-12-14)
 - Anti-evasion: 25+ checks anti-VM/anti-debug confirmados
 - Nombres temáticos analizados (babuchen, rodendron, kamzat, postevak)
 - Uso de Telegram en GMinst4ll confirmado

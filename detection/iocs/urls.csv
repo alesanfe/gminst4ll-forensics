@@ -1,0 +1,9 @@
+url,role
+https://pastebin.com/raw/FgUMQ9vE,config paste
+https://pastebin.com/raw/E3s5iTTz,config paste
+https://www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar,stage-2 download
+https://api.telegram.org/bot7675556882/sendDocument,exfil endpoint
+https://api.telegram.org/bot7675556882/getUpdates,C2 poll
+https://www.reddit.com/user/Over_Media6257/comments/1s5bjdo/miks/.json,IOC dead-drop
+https://github.com/boycots563/wlt56/raw/main/Windows%20Compatibility%20Agent.exe,github payload
+https://www.dropbox.com/scl/fi/6a2vcfj0buo9uzl64j8ql/start.zip?rlkey=sfg2miynn83439d9gvulbozpk&st=frudpopu&dl=1,dropbox,start.zip stage-3 downloader,nuevo 2026-12-14 max.pyc
