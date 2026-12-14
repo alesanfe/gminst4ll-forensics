@@ -1,6 +1,6 @@
 # Tracker del backlog maestro
 
-Actualizado: 2026-12-14 — DIFERIDO=11, DONE=154, PARCIAL=39
+Actualizado: 2026-12-14 — DIFERIDO=11, DONE=172, PARCIAL=21
 
 | Tarea | Estado | Artefacto | Notas |
 |---|---|---|---|
@@ -79,24 +79,24 @@ Actualizado: 2026-12-14 — DIFERIDO=11, DONE=154, PARCIAL=39
 | P1-049 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
 | P1-050 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
 | P1-051 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
-| P1-052 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-053 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-054 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-055 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-056 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-057 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-058 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-059 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-060 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-061 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-062 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-063 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-064 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-065 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-066 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-067 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-068 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
-| P1-069 | PARCIAL | reports/analysis/PULSAR-NET.md | capacidades consolidadas; config C2 depende de dinamica |
+| P1-052 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-053 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-054 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-055 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-056 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-057 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-058 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-059 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-060 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-061 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-062 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-063 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-064 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-065 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-066 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-067 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-068 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
+| P1-069 | DONE | reports/analysis/PULSAR-NET.md + derived/dotnet/decomp/ | decompilado ilspycmd; clipper 9 monedas confirmado; con |
 | P1-070 | DONE | reports/analysis/SYSTEMSP-ANALISIS.md | incl hipotesis safeboot coherente |
 | P1-071 | DONE | reports/analysis/SYSTEMSP-ANALISIS.md | incl hipotesis safeboot coherente |
 | P1-072 | DONE | reports/analysis/SYSTEMSP-ANALISIS.md | incl hipotesis safeboot coherente |

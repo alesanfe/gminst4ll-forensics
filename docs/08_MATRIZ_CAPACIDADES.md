@@ -46,7 +46,7 @@
 | HVNC (SharpDX), keylogger, webcam, audio, clipboard, RDP, shell, proxy, file manager | librerías/clases .NET en strings desofuscados | confirmado (capacidad presente) |
 | Anti-VM/anti-debug (25+ checks) | strings desofuscados | confirmado |
 | Config C2 cifrada AES-GCM | blobs alta entropía + nonces | confirmado (mecanismo); config **no recuperada** |
-| Wallet clipper | 1 string ref. XMR | indicio — 9 monedas NO demostradas (errata E2) |
+| Wallet clipper 9 monedas (BTC/LTC/ETH/XMR/SOL/DASH/XRP/TRX/BCH) | regex en código decompilado + clipboard listener | confirmado (capacidad en código); activación/direcciones dependen de config C2 no recuperada |
 
 ## Cadena cruzada
 
