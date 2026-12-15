@@ -1,0 +1,27 @@
+title: GMinst4ll TREZ - AV Scan Through Tasklist
+id: 29d2a19c-cf39-4f20-af2f-07c2bd7c84f5
+status: experimental
+description: Detecta el escaneo de procesos AVG/Avast ejecutado por TREZ_cor antes del staging SystemSP
+author: Cognition AI
+date: 2026-12-15
+references:
+    - reports/analysis/DINAMICO-INFRA-DEADDROP.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image: 'C:\Windows\System32\tasklist.exe'
+        CommandLine|contains: 'tasklist  /FO CSV /NH'
+    filter_known_shells:
+        ParentImage|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+    condition: selection and not filter_known_shells
+falsepositives:
+    - Inventarios o scripts administrativos que enumeren procesos manualmente
+level: medium
+tags:
+    - attack.discovery
+    - attack.t1518.001

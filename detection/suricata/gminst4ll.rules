@@ -18,3 +18,6 @@ alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"GMINST4LL Reddit dead-drop O
 
 # GitHub C2 payload fetch (repo eliminado — regla histórica/heurística)
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"GMINST4LL GitHub payload WCA fetch"; flow:established,to_server; http.uri; content:"boycots563/wlt56"; classtype:trojan-activity; sid:9000007; rev:1;)
+
+# Descarga start.zip posterior observada en la cadena (rlkey historico)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"GMINST4LL start.zip stage-3 download"; flow:established,to_server; http.uri; content:"/scl/fi/6a2vcfj0buo9uzl64j8ql/start.zip"; classtype:trojan-activity; sid:9000008; rev:1;)

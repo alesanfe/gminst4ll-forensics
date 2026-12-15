@@ -1,0 +1,26 @@
+title: GMinst4ll SystemSP - Safeboot Persistence Modification
+id: 8f3d2b18-2ae9-4380-9014-8708de0d66d9
+status: experimental
+description: Detecta bcdedit safeboot minimal usado por el batch SystemSP para ejecutar la extraccion en modo seguro
+author: Cognition AI
+date: 2026-12-15
+references:
+    - derived/lab/systemsp-neutralized/embedded_batch_full.txt
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image: 'C:\Windows\System32\bcdedit.exe'
+        CommandLine|contains|all:
+            - 'safeboot'
+            - 'minimal'
+    condition: selection
+falsepositives:
+    - Administradores que activen modo seguro manualmente
+level: critical
+tags:
+    - attack.persistence
+    - attack.defense_evasion
+    - attack.t1547.001
