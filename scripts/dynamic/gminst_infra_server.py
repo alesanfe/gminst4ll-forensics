@@ -387,6 +387,8 @@ def handle_c2_client(raw_conn: socket.socket, addr, context: ssl.SSLContext) -> 
                     send_c2_frame(conn, c2_identification_result(), peer, "ClientIdentificationResult")
                     send_c2_frame(conn, c2_empty_command(96), peer, "GetSystemInfo")
                     send_c2_frame(conn, c2_empty_command(54), peer, "GetKeyloggerLogsDirectory")
+                    send_c2_frame(conn, c2_empty_command(94), peer, "GetProcesses")
+                    send_c2_frame(conn, c2_empty_command(123), peer, "GetDrives")
                 elif subtype == 59:
                     # DoGetAddress: the clipper detected a wallet type and asks the operator
                     # for the replacement address. Serve a clearly synthetic lab address.

@@ -147,3 +147,11 @@ produjo `GetSystemInfoResponse` subtype11 con hardware/usuario/equipo; `GetKeylo
 subtype54 produjo subtype14 con `C:\Users\analyst\AppData\Roaming\Logs`. Esto confirma ejecución de
 comandos protobuf-net más allá del flujo clipper. Sysmon: exportados 500 eventos recientes, sin
 coincidencias útiles en esa ventana; análisis EVTX completo sigue pendiente.
+
+### Incremento posterior — GetProcesses/GetDrives (10:20 UTC)
+
+Comandos benignos adicionales validados: `GetProcesses` subtype94 → subtype95 y `GetDrives`
+subtype123 → subtype124. La respuesta de unidades muestra `C:\` sistema, `D:\` VBox GAs, `E:\` STAGE
+y `F:\` TOOLS. Volcado completo del proceso autenticado generado dentro de la VM
+(`appy_c2_authenticated.dmp`, ~191 MB) pero pendiente de extracción fiable al host. TREZ/SystemSP no
+aparecieron vivos en la consulta posterior.

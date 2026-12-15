@@ -356,3 +356,19 @@ Esto confirma que el cliente acepta y ejecuta comandos protobuf-net del servidor
 ejercitaron comandos intrusivos ni destructivos. Se exportaron 500 eventos recientes de Sysmon a
 `derived/lab/dyn/pulsar-c2-run/sysmon-recent.txt`; esa ventana posterior no contenía coincidencias
 útiles para `appy.exe`/kamzat y el análisis EVTX completo queda pendiente.
+
+### 7.8 GetProcesses/GetDrives y volcado autenticado
+
+Se ejercitaron además `GetProcesses` subtype94 y `GetDrives` subtype123. El cliente respondió:
+
+- subtype95 `GetProcessesResponse`, frame de 2446 bytes, con inventario de procesos activos;
+- subtype124 `GetDrivesResponse`, frame de 190 bytes, con unidades `A:\`, `C:\`, `D:\` (VBox GAs),
+  `E:\` (STAGE) y `F:\` (TOOLS).
+
+Esto amplía la validación de ejecución C2 a cuatro comandos benignos. Se generó en la VM un volcado
+completo del proceso autenticado `appy.exe` PID 1940 en `C:\infra\logs\appy_c2_authenticated.dmp`
+(191.498.864 bytes). La copia al host no se completó en esta sesión por limitaciones operativas de
+`guestcontrol`; el artefacto sigue disponible dentro de la VM. Se copió `sysmon-eid1.txt` y se
+confirmó telemetría de las acciones de análisis lanzadas mediante VBoxService; la extracción EID3/EID22
+y el análisis EVTX completo quedan pendientes. No se observaron procesos TREZ/SystemSP vivos en la
+consulta posterior.
