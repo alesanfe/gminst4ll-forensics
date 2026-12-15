@@ -38,5 +38,5 @@ Este documento sustituye al estado inicial como índice de cierre. Las fases con
 
 ## Snapshot final
 
-- `final-analysis-20261215` creado para preservar estado contaminado.
-- Reversión a `clean-tooled` queda como paso manual posterior si se reutiliza la VM.
+- `final-analysis-20261215` fue iniciado para preservar estado contaminado, pero quedó sin verificación porque VirtualBox permaneció en `livesnapshotting` con el `.sav` estancado. No debe usarse como evidencia hasta confirmar finalización.
+- `post-pulsar-c2-20261215` es el snapshot verificado disponible. Reversión a `clean-tooled` queda como paso manual posterior si se reutiliza la VM.
