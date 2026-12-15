@@ -596,3 +596,57 @@ Evidencia clave de campaña 1: el batch alcanzó `admin_section` (shutdown armad
 3. Falta leer las líneas 240-482 de `endgame.asm` (post-descarga: escritura y ejecución del batch) para determinar el orden exacto descarga↔batch.
 
 **Nota operativa crítica**: tras el reinicio del experimento SystemSP, las credenciales guestcontrol dejaron de funcionar temporalmente; la VM arrancó normal (verificado por screenshot). La contraseña correcta es `Malware2026!`. La ejecución del seeding quedó pendiente de verificación porque `seedexp.log` no se creó — probablemente el copyto/launch falló silenciosamente; reintentar en próxima sesión con verificación de `C:\infra\seed_master.ps1` presente en guest.
+
+## 11. Experimento de seeding Discord/DPAPI y reversing del orden endgame (15/12/2026, 16:10 UTC)
+
+### 11.1 Corrección operativa previa
+
+El primer intento heredado de `seed_master.ps1` no era válido: el archivo contenía caracteres de control literales (`BEL`, `NUL`, `TAB`) producidos al generarlo con escapes no deseados (`C:\ProgramData\archive.rar`, `000005.log`, `C:\tools`). Además, tras el arranque de la VM los listeners 53/80/443 pertenecían a dos instancias de `fakenet.exe`, no al servidor autónomo v3. Se documenta también una incidencia operativa: al cerrar sesiones `guestcontrol` colgadas, VirtualBox devolvió `RPC_S_CALL_FAILED` y la VM pasó a `aborted`; la ejecución viva se perdió, pero los artefactos principales ya estaban extraídos y la VM era desechable/contaminada.
+
+Acciones correctivas aplicadas:
+
+- script reproducible corregido en `scripts/dynamic/seed_discord_trez.ps1` (sin caracteres de control; SHA256 inicial `07B977D817E340C0616D72DBC7EB7387609C506AAE9D0507ED766A75D819D899`);
+- helper reproducible `scripts/dynamic/vbox_guest.py` para evitar corrupción de quoting MSYS en `guestcontrol`;
+- FakeNet detenido y `C:\infra\gminst-infra-server.exe` v3 lanzado correctamente; PID listener confirmado en 53/80/443/4444;
+- Sysmon64 confirmado `Running` antes del lanzamiento en ambas iteraciones.
+
+### 11.2 Seeding y resultado dinámico
+
+Iteración 1 (15:56:46–15:56:57 UTC): el seeding creó `%APPDATA%\discord\Local State` con `os_crypt.encrypted_key` DPAPI y un `.log` leveldb sintético con token cifrado sin prefijo `v10`. TREZ parcheado fue lanzado a las 15:56:47.855. La infraestructura registró:
+
+```text
+15:56:47.920 DNS www.reddit.com
+15:56:47.999 HTTPS Reddit dead-drop -> 403 reddit-blocked-fallback, UA Chrome-like
+15:56:48.022 DNS pastebin.com
+15:56:48.063 HTTPS pastebin.com/raw/FgUMQ9vE sin UA -> 200, 57 bytes token-paste
+```
+
+No hubo `api.telegram.org`, `pastebin.com/raw/E3s5iTTz`, DNS/HTTPS Dropbox, `%PROGRAMDATA%\archive.rar`, `TXT1/TXT2` ni proceso TREZ residente a t+10s.
+
+Iteración 2 (16:04:02–16:04:13 UTC): se sembraron simultáneamente tres formatos en el `.log`: token cifrado crudo `nonce||ciphertext`, token cifrado Chromium `v10||nonce||ciphertext` y token Discord/JWT sintético en claro. El formato `v10` se validó localmente por AES-GCM con la clave sembrada y descifró el token de 24/7/27 caracteres. El resultado de red fue idéntico: Reddit 403 → Pastebin token 200 y salida del proceso antes de t+10s, sin Telegram/Dropbox/E3s5iTTz/marcadores.
+
+Conclusión dinámica acotada: **la simple ausencia de tokens Discord sembrados no explica por sí sola el bloqueo**. Quedan las hipótesis fuertes de (a) el scan no acepta la estructura leveldb/DPAPI sintética o exige otro formato exacto; (b) el scan/exfiltración aborta la ejecución antes del endgame; o (c) existe una condición anterior adicional no dependiente del contenido de tokens. El experimento no refuta completamente el gate stealer, pero sí descarta la versión más simple de “no progresa porque no hay ningún token”.
+
+### 11.3 Orden estático descarga↔batch ya determinado
+
+El reversing dirigido de `.pdata`/xrefs/desensamblado (`scripts/static/trez_reversing_utils.py`, salidas `keyfuncs.asm`, `async_glue.asm`, `staging_aux.asm`, `interesting_xrefs.pkl`) permitió separar las operaciones:
+
+- `0x140006b90`: downloader SystemSP. Usa la URL Dropbox hardcoded con `rlkey`, UA Chrome-like y `Accept: */*`; referencias directas a `dl=0`/`dl=1` y a `archive.rar`.
+- `0x140004100`: fetch independiente de `https://pastebin.com/raw/E3s5iTTz`, probable actualización/respaldo de la URL SystemSP.
+- `0x140004640`: escribe el batch embebido (`0x14093f2b0`, longitud `0xec8`) en un `.bat` aleatorio bajo `%PROGRAMDATA%`.
+- `0x140005a40`: genera el launcher VBS mediante prefijo `objShell.Run "cmd.exe /c %PROGRAMDATA%\"` + nombre aleatorio + sufijo `", 0, True...`.
+- `0x140005f60`: monta y ejecuta `wscript //B <launcher>.vbs` de forma oculta.
+- `0x140009130`: muestra el señuelo modal `System Exception`/`0x80004005` si no existe el marcador `TXT2`.
+
+La composición de futures corrobora la secuencia funcional: `0x140016620` invoca el thunk del downloader (`0x14000d720 → 0x14002e240 → 0x140006b90`); `0x140016230` invoca staging (`0x14000d630 → 0x14002e230 → 0x140005f60`); `0x1400162c0` invoca el diálogo (`0x14000d660 → 0x14002e280 → 0x140009130`). En el flujo de `0x140004d30`, la evaluación del downloader aparece antes de la escritura del batch/VBS y del lanzamiento `wscript`. Por tanto, el orden diseñado es **descarga/validación de `archive.rar` → escritura batch+VBS → ejecución wscript → lógica batch**, no “batch primero y descarga después”. La hipótesis de deadlock por `wait_loop` impidiendo una descarga posterior queda debilitada: el `wait_loop` solo se alcanza después de que el downloader haya tenido oportunidad de crear `archive.rar`.
+
+Además, el orquestador principal `0x140007e10` llama al thunk endgame (`0x14001ae00`) en todas las rutas terminales observadas: resolver erróneo, scan vacío y post-exfiltración. Esto indica que el endgame **no está condicionado estáticamente de forma simple a scan no vacío**; la interrupción probablemente ocurre antes, durante scan/exfiltración u otra comprobación temprana.
+
+### 11.4 Evidencia generada
+
+- `derived/lab/dyn/seedexp-20261215/seedexp.final.log` y `seedexp.v10.partial.log`
+- `derived/lab/dyn/seedexp-20261215/infra_hits.final.log` y `infra_hits.v10.partial.log`
+- `derived/lab/dyn/seedexp-20261215/sysmon-seedexp.evtx` (export completo, 66 MB; análisis automatizado en curso)
+- `derived/lab/systemsp-neutralized/keyfuncs.asm`, `async_glue.asm`, `staging_aux.asm`, `interesting_xrefs.pkl`
+- `scripts/static/trez_reversing_utils.py`, `scripts/dynamic/vbox_guest.py`, `scripts/dynamic/seed_discord_trez.ps1`
+

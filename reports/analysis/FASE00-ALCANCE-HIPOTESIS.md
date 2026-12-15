@@ -42,3 +42,12 @@ Fecha: 2026-12-15. Operador: análisis asistido.
 ## F00-005/006 Seguridad y secretos
 - Ejecución solo en VM sin salida a internet (host-only + FakeNet). Prohibido contacto C2 real.
 - Token/chat ID Telegram y datos OSINT personales: zona restringida (framework backup), no publicar en informes externos.
+
+## H-TREZ-GATE-SEEDING-20261215 — gate TREZ tras fallback Pastebin
+
+**Estado:** parcialmente refutada en su forma simple / requiere refinamiento.  
+**Evidencia:** EV-DYN-SEEDEXP-20261215, EV-REV-TREZ-ENDGAME-20261215.
+
+Hipótesis original: TREZ no descargaba SystemSP porque no encontraba tokens Discord válidos que exfiltrar. Tras sembrar una clave `os_crypt` DPAPI y tokens sintéticos en tres formatos (crudo, `v10`, texto claro), con Sysmon e infra v3 verificados, TREZ repitió Reddit→Pastebin y salió en <10 segundos sin Telegram/Dropbox/E3s5iTTz ni artefactos. Por tanto la ausencia genérica de tokens no basta como explicación. Debe refinarse a: scan incompatible con la estructura sembrada, excepción/abort durante scan-exfiltración, o condición previa adicional.
+
+El reversing dirigido indica que el orden diseñado es descarga/validación de `%PROGRAMDATA%\archive.rar` antes de escritura y ejecución del batch/VBS; el `wait_loop` del batch no es una causa plausible de impedir la descarga inicial.
