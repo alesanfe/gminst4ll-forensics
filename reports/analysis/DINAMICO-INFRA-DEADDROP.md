@@ -768,3 +768,38 @@ Directorio host: `derived/dynamic/endgame-20261215/`.
 - **Confirmado:** cuando esa precondición se satisface instrumentalmente, el binario sí descarga `archive.rar`, escribe batch/VBS y ejecuta la fase SystemSP.
 - **Inferido:** la causa interna del fallo `E3s5iTTz` es inicialización async/Tokio fuera de contexto o fallo equivalente capturado antes de DNS; falta pseudocódigo fino para cerrar la línea exacta.
 - **Limitación:** el contenido `SystemSP.rar` servido era el payload neutralizado del laboratorio; la validación prueba la máquina de ejecución del implante, no los efectos dañinos reales del payload original.
+
+## 12. Cierre dinámico F13 (16/12/2026)
+
+### 12.1 PCAPs
+
+Las PCAPs pendientes ya fueron extraídas y analizadas con `scripts/dynamic/parse_fakenet_pcap.py`. Evidencia consolidada:
+
+- `packets_20261215_072817.pcap` — 587 paquetes, ventana `07:28:29–07:38:24` UTC, SHA256 `dc9355e536486b58e740a57b8eb7b2b377e60ae735d77b66e2d4c02985c2937a`. Contiene DNS/ClientHello para `pastebin.com` y `www.dropbox.com` hacia infraestructura simulada.
+- `packets_20261215_074631.pcap` — 747 paquetes, ventana `07:48:10–08:50:14` UTC, SHA256 `508e7fd1dcc24f021cd505c1b5cedbbb3c59336a0d4e484b69c56039b5b62d04`. Contiene DNS/ClientHello para `www.dropbox.com` y `github.com`; el tráfico HTTP en claro dominante es CryptoAPI/OCSP/CRL de validación TLS, no C2.
+
+Resumen reproducible: `derived/lab/dyn/evidence-20261215-fakenet/pcap-summary.{json,md}`. Limitación metodológica: los PCAP no atribuyen procesos por sí mismos; la atribución usa correlación con Sysmon, logs de infraestructura y tiempos de lanzamiento.
+
+### 12.2 Sysmon
+
+- La laguna Sysmon v2 quedó documentada y no se usa como prueba negativa: el EVTX v2 no cubre de forma fiable la ventana previa al reinicio.
+- El experimento de seeding corrigió esa laguna con Sysmon verificado `Running` antes de lanzar. EID1/EID5 muestran inicio y terminación rápida de TREZ; EID1 también confirma ejecución real de `cmd /C tasklist /FO CSV /NH` y `tasklist.exe` incluso en variantes de scan forzado.
+- La campaña forceendgame3 aporta evidencia de filesystem/infra y artefactos recuperados; la cadena de procesos exacta no se afirma más allá de lo visible en los artefactos porque la extracción Sysmon post-reinicio fue ruidosa/incompleta.
+
+### 12.3 Snapshots y estado final
+
+Snapshots documentados:
+
+- `clean-tooled` — estado limpio inicial con herramientas.
+- `post-pulsar-c2-20261215` — estado tras campaña Pulsar/C2/clipper, evidencia copiada.
+- `final-analysis-20261215` — snapshot final solicitado tras cierre TREZ/SystemSP/Pulsar para preservar el estado contaminado sin depender de la VM viva.
+
+No se revierte automáticamente a `clean-tooled` en este cierre porque la reversión destruiría el estado final contaminado que aún contiene artefactos auxiliares no exportados. La reversión queda autorizada y documentada como paso posterior cuando ya no se necesite la VM: `VBoxManage snapshot gminst4ll-analysis restore clean-tooled`.
+
+### 12.4 Limitación permanente `start.zip`
+
+`start.zip` original no está preservado ni disponible en las fuentes del caso. Solo se conoce por el código de `max.pyc`, la telemetría de descarga Dropbox y sustitutos sintéticos de laboratorio. Esta limitación queda cerrada como **permanente salvo nueva fuente**. No se deben inferir contenidos internos de `start.zip` más allá de lo confirmado: presencia esperada de `Process Guard Runtime Observer.exe` y uso de contraseña `zoro`.
+
+### 12.5 Cierre F13
+
+F13 queda cerrada con las siguientes salvedades explícitas: atribución PCAP por correlación, laguna Sysmon v2 documentada, payload SystemSP neutralizado en la validación final, `start.zip` ausente y VM final preservada en snapshot contaminado. No queda trabajo dinámico obligatorio sin nueva evidencia.

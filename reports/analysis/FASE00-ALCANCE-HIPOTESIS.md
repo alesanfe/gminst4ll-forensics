@@ -51,3 +51,22 @@ Fecha: 2026-12-15. Operador: análisis asistido.
 Hipótesis original: TREZ no descargaba SystemSP porque no encontraba tokens Discord válidos que exfiltrar. Tras sembrar una clave `os_crypt` DPAPI y tokens sintéticos en tres formatos (crudo, `v10`, texto claro), con Sysmon e infra v3 verificados, TREZ repitió Reddit→Pastebin y salió en <10 segundos sin Telegram/Dropbox/E3s5iTTz ni artefactos. Por tanto la ausencia genérica de tokens no basta como explicación. Debe refinarse a: scan incompatible con la estructura sembrada, excepción/abort durante scan-exfiltración, o condición previa adicional.
 
 El reversing dirigido indica que el orden diseñado es descarga/validación de `%PROGRAMDATA%\archive.rar` antes de escritura y ejecución del batch/VBS; el `wait_loop` del batch no es una causa plausible de impedir la descarga inicial.
+
+## Resolución final de hipótesis (cierre 2026-12-15/16)
+
+| ID | Estado final | Evidencia/resolución |
+|---|---|---|
+| H1 | **REFUTADA** | El overlay de 861/822 MiB no contiene payload recuperable: 0 PE/gzip/RAR válidos en carving exhaustivo; es padding aleatorio/inflado anti-scanning (`TREZ-OVERLAY-CARVING.md`). |
+| H2 | **CONFIRMADA con matriz de laboratorio** | La cadena TREZ→dead-drops→SystemSP→extracción/scripts quedó observada con forceendgame3 en laboratorio; kamzat/WCA→appy/Pulsar está corroborada por reversing y ejecución C2 controlada. La instrumentación lab-only y payloads neutralizados son limitaciones explícitas, no invalidan la relación de etapas. |
+| H3 | **REFUTADA** | Pulsar ejecutó y se comunicó con C2 emulado en VirtualBox; sus anti-checks no impiden la ejecución en este entorno. |
+| H4 | **CONFIRMADA para capacidad y activación BTC** | Regex de 9 monedas en IL y sustitución BTC controlada del portapapeles en laboratorio. No hay wallets reales del operador en muestra/paste preservado. |
+| H5 | **PROBABLE, confianza media** | Persisten indicios convergentes eslovacos/centroeuropeos y alias «max», sin identificación real. |
+| H6 | **CONFIRMADA como diseño/intención; no como efecto real observado** | Batch/SystemSP contiene safeboot, persistencia y sabotaje AV/Defender/WinRE; la ejecución de validación usó payloads neutralizados y no causó esos efectos reales. |
+| H-TREZ-GATE-SEEDING | **REFUTADA como explicación única** | Seeding de tokens no desbloqueó la descarga. La progresión depende de precondición interna asociada a la segunda paste `E3s5iTTz`; marcador `seksys7netsy` y problema TLS del laboratorio explicaron falsos negativos posteriores. |
+
+### Política final de secretos y publicación
+
+- Token/chat_id Telegram, handles OSINT y datos potencialmente personales se citan de forma parcial en documentos generales.
+- Los valores completos quedan solo en evidencia interna/backup cuando son necesarios para trazabilidad.
+- Ninguna regla, IoC público o release debe incluir secretos operativos completos si no aportan valor defensivo incremental.
+- Los indicadores defensivos duraderos son hashes, artefactos host, rutas, mutex y patrones de comportamiento; los enlaces de plataformas son históricos y probablemente caducados.
