@@ -709,3 +709,62 @@ El reversing dirigido posterior aclaró la máquina de estados principal. La sec
 Conclusión estática nueva: la ausencia de hits `E3s5iTTz`/Dropbox tiene dos explicaciones candidatas ya separables dinámicamente: (a) el scan AV devuelve nonempty por lógica/entorno y `0x140004d30` retorna en `0x140004e12` antes de staging; o (b) el scan pasa pero `0x14001abd0`/la inicialización de red async falla antes de emitir tráfico y `0x140006b90` retorna false. El experimento `forcescanpass` apuntaba a (b) o a contaminación de estado, pero fue inconcluyente porque no se hizo sobre VM limpia ni con verificación completa de marcadores/infra en cada iteración.
 
 Artefactos estáticos nuevos en `derived/lab/systemsp-neutralized/`: `scan_init.asm`, `spawn_gates.asm`, `spawn_tail.asm`, `gate_download.asm`, `e3_wrapper.asm`, `file_exists.asm`, `orchestrator_missing.asm`.
+
+### 11.10 Resolución dinámica del gate SystemSP (15/12/2026, 17:43–17:46 UTC)
+
+**Resultado:** endgame alcanzado y validado en la VM aislada con una variante lab-only instrumentalizada. La cadena completa quedó observada como: Reddit 403 → fallback Pastebin `FgUMQ9vE` → scan `tasklist` → descarga `SystemSP.rar` → `archive.rar` → batch/VBS → extracción en `%PROGRAMDATA%\SystemSP\SystemSP` → ejecución neutralizada de `max.vbs`/`babuchen.bat`/`rodendron.vbs`/`WinStatChecking.bat` → `TXT1`/`TXT2` → reinicio controlado.
+
+#### Causas reales de los falsos negativos anteriores
+
+1. **Marcador `%TEMP%\seksys7netsy`.** `0x14001ba50` comprueba este archivo antes de todo. Si no existe lo crea y devuelve false; si ya existe muestra el cuadro falso `System Exception` mediante `0x140022fc0 → 0x1400087b0 → 0x140009130 → MessageBoxW` y devuelve true, con lo que el orquestador sale. Por tanto, cualquier relanzamiento sin eliminar el marcador no ejercita la cadena: solo presenta el diálogo falso y termina al pulsar OK. Esto invalidó varias comparaciones anteriores.
+2. **El scan AV no era el bloqueo principal.** La variante `forcescanpass` sí ejecutó `cmd /C tasklist /FO CSV /NH` (Sysmon, PID hijo confirmado) y aun así no emitió `E3s5iTTz` ni Dropbox en una ejecución limpia. La lista AV reconstruida es `avgnt.exe`, `avgsvc.exe`, `avastui.exe`, `avastsvc.exe`.
+3. **Precondición `E3s5iTTz`.** `0x140006b90` llama primero `0x14001abd0`; si el resultado es el sentinel `0x8000000000000000`, retorna false antes de cualquier DNS/HTTP Dropbox. La cadena de la petición Pastebin secundaria es `0x14001abd0 → 0x1400085a0 → 0x140016560 → 0x14000d840 → 0x14002e210 → 0x140004100`. En la VM esa inicialización termina en error/sentinel sin tráfico `E3s5iTTz`. La hipótesis técnica más consistente es fallo de inicialización async/Tokio/reqwest capturado por `catch_unwind` (hay string `there is no reactor running, must be called from the context of a Tokio 1.x runtime`), aunque la línea exacta sigue marcada como inferida, no probada.
+4. **Problema ambiental TLS del laboratorio.** Al forzar la precondición apareció DNS `www.dropbox.com`, pero no HTTP HTTPS. La causa era local: Schannel devolvía `0x80092012` (“revocation function was unable to check revocation”) para el certificado de laboratorio. No era una decisión del implante. Para aislar la validación lógica se cambió la URL hardcoded a `http://` en la variante lab-only.
+
+#### Variante lab-only `forceendgame3`
+
+Solo para instrumentación defensiva en VM aislada; no altera el artefacto original ni representa una capacidad nueva del malware:
+
+- parche scan en raw `0x4206` (`mov al,1` + NOPs) para forzar scan vacío;
+- salto en raw `0x5fe5` hacia un code cave en padding `int3` de `.text` (`0x1402610c8`);
+- el cave construye un `String` Rust válido y owned de la URL Dropbox hardcoded usando `0x14086a9f0`, evitando el sentinel de `E3s5iTTz`;
+- la URL hardcoded se reescribió de `https://...&dl=1` a `http://...&dl=1&` preservando exactamente 114 bytes, para evitar el fallo de revocación TLS del laboratorio.
+
+#### Timeline observado con `forceendgame3`
+
+- `17:43:48.051` DNS `www.reddit.com`; GET Reddit con UA Chrome; respuesta intencional `403 label=reddit-blocked-fallback`.
+- `17:43:48.175–.290` DNS/HTTPS `pastebin.com/raw/FgUMQ9vE`; respuesta `200 label=token-paste`.
+- `17:43:50.433` DNS `www.dropbox.com` (dos consultas).
+- `17:43:50.485` **HTTP GET** `www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar?rlkey=p7btu00r5x0gxiqnfafb5py44&st=qpo45q9p&dl=1&` con UA Chrome; respuesta `200 bytes=2398 label=systemsp-rar`.
+- `17:43:50` `%PROGRAMDATA%\archive.rar` creado, 2398 bytes.
+- `17:43:52` `%PROGRAMDATA%\TXT1` creado (67 bytes: “System diagnostic log / Timestamp …”).
+- `17:43:53` aparece el cuadro falso `System Exception`; el clicker de laboratorio pulsa OK.
+- `17:43:55` `max.vbs` neutralizado arranca desde `%PROGRAMDATA%\SystemSP\SystemSP\max.vbs`.
+- `17:43:56` `babuchen.bat`, `rodendron.vbs` y `WinStatChecking.bat` neutralizados registran su flujo simulado; `TXT2` (7 bytes, contenido `TXT2`) se escribe; se programa reinicio controlado.
+- `17:43–17:46` la VM reinicia. Tras el arranque no persisten cambios dañinos reales: `UserInit` sigue siendo `C:\Windows\system32\userinit.exe,`, no hay `safeboot` activo y los payloads recuperados son las variantes neutralizadas del laboratorio.
+
+#### Artefactos preservados
+
+Directorio host: `derived/dynamic/endgame-20261215/`.
+
+| Artefacto | Tamaño | SHA-256 |
+|---|---:|---|
+| `archive.rar` | 2398 | `3195bd100511b167a03e02b87caf661ab2609d693c94d8bcb28f0e37a1bbfe0f` |
+| `dlldll.bat` | 3911 | `ca9960c5c27d6cbf571fc4fb5c413e77fe31764c5e1c409a240bf0741efff4c9` |
+| `dlldll.vbs` | 127 | `33a4b1806a4f05e0e19633113b0ace5dd4b63f39e8e39e6e2ef18a2c64fadcd0` |
+| `max.vbs` | 1444 | `2fed949e6de18a76c5bf8d611619b0618feb47d3a5a49f57d03be07bc6da97d9` |
+| `babuchen.bat` | 1037 | `99cb8b0f10adfd2912d30335a40faeb4065f57726d153ef09632bbc5cabedb4d` |
+| `rodendron.vbs` | 705 | `881e3130a2b62f9f67f888453c44ba6a04df4871e129d61d1366c19644f3e3c6` |
+| `WinStatChecking.bat` | 265 | `5413b17e2222b1fa7e3672063416e5d18a0b0a0abfd7ae88918a961a88c2dde5` |
+| `SystemSP-neutralized.log` | 3430 | `add3f67fc87cee1c4b28adc3bb9433c38fa126380de65b051b5471241718e034` |
+| `TXT1` | 67 | `c67dda48e105be9207bfa0cb5d6cd5179555b9821222bdcc3ea6f1bf937c3506` |
+| `TXT2` | 7 | `dda2cd6ddfcbac06f0676855a4c3c4a1211393124b5309903f4c0ea7567b13ed` |
+| `forceendgame3_monitor.log` | 3916 | `ef55cb6f341b87f386e5001eb4c4f59d41bbee3e48a74aff79399cdcbcc14f65` |
+
+#### Conclusión de certeza
+
+- **Confirmado:** el gate de staging no depende del seeding de tokens Discord. La cadena de robo/dead-drop y la de SystemSP se concatenan, pero la descarga SystemSP requiere superar la precondición de inicialización/lectura asociada a `E3s5iTTz`.
+- **Confirmado:** `%TEMP%\seksys7netsy` es marcador de ejecución/reinfección y produce el falso `System Exception`; no es simple ausencia de actividad.
+- **Confirmado:** cuando esa precondición se satisface instrumentalmente, el binario sí descarga `archive.rar`, escribe batch/VBS y ejecuta la fase SystemSP.
+- **Inferido:** la causa interna del fallo `E3s5iTTz` es inicialización async/Tokio fuera de contexto o fallo equivalente capturado antes de DNS; falta pseudocódigo fino para cerrar la línea exacta.
+- **Limitación:** el contenido `SystemSP.rar` servido era el payload neutralizado del laboratorio; la validación prueba la máquina de ejecución del implante, no los efectos dañinos reales del payload original.
