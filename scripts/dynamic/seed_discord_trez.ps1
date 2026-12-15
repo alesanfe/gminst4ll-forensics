@@ -28,7 +28,7 @@ Set-Content (Join-Path $env:APPDATA 'discord\Local State') $ls -Encoding ASCII
 # Payload validado: base64(nonce12 || ciphertext||tag) tras el prefijo dQw4w9WgXcQ:.
 # Descifra con la clave sembrada a un token Discord/JWT sintético de laboratorio.
 $tokenLine = 'dQw4w9WgXcQ:MoiV4jlDxHJ4uoHFqi6mlCaIOza7AZQUkKwg80q7p7LPf0LIa5E0f2i9zO/2dSoWHqUd5rHbKDPBbNQLutRPMVslw/OZ9MCYhR/JUsBgU6RNvH7Vei3QIok='
-$tokenLineV10 = '$line'
+$tokenLineV10 = 'djEw4jlDxHJ4uoHFqi6mYH92M9cIbcfu9HI6qQgolrqLH12boRltmSp5Gaeonb1uT3EHvG4ZzuvVhoY+aVUxWHC97B1M2vnjcj9ChaAsMs/aPdTzULpqI8GjBQ=='
 $plainToken = 'MTIzNDU2Nzg5MDEyMzQ1Njc4.XayFFdQ.kxHpjv8wjnMxASBFqBoXypJLBLG'
 $logcontent = "`x00`x01leveldb log fake header padding........ token: `"$tokenLine`" trailing`x00`x01 tokenV10: `"$tokenLineV10`" plaintext: `"$plainToken`" end"
 [System.IO.File]::WriteAllText((Join-Path $dd '000005.log'), $logcontent)
