@@ -81,7 +81,7 @@ Windows_Compatibility_Agent_Host.exe
 Prioridades defensivas confirmadas:
 
 - `%TEMP%\seksys7netsy`, `%TEMP%\patchupdate411.flag`
-- `%PROGRAMDATA%\archive.rar`, `%PROGRAMDATA%\TXT1`, `%TXT2`, `%PROGRAMDATA%\SystemSP\SystemSP\`
+- `%PROGRAMDATA%\archive.rar`, `%PROGRAMDATA%\TXT1`, `%PROGRAMDATA%\TXT2`, `%PROGRAMDATA%\SystemSP\SystemSP\`
 - `dlldll.bat`, `dlldll.vbs`, `max.vbs`, `babuchen.bat`, `rodendron.vbs`, `WinStatChecking.bat`
 - `Process Guard Runtime Observer.exe`, `Service Runtime Management Agent.exe`, `%TEMP%\RuntimeBroker.exe`
 - mutex `126cc3d8-6874-4a8f-8938-217d6f35d25e` y task `TaskServiceUpdate`
