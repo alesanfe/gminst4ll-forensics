@@ -36,3 +36,15 @@ Validación positiva contra `derived/triage/samples/TREZ_cor 4.52.3.exe` (836 Mi
 Se añadieron reglas Sigma para scan AV `tasklist`, marcadores `TXT1`/`TXT2`/`archive.rar` y `bcdedit safeboot minimal`; las seis reglas Sigma parsean correctamente como YAML y contienen bloque `detection`. Suricata queda con 8 SIDs únicos tras añadir la descarga histórica `start.zip` (validación estructural local; no replay de motor Suricata).
 
 Matiz importante: las reglas Suricata HTTP sobre Pastebin/Dropbox/Telegram representan la lógica de red, pero en producción esos servicios usan TLS; solo disparan con inspección TLS, proxy desencriptador o visibilidad equivalente. Para telemetría pasiva conviene complementarlas con DNS/SNI/flow y las reglas host Sigma.
+
+## 6. Actualización IoCs/ATT&CK/STIX con hallazgos del 15/12/2026
+
+Se añadió `scripts/static/update_iocs_stix.py` como utilidad reproducible e idempotente. Cambios aplicados:
+
+- `detection/iocs/urls.csv`: paste Pulsar `H2JvSRJP`, URL directa `kamzat.exe` usada por postevak, URL Dropbox SystemSP exacta con `rlkey/st/dl`, y URL `start.zip` normalizada.
+- `detection/iocs/mutex.csv`: mutex Pulsar `126cc3d8-6874-4a8f-8938-217d6f35d25e`.
+- `detection/iocs/artifacts.csv` nuevo: `%TEMP%\RuntimeBroker.exe`, `%TEMP%\patchupdate411.flag`, `%TEMP%\seksys7netsy`, `TXT1`, `TXT2`, `archive.rar`, `SystemSP\max.vbs` y `Service Runtime Management Agent.exe`.
+- `detection/stix/stix_bundle.json`: 7 indicadores nuevos con relaciones `indicates` hacia la malware entry existente; JSON validado.
+- `detection/attack-navigator/navigator_layer.json`: comentarios actualizados tras la validación dinámica y técnicas añadidas/afinadas para masquerading, ingress tool transfer, indicator removal, clipboard/clipper y deobfuscación multicapa de postevak.
+
+Convención de certeza aplicada: Telegram sigue como capacidad implementada pero **no** evento observado; la descarga Dropbox/SystemSP y la lógica de reinstalación postevak sí quedan confirmadas por dinámica o código final recuperado.

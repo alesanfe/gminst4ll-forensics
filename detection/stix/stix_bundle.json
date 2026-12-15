@@ -1,650 +1,804 @@
 {
- "type": "bundle",
- "id": "bundle--983a52aa-9998-56be-a088-0a686ef07b61",
- "objects": [
-  {
-   "type": "identity",
-   "spec_version": "2.1",
-   "id": "identity--66618bc5-4ad1-5230-acda-d517c848974b",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "alesanfe \u2014 GMinst4ll forensic analysis",
-   "identity_class": "individual"
-  },
-  {
-   "type": "malware",
-   "spec_version": "2.1",
-   "id": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "GMinst4ll Stealer",
-   "is_family": false,
-   "malware_types": [
-    "stealer",
-    "loader",
-    "remote-access-trojan"
-   ],
-   "description": "InfoStealer/Loader camuflado como minero GMiner. TREZ_cor->SystemSP->GitHub payloads->Pulsar RAT->Telegram exfil."
-  },
-  {
-   "type": "threat-actor",
-   "spec_version": "2.1",
-   "id": "threat-actor--656af1c1-9158-5da9-927e-d7575c2a9a27",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "boycots563",
-   "aliases": [
-    "boycots563"
-   ],
-   "threat_actor_types": [
-    "cybercriminal"
-   ],
-   "description": "Actor OSINT: repo GitHub wlt56 (251 commits) como C2; geoloc Eslovaquia. Confianza: media (fuente eliminada)."
-  },
-  {
-   "type": "campaign",
-   "spec_version": "2.1",
-   "id": "campaign--306b370b-8058-5d11-8c03-0fd74f5febba",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "GMinst4ll 2.03 distribution (YouTube/MediaFire)",
-   "first_seen": "2026-06-01T00:00:00.000Z",
-   "description": "Distribuci\u00f3n de GMinst4ll 2.03 v\u00eda YouTube/MediaFire. first_seen es aproximado (junio 2026, d\u00eda desconocido)."
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--d8229bce-d8d5-572a-9810-9d3eab2f6f3e",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash Windows_Compatibility_Agent.exe",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = '2a867741dd5193e34df41a1af1f9d85e3f7d26287d4810b03b261e9b012c990a']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--e659c8e3-d71a-502b-a387-0277d412d9a9",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash Windows_Compatibility_Agent_Host.exe",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = '3e686426821ad5f84300717bc3eeaa11810a2e23d9dfef2ea95758a692938bef']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--ec66565b-0668-5f58-80a9-09eec4ee783f",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash kamzat.exe",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = '4c6284337a4065cb397d02a8a67c460d0f1eee56f6a5af79534521606c695840']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--2b461382-709e-5166-beb5-779c4552a4de",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash postevak.exe",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = 'ea9ca99f7fd90071074649b1de5a004362f4aa3265809a26b48fa3b1017c90e2']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--fba0b4d1-47c6-5613-b5a9-bb4caf0bf58c",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash GMinst4ll 2.03.rar",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = 'd70c31b02f88ad239507c47c9fbde3353b5b93b6892e48bf5ba25322aa667e77']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--a125e65b-0a83-5a10-9ad7-c841451a9b97",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash beket.rar",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = '90a4e3651ce2fd6f7f3808c2c511d1f0c078932e44bea97ee4a32f2e04aecdd6']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--d41b4fc6-2ef4-5684-93a9-15c831ed2707",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash appy.exe",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = 'e5c606aebddf2f6f52d66c1667cd1790ca89e7d49ce206422a8d2375c3d7d176']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--5d289988-a25b-5807-bd89-8ca35005ecdc",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash SystemSP.rar",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = 'a50e078598a08faa5ec554c36e58cf201f167e5f272b39f5107fffc6c44369f8']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--61bb2656-e9b1-59b6-8e02-1ad7bedf0c61",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "hash appy_patched.exe",
-   "pattern_type": "stix",
-   "pattern": "[file:hashes.'SHA-256' = 'eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 95
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--0584c74f-1605-56cf-afa3-a6cf10b1f4bc",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url config paste",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://pastebin.com/raw/FgUMQ9vE']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--e8e5547d-ba18-5e9d-baa5-32e0c53a10d8",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url config paste",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://pastebin.com/raw/E3s5iTTz']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--40310aaf-2339-5d7e-9fdb-309dfa88a803",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url stage-2 download",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--6c3e42df-643c-51f7-9707-c3d93ba93359",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url exfil endpoint",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://api.telegram.org/bot7675556882/sendDocument']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--d796ac84-b9f0-5e76-8b95-c17de99a4082",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url C2 poll",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://api.telegram.org/bot7675556882/getUpdates']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--23899d58-285d-5263-bb1d-acbdf0f2eea0",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url IOC dead-drop",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://www.reddit.com/user/Over_Media6257/comments/1s5bjdo/miks/.json']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--81aec52d-7472-5fc5-b3c3-6247f725532b",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "url github payload",
-   "pattern_type": "stix",
-   "pattern": "[url:value = 'https://github.com/boycots563/wlt56/raw/main/Windows%20Compatibility%20Agent.exe']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 85
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--98cc2f74-d62b-5e4c-87a5-f5cbec552c87",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "domain C2 config dead-drop",
-   "pattern_type": "stix",
-   "pattern": "[domain-name:value = 'pastebin.com']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 80
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--2a41dcc0-7dfc-5bca-ac34-2fe9e6dbdfcd",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "domain payload staging",
-   "pattern_type": "stix",
-   "pattern": "[domain-name:value = 'www.dropbox.com']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 80
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--36bde679-7de9-567e-8666-ec5d5b2bfe57",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "domain exfiltration",
-   "pattern_type": "stix",
-   "pattern": "[domain-name:value = 'api.telegram.org']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 80
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--dc975bc0-bf6c-54f1-8c55-3e74905f4cee",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "domain IOC dead-drop",
-   "pattern_type": "stix",
-   "pattern": "[domain-name:value = 'www.reddit.com']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 80
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--0c6da9f1-8519-52f8-8ff8-79bcbeffa646",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "domain C2 payload host",
-   "pattern_type": "stix",
-   "pattern": "[domain-name:value = 'github.com']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 80
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--884f38bb-49eb-52e7-ada9-39847dff34e5",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "domain distribution",
-   "pattern_type": "stix",
-   "pattern": "[domain-name:value = 'mediafire.com']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 80
-  },
-  {
-   "type": "indicator",
-   "spec_version": "2.1",
-   "id": "indicator--cfa73402-a7a2-5205-b586-3f11a9be3686",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "name": "campaign mutex",
-   "pattern_type": "stix",
-   "pattern": "[mutex:name = 'Global\\\\{TOKEN-EX-}']",
-   "valid_from": "2026-06-12T00:00:00.000Z",
-   "indicator_types": [
-    "malicious-activity"
-   ],
-   "confidence": 70
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--59089e82-5408-5cdd-bb2e-71c2d7a3ebe9",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "uses",
-   "source_ref": "campaign--306b370b-8058-5d11-8c03-0fd74f5febba",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--a214772e-06fc-51ac-b5d9-52d2175918e0",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "attributed-to",
-   "source_ref": "campaign--306b370b-8058-5d11-8c03-0fd74f5febba",
-   "target_ref": "threat-actor--656af1c1-9158-5da9-927e-d7575c2a9a27"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--2839d8ff-85ec-5cd1-805e-f12c1d4a8b30",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--d8229bce-d8d5-572a-9810-9d3eab2f6f3e",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--a424e20a-6adf-5e3e-9f2b-6c14a1661b2d",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--e659c8e3-d71a-502b-a387-0277d412d9a9",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--e99475dc-aa06-5e22-bf0c-0e2a619de47d",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--ec66565b-0668-5f58-80a9-09eec4ee783f",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--d9f8f255-48f3-5c12-aa0b-73340d013ea9",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--2b461382-709e-5166-beb5-779c4552a4de",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--67ae3602-fdeb-5b53-9355-f918844a6894",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--fba0b4d1-47c6-5613-b5a9-bb4caf0bf58c",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--89baaa1c-a2eb-5603-9e7f-052f3e3bea44",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--a125e65b-0a83-5a10-9ad7-c841451a9b97",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--3e50197b-3acd-5d34-a968-53c92cf370ab",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--d41b4fc6-2ef4-5684-93a9-15c831ed2707",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--37b6b9c5-bec6-54c3-919d-b2882649f82b",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--5d289988-a25b-5807-bd89-8ca35005ecdc",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--2661e3b8-6908-5213-87b3-419710ad06e9",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--61bb2656-e9b1-59b6-8e02-1ad7bedf0c61",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--f46b7c73-abfb-5305-a7cb-7c2a96f38257",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--0584c74f-1605-56cf-afa3-a6cf10b1f4bc",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--cd7e5bc9-5573-59bb-9010-f05d301239e9",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--e8e5547d-ba18-5e9d-baa5-32e0c53a10d8",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--b5700d9b-fc90-57ef-8505-f9844794893a",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--40310aaf-2339-5d7e-9fdb-309dfa88a803",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--8e6caa2d-254e-5942-a925-0767b8773813",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--6c3e42df-643c-51f7-9707-c3d93ba93359",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--6f82e398-a120-59ab-9b79-d593bfe590e7",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--d796ac84-b9f0-5e76-8b95-c17de99a4082",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--8407863e-5fe0-575a-9a72-989004390125",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--23899d58-285d-5263-bb1d-acbdf0f2eea0",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--09f86860-a0b3-5930-ac49-492d68177537",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--81aec52d-7472-5fc5-b3c3-6247f725532b",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--31bab806-f368-5dfa-bc1c-ee1b9bde4013",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--98cc2f74-d62b-5e4c-87a5-f5cbec552c87",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--03b2f725-b3fa-562a-b361-09dabd1928b1",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--2a41dcc0-7dfc-5bca-ac34-2fe9e6dbdfcd",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--d7b90b97-126e-5e4c-82ac-418f6d9ddbe9",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--36bde679-7de9-567e-8666-ec5d5b2bfe57",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--d722806c-0316-5791-83e3-6b0ddd95d3c0",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--dc975bc0-bf6c-54f1-8c55-3e74905f4cee",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--6267bf5e-5d03-58cb-ac6e-8a323dab6b12",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--0c6da9f1-8519-52f8-8ff8-79bcbeffa646",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--8a567ecf-0111-59e1-85b3-ed45e1097e9b",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--884f38bb-49eb-52e7-ada9-39847dff34e5",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  },
-  {
-   "type": "relationship",
-   "spec_version": "2.1",
-   "id": "relationship--0166c158-2e92-5613-ad6d-71b3b5cb6771",
-   "created": "2026-06-12T00:00:00.000Z",
-   "modified": "2026-06-12T00:00:00.000Z",
-   "relationship_type": "indicates",
-   "source_ref": "indicator--cfa73402-a7a2-5205-b586-3f11a9be3686",
-   "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
-  }
- ]
+  "type": "bundle",
+  "id": "bundle--983a52aa-9998-56be-a088-0a686ef07b61",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--66618bc5-4ad1-5230-acda-d517c848974b",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "alesanfe — GMinst4ll forensic analysis",
+      "identity_class": "individual"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "GMinst4ll Stealer",
+      "is_family": false,
+      "malware_types": [
+        "stealer",
+        "loader",
+        "remote-access-trojan"
+      ],
+      "description": "InfoStealer/Loader camuflado como minero GMiner. TREZ_cor->SystemSP->GitHub payloads->Pulsar RAT->Telegram exfil."
+    },
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--656af1c1-9158-5da9-927e-d7575c2a9a27",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "boycots563",
+      "aliases": [
+        "boycots563"
+      ],
+      "threat_actor_types": [
+        "cybercriminal"
+      ],
+      "description": "Actor OSINT: repo GitHub wlt56 (251 commits) como C2; geoloc Eslovaquia. Confianza: media (fuente eliminada)."
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--306b370b-8058-5d11-8c03-0fd74f5febba",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "GMinst4ll 2.03 distribution (YouTube/MediaFire)",
+      "first_seen": "2026-06-01T00:00:00.000Z",
+      "description": "Distribución de GMinst4ll 2.03 vía YouTube/MediaFire. first_seen es aproximado (junio 2026, día desconocido)."
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d8229bce-d8d5-572a-9810-9d3eab2f6f3e",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash Windows_Compatibility_Agent.exe",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = '2a867741dd5193e34df41a1af1f9d85e3f7d26287d4810b03b261e9b012c990a']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e659c8e3-d71a-502b-a387-0277d412d9a9",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash Windows_Compatibility_Agent_Host.exe",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = '3e686426821ad5f84300717bc3eeaa11810a2e23d9dfef2ea95758a692938bef']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ec66565b-0668-5f58-80a9-09eec4ee783f",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash kamzat.exe",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = '4c6284337a4065cb397d02a8a67c460d0f1eee56f6a5af79534521606c695840']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2b461382-709e-5166-beb5-779c4552a4de",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash postevak.exe",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = 'ea9ca99f7fd90071074649b1de5a004362f4aa3265809a26b48fa3b1017c90e2']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fba0b4d1-47c6-5613-b5a9-bb4caf0bf58c",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash GMinst4ll 2.03.rar",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = 'd70c31b02f88ad239507c47c9fbde3353b5b93b6892e48bf5ba25322aa667e77']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a125e65b-0a83-5a10-9ad7-c841451a9b97",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash beket.rar",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = '90a4e3651ce2fd6f7f3808c2c511d1f0c078932e44bea97ee4a32f2e04aecdd6']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d41b4fc6-2ef4-5684-93a9-15c831ed2707",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash appy.exe",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = 'e5c606aebddf2f6f52d66c1667cd1790ca89e7d49ce206422a8d2375c3d7d176']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5d289988-a25b-5807-bd89-8ca35005ecdc",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash SystemSP.rar",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = 'a50e078598a08faa5ec554c36e58cf201f167e5f272b39f5107fffc6c44369f8']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--61bb2656-e9b1-59b6-8e02-1ad7bedf0c61",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "hash appy_patched.exe",
+      "pattern_type": "stix",
+      "pattern": "[file:hashes.'SHA-256' = 'eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 95
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0584c74f-1605-56cf-afa3-a6cf10b1f4bc",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url config paste",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://pastebin.com/raw/FgUMQ9vE']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e8e5547d-ba18-5e9d-baa5-32e0c53a10d8",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url config paste",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://pastebin.com/raw/E3s5iTTz']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--40310aaf-2339-5d7e-9fdb-309dfa88a803",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url stage-2 download",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6c3e42df-643c-51f7-9707-c3d93ba93359",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url exfil endpoint",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://api.telegram.org/bot7675556882/sendDocument']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d796ac84-b9f0-5e76-8b95-c17de99a4082",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url C2 poll",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://api.telegram.org/bot7675556882/getUpdates']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--23899d58-285d-5263-bb1d-acbdf0f2eea0",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url IOC dead-drop",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://www.reddit.com/user/Over_Media6257/comments/1s5bjdo/miks/.json']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--81aec52d-7472-5fc5-b3c3-6247f725532b",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "url github payload",
+      "pattern_type": "stix",
+      "pattern": "[url:value = 'https://github.com/boycots563/wlt56/raw/main/Windows%20Compatibility%20Agent.exe']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--98cc2f74-d62b-5e4c-87a5-f5cbec552c87",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "domain C2 config dead-drop",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'pastebin.com']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2a41dcc0-7dfc-5bca-ac34-2fe9e6dbdfcd",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "domain payload staging",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'www.dropbox.com']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--36bde679-7de9-567e-8666-ec5d5b2bfe57",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "domain exfiltration",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'api.telegram.org']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--dc975bc0-bf6c-54f1-8c55-3e74905f4cee",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "domain IOC dead-drop",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'www.reddit.com']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0c6da9f1-8519-52f8-8ff8-79bcbeffa646",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "domain C2 payload host",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'github.com']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--884f38bb-49eb-52e7-ada9-39847dff34e5",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "domain distribution",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'mediafire.com']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--cfa73402-a7a2-5205-b586-3f11a9be3686",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "name": "campaign mutex",
+      "pattern_type": "stix",
+      "pattern": "[mutex:name = 'Global\\\\{TOKEN-EX-}']",
+      "valid_from": "2026-06-12T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "confidence": 70
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--59089e82-5408-5cdd-bb2e-71c2d7a3ebe9",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--306b370b-8058-5d11-8c03-0fd74f5febba",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a214772e-06fc-51ac-b5d9-52d2175918e0",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "attributed-to",
+      "source_ref": "campaign--306b370b-8058-5d11-8c03-0fd74f5febba",
+      "target_ref": "threat-actor--656af1c1-9158-5da9-927e-d7575c2a9a27"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2839d8ff-85ec-5cd1-805e-f12c1d4a8b30",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d8229bce-d8d5-572a-9810-9d3eab2f6f3e",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a424e20a-6adf-5e3e-9f2b-6c14a1661b2d",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e659c8e3-d71a-502b-a387-0277d412d9a9",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e99475dc-aa06-5e22-bf0c-0e2a619de47d",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ec66565b-0668-5f58-80a9-09eec4ee783f",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d9f8f255-48f3-5c12-aa0b-73340d013ea9",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2b461382-709e-5166-beb5-779c4552a4de",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--67ae3602-fdeb-5b53-9355-f918844a6894",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fba0b4d1-47c6-5613-b5a9-bb4caf0bf58c",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--89baaa1c-a2eb-5603-9e7f-052f3e3bea44",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a125e65b-0a83-5a10-9ad7-c841451a9b97",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3e50197b-3acd-5d34-a968-53c92cf370ab",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d41b4fc6-2ef4-5684-93a9-15c831ed2707",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--37b6b9c5-bec6-54c3-919d-b2882649f82b",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5d289988-a25b-5807-bd89-8ca35005ecdc",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2661e3b8-6908-5213-87b3-419710ad06e9",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--61bb2656-e9b1-59b6-8e02-1ad7bedf0c61",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f46b7c73-abfb-5305-a7cb-7c2a96f38257",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0584c74f-1605-56cf-afa3-a6cf10b1f4bc",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cd7e5bc9-5573-59bb-9010-f05d301239e9",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e8e5547d-ba18-5e9d-baa5-32e0c53a10d8",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b5700d9b-fc90-57ef-8505-f9844794893a",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--40310aaf-2339-5d7e-9fdb-309dfa88a803",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8e6caa2d-254e-5942-a925-0767b8773813",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6c3e42df-643c-51f7-9707-c3d93ba93359",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6f82e398-a120-59ab-9b79-d593bfe590e7",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d796ac84-b9f0-5e76-8b95-c17de99a4082",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8407863e-5fe0-575a-9a72-989004390125",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--23899d58-285d-5263-bb1d-acbdf0f2eea0",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--09f86860-a0b3-5930-ac49-492d68177537",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--81aec52d-7472-5fc5-b3c3-6247f725532b",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--31bab806-f368-5dfa-bc1c-ee1b9bde4013",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--98cc2f74-d62b-5e4c-87a5-f5cbec552c87",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--03b2f725-b3fa-562a-b361-09dabd1928b1",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2a41dcc0-7dfc-5bca-ac34-2fe9e6dbdfcd",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d7b90b97-126e-5e4c-82ac-418f6d9ddbe9",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--36bde679-7de9-567e-8666-ec5d5b2bfe57",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d722806c-0316-5791-83e3-6b0ddd95d3c0",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--dc975bc0-bf6c-54f1-8c55-3e74905f4cee",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6267bf5e-5d03-58cb-ac6e-8a323dab6b12",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0c6da9f1-8519-52f8-8ff8-79bcbeffa646",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8a567ecf-0111-59e1-85b3-ed45e1097e9b",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--884f38bb-49eb-52e7-ada9-39847dff34e5",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0166c158-2e92-5613-ad6d-71b3b5cb6771",
+      "created": "2026-06-12T00:00:00.000Z",
+      "modified": "2026-06-12T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--cfa73402-a7a2-5205-b586-3f11a9be3686",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4d9aa121-9e72-5908-b1f9-639fdac00215",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "url pulsar config dead-drop",
+      "description": "Confirmed 2026-12-15: pulsar config dead-drop",
+      "pattern": "[url:value = 'https://pastebin.com/raw/H2JvSRJP']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d0e23946-4515-5114-b698-858a4b764a7e",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4d9aa121-9e72-5908-b1f9-639fdac00215",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8d4030e2-0553-594a-becc-d45985c652aa",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "url postevak kamzat reinstaller",
+      "description": "Confirmed 2026-12-15: postevak kamzat reinstaller",
+      "pattern": "[url:value = 'https://github.com/boycots563/wlt56/raw/main/kamzat.exe']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eb686745-63b3-5b3e-916d-b4dc31c1db2b",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8d4030e2-0553-594a-becc-d45985c652aa",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ba68b71b-5243-5b1d-9aea-5e15113d96b9",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "url exact SystemSP stage-2 download URL",
+      "description": "Confirmed 2026-12-15: exact SystemSP stage-2 download URL",
+      "pattern": "[url:value = 'https://www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar?rlkey=p7btu00r5x0gxiqnfafb5py44&st=qpo45q9p&dl=1']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a5ef25dc-b0b9-5f4e-b7a7-e80126c038ed",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ba68b71b-5243-5b1d-9aea-5e15113d96b9",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e1b60ce6-28c2-5837-b97e-dfd4da950570",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "url dropbox start.zip stage-3 downloader; nuevo 2026-12-14 max.pyc",
+      "description": "Confirmed 2026-12-15: dropbox start.zip stage-3 downloader; nuevo 2026-12-14 max.pyc",
+      "pattern": "[url:value = 'https://www.dropbox.com/scl/fi/6a2vcfj0buo9uzl64j8ql/start.zip?rlkey=sfg2miynn83439d9gvulbozpk&st=frudpopu&dl=1']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8c409fdf-2247-55cb-b6bd-05ab4e356c38",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e1b60ce6-28c2-5837-b97e-dfd4da950570",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--cee9f7c8-ce39-5b9e-9ff9-c2ec50ca602e",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "mutex Pulsar HAX1 mutex",
+      "description": "Pulsar HAX1 mutex",
+      "pattern": "[mutex:name = '126cc3d8-6874-4a8f-8938-217d6f35d25e']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5eab6e1a-894e-5c00-a053-a458e611e05c",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--cee9f7c8-ce39-5b9e-9ff9-c2ec50ca602e",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--06b8a311-950e-5dd7-b189-c1714e356bfa",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "filename RuntimeBroker.exe",
+      "description": "Host artifact/masquerading name confirmed in static or dynamic analysis",
+      "pattern": "[file:name = 'RuntimeBroker.exe']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ac6a5072-7fd5-52f2-aadb-bf1b7af5c8ab",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--06b8a311-950e-5dd7-b189-c1714e356bfa",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b451b9a1-2492-59ac-a6c7-df30bc0f6551",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "filename Service Runtime Management Agent.exe",
+      "description": "Host artifact/masquerading name confirmed in static or dynamic analysis",
+      "pattern": "[file:name = 'Service Runtime Management Agent.exe']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0b31525a-566d-57ba-89ca-fd9b788c1fcf",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b451b9a1-2492-59ac-a6c7-df30bc0f6551",
+      "target_ref": "malware--db6dbc85-722b-57fa-895a-c48ce25824bd"
+    }
+  ]
 }
