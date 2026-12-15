@@ -650,3 +650,30 @@ Además, el orquestador principal `0x140007e10` llama al thunk endgame (`0x14001
 - `derived/lab/systemsp-neutralized/keyfuncs.asm`, `async_glue.asm`, `staging_aux.asm`, `interesting_xrefs.pkl`
 - `scripts/static/trez_reversing_utils.py`, `scripts/dynamic/vbox_guest.py`, `scripts/dynamic/seed_discord_trez.ps1`
 
+
+### 11.5 Sysmon de la iteración 1: punto exacto de salida
+
+El parseo de `sysmon-seedexp.evtx` (`scripts/dynamic/parse_sysmon_evtx.py`, salida `sysmon-relevant.jsonl`) añade un dato crítico: TREZ no desapareció por inanición del monitor ni por ausencia de Sysmon. El proceso PID 5608 terminó con EID5 a las `15:56:48.644` UTC, ~0,78 s después de iniciarse. Antes de terminar:
+
+- cargó `dpapi.dll` a las `15:56:48.090`, evidencia de que el flujo alcanzó la etapa de materialización/uso DPAPI;
+- lanzó `"cmd" /C "tasklist /FO CSV /NH"` a las `15:56:48.100`, con `tasklist.exe` a las `15:56:48.172`;
+- no creó `%PROGRAMDATA%\TXT1`, `TXT2`, `archive.rar`, `.bat` ni `.vbs` antes del EID5.
+
+La pila Sysmon del `CreateProcess` de `cmd` contiene offsets internos muy relevantes: `...+0x8b35` dentro del scanner AV `0x140008980`, `+0x2e201` en su wrapper, `+0x88c8` en el adaptador async `0x140008830`, `+0x4d5c` dentro de `0x140004d30`, y `+0x1ae09` en el caller endgame. Esto demuestra dinámicamente que el scan de procesos no es una rutina aislada: se ejecuta como parte temprana de la cadena endgame/orquestación. Por tanto la salida inmediata ocurre después de Reddit/Pastebin y después/alrededor del scan AV, antes de que el downloader Dropbox produzca tráfico.
+
+Corrección de interpretación respecto a la subsección 11.3: la composición async es más compleja que una secuencia lineal “download→batch”. `0x140004d30` comienza evaluando un future del scanner (`tasklist`) y después construye/comprueba rutas `%PROGRAMDATA%`, `TXT2`, `TXT1` y `archive.rar`; la existencia de `archive.rar` parece condicionar la generación del batch/VBS. La relación exacta entre el downloader `0x140006b90` y esta comprobación sigue abierta, pero ya no debe afirmarse sin matices que la descarga necesariamente precede a todo el staging.
+
+### 11.6 Correcciones y experimento lab-only `skipscan` (15/12/2026, 16:40 UTC)
+
+Dos precisiones importantes sobre la interpretación anterior:
+
+1. En la pila Sysmon, el offset `+0x88c8` pertenece a `0x1400088b0` (scanner), no a `0x140008830` (downloader), porque `0x140008830` termina en `0x1400088a3`. La cadena correcta es: scanner `0x140008980` → wrapper → thunk → adaptador `0x1400088b0` → `0x140004d30` → endgame.
+2. La iteración 2 del seeding **no llegó a sembrar realmente la variante Chromium `v10`**: en `scripts/dynamic/seed_discord_trez.ps1` la variable quedó como literal `$tokenLineV10 = '$line'` por un defecto de generación/quoting. El archivo `derived/lab/systemsp-neutralized/seed_logline_v10.txt` sí contiene una variante `v10` válida generada aparte, pero no fue la escrita en el `.log` de la VM. Por tanto el experimento no descarta formalmente el gate stealer; solo demuestra que la variante cruda y el token en claro insertado no bastaron.
+
+Reversing adicional:
+
+- `0x140030db0` comprueba `[obj+0x10] == 0`, coherente con “lista de procesos AV encontrados vacía”. En `0x140004d30`, lista vacía permite continuar; lista no vacía produce salida. El scan apunta a `avgnt.exe`, `avgsvc.exe`, `avastui.exe`, `avastsvc.exe`.
+- `0x14001bbc0` invoca la cadena `0x140008450 → 0x140016230 → ... → 0x140005f60`. `0x140005f60` comprueba `%PROGRAMDATA%\archive.rar` y `%PROGRAMDATA%\SystemSP`; parece ser la rutina de aprovechamiento/extracción si el archivo ya existe, no el downloader.
+- `0x140008830 → 0x140016620 → 0x140006b90` es la cadena del downloader Dropbox. La invocación es síncrona/catch-unwind, por lo que si realmente se alcanzara debería aparecer DNS/HTTPS Dropbox salvo fallo anterior interno.
+
+Experimento lab-only adicional: se creó `TREZ_cor_systemsp_safe_skipscan.exe` (SHA256 `291b01823826c899facc62478f088f5d3dd181da8d9d5eb555c0410ec86fbe5b`) copiando la variante neutralizada y cambiando en `.text` offset raw `0x414b` la llamada de `0x140004d4b` por `jmp 0x140004db0` (`e9 60 00 00 00`), para omitir la evaluación inicial del scanner. La copia en guest fue verificada por tamaño y hash. Al lanzarla con marcadores limpios, el proceso siguió residente más de 60 segundos (PID 440), pero no produjo hits nuevos ni siquiera Reddit/Pastebin, ni creó `TXT1/TXT2/archive.rar`. Interpretación: el parche cambia profundamente el comportamiento y demuestra que la evaluación inicial influye en la salida rápida, pero no permite aún concluir la causa; posiblemente la variante queda bloqueada antes de la fase de red o la alteración de la máquina de estados impide la progresión normal. No usar este resultado como evidencia de la cadena real sin análisis adicional.
