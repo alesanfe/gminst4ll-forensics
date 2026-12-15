@@ -372,3 +372,13 @@ completo del proceso autenticado `appy.exe` PID 1940 en `C:\infra\logs\appy_c2_a
 confirmó telemetría de las acciones de análisis lanzadas mediante VBoxService; la extracción EID3/EID22
 y el análisis EVTX completo quedan pendientes. No se observaron procesos TREZ/SystemSP vivos en la
 consulta posterior.
+
+### 7.9 Sysmon EID3 y extracción de memoria
+
+El análisis dirigido Sysmon EID3 confirmó conexiones de `C:\SbR0hoXIYa\appy.exe` a
+`127.0.0.1:4444` y `127.0.0.1:80` en las ventanas 10:12/10:18 UTC, corroborando de forma
+independiente la telemetría del listener C2. Artefacto: `sysmon-eid3.txt`. EID22 no produjo eventos
+útiles en la consulta dirigida. El volcado autenticado fue comprimido en la VM a
+`appy_c2_authenticated.zip` (~71 MB); su extracción/copia completa al host quedó en curso al cierre
+de esta iteración. No se ejercitaron comandos C2 intrusivos o destructivos por decisión operativa.
+TREZ/SystemSP no mostró procesos vivos ni progresión atribuible.
