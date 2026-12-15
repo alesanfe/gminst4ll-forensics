@@ -33,8 +33,8 @@ Constantes recuperadas del bytecode (39 strings, unmarshalling nativo correcto).
 2. Extrae el ZIP con contraseña **`zoro`** (OJO: `zoro`, no `zoroz` — la contraseña de SystemSP.rar era `zoroz`; son distintas).
 3. Descarga `appy.exe` desde `https://github.com/boycots563/wlt56/raw/main/appy.exe`.
 4. Genera **nombre de directorio aleatorio** en `C:\` (raíz), le aplica **atributo oculto**.
-5. Busca el `.exe` extraído y lo lanza; lanza `appy.exe`.
-6. Crea fichero marca **`patchupdate411.flag`** con texto «This flag prevents the script from running more than once.» — mecanismo de ejecución única.
+5. Busca el nombre exacto **`Process Guard Runtime Observer.exe`** entre lo extraído y lo lanza; después lanza `appy.exe`. Confirmado dinámicamente el 15/12.
+6. Crea fichero marca **`%TEMP%\patchupdate411.flag`** con texto «This flag prevents the script from running more than once.» — mecanismo de ejecución única. Confirmado dinámicamente el 15/12.
 7. Logging verboso `[DEBUG]/[INFO]/[ERROR]` a consola (el autor no depuró el build de producción).
 
 **Respuestas backlog:** sí hay flag de ejecución única (P1-038 ✔); persistencia propia: ninguna en este payload — la persistencia la aporta SystemSP/schtasks (P1-039 ✔); URLs hardcodeadas, no hay fallback ni cifrado de red propio (P1-040 ✔); el nombre `max.py` reutiliza el alias `max` del autor (P1-041 ✔ — ver §7).

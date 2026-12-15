@@ -63,3 +63,49 @@ Sesión anterior agotada tras construir el laboratorio. Para ejecutar v2 sistem�
 2. Relanzar cadena completa → observar progresión real, persistencia, clipper.
 3. Extraer PCAPs (SNI evidence) — copyfrom necesita sintaxis corregida.
 4. Carving overlay TREZ (55 PEs embebidos), blob cifrado postevak, loader base64.
+
+---
+
+## Actualización sesión 12/15 — desbloqueo dinámico kamzat/Pulsar (09:15 UTC)
+
+### F13 dinámico: avance mayor verificado
+
+1. **TLS corregido como diagnóstico:** el listener TLS de FakeNet no estaba completamente roto.
+   Fallos diferenciados: revocación Schannel en curl, certificados dinámicos sin AKID/SKID para
+   OpenSSL/requests y artefactos de prueba PowerShell. Se generó CA estática válida y hojas por SNI.
+2. **Bloqueo real de FakeNet identificado:** pydivert/WinDivert `WinError 87` al reenviar paquetes
+   loopback grandes. `DivertTraffic: No` además rompe esta build (`UnboundLocalError: fn_addr`).
+3. **Infraestructura autónoma implementada:** `scripts/dynamic/gminst_infra_server.py` (DNS+HTTP/S,
+   certificados por SNI, logging exacto). Validada descargando `appy.exe` completo por HTTPS.
+4. **kamzat/WCA progresó end-to-end:** Dropbox `start.zip` → extracción AES-ZIP `zoro` →
+   `%TEMP%\patchupdate411.flag` → ejecución de `Process Guard Runtime Observer.exe` →
+   GitHub `appy.exe` → Pulsar residente.
+5. **Corrección forense importante:** la marca anti-repetición está en `%TEMP%`, no en `C:\`;
+   el nombre esperado dentro del ZIP es `Process Guard Runtime Observer.exe`.
+6. **`start.zip` sigue no preservado:** la ejecución usó un ZIP sintético con marker benigno.
+   Confirma flujo y nombre esperado, no contenido original.
+7. **Pulsar vivo:** consultó `https://pastebin.com/raw/H2JvSRJP` sin User-Agent. Volcado completo
+   capturado (`derived/lab/dyn/dumps/appy_live_config.dmp`, SHA256
+   `04744a709cb417644a76100845ae29ffc25918b08dfe10188e965f03a473aafa`). Carving muestra
+   `1.6.6`, URL H2JvSRJP, `SubDir`, `Service Runtime Management Agent.exe`,
+   GUID `126cc3d8-...`, `TaskServiceUpdate`, `Logs`.
+8. **No observado todavía:** respuesta real de H2JvSRJP, conexión C2, persistencia Pulsar ni
+   sustitución de clipboard. TREZ sigue sin progresión atribuible.
+
+Detalle probatorio en `reports/analysis/DINAMICO-INFRA-DEADDROP.md` §6.
+
+### Fases afectadas
+
+- **F06 PyInstaller:** pasa a HECHO reforzado dinámicamente para kamzat/WCA (pendiente postevak/WCA-H profundo).
+- **F07 Pulsar:** avance mayor — dead-drop dinámico y memoria viva; config completa/C2 todavía parcial.
+- **F13 dinámico:** de “roto/techo TLS” a **infra operativa y cadena kamzat→Pulsar reproducible**.
+- **F16/17 detecciones:** ya existe telemetría nueva accionable (nombres de directorio, flag TEMP,
+  `Process Guard Runtime Observer.exe`, URL H2JvSRJP, hashes/artefactos).
+
+### Próximos bloqueos en orden
+
+1. Reconstruir/inferir contenido de `pastebin.com/raw/H2JvSRJP` y emular C2 Pulsar.
+2. Observar persistencia/clipper tras respuesta válida del paste/C2.
+3. Analizar memoria completa y certificado/claves C2 de Pulsar.
+4. Depurar TREZ/SystemSP: TREZ residente dormido (1 hilo/CPU 0, sin red) en la ventana observada.
+5. Revisar blob cifrado postevak y overlay TREZ pendientes de F04/F03.

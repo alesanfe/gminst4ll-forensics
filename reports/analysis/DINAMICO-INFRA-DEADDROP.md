@@ -38,9 +38,11 @@ El provider registra cada hit en `provider_hits.log` — telemetría de endpoint
    que validan contra el almacén del sistema (.NET/Pulsar, rustls-native) confían en la
    interceptación TLS. Python-requests requiere `REQUESTS_CA_BUNDLE` (variable de entorno
    que requests sí honra) — configurada a nivel Machine en la VM.
-5. El listener TLS de FakeNet 3.5 acepta conexiones TCP pero **el handshake TLS falla**
-   (`unexpected error on send`) incluso con validación desactivada y TLS 1.2 forzado —
-   limitación pendiente de depurar (posible problema de la build frozen 32-bit).
+5. ~~El listener TLS de FakeNet 3.5 está completamente roto~~ **CORREGIDO 15/12:** el
+   listener TLS sí completa handshakes y sirve respuestas. Los fallos iniciales eran una
+   mezcla de artefacto de prueba PowerShell, validación de revocación Schannel y certificados
+   generados sin extensiones exigidas por OpenSSL. El bloqueo posterior real fue el diverter
+   WinDivert (`WinError 87`) con datagramas loopback grandes, no el handshake TLS.
 
 ## 4. Validación end-to-end (12/15/2026 ~00:28)
 
@@ -102,3 +104,128 @@ Aunque la cadena completa no progresó por el bloqueo TLS, el experimento demues
 procesos mueren sin configuración externa; (2) la infraestructura es reconstruible en lab con
 el contenido real preservado; (3) el punto único de fallo está acotado al listener TLS de
 FakeNet, con dos vías de resolución definidas.
+
+---
+
+## 6. Actualización decisiva (15/12/2026 07:28–09:15 UTC)
+
+### 6.1 Diagnóstico TLS corregido
+
+El servidor TLS de FakeNet **sí funciona**. `curl --ssl-no-revoke` recibió `HTTP/1.0 200 OK`;
+el fallo de curl validador era Schannel `0x80092012` (revocación), no un handshake roto.
+`requests` reveló el defecto real de los certificados dinámicos: `Missing Authority Key
+Identifier`. Se generó y desplegó una CA estática de laboratorio con hojas SAN/SKID/AKID,
+KeyUsage y EKU correctos. Huella CA SHA256:
+`4df0265cb2bc1db66fba31c62e495faac06260fc3390a72282ef4219a1c099b7`.
+
+Con esa CA, `kamzat` validó HTTPS y alcanzó el endpoint reconstruido de Dropbox. La descarga
+del cuerpo falló después por el problema real de transporte:
+
+```text
+[Diverter] ERROR: Failed to send outbound loopback TCP packet
+[Diverter] [WinError 87] The parameter is incorrect.
+```
+
+Es el problema conocido de pydivert/WinDivert con buffer de 1500 bytes. Un ZIP pequeño de
+755 bytes progresó hasta la siguiente fase; la descarga grande de `appy.exe` quedó truncada.
+`DivertTraffic: No` tampoco es utilizable en esta build: FakeNet termina con
+`UnboundLocalError: fn_addr` antes de abrir listeners.
+
+### 6.2 Infraestructura autónoma sin WinDivert
+
+Se implementó `scripts/dynamic/gminst_infra_server.py` como servidor de laboratorio stdlib-only:
+
+- DNS UDP/53 → `127.0.0.1` para registros A;
+- HTTP/80 y HTTPS/443 con certificados estáticos por SNI;
+- respuestas Pastebin/Dropbox/GitHub/Telegram;
+- logging de método, host, path, tamaño/hash de POST y User-Agent.
+
+Validación: el paste HTTPS respondió 200/114 bytes y `appy.exe` respondió 200 con exactamente
+1.950.208 bytes sin resets. Es una sustitución controlada de laboratorio, no una emulación
+completa de FakeNet: no genera PCAP WinDivert ni cubre todos los protocolos.
+
+### 6.3 Progresión dinámica completa de kamzat/WCA
+
+Tras borrar la marca de ejecución única, la ejecución capturada confirma:
+
+```text
+[DEBUG] Generated random directory name: tY72hv6bsl
+[DEBUG] Download completed and saved to: C:\tY72hv6bsl\start.zip
+[DEBUG] Extraction successful
+[DEBUG] Flag file created at: C:\Users\analyst\AppData\Local\Temp\patchupdate411.flag
+[DEBUG] Searching for EXE 'Process Guard Runtime Observer.exe'
+[DEBUG] Found EXE: C:\tY72hv6bsl\Process Guard Runtime Observer.exe
+[DEBUG] Launching EXE: C:\tY72hv6bsl\Process Guard Runtime Observer.exe
+[DEBUG] Download completed and saved to: C:\tY72hv6bsl\appy.exe
+[DEBUG] Launching appy.exe: C:\tY72hv6bsl\appy.exe
+[DEBUG] appy.exe launched successfully
+```
+
+Correcciones de alto valor:
+
+1. La marca anti-repetición está en **`%TEMP%\patchupdate411.flag`**, no en `C:\`.
+2. El binario esperado en `start.zip` es exactamente **`Process Guard Runtime Observer.exe`**.
+3. `start.zip` original sigue sin estar preservado. Se usó AES-ZIP sintético (`zoro`) con un
+   marker benigno; valida flujo, no contenido original.
+4. `appy.exe` servido es Pulsar real SHA256
+   `5B20CB36ABBACC69EE5D0C7008F1AD081DB2767625659B4BB8EBA6ECC511BD2A`.
+
+El marker benigno escribió `C:\synthetic_start_marker.log`, confirmando ejecución del stage
+extraído. Directorio oculto y hashes quedaron en
+`derived/lab/dyn/infra-run/kamzat-infra-run.named.final.log`.
+
+### 6.4 Pulsar vivo, dead-drop y memoria
+
+`appy.exe` quedó residente (14 hilos, ~53 MB) y consultó sin User-Agent:
+
+```text
+GET https://pastebin.com/raw/H2JvSRJP
+```
+
+La respuesta servida fue provisional (`OK`) porque el contenido real de ese paste no está
+preservado. No se observaron otras conexiones TCP salientes del proceso en la ventana.
+
+Volcado completo del proceso vivo:
+
+- `derived/lab/dyn/dumps/appy_live_config.dmp`
+- 180.655.332 bytes
+- SHA256 `04744a709cb417644a76100845ae29ffc25918b08dfe10188e965f03a473aafa`
+
+Carving inicial (`appy_live_config_carve.json`) recuperó cadenas UTF-16 contiguas coherentes
+con configuración materializada:
+
+```text
+1.6.6
+https://pastebin.com/raw/H2JvSRJP
+SubDir
+Service Runtime Management Agent.exe
+126cc3d8-6874-4a8f-8938-217d6f35d25e
+TaskServiceUpdate
+Logs
+```
+
+Esto confirma el dead-drop dinámico y la configuración en memoria; no demuestra conexión C2
+exitosa. No se observaron entradas Run/RunOnce ni instalación de `Service Runtime Management
+Agent.exe` en la ventana — probablemente dependen de respuesta válida/C2.
+
+### 6.5 Clipper
+
+Dos pruebas BTC canario no mostraron sustitución del portapapeles. Resultado: **no observado**,
+no refutación; la activación puede depender de configuración/C2.
+
+### 6.6 Evidencias y herramientas persistentes
+
+- `scripts/dynamic/gminst_infra_server.py` — infraestructura autónoma DNS/HTTP(S);
+- `scripts/dynamic/parse_fakenet_pcap.py` — parser reproducible PCAP DLT_RAW;
+- `derived/lab/dyn/evidence-20261215-fakenet/pcap-summary.{json,md}`;
+- `derived/lab/dyn/infra-run/infra_hits.final.log`;
+- `derived/lab/dyn/infra-run/kamzat-stdout-named.log`;
+- `derived/lab/dyn/infra-run/synthetic_start_marker.log`;
+- `derived/lab/dyn/dumps/appy_live_config.dmp` + `appy_live_config_carve.json`.
+
+### 6.7 Próximo bloqueo real
+
+Ya no es TLS. Los siguientes bloqueos son: reconstruir/inferir el contenido de
+`pastebin.com/raw/H2JvSRJP`, emular el C2 de Pulsar si procede, observar persistencia tras una
+respuesta válida y depurar TREZ/SystemSP como vector independiente. TREZ siguió residente pero
+sin red/progresión atribuible en esta campaña.
