@@ -1,0 +1,37 @@
+title: GMinst4ll WCA-Host - Monitoring Process Termination
+id: a0ef5432-7ca3-441d-ac48-1d362b3ef7fd
+status: experimental
+description: Detecta intentos de WCA-Host de matar procgov, Process Guard Runtime Observer, System Guard Runtime Monitor y procesos auxiliares
+author: Cognition AI
+date: 2026-12-16
+references:
+    - reports/analysis/PYINSTALLER-PAYLOADS.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_taskkill_wmic:
+        EventID: 1
+        Image|endswith:
+            - '\taskkill.exe'
+            - '\wmic.exe'
+        CommandLine|contains:
+            - 'procgov'
+            - 'Process Guard Runtime Observer'
+            - 'System Guard Runtime Monitor'
+    selection_powershell:
+        EventID: 1
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains:
+            - '"procgov","Process Guard Runtime Observer","System Guard Runtime Monitor"'
+            - 'Get-Process -Name "procgov"'
+    condition: selection_taskkill_wmic or selection_powershell
+falsepositives:
+    - Administradores o EDR pueden terminar procesos de monitorización, pero la combinación exacta de nombres es poco común
+level: high
+tags:
+    - attack.defense_evasion
+    - attack.t1562.001
+    - attack.impact

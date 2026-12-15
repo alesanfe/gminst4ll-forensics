@@ -803,3 +803,7 @@ No se revierte automáticamente a `clean-tooled` en este cierre porque la revers
 ### 12.5 Cierre F13
 
 F13 queda cerrada con las siguientes salvedades explícitas: atribución PCAP por correlación, laguna Sysmon v2 documentada, payload SystemSP neutralizado en la validación final, `start.zip` ausente y VM final preservada en snapshot contaminado. No queda trabajo dinámico obligatorio sin nueva evidencia.
+
+## Addendum 2026-12-16 — precisión sobre causa E3
+
+El reanálisis en `reports/analysis/TREZ-E3-GATE-STATIC-20261216.md` confirma que `0x140004100` construye/ejecuta la petición `pastebin.com/raw/E3s5iTTz` y que `catch_unwind` normaliza panics al mismo sentinel opaco usado para errores ordinarios. Por tanto, el fallo queda fuertemente acotado como pre-red dentro del gate E3, pero `there is no reactor running`/Tokio sigue siendo hipótesis no probada, no causa línea-proven.

@@ -13,15 +13,15 @@ Validación heredada del framework (documentada en su backup, no re-ejecutada aq
 | Hallazgo nuevo (esta sesión) | Acción |
 |---|---|
 | URL Dropbox `start.zip` (`rlkey=sfg2miynn…`) | añadida a `detection/iocs/urls.csv` |
-| Artefacto host `patchupdate411.flag` | candidato a regla Sigma de fichero — pendiente (bajo valor: nombre ya en limpieza de WCA-H) |
+| Artefacto host `patchupdate411.flag` | implementado en `detection/sigma/pulsar_patchupdate411_flag.yml` |
 | kamzat ≡ WCA (mismo max.pyc) | documentado — un solo binario que detectar |
-| Kill de procgov/Process Guard + borrado tareas MicrosoftEdge* | candidatos Sigma — pendientes como mejora futura |
+| Kill de procgov/Process Guard + borrado tareas MicrosoftEdge* | implementados en `wcahost_monitor_process_kill.yml` y `wcahost_microsoftedge_task_cleanup.yml` |
 | DNS forzado 8.8.8.8 + winsock reset | cubierto parcialmente por telemetría de red existente |
 
 ## 3. Estado de tareas de detección
 
 - YARA/Sigma/Suricata/STIX existentes: recuperadas y referenciadas — P1-098..103, P2-027..040 **cerradas por recuperación validada** (evidencia: ficheros en `detection/` + validación heredada documentada).
-- Reglas nuevas para IoCs de 2026-12-14: P1-104..108 — **PARCIAL**: IoC CSV actualizado; reglas Sigma adicionales propuestas pero no implementadas (prioridad baja: artefactos volátiles).
+- Reglas nuevas para IoCs de 2026-12-14 — **cerradas en lo esencial** el 2026-12-16: IoC CSV actualizado y reglas Sigma implementadas para `patchupdate411.flag`, `Process Guard Runtime Observer.exe`, terminación de procesos de monitorización, limpieza de tareas MicrosoftEdge*, `seksys7netsy` y ejecución TEMP de `RuntimeBroker.exe`.
 
 ## 4. Framework: decisión final (P2-051..058)
 
@@ -48,3 +48,16 @@ Se añadió `scripts/static/update_iocs_stix.py` como utilidad reproducible e id
 - `detection/attack-navigator/navigator_layer.json`: comentarios actualizados tras la validación dinámica y técnicas añadidas/afinadas para masquerading, ingress tool transfer, indicator removal, clipboard/clipper y deobfuscación multicapa de postevak.
 
 Convención de certeza aplicada: Telegram sigue como capacidad implementada pero **no** evento observado; la descarga Dropbox/SystemSP y la lógica de reinstalación postevak sí quedan confirmadas por dinámica o código final recuperado.
+
+## 7. Cierre de candidatos Sigma y validación backend (16/12/2026)
+
+Se implementaron seis reglas Sigma pendientes/de alto valor: `pulsar_patchupdate411_flag.yml`, `pulsar_process_guard_observer.yml`, `wcahost_monitor_process_kill.yml`, `wcahost_microsoftedge_task_cleanup.yml`, `trez_execution_marker.yml` y `postevak_runtimebroker_temp_execution.yml`.
+
+Validación ejecutada:
+
+- las 12 reglas Sigma del directorio parsean como YAML;
+- `sigma convert -t splunk -p splunk_windows detection/sigma --skip-unsupported` completó sin errores y generó consultas para todas las reglas;
+- no se realizó replay contra EVTX completo ni evaluación de falsos positivos en producción; esa limitación sigue documentada.
+
+La conversión Splunk confirma que los modificadores usados (`endswith`, `contains`, `contains|all`) son aceptados por pySigma/sigma-cli en esta instalación.
+

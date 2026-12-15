@@ -1,0 +1,26 @@
+title: GMinst4ll Postevak - RuntimeBroker Masquerade in Temp
+id: cfd6285c-09a9-4a03-89d4-766675f59341
+status: experimental
+description: Detecta ejecución de RuntimeBroker.exe desde TEMP, nombre usado por postevak para reinstalar/ejecutar kamzat.exe
+author: Cognition AI
+date: 2026-12-16
+references:
+    - reports/analysis/PYINSTALLER-PAYLOADS.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\Temp\RuntimeBroker.exe'
+    filter_system32:
+        Image|startswith: 'C:\Windows\System32\'
+    condition: selection and not filter_system32
+falsepositives:
+    - Muy improbable; RuntimeBroker.exe legítimo reside en System32, no en TEMP de usuario
+level: critical
+tags:
+    - attack.execution
+    - attack.defense_evasion
+    - attack.t1036.005
+    - attack.t1105

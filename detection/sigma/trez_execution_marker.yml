@@ -1,0 +1,23 @@
+title: GMinst4ll TREZ - Seksys Execution Marker
+id: e8bffc46-3584-43a3-a532-55053b70131a
+status: experimental
+description: Detecta creación del marcador seksys7netsy usado por TREZ para ejecución/anti-reinfección y asociado al cuadro System Exception señuelo
+author: Cognition AI
+date: 2026-12-16
+references:
+    - reports/analysis/DINAMICO-INFRA-DEADDROP.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+        TargetFilename|endswith: '\seksys7netsy'
+    condition: selection
+falsepositives:
+    - Muy improbable; nombre de artefacto específico observado en esta cadena
+level: high
+tags:
+    - attack.execution
+    - attack.defense_evasion
+    - attack.t1036

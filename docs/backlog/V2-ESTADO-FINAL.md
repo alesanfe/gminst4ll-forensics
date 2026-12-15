@@ -40,3 +40,12 @@ Este documento sustituye al estado inicial como índice de cierre. Las fases con
 
 - `final-analysis-20261215` quedó verificado como snapshot actual tras desbloquear la operación live sin apagar la VM. La VM volvió a `running` y `CurrentSnapshotName=final-analysis-20261215`.
 - `post-pulsar-c2-20261215` permanece como snapshot histórico adicional. Reversión a `clean-tooled` queda como paso manual posterior si se reutiliza la VM.
+
+## Addendum 2026-12-16: matriz protobuf y cierre Sigma
+
+- Matriz completa de 126 subtypes protobuf-net de Pulsar reconstruida en `detection/protocols/pulsar_protobuf_matrix.{csv,json}` y explicada en `reports/analysis/PULSAR-PROTOBUF-MATRIX.md`. La ordenación quedó validada por 11/11 IDs observados dinámicamente.
+- Se implementaron seis reglas Sigma pendientes/alto valor y se validaron las 12 reglas mediante parseo YAML y conversión `sigma-cli` a Splunk. Los candidatos Sigma pendientes citados en `DETECCIONES-Y-FRAMEWORK.md` quedan cerrados en lo esencial; no se reetiquetan IDs históricos del tracker porque `P1-104` pertenece a semántica de errores del escáner, no a estas reglas.
+
+## Addendum 2026-12-16: gate E3 reacotado
+
+`reports/analysis/TREZ-E3-GATE-STATIC-20261216.md` confirma la cadena exacta del gate y la existencia de normalización por `catch_unwind`. Conclusión corregida: el fallo es pre-red dentro de la obtención `E3s5iTTz`, pero la hipótesis Tokio/`no reactor running` sigue **no probada**; el sentinel final no discrimina panic de error ordinario reqwest/red.
