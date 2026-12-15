@@ -32,7 +32,7 @@ IDs estables EV-### (extraidos verificados) y EV-S### (muestras originales).
 - EV-S028 | malware_samples/github_c2/kamzat.exe
 - EV-S029 | malware_samples/github_c2/postevak.exe
 - EV-S030 | malware_samples/gminst4ll/GMinst4ll 2.03.rar
-- EV-S031 | malware_samples/pulsar_rat/appy_patched.exe
+- EV-S031 | malware_samples/pulsar_rat/appy_patched.exe.enc (contenedor cifrado de appy_patched.exe; ver addendum 2026-12-15)
 - EV-S032 | malware_samples/pulsar_rat/beket.rar
 - EV-S033 | malware_samples/rust_executables/appy.exe
 - EV-S034 | malware_samples/systemsp/SystemSP.rar

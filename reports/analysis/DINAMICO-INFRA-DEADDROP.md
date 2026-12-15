@@ -792,7 +792,7 @@ Snapshots documentados:
 
 - `clean-tooled` — estado limpio inicial con herramientas.
 - `post-pulsar-c2-20261215` — estado tras campaña Pulsar/C2/clipper, evidencia copiada.
-- `final-analysis-20261215` — snapshot final iniciado tras el cierre. Al terminar la sesión aparecía registrado, pero la VM seguía en `livesnapshotting` y el `.sav` se había estancado en 3.315.772.634 bytes; debe tratarse como **no verificado** hasta que `VBoxManage` salga de ese estado. El snapshot previo `post-pulsar-c2-20261215` sigue siendo la referencia verificada.
+- `final-analysis-20261215` — snapshot final verificado como actual (`*`, UUID `044c7d0b-e01d-4afb-9236-b91508b5ab41`). La operación live quedó temporalmente estancada en `livesnapshotting`, pero se desbloqueó sin apagar la VM: `controlvm pause` hizo transicionar la máquina a `onlinesnapshotting` y luego a `running`; `CurrentSnapshotName` quedó en `final-analysis-20261215`.
 
 No se revierte automáticamente a `clean-tooled` en este cierre porque la reversión destruiría el estado final contaminado que aún contiene artefactos auxiliares no exportados. La reversión queda autorizada y documentada como paso posterior cuando ya no se necesite la VM: `VBoxManage snapshot gminst4ll-analysis restore clean-tooled`.
 

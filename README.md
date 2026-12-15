@@ -166,7 +166,7 @@ virus/
 
 ### pulsar_rat/
 - **beket.rar** - Pulsar RAT v1.6.6.0
-- **appy_patched.exe** - Pulsar RAT .NET (1.9 MB)
+- **appy_patched.exe.enc** - Pulsar RAT .NET (1.9 MB) preservado cifrado; verificación con `scripts/utils/verify_appy_patched_enc.py`
 - **Contraseña:** No documentada
 
 ### github_c2/
