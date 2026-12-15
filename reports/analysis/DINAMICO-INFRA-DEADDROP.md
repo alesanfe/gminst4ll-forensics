@@ -433,3 +433,28 @@ ejercitó la cadena SystemSP en la VM viva actual: no es un comando benigno y ca
 destructivos aunque la VM sea desechable. TREZ/SystemSP no mostró procesos vivos ni progresión
 atribuible en la ventana analizada. La progresión dinámica segura requeriría snapshot limpio,
 artefactos sustituidos por markers y desactivación controlada de las acciones destructivas.
+
+## 7. Campaña neutralizada TREZ/SystemSP desde snapshot limpio (2026-12-15, segunda ventana)
+
+Se restauró `clean-tooled` y se preparó la infraestructura para el vector SystemSP. Resultados verificados:
+
+1. El archivo servido en guest como `C:\infra\data\SystemSP.rar` coincide exactamente con el RAR neutralizado local, SHA256 `3195bd100511b167a03e02b87caf661ab2609d693c94d8bcb28f0e37a1bbfe0f`.
+2. La sospecha de omisión de `max.vbs` quedó descartada: `Rar.exe l -pzoroz` lista cuatro archivos (`max.vbs`, `babuchen.bat`, `rodendron.vbs`, `WinStatChecking.bat`). Las cabeceras están cifradas, por eso los nombres no aparecen en texto claro.
+3. La causa inicial de dormancia de TREZ fue trivial pero decisiva: el snapshot limpio no tenía `VCRUNTIME140.dll`. VirtualBox screenshot mostró el error `The code execution cannot proceed because VCRUNTIME140.dll was not found`. El proceso quedaba con un hilo/CPU≈0 detrás de un diálogo modal.
+4. La DLL copiada desde el host (123.472 bytes) no fue suficiente de forma consistente. La DLL `VCRUNTIME140.dll` incluida en el payload PyInstaller de la infraestructura (178.616 bytes) sí permitió ejecución reproducible.
+5. Tras corregir el runtime, TREZ creó el marcador `%TEMP%\seksys7netsy` y realizó la secuencia de red inicial: DNS de `www.reddit.com` y fallback HTTPS a `https://pastebin.com/raw/FgUMQ9vE`, servido con 57 bytes (`token-paste`). No se observó HTTP a Reddit porque la infraestructura no tenía certificado estático específico para `www.reddit.com`.
+6. No se observó solicitud a `api.telegram.org`, ni descarga de `SystemSP.rar`, ni acceso a `E3s5iTTz` atribuible a TREZ durante las ventanas ejecutadas. El bloqueo exacto queda en la fase stealer/exfiltración; los tokens Discord sembrados artificialmente no bastaron para forzar exfiltración.
+7. El snapshot limpio no tenía ningún extractor soportado (`WinRAR`, `7-Zip`, `Bandizip`, `PeaZip`). Se copió `UnRAR.exe` a `C:\Program Files\WinRAR\UnRAR.exe` como dependencia controlada.
+8. Al pre-posicionar el RAR neutralizado como `%PROGRAMDATA%\archive.rar` y relanzar TREZ, apareció `%PROGRAMDATA%\TXT1` (longitud 0 en la ventana observada). Esto confirma que TREZ alcanzó al menos el inicio de la lógica batch embebida que crea el log diagnóstico.
+9. No se observó extracción de `%PROGRAMDATA%\SystemSP\SystemSP\max.vbs` ni ejecución de los scripts neutralizados. La reinterpretación estática indica que la comprobación `sc query Themes | find RUNNING` bifurca a `normal_mode` en arranque normal y la extracción parece reservada al flujo de modo seguro; por tanto pre-posicionar el archivo no basta en modo normal.
+10. Como medida de seguridad se ejecutó `shutdown /a` y `bcdedit /deletevalue {default} safeboot`. Después `bcdedit` no mostró `safeboot` y `UserInit` permaneció como `C:\Windows\system32\userinit.exe,`. Aun así, la VM debe seguir tratándose como contaminada.
+
+Evidencias principales:
+
+- `derived/lab/dyn/screens/trez_screen.png` — error inicial VCRUNTIME.
+- `derived/lab/dyn/screens/trez_system_exception.png` — señuelo `System Exception`.
+- `derived/lab/dyn/systemsp-evidence/systemsp-evidence.zip` — EVTX Sysmon completo exportado (~64 MB sin comprimir) e `infra_hits.log`.
+- `derived/lab/dyn/systemsp-evidence/infra_hits_final.log` — hits finales de infraestructura.
+- `derived/lab/systemsp-neutralized/SystemSP-neut.rar` — RAR neutralizado verificado.
+
+Conclusión: la dinámica SystemSP quedó sustancialmente acotada, pero no completada. Se confirmaron bloqueantes ambientales concretos (VC runtime ausente, extractor ausente) y el inicio de la lógica batch (`TXT1`), pero no se completó descarga/extracción/ejecución neutralizada. El siguiente experimento debe usar un snapshot limpio con `VCRUNTIME140.dll` y WinRAR preinstalados, certificado para `www.reddit.com`, seeding de tokens validado por Sysmon, y preferiblemente arranque controlado en modo seguro o parche/neutralización del propio TREZ para impedir `bcdedit`/persistencia antes de llegar al flujo de extracción.

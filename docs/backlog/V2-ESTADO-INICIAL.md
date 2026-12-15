@@ -164,3 +164,13 @@ dead-drop, `127.0.0.1:4444`, clave maestra y ambas cadenas clipper. Sysmon EID3 
 loopback de `appy.exe`; EID1 reciente no alcanza la creación inicial y EID22 no aporta. SystemSP no se
 ejecutó dinámicamente porque su cadena documentada es destructiva (AV-killer, sabotaje Windows
 Update/recovery y reinicios); requiere snapshot limpio y markers sustituidos, no la VM viva actual.
+
+### Actualización dinámica TREZ/SystemSP — 2026-12-15
+
+- Se identificó y superó el bloqueo ambiental inicial: `VCRUNTIME140.dll` ausente; la DLL correcta fue la incluida en `_MEI` de la infraestructura PyInstaller.
+- TREZ alcanzó red inicial: DNS Reddit + HTTPS Pastebin token `FgUMQ9vE`; creó `%TEMP%\seksys7netsy`.
+- El RAR neutralizado sí contiene `max.vbs` y el guest sirve el hash correcto.
+- El snapshot limpio carecía de extractor; se instaló `UnRAR.exe` controlado.
+- Con `archive.rar` pre-posicionado se observó `%PROGRAMDATA%\TXT1`, evidencia de entrada a la lógica batch.
+- No se completó extracción/ejecución neutralizada ni exfiltración Telegram; el siguiente paso es una campaña safe-mode o un TREZ parcheado para neutralizar persistencia/`bcdedit` y forzar la rama de extracción.
+- EVTX Sysmon completo quedó exportado en `derived/lab/dyn/systemsp-evidence/systemsp-evidence.zip`; análisis offline detallado sigue pendiente.
