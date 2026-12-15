@@ -336,3 +336,23 @@ configurada para instalarlos.
 
 Limitaciones: la ejecución usó certificado/firma de laboratorio y `start.zip` sintético; el C2 real,
 contenido original del paste y wallets reales del operador siguen sin estar preservados.
+
+### 7.7 Comandos C2 benignos ejercitados
+
+Tras aceptar la identificación, la infraestructura envió dos comandos de solo lectura para validar
+procesamiento C2 más allá del clipper:
+
+- subtype96 `GetSystemInfo`;
+- subtype54 `GetKeyloggerLogsDirectory`.
+
+El cliente respondió correctamente:
+
+- subtype11 `GetSystemInfoResponse`, frame de 577 bytes, con CPU `Intel(R) Core(TM) i7-10700F`,
+  RAM `8191 MB`, GPU `VirtualBox Graphics Adapter (WDDM)`, usuario `analyst` y equipo `ANALYSIS-VM`;
+- subtype14 `GetKeyloggerLogsDirectoryResponse`, frame de 41 bytes, con ruta
+  `C:\Users\analyst\AppData\Roaming\Logs`.
+
+Esto confirma que el cliente acepta y ejecuta comandos protobuf-net del servidor emulado. No se
+ejercitaron comandos intrusivos ni destructivos. Se exportaron 500 eventos recientes de Sysmon a
+`derived/lab/dyn/pulsar-c2-run/sysmon-recent.txt`; esa ventana posterior no contenía coincidencias
+útiles para `appy.exe`/kamzat y el análisis EVTX completo queda pendiente.

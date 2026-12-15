@@ -139,3 +139,11 @@ Detalle probatorio en `reports/analysis/DINAMICO-INFRA-DEADDROP.md` §6.
   framing protobuf-net, subtypes y flujo clipper.
 - Pendiente: TREZ/SystemSP sigue sin progresión; memoria completa del C2 vivo y Sysmon EVTX aún no
   analizados sistemáticamente; comandos C2 distintos de clipper no ejercitados.
+
+### Incremento posterior — comandos C2 benignos (10:15 UTC)
+
+La infraestructura C2 ya ejercitó comandos adicionales no intrusivos. `GetSystemInfo` subtype96
+produjo `GetSystemInfoResponse` subtype11 con hardware/usuario/equipo; `GetKeyloggerLogsDirectory`
+subtype54 produjo subtype14 con `C:\Users\analyst\AppData\Roaming\Logs`. Esto confirma ejecución de
+comandos protobuf-net más allá del flujo clipper. Sysmon: exportados 500 eventos recientes, sin
+coincidencias útiles en esa ventana; análisis EVTX completo sigue pendiente.

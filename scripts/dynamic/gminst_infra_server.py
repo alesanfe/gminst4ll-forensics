@@ -323,6 +323,10 @@ def c2_send_address(address: str) -> bytes:
     return wrap_subtype(60, inner)
 
 
+def c2_empty_command(subtype_index: int) -> bytes:
+    return wrap_subtype(subtype_index, b"")
+
+
 def send_c2_frame(conn: socket.socket, payload: bytes, peer: str, label: str) -> None:
     conn.sendall(struct.pack("<I", len(payload)) + payload)
     log(f"C2-TX {peer} label={label} len={len(payload)} sha256={hashlib.sha256(payload).hexdigest()}")
@@ -376,11 +380,13 @@ def handle_c2_client(raw_conn: socket.socket, addr, context: ssl.SSLContext) -> 
                 path.write_bytes(frame)
                 strings = ascii_strings(frame)
                 suffix = " strings=" + repr(strings) if strings else ""
-                log(f"C2-FRAME {peer} index={frame_index} len={frame_len} sha256={hashlib.sha256(frame).hexdigest()}{suffix}")
                 subtype, _wire, inner = first_length_delimited(frame)
+                log(f"C2-FRAME {peer} index={frame_index} subtype={subtype} len={frame_len} sha256={hashlib.sha256(frame).hexdigest()}{suffix}")
                 if subtype == 36:
                     # ClientIdentification: accept the client so it starts processing commands.
                     send_c2_frame(conn, c2_identification_result(), peer, "ClientIdentificationResult")
+                    send_c2_frame(conn, c2_empty_command(96), peer, "GetSystemInfo")
+                    send_c2_frame(conn, c2_empty_command(54), peer, "GetKeyloggerLogsDirectory")
                 elif subtype == 59:
                     # DoGetAddress: the clipper detected a wallet type and asks the operator
                     # for the replacement address. Serve a clearly synthetic lab address.
