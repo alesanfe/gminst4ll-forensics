@@ -693,3 +693,19 @@ Para separar “omitir el scanner” de “forzar su resultado”, se creó en g
 Comparación con `skipscan`: ambas variantes que hacen progresar/omitir la compuerta inicial quedan residentes pero aparentemente bloqueadas antes incluso del dead-drop Reddit. Esto sugiere que la máquina de estados de `0x140007e10` no es una secuencia lineal trivial y que los parches actuales alteran el equilibrio de rutas por error/pending de los futures. No deben usarse como reproducción fiel del flujo original. Además, las corridas se hicieron tras los experimentos de seeding, por lo que la VM debe considerarse contaminada; para la próxima iteración conviene restaurar snapshot limpio o reconstruir el estado base y verificar que no existan artefactos residuales.
 
 Dato adicional verificado: no hay procesos `avgnt.exe`, `avgsvc.exe`, `avastui.exe` ni `avastsvc.exe` en la VM; solo aparece `MsMpEng.exe` en una búsqueda amplia. Por tanto el scanner AV no debería detectar una coincidencia real en este laboratorio.
+
+### 11.9 Reconstrucción estática del gate de staging (15/12/2026, 17:55 UTC)
+
+El reversing dirigido posterior aclaró la máquina de estados principal. La secuencia relevante no es “scan → endgame” de forma lineal, sino:
+
+1. `main`/orquestador `0x140007e10` inicializa el mutex de ejecución `%TEMP%\seksys7netsy` mediante `0x14001ba50`. Si ya existe, sale; si no, continúa.
+2. Comprueba `%PROGRAMDATA%\TXT1` y `%PROGRAMDATA%\TXT2`; si alguno existe, lo procesa/elimina y sale. Solo sin marcadores entra en la cadena de robo/dead-drop (`0x14001ad80`/`0x14001c570`/`0x14001bbe0`).
+3. Al terminar esa cadena llama `0x14001ae00` → `0x140008740` → `0x1400164f0`, que encapsula en `catch_unwind` la función `0x14000d7c0` → `0x14002e2a0` → **`0x140004d30`**, es decir, staging SystemSP/batch. Esto explica por qué el `tasklist` aparece después de Reddit/Pastebin.
+4. `0x140004d30` ejecuta primero el scan AV (`0x140022fa0` → `0x1400088b0` → `0x140008980`). La lista real es exactamente `avgnt.exe`, `avgsvc.exe`, `avastui.exe`, `avastsvc.exe`; el comando construido es válido: `cmd /C tasklist /FO CSV /NH`. Si el vector de coincidencias no está vacío, retorna antes de cualquier red de staging.
+5. Si el scan está vacío, `0x140004d30` vuelve a comprobar TXT1/TXT2. Después invoca `0x14001bbc0` → `0x14002e230` → `0x140005f60`: esta rama maneja el caso de `archive.rar` ya existente/extracción local. Si no hay archive, devuelve false y permite continuar.
+6. Sin archive local, `0x140004d30` invoca `0x14001c550` → `0x140008830` → `0x14000d720` → `0x14002e240` → **`0x140006b90`**, el descargador Dropbox. Solo si esa función devuelve true se escribe/ejecuta el batch/VBS.
+7. `0x140006b90` inicializa primero `0x14001abd0`; si ese resultado es sentinel/error retorna false antes incluso de construir la petición Dropbox. Si continúa, construye directamente la URL Dropbox hardcoded con UA Chrome y timeout de 30 s, descarga a memoria y crea `%PROGRAMDATA%\archive.rar`. La petición `E3s5iTTz` vive en `0x140004100`, alcanzable por la cadena asíncrona `0x14001abd0` → `0x1400085a0` → `0x140016560` → `0x14000d840` → `0x14002e210` → `0x140004100`.
+
+Conclusión estática nueva: la ausencia de hits `E3s5iTTz`/Dropbox tiene dos explicaciones candidatas ya separables dinámicamente: (a) el scan AV devuelve nonempty por lógica/entorno y `0x140004d30` retorna en `0x140004e12` antes de staging; o (b) el scan pasa pero `0x14001abd0`/la inicialización de red async falla antes de emitir tráfico y `0x140006b90` retorna false. El experimento `forcescanpass` apuntaba a (b) o a contaminación de estado, pero fue inconcluyente porque no se hizo sobre VM limpia ni con verificación completa de marcadores/infra en cada iteración.
+
+Artefactos estáticos nuevos en `derived/lab/systemsp-neutralized/`: `scan_init.asm`, `spawn_gates.asm`, `spawn_tail.asm`, `gate_download.asm`, `e3_wrapper.asm`, `file_exists.asm`, `orchestrator_missing.asm`.
