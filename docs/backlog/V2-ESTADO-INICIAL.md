@@ -155,3 +155,12 @@ subtype123 → subtype124. La respuesta de unidades muestra `C:\` sistema, `D:\`
 y `F:\` TOOLS. Volcado completo del proceso autenticado generado dentro de la VM
 (`appy_c2_authenticated.dmp`, ~191 MB) pero pendiente de extracción fiable al host. TREZ/SystemSP no
 aparecieron vivos en la consulta posterior.
+
+### Incremento posterior — memoria autenticada/Sysmon/TREZ (11:45 UTC)
+
+Volcado autenticado extraído y carvado (`appy_c2_authenticated.dmp`, SHA256
+`b980a0ca6484fd1a10d16e314aeb8548a270d71a7bf70fa2d8228711de393e4b`). Confirma en memoria config,
+dead-drop, `127.0.0.1:4444`, clave maestra y ambas cadenas clipper. Sysmon EID3 corrobora conexiones
+loopback de `appy.exe`; EID1 reciente no alcanza la creación inicial y EID22 no aporta. SystemSP no se
+ejecutó dinámicamente porque su cadena documentada es destructiva (AV-killer, sabotaje Windows
+Update/recovery y reinicios); requiere snapshot limpio y markers sustituidos, no la VM viva actual.

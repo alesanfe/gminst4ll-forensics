@@ -382,3 +382,54 @@ independiente la telemetría del listener C2. Artefacto: `sysmon-eid3.txt`. EID2
 `appy_c2_authenticated.zip` (~71 MB); su extracción/copia completa al host quedó en curso al cierre
 de esta iteración. No se ejercitaron comandos C2 intrusivos o destructivos por decisión operativa.
 TREZ/SystemSP no mostró procesos vivos ni progresión atribuible.
+
+## 8. Memoria autenticada y Sysmon dirigido (15/12/2026, 11:45 UTC)
+
+### 8.1 Volcado autenticado extraído y analizado
+
+El volcado comprimido sí fue extraído al host y descomprimido:
+
+- `derived/lab/dyn/pulsar-c2-run/appy_c2_authenticated.zip` — 71.145.477 bytes;
+- `derived/lab/dyn/pulsar-c2-run/appy_c2_authenticated.dmp` — 191.498.864 bytes;
+- SHA256 dump `b980a0ca6484fd1a10d16e314aeb8548a270d71a7bf70fa2d8228711de393e4b`;
+- carving `derived/lab/dyn/pulsar-c2-run/appy_c2_authenticated_carve.json`.
+
+El carving confirma en memoria del proceso autenticado:
+
+- dead-drop `https://pastebin.com/raw/H2JvSRJP` UTF-16 en offset aproximado 8325060;
+- host reconstruido `127.0.0.1:4444` en ASCII/UTF-16;
+- configuración `1.6.6`, `HAX1`, `SubDir`, `Service Runtime Management Agent.exe`,
+  `TaskServiceUpdate`, `Logs` y mutex `126cc3d8-6874-4a8f-8938-217d6f35d25e`;
+- clave maestra `73DFD4EE13E7B50468F7BC26F31DD5F1B55A8173`;
+- cadenas de comandos/tipo `ClientIdentification`, `GetSystemInfo`, `DoSendAddress`;
+- ambas cadenas del experimento clipper `1NEWCLIPT3STABCDEFGHIJKLMNOP` y
+  `1LABCLIPT3ST11111111111111111111`, corroborando en memoria la recepción/sustitución;
+- material del certificado de laboratorio `labc2`.
+
+### 8.2 Sysmon dirigido
+
+Se exportaron y copiaron artefactos dirigidos:
+
+- `sysmon-eid1-1200.txt`;
+- `sysmon-eid11-1200.txt`;
+- `sysmon-eid12-1200.txt`;
+- `sysmon-eid13-1200.txt`;
+- `sysmon-eid3.txt`;
+- `sysmon-systematic-events.json` y `sysmon-systematic-summary.md`.
+
+La ventana EID1 disponible en las exportaciones recientes no alcanzó la creación original de
+`kamzat`/`appy.exe`; sí quedaron confirmados eventos EID3 de `C:\SbR0hoXIYa\appy.exe` hacia
+`127.0.0.1:4444` y `127.0.0.1:80` en las ventanas 10:12/10:18 UTC. EID22 no produjo eventos útiles.
+Las consultas por rango horario con `Get-WinEvent`/XPath no devolvieron resultados por problemas de
+interpretación horaria/filtrado; el análisis completo del EVTX sigue siendo una mejora pendiente,
+aunque la conexión C2 ya está corroborada por Sysmon EID3 e infra_hits.
+
+## 9. TREZ/SystemSP: decisión dinámica de seguridad
+
+El vector SystemSP ya está resuelto estáticamente en `SYSTEMSP-ANALISIS.md`: `max.vbs` modifica
+UserInit y exclusiones de Defender, `babuchen.bat` desinstala/sabotea AV, desactiva Windows Update,
+altera recuperación y fuerza reinicio, y `WinStatChecking.bat` envenena hosts/DNS. Por ello no se
+ejercitó la cadena SystemSP en la VM viva actual: no es un comando benigno y causaría cambios
+destructivos aunque la VM sea desechable. TREZ/SystemSP no mostró procesos vivos ni progresión
+atribuible en la ventana analizada. La progresión dinámica segura requeriría snapshot limpio,
+artefactos sustituidos por markers y desactivación controlada de las acciones destructivas.
