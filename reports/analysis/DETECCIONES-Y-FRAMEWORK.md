@@ -61,3 +61,16 @@ Validación ejecutada:
 
 La conversión Splunk confirma que los modificadores usados (`endswith`, `contains`, `contains|all`) son aceptados por pySigma/sigma-cli en esta instalación.
 
+## 8. Validación offline contra Sysmon y correcciones (16/12/2026, segunda iteración)
+
+Se añadió `scripts/detection/validate_sigma_sysmon.py`, un validador offline reproducible para el subconjunto Sigma usado por este repositorio, y se ejecutó contra 37.631 eventos Sysmon disponibles. Resultados completos: `reports/analysis/SIGMA-SYSMON-VALIDATION.md` y `reports/analysis/SIGMA-SYSMON-VALIDATION-ANALISIS.md`.
+
+Hallazgos materiales:
+
+- `trez_execution_marker.yml` queda validada con dos verdaderos positivos de `%TEMP%\seksys7netsy`.
+- `trez_av_scan_tasklist.yml` tenía un falso negativo real: el filtro contra `cmd.exe` eliminaba exactamente la cadena TREZ `TREZ_cor*.exe → cmd.exe → tasklist.exe`. La regla fue corregida y ahora valida con cuatro coincidencias (wrapper e hijo en dos campañas).
+- `systemsp_directory_creation.yml` tenía un falso positivo de diseño: `TargetFilename|contains: SystemSP` detectaba la copia de evidencia del analista en `C:\tools\systemsp-v2-evidence`. Se restringió a `C:\ProgramData\SystemSP\` y se renombró como `SystemSP Artifact Creation`.
+- Las reglas sin coincidencias no se presentan como validadas: la telemetría disponible no cubre WCA/Pulsar/postevak o la creación original quedó fuera de la ventana Sysmon por la laguna/reinicio.
+
+Las 12 reglas siguen parseando como YAML y `sigma convert -t splunk -p splunk_windows detection/sigma --skip-unsupported` termina con código 0 tras las correcciones.
+

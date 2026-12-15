@@ -25,7 +25,7 @@ Este documento sustituye al estado inicial como índice de cierre. Las fases con
 
 - No se ejercitan keylogger, HVNC, webcam, audio, remote shell ni comandos intrusivos de Pulsar. Motivo: el valor incremental de defensa es bajo frente al riesgo operativo; ya existe evidencia suficiente de implementación y comunicación. Se documentan como capacidad implementada, no como comportamiento observado.
 - No se interactúa con infraestructura viva. Los indicadores de plataforma son históricos.
-- No se fuerza restauración de `appy_patched.exe` en el host porque el antivirus lo elimina; el blob permanece en git y las copias de análisis están en `derived/`.
+- No se fuerza restauración de `appy_patched.exe` en texto plano en el host porque el antivirus lo elimina; queda custodiado como `appy_patched.exe.enc` con verificador reproducible, y el blob original permanece recuperable en el historial git.
 
 ## Limitaciones permanentes
 
@@ -49,3 +49,20 @@ Este documento sustituye al estado inicial como índice de cierre. Las fases con
 ## Addendum 2026-12-16: gate E3 reacotado
 
 `reports/analysis/TREZ-E3-GATE-STATIC-20261216.md` confirma la cadena exacta del gate y la existencia de normalización por `catch_unwind`. Conclusión corregida: el fallo es pre-red dentro de la obtención `E3s5iTTz`, pero la hipótesis Tokio/`no reactor running` sigue **no probada**; el sentinel final no discrimina panic de error ordinario reqwest/red.
+
+## Addendum 2026-12-16: dead-drop inicial TREZ reconstruido
+
+`reports/analysis/TREZ-DEADDROP-FALLBACK.md` reconstruye el selector inicial Reddit → Pastebin. Confirmado estáticamente: Reddit `Over_Media6257/.../miks/.json` se intenta primero y `pastebin.com/raw/FgUMQ9vE` es fallback condicional cuando Reddit produce el sentinel de error. El contrato de salida son dos strings consumidos por el emisor Telegram `sendDocument`; `FgUMQ9vE` no es equivalente a `E3s5iTTz`, que pertenece a la etapa posterior SystemSP/Dropbox. La asignación exacta primera línea=bot token y segunda=chat id queda como inferencia fuerte, no como observación contra credenciales reales del operador.
+
+## Addendum 2026-12-16: validación Sigma-Sysmon
+
+Se añadió `scripts/detection/validate_sigma_sysmon.py` y se validaron las 12 reglas Sigma contra 37.631 eventos Sysmon disponibles. Artefactos: `reports/analysis/SIGMA-SYSMON-VALIDATION.md`, `reports/analysis/sigma-sysmon-validation.json` y `reports/analysis/SIGMA-SYSMON-VALIDATION-ANALISIS.md`.
+
+Resultados materiales:
+
+- `trez_execution_marker.yml` validada con dos verdaderos positivos.
+- `trez_av_scan_tasklist.yml` corregida tras detectar un falso negativo real causado por el filtro de shell; ahora validada con cuatro coincidencias.
+- `systemsp_directory_creation.yml` corregida tras detectar un falso positivo de diseño causado por copias de evidencia del analista; ahora se limita a `C:\ProgramData\SystemSP\`.
+- El resto de reglas sin coincidencias queda correctamente clasificado como no validado por ausencia de telemetría/campaña o laguna de ventana, no como comportamiento refutado.
+
+Esto cierra sustantivamente la revisión práctica de las reglas Sigma existentes (`P2-028`) y deja `P2-029` parcialmente cerrado: validación local documentada contra la telemetría disponible, sin medición de falsos positivos en producción.

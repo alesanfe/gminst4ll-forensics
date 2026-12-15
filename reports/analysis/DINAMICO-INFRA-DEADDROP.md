@@ -807,3 +807,7 @@ F13 queda cerrada con las siguientes salvedades explícitas: atribución PCAP po
 ## Addendum 2026-12-16 — precisión sobre causa E3
 
 El reanálisis en `reports/analysis/TREZ-E3-GATE-STATIC-20261216.md` confirma que `0x140004100` construye/ejecuta la petición `pastebin.com/raw/E3s5iTTz` y que `catch_unwind` normaliza panics al mismo sentinel opaco usado para errores ordinarios. Por tanto, el fallo queda fuertemente acotado como pre-red dentro del gate E3, pero `there is no reactor running`/Tokio sigue siendo hipótesis no probada, no causa línea-proven.
+
+## Addendum 2026-12-16 — dead-drop inicial reconstruido
+
+`reports/analysis/TREZ-DEADDROP-FALLBACK.md` completa el análisis del selector `0x14001ad80` ya apuntado en la sección 11: Reddit es el dead-drop primario, `pastebin.com/raw/FgUMQ9vE` es fallback condicional, el contrato de salida son dos strings consumidos por el emisor Telegram, y `FgUMQ9vE` no debe confundirse con la etapa posterior `E3s5iTTz`→Dropbox/SystemSP. La observación dinámica Reddit 403 → Pastebin 200 queda así explicada como ejercicio real del fallback, no como descarga paralela redundante.

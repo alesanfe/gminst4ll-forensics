@@ -10,17 +10,23 @@ logsource:
     product: windows
     service: sysmon
 detection:
-    selection:
+    selection_tasklist:
         EventID: 1
-        Image: 'C:\Windows\System32\tasklist.exe'
-        CommandLine|contains: 'tasklist  /FO CSV /NH'
-    filter_known_shells:
-        ParentImage|endswith:
-            - '\cmd.exe'
-            - '\powershell.exe'
-    condition: selection and not filter_known_shells
+        Image|endswith: '\tasklist.exe'
+        CommandLine|contains|all:
+            - 'tasklist'
+            - '/FO CSV'
+            - '/NH'
+    selection_cmd_wrapper:
+        EventID: 1
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains|all:
+            - 'tasklist'
+            - '/FO CSV'
+            - '/NH'
+    condition: selection_tasklist or selection_cmd_wrapper
 falsepositives:
-    - Inventarios o scripts administrativos que enumeren procesos manualmente
+    - Inventarios o scripts administrativos que enumeren procesos manualmente; no se filtran shells porque TREZ usa precisamente cmd.exe como wrapper
 level: medium
 tags:
     - attack.discovery

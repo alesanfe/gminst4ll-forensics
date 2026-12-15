@@ -1,0 +1,189 @@
+{
+  "inputs": {
+    "derived\\lab\\dyn\\seedexp-20261215\\sysmon-relevant.jsonl": 232,
+    "derived\\lab\\dyn\\systemsp-evidence\\sysmon-first-1-3-11-12-13-22.xml": 9814,
+    "derived\\lab\\dyn\\systemsp-v2-evidence\\sysmon-v2-1-3-11-12-13-22.xml": 27585
+  },
+  "rules": [
+    {
+      "file": "detection\\sigma\\postevak_runtimebroker_temp_execution.yml",
+      "id": "cfd6285c-09a9-4a03-89d4-766675f59341",
+      "title": "GMinst4ll Postevak - RuntimeBroker Masquerade in Temp",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\pulsar_patchupdate411_flag.yml",
+      "id": "0204ee31-f1f1-43d8-bc2e-86455df48ec6",
+      "title": "GMinst4ll Pulsar Loader - Patchupdate Execution Marker",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\pulsar_process_guard_observer.yml",
+      "id": "9c0f9054-9fa3-4d73-96f1-933b08950d37",
+      "title": "GMinst4ll Pulsar Loader - Process Guard Runtime Observer Execution",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\suspicious_wscript_execution.yml",
+      "id": "0bee22ab-51a0-46d1-88e7-8dba02d6541d",
+      "title": "GMinst4ll Stealer - Suspicious WScript Execution",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\systemsp_directory_creation.yml",
+      "id": "32efbaf2-d33c-4024-9bb5-703aee840d40",
+      "title": "GMinst4ll Stealer - SystemSP Artifact Creation",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\systemsp_marker_or_archive.yml",
+      "id": "7869e8d8-2eb5-47ed-a9f9-f7f19e30bd0e",
+      "title": "GMinst4ll SystemSP - Marker or Archive Staging",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\systemsp_safeboot_modification.yml",
+      "id": "8f3d2b18-2ae9-4380-9014-8708de0d66d9",
+      "title": "GMinst4ll SystemSP - Safeboot Persistence Modification",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\trez_av_scan_tasklist.yml",
+      "id": "29d2a19c-cf39-4f20-af2f-07c2bd7c84f5",
+      "title": "GMinst4ll TREZ - AV Scan Through Tasklist",
+      "matches": 4,
+      "validated": true,
+      "errors": [],
+      "examples": [
+        {
+          "input": "derived\\lab\\dyn\\seedexp-20261215\\sysmon-relevant.jsonl",
+          "record": 16312,
+          "time": "2026-12-15 15:56:48.110203+00:00",
+          "event_id": 1,
+          "data": {
+            "UtcTime": "2026-12-15 15:56:48.100",
+            "Image": "C:\\Windows\\System32\\cmd.exe",
+            "CommandLine": "\"cmd\" /C \"tasklist /FO CSV /NH\"",
+            "ParentImage": "C:\\tools\\TREZ_cor_systemsp_safe.exe"
+          }
+        },
+        {
+          "input": "derived\\lab\\dyn\\seedexp-20261215\\sysmon-relevant.jsonl",
+          "record": 16360,
+          "time": "2026-12-15 15:56:48.180700+00:00",
+          "event_id": 1,
+          "data": {
+            "UtcTime": "2026-12-15 15:56:48.172",
+            "Image": "C:\\Windows\\System32\\tasklist.exe",
+            "CommandLine": "tasklist  /FO CSV /NH",
+            "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+          }
+        },
+        {
+          "input": "derived\\lab\\dyn\\systemsp-evidence\\sysmon-first-1-3-11-12-13-22.xml",
+          "record": 312947,
+          "time": "2026-12-15T11:22:41.9189610Z",
+          "event_id": 1,
+          "data": {
+            "UtcTime": "2026-12-15 11:22:41.911",
+            "Image": "C:\\Windows\\System32\\cmd.exe",
+            "CommandLine": "\"cmd\" /C \"tasklist /FO CSV /NH\"",
+            "ParentImage": "C:\\tools\\TREZ_cor.exe"
+          }
+        },
+        {
+          "input": "derived\\lab\\dyn\\systemsp-evidence\\sysmon-first-1-3-11-12-13-22.xml",
+          "record": 313005,
+          "time": "2026-12-15T11:22:41.9822990Z",
+          "event_id": 1,
+          "data": {
+            "UtcTime": "2026-12-15 11:22:41.975",
+            "Image": "C:\\Windows\\System32\\tasklist.exe",
+            "CommandLine": "tasklist  /FO CSV /NH",
+            "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+          }
+        }
+      ]
+    },
+    {
+      "file": "detection\\sigma\\trez_execution_marker.yml",
+      "id": "e8bffc46-3584-43a3-a532-55053b70131a",
+      "title": "GMinst4ll TREZ - Seksys Execution Marker",
+      "matches": 2,
+      "validated": true,
+      "errors": [],
+      "examples": [
+        {
+          "input": "derived\\lab\\dyn\\seedexp-20261215\\sysmon-relevant.jsonl",
+          "record": 16134,
+          "time": "2026-12-15 15:56:47.895882+00:00",
+          "event_id": 11,
+          "data": {
+            "UtcTime": "2026-12-15 15:56:47.882",
+            "Image": "C:\\tools\\TREZ_cor_systemsp_safe.exe",
+            "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Temp\\seksys7netsy"
+          }
+        },
+        {
+          "input": "derived\\lab\\dyn\\systemsp-evidence\\sysmon-first-1-3-11-12-13-22.xml",
+          "record": 312728,
+          "time": "2026-12-15T11:22:41.8019836Z",
+          "event_id": 11,
+          "data": {
+            "UtcTime": "2026-12-15 11:22:41.798",
+            "Image": "C:\\tools\\TREZ_cor.exe",
+            "TargetFilename": "C:\\Users\\analyst\\AppData\\Local\\Temp\\seksys7netsy"
+          }
+        }
+      ]
+    },
+    {
+      "file": "detection\\sigma\\wcahost_microsoftedge_task_cleanup.yml",
+      "id": "eee0d6b5-3eeb-4ff9-9ac9-af371bc416ab",
+      "title": "GMinst4ll WCA-Host - MicrosoftEdge Scheduled Task Cleanup",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\wcahost_monitor_process_kill.yml",
+      "id": "a0ef5432-7ca3-441d-ac48-1d362b3ef7fd",
+      "title": "GMinst4ll WCA-Host - Monitoring Process Termination",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    },
+    {
+      "file": "detection\\sigma\\winlogon_userinit_modification.yml",
+      "id": "fd254c7c-1ada-469d-809f-79b47a2d8925",
+      "title": "GMinst4ll Stealer - Winlogon UserInit Modification",
+      "matches": 0,
+      "validated": false,
+      "errors": [],
+      "examples": []
+    }
+  ]
+}

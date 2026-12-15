@@ -1,7 +1,7 @@
-title: GMinst4ll Stealer - SystemSP Directory Creation
+title: GMinst4ll Stealer - SystemSP Artifact Creation
 id: 32efbaf2-d33c-4024-9bb5-703aee840d40
 status: experimental
-description: Detecta creación de archivos en directorio SystemSP
+description: Detecta creación de archivos bajo el directorio específico C:\ProgramData\SystemSP usado por la cadena SystemSP
 author: Malware Analyst
 date: 2026-06-11
 references:
@@ -12,7 +12,7 @@ logsource:
 detection:
     selection:
         EventID: 11
-        TargetFilename|contains: 'SystemSP'
+        TargetFilename|startswith: 'C:\ProgramData\SystemSP\'
     condition: selection
 falsepositives:
     - Instalación legítima de software con nombre similar

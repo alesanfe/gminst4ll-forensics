@@ -57,6 +57,10 @@ Windows_Compatibility_Agent_Host.exe
 | `reports/analysis/DINAMICO-INFRA-DEADDROP.md` | dinámica completa, TREZ/SystemSP/Pulsar, PCAP/Sysmon, limitaciones |
 | `reports/analysis/PYINSTALLER-PAYLOADS.md` | kamzat/WCA/postevak/WCA-Host, capas, payloads finales |
 | `reports/analysis/TREZ-OVERLAY-CARVING.md` | refutación del overlay como contenedor |
+| `reports/analysis/TREZ-E3-GATE-STATIC-20261216.md` | acotación estática del fallo pre-red en gate `E3s5iTTz` |
+| `reports/analysis/TREZ-DEADDROP-FALLBACK.md` | flujo confirmado Reddit→Pastebin `FgUMQ9vE` y separación de `E3s5iTTz` |
+| `reports/analysis/PULSAR-PROTOBUF-MATRIX.md` | matriz completa de 126 subtypes protobuf-net de Pulsar |
+| `reports/analysis/SIGMA-SYSMON-VALIDATION-ANALISIS.md` | validación Sigma contra Sysmon y correcciones de reglas |
 | `reports/analysis/TRIAGE-V2-F02F03.md` | hashes, TLSH/ssdeep, PE/Authenticode/ADS, capa, fichas y grafo |
 | `reports/analysis/TIMELINE-F14-UNIFICADO.md` | línea temporal estática+dinámica y matriz cruzada |
 | `evidence/inventory/EVIDENCE-ADDENDUM-20261215.md` | cadena de custodia e IDs de evidencia recientes |
@@ -97,7 +101,7 @@ Reglas versionadas: `detection/yara/`, `detection/sigma/`, `detection/suricata/`
 1. No hay endpoint víctima, memoria víctima ni red víctima.
 2. `start.zip` original no está disponible.
 3. La exfiltración Telegram está implementada pero no fue observada.
-4. La causa exacta del fallo de inicialización `E3s5iTTz` es inferida; la dependencia de esa precondición está confirmada.
+4. El fallo `E3s5iTTz` está acotado como pre-red dentro del gate, pero la causa exacta sigue sin probarse a nivel de línea Rust; el sentinel de error no discrimina panic de error ordinario reqwest/red.
 5. Los efectos destructivos de SystemSP están confirmados en código, pero no se observaron porque la validación usó scripts neutralizados.
 6. Comandos intrusivos de Pulsar no se ejercitaron; se documentan como capacidades implementadas, no comportamiento observado.
 7. Timestamps PE/RAR/PDF y comentarios eslovacos son indicios, no identidad.

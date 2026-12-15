@@ -21,6 +21,7 @@
 | `scripts/static/update_iocs_stix.py` | inserta indicadores STIX 2.1 deduplicados | generó 7 indicadores nuevos sin romper JSON |
 | `scripts/static/run_fast_triage.py` | hash TLSH/PE metadata/entropía/cards | generó artifact-cards JSON/CSV; filtrado posterior necesario para artefactos auxiliares |
 | `scripts/gen_inventory.py` | inventario maestro read-only de `malware_samples` | generó INVENTORY_MASTER e inventory-master.json |
+| `scripts/detection/validate_sigma_sysmon.py` | validación offline del subconjunto Sigma usado por el repo contra Sysmon EVTX/XML/JSONL | validó 12 reglas contra 37.631 eventos; detectó un falso negativo y un falso positivo reales |
 
 ## 3. Herramientas containerizadas
 
@@ -50,6 +51,8 @@ Lección operativa: capa 7.x exige reglas compatibles de la misma generación; m
 6. Un `System Exception` se confirmó como cuadro falso intencionado.
 7. Sysmon v2 tiene laguna temporal y no se usa como prueba negativa.
 8. Las PCAP no atribuyen procesos; se correlacionan con Sysmon/infra.
+9. La validación Sigma evidenció que un filtro aparentemente razonable contra shells causaba falso negativo porque TREZ usa `cmd.exe` como wrapper; la regla fue corregida.
+10. La evidencia copiada por el analista puede contaminar validaciones host (`C:\tools\systemsp-v2-evidence`); la regla SystemSP fue restringida para no confundir custodia de evidencia con actividad malware.
 
 ## 6. Recomendación de reproducción mínima
 
