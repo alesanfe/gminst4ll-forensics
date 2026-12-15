@@ -80,3 +80,9 @@ Se implementó `scripts/detection/replay_suricata_pcaps.py` y `detection/suricat
 Resultados materiales: la regla URI original `9000001` disparó una vez sobre `/raw/FgUMQ9vE` en el PCAP con HTTP claro; los PCAPs HTTPS produjeron 0 alertas URI como era esperado; las reglas pasivas DNS/TLS-SNI produjeron visibilidad de dominio y la correlación Pastebin→Dropbox disparó por TLS y DNS en `packets_20261215_072817.pcap`.
 
 Esto supera la limitación de ausencia de replay y reduce la ceguera HTTPS. No afirma eficacia en producción: las alertas atómicas son hunting sobre servicios legítimos, no recuperan paths/tokens dentro de TLS, y falta baseline benigno para medir falsos positivos.
+
+## Addendum 2026-12-16: correlación endpoint-red y atribución de proceso
+
+`scripts/detection/correlate_suricata_sysmon.py` implementa la correlación recomendada para compensar la ceguera TLS. Resultados en `reports/analysis/ATTRIBUTION-SURICATA-SYSMON.md`: Sysmon EID 22 atribuye la consulta `www.reddit.com` directamente a `C:	ools\TREZ_cor.exe` (11:22:42) y EID 3 muestra su conexión inmediata a 443; las consultas `pastebin.com` del fallback aparecen un segundo después con `<unknown process>` (laguna conocida de atribución DNS de Sysmon, no refutación).
+
+Limitación honesta: PCAPs y exportaciones Sysmon pertenecen a ventanas/campañas distintas, por lo que el join temporal directo alerta-Suricata↔proceso no es comprobable en el corpus actual. Queda como lección de laboratorio: capturar PCAP y Sysmon en la misma ventana en futuras campañas.

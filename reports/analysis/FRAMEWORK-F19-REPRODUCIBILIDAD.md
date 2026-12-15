@@ -23,6 +23,7 @@
 | `scripts/gen_inventory.py` | inventario maestro read-only de `malware_samples` | generó INVENTORY_MASTER e inventory-master.json |
 | `scripts/detection/validate_sigma_sysmon.py` | validación offline del subconjunto Sigma usado por el repo contra Sysmon EVTX/XML/JSONL | validó 12 reglas contra 37.631 eventos; detectó un falso negativo y un falso positivo reales |
 | `scripts/detection/replay_suricata_pcaps.py` | replay offline de PCAPs contra reglas Suricata originales y DNS/TLS hunting | validó URI `/raw/FgUMQ9vE` en HTTP claro y correlación Pastebin→Dropbox en HTTPS vía SNI/DNS |
+| `scripts/detection/correlate_suricata_sysmon.py` | correlación endpoint-red Sysmon EID 3/22 para dominios de campaña | atribuyó `www.reddit.com` a `TREZ_cor.exe` y documentó la laguna de solape PCAP/Sysmon |
 
 ## 3. Herramientas containerizadas
 
