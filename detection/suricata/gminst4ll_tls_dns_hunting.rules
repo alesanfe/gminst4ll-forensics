@@ -1,0 +1,33 @@
+# GMinst4ll campaign — passive DNS/TLS hunting rules
+# Estado: hunting/retrohunt. No usar para bloqueo sin validación local de falsos positivos.
+# sid range: 9000100-9000199 reservado para este proyecto
+#
+# Propósito: compensar que las URIs HTTP de gminst4ll.rules no son visibles cuando
+# Pastebin/Dropbox/Telegram/GitHub/Reddit se usan sobre HTTPS. Estas reglas no pueden
+# recuperar el path ni el token dentro de TLS; aportan visibilidad de dominio y correlación
+# temporal. Los dominios son servicios legítimos, por lo que las alertas atómicas son de
+# baja confianza y requieren contexto de proceso/endpoint.
+
+# DNS atómico — exact-host hunting. Puerto 53 UDP/TCP según decodificación Suricata.
+alert dns any any -> any 53 (msg:"GMINST4LL hunt DNS pastebin.com"; dns.query; content:"pastebin.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000101; rev:1;)
+alert dns any any -> any 53 (msg:"GMINST4LL hunt DNS www.dropbox.com"; dns.query; content:"www.dropbox.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000102; rev:1;)
+alert dns any any -> any 53 (msg:"GMINST4LL hunt DNS api.telegram.org"; dns.query; content:"api.telegram.org"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000103; rev:1;)
+alert dns any any -> any 53 (msg:"GMINST4LL hunt DNS www.reddit.com"; dns.query; content:"www.reddit.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000104; rev:1;)
+alert dns any any -> any 53 (msg:"GMINST4LL hunt DNS github.com"; dns.query; content:"github.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000105; rev:1;)
+
+# TLS SNI atómico — visible en TLS 1.2/1.3 mientras no haya ECH.
+alert tls any any -> any 443 (msg:"GMINST4LL hunt TLS SNI pastebin.com"; flow:to_server; tls.sni; content:"pastebin.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000111; rev:1;)
+alert tls any any -> any 443 (msg:"GMINST4LL hunt TLS SNI www.dropbox.com"; flow:to_server; tls.sni; content:"www.dropbox.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000112; rev:1;)
+alert tls any any -> any 443 (msg:"GMINST4LL hunt TLS SNI api.telegram.org"; flow:to_server; tls.sni; content:"api.telegram.org"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000113; rev:1;)
+alert tls any any -> any 443 (msg:"GMINST4LL hunt TLS SNI www.reddit.com"; flow:to_server; tls.sni; content:"www.reddit.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000114; rev:1;)
+alert tls any any -> any 443 (msg:"GMINST4LL hunt TLS SNI github.com"; flow:to_server; tls.sni; content:"github.com"; nocase; startswith; endswith; classtype:policy-violation; metadata:detection_type hunt; sid:9000115; rev:1;)
+
+# Correlación temporal cross-flow. Un precursor Pastebin seguido de Dropbox en 15 minutos
+# reproduce la secuencia TREZ observable sin exponer paths. No es prueba suficiente por sí
+# sola: ambos servicios son legítimos y esto sigue siendo hunting correlado.
+alert tls any any -> any 443 (msg:"GMINST4LL TLS Pastebin precursor for Dropbox sequence"; flow:to_server; tls.sni; content:"pastebin.com"; nocase; startswith; endswith; xbits:set,gm_tls_pastebin,track ip_src,expire 900; noalert; sid:9000121; rev:1;)
+alert tls any any -> any 443 (msg:"GMINST4LL TLS sequence Pastebin then Dropbox within 15m"; flow:to_server; tls.sni; content:"www.dropbox.com"; nocase; startswith; endswith; xbits:isset,gm_tls_pastebin,track ip_src; classtype:trojan-activity; metadata:detection_type correlated_hunt; sid:9000122; rev:1;)
+
+# Variante DNS-only para entornos donde se retiene DNS aunque SNI no esté disponible.
+alert dns any any -> any 53 (msg:"GMINST4LL DNS Pastebin precursor for Dropbox sequence"; dns.query; content:"pastebin.com"; nocase; startswith; endswith; xbits:set,gm_dns_pastebin,track ip_src,expire 900; noalert; sid:9000123; rev:1;)
+alert dns any any -> any 53 (msg:"GMINST4LL DNS sequence Pastebin then Dropbox within 15m"; dns.query; content:"www.dropbox.com"; nocase; startswith; endswith; xbits:isset,gm_dns_pastebin,track ip_src; classtype:trojan-activity; metadata:detection_type correlated_hunt; sid:9000124; rev:1;)

@@ -62,6 +62,7 @@ Windows_Compatibility_Agent_Host.exe
 | `reports/analysis/PULSAR-PROTOBUF-MATRIX.md` | matriz completa de 126 subtypes protobuf-net de Pulsar |
 | `reports/analysis/SIGMA-SYSMON-VALIDATION-ANALISIS.md` | validación Sigma contra Sysmon y correcciones de reglas |
 | `reports/analysis/DETECTION-SCHEMA-VALIDATION.md` | validación YARA/Sigma/STIX/Suricata con versiones y limitaciones |
+| `reports/analysis/SURICATA-TLS-HUNTING-ANALISIS.md` | replay Suricata, reglas DNS/TLS-SNI y límites de detección pasiva TLS |
 | `reports/analysis/TRIAGE-V2-F02F03.md` | hashes, TLSH/ssdeep, PE/Authenticode/ADS, capa, fichas y grafo |
 | `reports/analysis/TIMELINE-F14-UNIFICADO.md` | línea temporal estática+dinámica y matriz cruzada |
 | `evidence/inventory/EVIDENCE-ADDENDUM-20261215.md` | cadena de custodia e IDs de evidencia recientes |

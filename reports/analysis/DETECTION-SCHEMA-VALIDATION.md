@@ -107,7 +107,7 @@ Configuration provided was successfully loaded. Exiting.
 
 Salida completa: `reports/analysis/suricata-validation-output.txt`.
 
-Limitación persistente ya documentada: las reglas `http` sobre Pastebin/Dropbox/Telegram/GitHub representan la lógica de red, pero en producción esos servicios usan TLS; requieren inspección TLS/proxy o complemento DNS/SNI/flow. Esta validación prueba sintaxis/carga del motor, no eficacia de detección ni replay PCAP.
+Limitación persistente ya documentada: las reglas `http` sobre Pastebin/Dropbox/Telegram/GitHub representan la lógica de red, pero en producción esos servicios usan TLS; requieren inspección TLS/proxy o complemento DNS/SNI/flow. Esta sección prueba carga del motor. El replay PCAP posterior quedó implementado en `reports/analysis/SURICATA-PCAP-VALIDATION.md` y su interpretación/limites en `reports/analysis/SURICATA-TLS-HUNTING-ANALISIS.md`.
 
 ## Conclusión
 

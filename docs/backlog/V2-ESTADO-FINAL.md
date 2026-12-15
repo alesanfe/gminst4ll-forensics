@@ -72,3 +72,11 @@ Esto cierra sustantivamente la revisión práctica de las reglas Sigma existente
 `reports/analysis/DETECTION-SCHEMA-VALIDATION.md` cierra `F19-014` para alcance v2. Resultados: 4/4 reglas YARA compilan con `yara-python 4.5.4`; 12/12 reglas Sigma parsean/convierten con `sigma-cli 4.1.2`; el bundle STIX 2.1 es válido con `stix2-validator 3.3.2`; Suricata 7.0.7 carga 8/8 reglas con 0 fallos.
 
 Se corrigieron las advertencias STIX materiales de vocabulario/descripciones mediante `scripts/static/update_iocs_stix.py` (`stix_normalized=25`). Persisten solo advertencias `{103}` por IDs UUIDv5 deterministas, conservados deliberadamente por trazabilidad; no son errores de schema. La validación Suricata es de motor/sintaxis, no replay PCAP ni eficacia en producción.
+
+## Addendum 2026-12-16: replay Suricata y mitigación pasiva TLS
+
+Se implementó `scripts/detection/replay_suricata_pcaps.py` y `detection/suricata/gminst4ll_tls_dns_hunting.rules`. Artefactos: `reports/analysis/SURICATA-PCAP-VALIDATION.md`, `reports/analysis/suricata-pcap-validation.json` y `reports/analysis/SURICATA-TLS-HUNTING-ANALISIS.md`.
+
+Resultados materiales: la regla URI original `9000001` disparó una vez sobre `/raw/FgUMQ9vE` en el PCAP con HTTP claro; los PCAPs HTTPS produjeron 0 alertas URI como era esperado; las reglas pasivas DNS/TLS-SNI produjeron visibilidad de dominio y la correlación Pastebin→Dropbox disparó por TLS y DNS en `packets_20261215_072817.pcap`.
+
+Esto supera la limitación de ausencia de replay y reduce la ceguera HTTPS. No afirma eficacia en producción: las alertas atómicas son hunting sobre servicios legítimos, no recuperan paths/tokens dentro de TLS, y falta baseline benigno para medir falsos positivos.

@@ -78,3 +78,7 @@ Las 12 reglas siguen parseando como YAML y `sigma convert -t splunk -p splunk_wi
 
 `reports/analysis/DETECTION-SCHEMA-VALIDATION.md` consolida la revalidación de YARA/Sigma/STIX/Suricata: 4/4 reglas YARA compilan con `yara-python 4.5.4`; 12/12 Sigma convierten con `sigma-cli 4.1.2`; el bundle STIX 2.1 es válido con `stix2-validator 3.3.2`; y Suricata 7.0.7 carga 8/8 reglas con 0 fallos. Las advertencias STIX restantes son exclusivamente IDs UUIDv5 deterministas conservados por trazabilidad; las advertencias de vocabulario y descripciones fueron corregidas.
 
+## 10. Replay Suricata y hunting pasivo TLS (16/12/2026)
+
+`scripts/detection/replay_suricata_pcaps.py` reproduce los PCAPs disponibles contra las reglas Suricata. La regla URI original validó `/raw/FgUMQ9vE` en HTTP claro; los PCAPs HTTPS produjeron 0 alertas URI, confirmando la limitación estructural. `detection/suricata/gminst4ll_tls_dns_hunting.rules` añade hunting exact-host por DNS/TLS-SNI y correlación `xbits` Pastebin→Dropbox validada en replay. Interpretación y límites: `reports/analysis/SURICATA-TLS-HUNTING-ANALISIS.md`.
+
