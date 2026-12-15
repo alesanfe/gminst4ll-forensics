@@ -5,6 +5,7 @@
 ## Estado del reversing
 
 - PE32 .NET 4.7.2, ConfuserEx, SHA256 `5b20cb36…`. Timestamp PE manipulado (2084 — errata E9).
+- Distinción corregida 2026-12-16: el timestamp 2084 pertenece al ensamblado Pulsar/`appy_patched.exe` analizado aquí. El loader separado `rust_executables/appy.exe` (SHA256 `e5c606ae…`) es nativo/Rust y tiene timestamp 2026-05-13; no son el mismo artefacto.
 - Decompilación con ilspycmd: intentada en contenedor .NET SDK; ver resultado en `derived/dotnet/`. El análisis previo del caso ya documenta: HVNC (SharpDX, incl. Opera/OperaGX), keylogger (Gma.System.MouseKeyHook), webcam (AForge), audio (NAudio), clipboard, remote desktop/shell, proxy reverso, file/registry/task/startup managers, helpers UAC/WinRE.
 - Anti-VM/anti-debug: `IsDebuggerPresent`, `ThreadHideFromDebugger`, `ProcessDebugPort`, `PortConnectionAntiVM` — 25+ checks.
 

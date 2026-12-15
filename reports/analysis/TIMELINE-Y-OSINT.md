@@ -10,13 +10,14 @@
 | 2025-10-17 14:41 | compilación `kamzat`/`WCA` (mismo build) | timestamp PE ×2 | indicio |
 | 2026-03-13 22:16 | PDF señuelo creado en Canva | metadato PDF | indicio |
 | 2026-04-25 10:30 | compilación `WCA-Host` | timestamp PE | indicio |
+| 2026-05-13 15:54 | compilación loader nativo/Rust `rust_executables/appy.exe` | timestamp PE | indicio |
 | 2026-06-11 04:48:32 | compilación `TREZ_cor` (Rust) | timestamp PE | indicio |
 | 2026-06-11 04:50:18 | empaquetado RAR interno (~2 min después) | mtime RAR | indicio |
 | 2026-06-11 | bot Telegram `buchstys4_bot` operativo; pastes activos | OSINT archivado | confirmado (observado) |
 | 2026-06-11/12 | distribución activa YouTube/MediaFire | OSINT archivado | confirmado (observado) |
 | 2026-06-13 | análisis TXT de capacidades | repo | confirmado |
 | posterior | repo GitHub `boycots563/wlt56` eliminado/privado; vídeo YouTube reciclado a «RPG Maker MZ» | OSINT | confirmado (observado) |
-| — | `appy.exe` Pulsar timestamp 2084 | inválido/manipulado — **excluido de cronología** (errata E9) | — |
+| — | timestamp 2084 del ensamblado Pulsar/`appy_patched.exe` (no del loader `rust_executables/appy.exe`) | inválido/manipulado — **excluido de cronología** (errata E9) | — |
 
 Lectura: campaña activa al menos desde **octubre 2025** (postevak incluso julio 2025), empaquetado final del dropper el 11-jun-2026 minutos antes de su distribución. Reciclaje de señuelos posterior = operador activo reutilizando infraestructura. (P2-008 ✔)
 
