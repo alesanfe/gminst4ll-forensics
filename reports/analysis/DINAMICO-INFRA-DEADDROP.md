@@ -552,3 +552,47 @@ El EVTX exportado tras la campaña v2 (`sysmon-systemsp-v2.evtx`) contiene miles
 ### 10.6 Conclusión acotada
 
 La campaña v2 resolvió el bloqueo de infraestructura Reddit/Pastebin y demostró que TREZ ejecuta el fallback Pastebin. También validó que el paquete SystemSP neutralizado y sus scripts funcionan cuando son extraídos/ejecutados manualmente. Sin embargo, la integración automática TREZ → exfiltración/condición intermedia → descarga/extracción → ejecución de `max.vbs` no quedó demostrada. El bloqueo restante se sitúa antes de la invocación automática de la lógica final, probablemente en la fase stealer/exfiltración o en una condición interna posterior al fallback Pastebin.
+
+## Reversing estático del gate TREZ (post-backlog, sesión continuación)
+
+### Orquestador principal `0x140007e10..0x140008232` (llamado desde main thunk `0x14000d690`)
+
+Flujo reconstruido con .pdata + Capstone:
+
+1. Llama `marker` (`0x14001ba50`): construye `%TEMP%\seksys7netsy`; si el archivo **existe** devuelve 1 y el orquestador **sale inmediatamente** (anti-reinfección); si no existe lo crea y continúa.
+2. Construye `%PROGRAMDATA%\TXT1` y `%PROGRAMDATA%\TXT2` y comprueba existencia (`0x14000a0c0` = Path::exists). **Si cualquiera de los dos existe → sale sin hacer nada más.**
+3. Llama `config-resolver` (`0x14001ad80`): primero `reddit_fetch` (`0x14001ca50`); si falla (Err) → `pastebin_fetch` (`0x14001d510`). Confirma Reddit primario/Pastebin fallback.
+4. Si resolver Ok → scan orquestador (`0x14001c570`) que invoca browser scan (`0x14001dcc0`) y discord scan (`0x14001ee60`).
+5. Si scan **no vacío** → exfiltración Telegram (`0x14001bbe0`). Si vacío → se salta Telegram.
+6. **En TODAS las rutas terminales** (resolver Err, scan vacío, post-Telegram) llama endgame thunk (`0x14001ae00` → `0x140008740`), que invoca `0x1400164f0` registrando dos punteros de código (`0x14000d7xx` region, combinadores de futures tokio) → la descarga SystemSP es parte de la cadena async de main.
+
+### Descargador SystemSP `0x140006b90` (via thunk `0x14002e240`, invocado desde `0x14000d720` en la composición async de main)
+
+- URL **hardcoded**: `https://www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar?rlkey=p7btu00r5x0gxiqnfafb5py44&st=qpo45q9p&dl=1` — NO requiere el paste `E3s5iTTz` para descargar (el paste puede ser mecanismo de actualización/backup).
+- Cliente HTTP con UA `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36`, Accept `*/*`, timeout 30s.
+- Descarga a `%PROGRAMDATA%\archive.rar` en chunks de 1000 bytes.
+
+### Batch embebido completo (extraído de rdata, archivo `derived/lab/systemsp-neutralized/embedded_batch_full.txt`)
+
+Lógica de DOS FASES confirmada:
+- `sc query Themes | find "RUNNING"` → errorlevel 0 (arranque normal) → `:normal_mode` → elevación UAC en bucle → `:admin_section` → persistencia UserInit + `bcdedit safeboot minimal` + `shutdown /r /t 300`. **NO extrae nada en arranque normal.**
+- errorlevel 1 (safe mode, Themes detenido) → extracción de `%PROGRAMDATA%\archive.rar` con UnRAR/WinRAR/7z/Bandizip/PeaZip (`-pzoroz`) → espera `max.vbs` → lo ejecuta.
+- El batch **no descarga nada**: la descarga la hace el binario Rust.
+- `TXT1` se crea al inicio del batch (`echo System diagnostic log`); `TXT2` es marcador de finalización: si existe, el batch sale.
+- **El parche RUNNING→XXXXXXX invierte correctamente la decisión**: fuerza la rama de extracción en arranque normal.
+
+### Implicación dinámica
+
+El diseño real: fase 1 normal = persistencia + safeboot + reinicio; fase 2 safe mode = extracción + ejecución. La observación de "TXT1 sin extracción" en campañas previas es **comportamiento esperado** en arranque normal, no un fallo. La descarga Dropbox nunca se observó: hipótesis de que la cadena async se bloquea aguas arriba (diálogo modal "System Exception" en el thread principal, o scan de tokens vacío/branch no completada). Experimento de seeding de tokens Discord cifrados realistas (DPAPI+AES-GCM) en curso para validar la hipótesis del gate de exfiltración.
+
+Artefactos de reversing: `derived/lab/systemsp-neutralized/main_orchestrator.asm`, `endgame.asm`, `embedded_batch_full.txt`, `seed_master.ps1`.
+
+### Hipótesis final del gate de descarga (pendiente de validación dinámica)
+
+Evidencia clave de campaña 1: el batch alcanzó `admin_section` (shutdown armado, UserInit modificado) **sin hit Dropbox en la infra**. Explicación más probable: en campaña 1 FakeNet interceptaba todo, la "descarga" resolvió contra el dropbox falso de FakeNet (contenido basura), y el batch se ejecutó igual porque **la descarga, escritura y ejecución del batch están encadenadas dentro de la función `0x140006b90` o la composición async de main sin validación del contenido**. En campaña v2 (infra v3 real, sin FakeNet) la descarga nunca se inició: ni siquiera DNS de dropbox. Hipótesis abiertas para la próxima sesión:
+
+1. El código Rust espera (`await`) a que el proceso batch termine; el batch en rama extracción entra en `wait_loop` infinito si falta `archive.rar`/`max.vbs` → deadlock que impide la descarga posterior (orden batch→descarga) o la cadena queda bloqueada en el diálogo modal.
+2. La descarga está condicionada al resultado del scan de tokens (hipótesis gate exfiltración) — experimento de seeding DPAPI+AES-GCM preparado en `derived/lab/systemsp-neutralized/seed_master.ps1` + `seed_key.bin`/`seed_logline.txt`, no llegó a ejecutarse por agotamiento de sesión y fallo de credenciales guestcontrol tras el reinicio (resuelto: password real `Malware2026!` documentado en `derived/lab/vbox-lib.sh` como `$GP`).
+3. Falta leer las líneas 240-482 de `endgame.asm` (post-descarga: escritura y ejecución del batch) para determinar el orden exacto descarga↔batch.
+
+**Nota operativa crítica**: tras el reinicio del experimento SystemSP, las credenciales guestcontrol dejaron de funcionar temporalmente; la VM arrancó normal (verificado por screenshot). La contraseña correcta es `Malware2026!`. La ejecución del seeding quedó pendiente de verificación porque `seedexp.log` no se creó — probablemente el copyto/launch falló silenciosamente; reintentar en próxima sesión con verificación de `C:\infra\seed_master.ps1` presente en guest.
