@@ -174,3 +174,17 @@ Update/recovery y reinicios); requiere snapshot limpio y markers sustituidos, no
 - Con `archive.rar` pre-posicionado se observó `%PROGRAMDATA%\TXT1`, evidencia de entrada a la lógica batch.
 - No se completó extracción/ejecución neutralizada ni exfiltración Telegram; el siguiente paso es una campaña safe-mode o un TREZ parcheado para neutralizar persistencia/`bcdedit` y forzar la rama de extracción.
 - EVTX Sysmon completo quedó exportado en `derived/lab/dyn/systemsp-evidence/systemsp-evidence.zip`; análisis offline detallado sigue pendiente.
+
+### Actualización TREZ/SystemSP v2 y EVTX — 2026-12-15 13:10 UTC
+
+- Infraestructura v3 desplegada en guest con SHA256 `36378557CEC7EA364ABB928041932E938D6049D51B7175A69BD0A4F423CA6BFA`.
+- Reddit se sirvió deliberadamente como `403` para reproducir el dead-drop real; TREZ ejecutó fallback a `pastebin.com/raw/FgUMQ9vE` sin User-Agent y recibió 57 bytes.
+- No hubo Telegram, `E3s5iTTz`, Dropbox/SystemSP ni ejecución automática de `max.vbs`.
+- `patch_trez_systemsp_safe.py` quedó incorporado; la copia parcheada fuerza la rama de extracción y neutraliza persistencia/`bcdedit`/shutdown como defensa en profundidad.
+- Con `archive.rar` pre-posicionado, TREZ creó `TXT1` y quedó detenido en el señuelo `System Exception`; al pulsar OK salió sin extraer/ejecutar automáticamente.
+- Extracción manual con UnRAR/`zoroz` funcionó y ejecución manual de `max.vbs` validó toda la cadena neutralizada: `babuchen`, `rodendron`, `WinStatChecking`, `TXT2` y reinicio controlado. `UserInit` quedó normal y no hubo `safeboot`.
+- Evidencia v2 exportada en `derived/lab/dyn/systemsp-v2-evidence.zip`.
+- El EVTX de la primera campaña ya fue analizado offline vía `wevtutil`: confirma EID1/EID11/EID22/EID3 de TREZ hasta Reddit/loopback 443 y creación de `%TEMP%\seksys7netsy`, sin UnRAR/wscript/SystemSP.
+- El EVTX v2 no capturó la ventana TREZ previa al reinicio; se documenta como laguna de cobertura temporal, no como evidencia negativa concluyente.
+
+**Estado:** SystemSP neutralizado está validado como subsistema; la integración automática completa desde TREZ sigue parcialmente bloqueada antes de la invocación final. La hipótesis principal pendiente es la condición stealer/exfiltración o control interno posterior al fallback Pastebin.

@@ -30,6 +30,13 @@ SYSTEMSP_PASTE = (
     b"https://www.dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar"
     b"?rlkey=p7btu00r5x0gxiqnfafb5py44&st=qpo45q9p&dl=1"
 )
+REDDIT_TOKEN_JSON = (
+    b'[{"kind":"Listing","data":{"children":['
+    b'{"kind":"t3","data":{"selftext":"'
+    + TOKEN_PASTE.replace(b"\\", b"\\\\").replace(b"\n", b"\\n").replace(b'"', b'\\"')
+    + b'"}}'
+    b']}}]'
+)
 
 _log_lock = threading.Lock()
 
@@ -173,6 +180,10 @@ def select_response(method: str, host: str, target: str, body: bytes):
 
     if "fgumq9ve" in full:
         return 200, TOKEN_PASTE, "text/plain", "token-paste"
+    if "reddit.com/user/over_media6257" in full and "miks" in full:
+        # El dead-drop real quedó documentado como 403. Servir ese fallo es
+        # importante para ejercitar el fallback Pastebin del implante.
+        return 403, b"blocked", "text/plain", "reddit-blocked-fallback"
     if "e3s5ittz" in full:
         return 200, SYSTEMSP_PASTE, "text/plain", "systemsp-paste"
     if "h2jvsrjp" in full:

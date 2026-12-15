@@ -458,3 +458,97 @@ Evidencias principales:
 - `derived/lab/systemsp-neutralized/SystemSP-neut.rar` — RAR neutralizado verificado.
 
 Conclusión: la dinámica SystemSP quedó sustancialmente acotada, pero no completada. Se confirmaron bloqueantes ambientales concretos (VC runtime ausente, extractor ausente) y el inicio de la lógica batch (`TXT1`), pero no se completó descarga/extracción/ejecución neutralizada. El siguiente experimento debe usar un snapshot limpio con `VCRUNTIME140.dll` y WinRAR preinstalados, certificado para `www.reddit.com`, seeding de tokens validado por Sysmon, y preferiblemente arranque controlado en modo seguro o parche/neutralización del propio TREZ para impedir `bcdedit`/persistencia antes de llegar al flujo de extracción.
+
+## 10. Campaña TREZ/SystemSP v2 y análisis EVTX offline (15/12/2026, 13:10 UTC)
+
+### 10.1 Infraestructura v3 desplegada
+
+Se desplegó en la VM la infraestructura v3 reconstruida desde `scripts/dynamic/gminst_infra_server.py`.
+Hash del ejecutable en host y guest:
+
+```text
+36378557CEC7EA364ABB928041932E938D6049D51B7175A69BD0A4F423CA6BFA
+```
+
+La variante v3 sirve explícitamente `403 blocked` para el dead-drop Reddit documentado. Esto no es un fallo del laboratorio: reproduce el estado real observado del dead-drop y obliga a ejercitar el fallback Pastebin del implante. La secuencia observada en `infra_hits_v2.log` fue:
+
+1. DNS `www.reddit.com` → loopback;
+2. HTTPS Reddit con UA Chrome-like → `403`, 7 bytes, label `reddit-blocked-fallback`;
+3. HTTPS `pastebin.com/raw/FgUMQ9vE` sin User-Agent → `200`, 57 bytes, label `token-paste`.
+
+Esto confirma que TREZ alcanzó y procesó el control de red inicial hasta el fallback. No se observaron solicitudes posteriores a `api.telegram.org`, `pastebin.com/raw/E3s5iTTz` ni Dropbox/SystemSP.
+
+### 10.2 TREZ parcheado y prueba pre-posicionada
+
+Se incorporó `scripts/dynamic/patch_trez_systemsp_safe.py`, que crea una copia de laboratorio sin modificar el original. La copia usada fue `C:\tools\TREZ_cor_systemsp_safe.exe` y aplicó seis parches de igual longitud:
+
+- `RUNNING` → `XXXXXXX` para forzar la rama de extracción;
+- `NET SESSION` → `exit /b` para terminar antes de la sección administrativa;
+- neutralización defensiva de autoelevación, `UserInit`, `bcdedit safeboot` y `shutdown`.
+
+Con `C:\infra\data\SystemSP.rar` pre-posicionado como `C:\ProgramData\archive.rar`, TREZ creó `C:\ProgramData\TXT1` y quedó residente con ventana `System Exception`. Al pulsar el botón `OK` del señuelo, el proceso terminó. No se observó extracción automática ni ejecución automática de `max.vbs`.
+
+La extracción manual con el mismo comando/documento de dependencia sí funcionó:
+
+```text
+C:\Program Files\WinRAR\UnRAR.exe x -y -pzoroz C:\ProgramData\archive.rar C:\ProgramData\SystemSP\SystemSP\
+```
+
+Resultado: `max.vbs`, `babuchen.bat`, `rodendron.vbs` y `WinStatChecking.bat` extraídos correctamente. Por tanto el RAR, la contraseña `zoroz` y el extractor no eran el bloqueo.
+
+### 10.3 Validación controlada de los scripts SystemSP neutralizados
+
+Tras la extracción manual se ejecutó controladamente:
+
+```text
+wscript.exe C:\ProgramData\SystemSP\SystemSP\max.vbs
+```
+
+Esto validó el subsistema SystemSP neutralizado, aunque **no** constituye prueba de que TREZ llegara a invocarlo automáticamente. `C:\ProgramData\SystemSP-neutralized.log` registró:
+
+- inicio de `max.vbs`;
+- simulación de persistencia `UserInit` sin modificar el valor real;
+- simulación de exclusiones Defender;
+- lanzamiento de `babuchen.bat`;
+- simulación de desactivación AV/Windows Update/WinRE y persistencia RunOnceEx;
+- lanzamiento de `rodendron.vbs` y `WinStatChecking.bat`;
+- creación de `C:\ProgramData\TXT2`;
+- reinicio controlado tras 5 segundos.
+
+Estado posterior verificado:
+
+- `UserInit` permaneció normal: `C:\Windows\system32\userinit.exe,`;
+- no apareció valor `safeboot` en `bcdedit`;
+- la VM arrancó correctamente tras el reinicio;
+- las acciones destructivas quedaron sólo registradas como simuladas.
+
+Evidencia exportada: `derived/lab/dyn/systemsp-v2-evidence.zip` (3.987.715 bytes), con EVTX Sysmon, logs, markers y scripts extraídos.
+
+### 10.4 Análisis offline del EVTX de la primera campaña
+
+El EVTX `derived/lab/dyn/systemsp-evidence/sysmon-systemsp.evtx` fue analizado offline mediante exportación XML nativa de Windows (`wevtutil /lf:true`). El volcado filtrado quedó en:
+
+```text
+derived/lab/dyn/systemsp-evidence/sysmon-first-1-3-11-12-13-22.xml
+derived/lab/dyn/systemsp-evidence/sysmon-first-relevant-compact.txt
+```
+
+Hallazgos Sysmon relevantes de la primera campaña:
+
+- EID1: lanzamiento de `C:\tools\TREZ_cor.exe`;
+- EID1: proceso hijo `cmd.exe /C "tasklist /FO CSV /NH"`;
+- EID11: creación de `%TEMP%\seksys7netsy` por TREZ;
+- EID22: consulta DNS `www.reddit.com` atribuida a TREZ;
+- EID3: conexión de TREZ a `127.0.0.1:443`;
+- EID12: acceso/apertura de claves `Tcpip\Parameters`, `SCHANNEL` y `SystemCertificates`;
+- EID13: telemetría BAM de ejecución, sin valor forense adicional de configuración.
+
+No aparecieron en esa ventana eventos de extracción UnRAR, ejecución `wscript` ni creación de `SystemSP`. Esto corrobora independientemente que la primera campaña llegó a red inicial pero no completó la cadena.
+
+### 10.5 Limitación del EVTX v2
+
+El EVTX exportado tras la campaña v2 (`sysmon-systemsp-v2.evtx`) contiene miles de eventos, pero el subconjunto EID1/3/11/12/13/22 no contiene eventos TREZ/wscript de la ventana anterior al reinicio. Sí contiene la recolección posterior de evidencia. Por tanto no puede usarse para afirmar ausencia o presencia de syscalls/procesos en la ventana v2; es una laguna de cobertura temporal de Sysmon en esa sesión. La evidencia v2 principal sigue siendo `infra_hits_v2.log`, los artefactos de filesystem y el log neutralizado.
+
+### 10.6 Conclusión acotada
+
+La campaña v2 resolvió el bloqueo de infraestructura Reddit/Pastebin y demostró que TREZ ejecuta el fallback Pastebin. También validó que el paquete SystemSP neutralizado y sus scripts funcionan cuando son extraídos/ejecutados manualmente. Sin embargo, la integración automática TREZ → exfiltración/condición intermedia → descarga/extracción → ejecución de `max.vbs` no quedó demostrada. El bloqueo restante se sitúa antes de la invocación automática de la lógica final, probablemente en la fase stealer/exfiltración o en una condición interna posterior al fallback Pastebin.
