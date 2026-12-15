@@ -40,6 +40,7 @@ Confirmado por strings/rutas/regex:
 ## 5. Limitaciones del reversing (P1-029..032)
 
 - Binario Rust de 835 MB sin símbolos: no hay descompilación función-a-función completa. El análisis es por strings, constantes y carving — confianza media-alta en lo afirmado, con lagunas en flujo exacto.
+- Overlay de 861,8 MB reevaluado el 2026-12-15: flujo uniformemente aleatorio sin PE/gzip/RAR/ZIP válidos; se interpreta como padding anti-scanning/inflado, no como contenedor carving-friendly. Ver `TREZ-OVERLAY-CARVING.md`.
 - Reversing dirigido con IDA/Ghidra queda como trabajo futuro opcional (coste alto, beneficio marginal sobre lo ya establecido: las acciones críticas están en el script embebido y las rutas de robo).
 - `archive.rar` y la exfiltración real solo son observables en ejecución dinámica controlada (ver `DECISION-DINAMICO.md`).
 
