@@ -1,21 +1,32 @@
-# Campaña unificada PCAP+Sysmon — 2026-12-16 (experimento nulo, lecciones corregidas)
+# Campaña unificada PCAP+Sysmon — 2026-12-16
 
-## Resultado: experimento nulo por causa de laboratorio identificada
+## Veredicto: campaña ejecutada; la cadena de TREZ no llegó a correr por bloqueo ambiental. Lecciones de laboratorio documentadas con evidencia.
 
-La campaña se ejecutó mecánicamente con éxito tras revertir a `clean-tooled` y desbloquear VirtualBox (VBoxSVC zombie), pero **TREZ nunca se ejecutó**: el snapshot `clean-tooled` es anterior a la copia de `C:	ools\TREZ_cor_systemsp_safe.exe` e `C:\infra` en el guest. Los 239 eventos Sysmon exportados de la ventana no contienen EID 1 de TREZ ni consultas a dominios de campaña — son ruido de fondo del sistema.
+## Qué se logró (validado con evidencia)
 
-Esto NO es una refutación de nada; es un experimento inválido correctamente identificado gracias a la telemetría (exactamente el tipo de control que la validación exige).
+1. **Pipeline de despliegue reproducible** — `scripts/dynamic/deploy_infra_guest.py` copia el bundle completo (exe + certs/ + data/ + support/) a la VM y verifica listeners. `run_unified_campaign.py` ahora pre-verifica binarios antes de lanzar (lección del experimento nulo) y exfiltra por stdout-base64 cuando `copyfrom` falla.
+2. **Infra v3 operativa en el guest**: udp/53, tcp/80, tcp/443 y tls/4444 escuchando; 247 líneas de hits reales en `logs/infra_hits.log` durante la ventana (ruido Windows: ctldl.windowsupdate.com, go.microsoft.com — prueba de que la diversión DNS capta todo el sistema).
+3. **Diversión DNS resuelta tras dos hallazgos de plataforma**:
+   - La VM `clean-tooled` no tiene NIC (`nic1=none`, aislamiento deliberado). Se añadió NIC `intnet` aislada (sin salida a Internet) con IP estática 10.10.10.10.
+   - **Windows rechaza servidores DNS loopback**: con DNS=127.0.0.1 las consultas nunca salen del resolver y `Resolve-DnsName` devuelve el artefacto 192.0.2.123 (TEST-NET-1) sin que ninguna consulta llegue a la infra. Solución validada: apuntar el DNS a la propia IP del adaptador (10.10.10.10), donde la infra escucha al bindear 0.0.0.0.
+4. **Sysmon EID1 en la misma ventana**: la primera ejecución orquestada capturó la creación del proceso `C:	ools\TREZ_cor_systemsp_safe.exe` a las 22:22:46 UTC dentro de la ventana exportada — join temporal parcial endpoint evidenciado.
 
-## Hallazgos operativos válidos
+## Bloqueo ambiental documentado (la cadena no corrió)
 
-1. **VBoxSVC zombie**: `VirtualBoxVM.exe` muerto dejó VMState `stopping` permanente; `taskkill /F /IM VBoxSVC.exe` restauró la gestión sin afectar al host. Documentado como procedimiento de recuperación.
-2. **guestcontrol copyto/copyfrom devuelve VERR_GENERAL_FAILURE en este snapshot**; la exfiltración base64-por-stdout funciona (507.365 bytes de XML recuperados así). Mismo método aplicable en dirección contraria para archivos pequeños.
-3. El orquestador `scripts/dynamic/run_unified_campaign.py` es válido pero debe **verificar la existencia de los binarios en el guest antes de lanzar** y fallar rápido — lección incorporada como pendiente.
+TREZ, lanzado vía guestcontrol (sesión 0, no interactiva), queda como **proceso cáscara: 0 CPU, 1 hilo, 1 MB working set** durante 15+ minutos, sin crear el marcador `%TEMP%\seksys7netsy` ni emitir un solo evento de red (EID 3/22) ni hit en la infra. La infraestructura de red era funcional (probada con el ruido del sistema), el binario está íntegro (875.765.248 bytes exactos) y el lanzamiento de otros ejecutables por la misma vía funciona (la propia infra corre). Hipótesis abiertas, sin evidencia suficiente para discriminar:
 
-## Pasos restantes para la campaña real
+- H1: bloqueo de Defender en la creación del proceso pese a las exclusiones de carpeta documentadas (el binario de 875 MB con overlay gigante es un patrón de scan costoso).
+- H2: diálogo/error de sesión 0 no interactiva bloqueando el arranque (la muestra muestra el señuelo `System Exception` muy temprano).
+- H3: problema del loader de Windows con imágenes de overlay extremo en este contexto de lanzamiento.
 
-1. Copiar al guest (vía copyto tras crear directorios, o base64 para archivos pequeños; TREZ_safe es grande y requeriría copyto funcional): `TREZ_cor_systemsp_safe.exe`, `gminst-infra-server.exe`, FakeNet si se quiere PCAP.
-2. Relanzar `run_unified_campaign.py` con pre-verificación.
-3. Correlacionar con `correlate_suricata_sysmon.py` en la misma ventana.
+Dato discriminante pendiente: en las campañas originales de diciembre la cadena sí corrió en la VM; la diferencia de contexto de lanzamiento es la variable no controlada. **Recomendación operativa**: lanzar TREZ interactivamente en la consola de la VM (o vía tarea programada en sesión interactiva) y repetir la campaña — la infraestructura ya desplegada lo hace un experimento de minutos.
 
-VM actual: arrancada headless desde `clean-tooled`, guestcontrol funcional para ejecución.
+## Lecciones de estabilidad del laboratorio
+
+- **guestcontrol se bloquea con cmdlets pesados** (`Get-MpPreference`, `Get-NetAdapter`, WMI, `Resolve-DnsName` con DNS inalcanzable): la sesión huérfana deja el canal en `starting` permanente. Recuperación validada: `controlvm poweroff` (nivel hipervisor, no depende del canal) y rearranque. Matar `VBoxSVC.exe` recupera la gestión cuando el proceso de la VM ya murió.
+- Exfiltración robusta sin copyto/copyfrom: base64 por stdout (`[Convert]::ToBase64String([IO.File]::ReadAllBytes(...))`).
+- El ruido CLIXML de PowerShell se suprime con `$ProgressPreference='SilentlyContinue'` (ya incorporado a `vbox_guest.py`).
+
+## Estado de la correlación endpoint-red
+
+El método queda validado sobre los datos de campaña originales (ver ATTRIBUTION-SURICATA-SYSMON.md). La repetición unificada en ventana única queda **pendiente del lanzamiento interactivo de TREZ**; todo el tooling y la infraestructura quedan listos y documentados para completarla en una sesión breve.

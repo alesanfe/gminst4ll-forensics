@@ -26,6 +26,8 @@ def run_vbox(args, timeout=60):
 
 
 def guest_powershell(command: str, timeout=60, vm=VM, user=USER, password=PASSWORD):
+    # Suprimir registros de progreso CLIXML que contaminan stdout/stderr capturado
+    command = "$ProgressPreference='SilentlyContinue';" + command
     encoded = base64.b64encode(command.encode("utf-16le")).decode("ascii")
     args = [
         "guestcontrol", vm, "run",

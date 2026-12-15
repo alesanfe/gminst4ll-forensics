@@ -29,6 +29,14 @@ def main():
         log["steps"].append({"name": name, "rc": rc, "tail": out[-400:]})
         print(f"[{name}] rc={rc}")
 
+    # 0. Pre-verificación: sin binarios la campaña es un experimento nulo (lección 2026-12-16)
+    rc, out = ps("$ok=(Test-Path 'C:/tools/TREZ_cor_systemsp_safe.exe') -and (Test-Path 'C:/infra/gminst-infra-server.exe'); Write-Output ('BINOK='+$ok)", timeout=30)
+    step("preverify", rc, out)
+    if "BINOK=True" not in out:
+        print("ABORT: binarios no presentes en guest; copiar antes de lanzar")
+        (OUT / "campaign-log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
+        return 1
+
     # 1. Preparación: matar capturas previas, limpiar marcador, asegurar Sysmon e infra
     rc, out = ps(r"""
 $ErrorActionPreference='SilentlyContinue'
@@ -86,15 +94,29 @@ Set-Content -Path $out -Value $xml -Encoding UTF8
 """)
     step("sysmon-export", rc, out)
 
-    # 7. Copiar evidencia al host
+    # 7. Copiar evidencia al host; fallback stdout-base64 si copyfrom falla
+    import base64 as b64mod
+    import re as remod
+
+    def fetch(guest, name):
+        rc, out = copyfrom(guest, OUT / name)
+        if rc == 0 and (OUT / name).exists() and (OUT / name).stat().st_size > 0:
+            step("copy-" + name, rc, out)
+            return
+        rc2, out2 = ps("[Convert]::ToBase64String([IO.File]::ReadAllBytes('%s'))" % guest.replace("'", "''"), timeout=180)
+        b64 = "".join(remod.findall(r"[A-Za-z0-9+/=]{60,}", out2))
+        try:
+            (OUT / name).write_bytes(b64mod.b64decode(b64))
+            step("copy-" + name + "-b64", 0, "b64-chars=%d" % len(b64))
+        except Exception as exc:
+            step("copy-" + name, 1, str(exc)[:200])
+
     for guest, name in [
         (r"C:\infra\unified-sysmon.xml", "unified-sysmon.xml"),
-        (r"C:\fakenet\packets.pcap", "unified-packets.pcap"),
         (r"C:\infra\infra_hits.jsonl", "unified-infra-hits.jsonl"),
         (r"C:\infra\infra_hits.log", "unified-infra-hits.log"),
     ]:
-        rc, out = copyfrom(guest, OUT / name)
-        step("copy-" + name, rc, out)
+        fetch(guest, name)
 
     (OUT / "campaign-log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     print("done")
