@@ -15,7 +15,7 @@ campaña dinámica. Este experimento reconstruye esa infraestructura dentro del 
 
 | Endpoint reconstruido | Contenido servido | Fuente del dato |
 |---|---|---|
-| `pastebin.com/raw/FgUMQ9vE` | `7675556882:AAFmXL2ulANf1nvaIiWfB6rSypRdsGFqrtU` + chat ID `6820575341` | OSINT documentado (paste activo) |
+| `pastebin.com/raw/FgUMQ9vE` | `7675556882:AAFm…<redacted>` + chat ID `6820…<redacted>` | OSINT documentado (paste activo) |
 | `pastebin.com/raw/E3s5iTTz` | URL Dropbox SystemSP.rar completa con rlkey/st | OSINT documentado |
 | `dropbox.com/scl/fi/5awp2xpk4r65t6dz0bmcu/SystemSP.rar` | SystemSP.rar **real** (4.014 bytes, evidencia preservada) | muestra original |
 | `github.com/boycots563/wlt56/.../Windows Compatibility Agent.exe` | payload real (12,37 MB) | muestra original |
@@ -48,8 +48,8 @@ El provider registra cada hit en `provider_hits.log` — telemetría de endpoint
 
 ```
 GET http://pastebin.com/raw/FgUMQ9vE → HTTP 200:
-7675556882:AAFmXL2ulANf1nvaIiWfB6rSypRdsGFqrtU
-6820575341
+7675556882:AAFm…<redacted>
+6820…<redacted>
 ```
 
 La cadena completa de interceptación HTTP funciona: DNS fake → listener → provider →

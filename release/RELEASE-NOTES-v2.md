@@ -29,7 +29,7 @@
 
 ## Notas de publicación
 
-- Token/chat_id Telegram y valores potencialmente personales permanecen parcialmente redactados.
+- Token/chat_id Telegram están parcialmente redactados en narrativa. El token exacto permanece solo en material interno de detección/evidencia por su valor de alta fidelidad; para publicación externa debe usarse una variante redactada del bundle.
 - URLs de plataformas públicas se conservan como evidencia histórica cuando aportan defensa; pueden estar retiradas.
 - Los binarios/artefactos maliciosos no deben incluirse en una publicación pública sin controles de acceso y aviso legal.
 - Para reproducir dinámica, usar solo VM aislada y payloads neutralizados.
