@@ -105,3 +105,41 @@ Hipótesis reforzada: **un mismo autor/operador «max» escribió el downloader 
 - `postevak`: blob cifrado no recuperado (P1-044 PARCIAL). Reversing del bytecode pendiente — 250 KB de bytecode ofuscado.
 - `WCA-H`: strings completos pero sin desensamblado estructurado (magic posterior a 3.13); la reconstrucción funcional procede de strings + nombres de función, alta confianza igualmente.
 - Librerías en PYZ (requests/pyzipper/pywin32) son inventario de capacidades, no uso probado por sí solas.
+
+---
+
+## 9. Resolución del blob cifrado de `postevak` (15/12/2026)
+
+**Estado:** P1-044 pasa de PARCIAL a **RESUELTO estáticamente**. El blob se recuperó sin ejecutar código usando el script reproducible `scripts/static/postevak_unpack.py`. Artefactos decodificados: `derived/pyinstaller/analysis/postevak-unpacked/`.
+
+### Cadena de empaquetado recuperada
+
+1. `osy9i65b.pyc` contiene una tupla de 50.021 enteros. Las posiciones 24.027 y 27.165 actúan como verificación de clave: `encrypted[24027] ^ key == encrypted[27165]`. La única clave válida en `1..99` es **72 (0x48)**.
+2. Se eliminan esas dos posiciones centinela, se aplica XOR 72 al resto y se descomprime zlib. Resultado: `layer1-xor-zlib.py` (66.044 bytes, SHA256 `06bdea487fe805d551e97659d220c007813330086da0e8ad0bab9147df26fb86`).
+3. La capa 1 es un wrapper `exec(marshal.loads(zlib.decompress(base64.b64decode(...))))`. Produce `layer2.marshal.bin` (67.632 bytes, SHA256 `f3e1dff8504c0432d795c8c36a0b4a3795cc9029297c9863cc37677e0e0136bd`).
+4. La capa marshal divide el siguiente base64 en cuatro strings con padding señuelo (`fire`, `water`, `earth`, `wind`), recorta los márgenes y concatena. Produce `layer3-ip-table.py` (1.891.431 bytes, SHA256 `c477a62029fd74ddb124c2befb62f15fcf0e8ff6764cec821b7711e12f45fe94`).
+5. La capa 3 codifica el payload como 248 falsas direcciones IPv4 en `ip_table`; los octetos concatenados forman 992 bytes base64. El resto del archivo es ruido en comentarios. Produce `layer4-final.py` (1.534 bytes, SHA256 `1aa4a1760dcc0ece91061475a3f1f86c14cea181b6194f3bd6386e78efbc6c93`).
+
+### Payload final recuperado
+
+El payload final empieza con el lema `:: prysmax is the best st3al3r ev3r ::`, pero **no es un stealer completo**; es un downloader/launcher pequeño:
+
+1. comprueba admin con `IsUserAnAdmin` y se autoeleva mediante `ShellExecuteW(..., 'runas', ...)`;
+2. desactiva la verificación TLS por defecto de Python (`ssl._create_unverified_context`);
+3. añade exclusiones de Windows Defender para `C:\`, `cmd.exe`, `conhost.exe`, `cvtres.exe`, `MSbuild.exe`, `powershell.exe` y `wscript.exe` mediante `Add-MpPreference -ExclusionPath`;
+4. descarga `https://github.com/boycots563/wlt56/raw/main/kamzat.exe` como `%TEMP%\RuntimeBroker.exe`;
+5. ejecuta ese archivo oculto (`creationflags=134217728`, `CREATE_NO_WINDOW`);
+6. borra `sys.argv[0]`, es decir, intenta autoborrado del ejecutable/script actual.
+
+### Interpretación en la cadena
+
+`postevak.exe` es un **dropper/reinstalador intermediario** de `kamzat.exe`, no un cuarto payload independiente de capacidades completas. Refuerza la redundancia de la cadena: varios componentes intentan reinstalar o relanzar el mismo downloader `kamzat`/`Windows Compatibility Agent`. La marca `prysmax` es evidencia de familia/plantilla o autoría del crypter, pero el contenido recuperado en esta muestra no implementa robo de credenciales por sí mismo.
+
+### IoCs adicionales confirmados
+
+- `%TEMP%\RuntimeBroker.exe` como nombre/masquerading del downloader reinstalado.
+- URL directa `https://github.com/boycots563/wlt56/raw/main/kamzat.exe`.
+- Exclusiones Defender amplias, especialmente `C:\` y binarios de ejecución/scripting.
+- Autoborrado del ejecutable actual tras lanzar la siguiente etapa.
+
+**Limitación:** solo se decodificó estáticamente; no se ejecutó ni la capa final ni el binario descargado en esta fase.
