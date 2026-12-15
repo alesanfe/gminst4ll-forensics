@@ -78,9 +78,36 @@ def add_indicator(objects: list[dict], name: str, pattern: str, description: str
     return True
 
 
-def update_stix() -> int:
+def normalize_stix_objects(objects: list[dict]) -> int:
+    """Normaliza advertencias STIX 2.1 sin cambiar identificadores ni relaciones."""
+    changed = 0
+    malware_type_map = {"stealer": "spyware", "loader": "downloader"}
+    threat_actor_type_map = {"cybercriminal": "criminal"}
+    for obj in objects:
+        if obj.get("type") == "malware" and obj.get("malware_types"):
+            mapped = []
+            for value in obj["malware_types"]:
+                value = malware_type_map.get(value, value)
+                if value not in mapped:
+                    mapped.append(value)
+            if mapped != obj["malware_types"]:
+                obj["malware_types"] = mapped
+                changed += 1
+        elif obj.get("type") == "threat-actor" and obj.get("threat_actor_types"):
+            mapped = [threat_actor_type_map.get(value, value) for value in obj["threat_actor_types"]]
+            if mapped != obj["threat_actor_types"]:
+                obj["threat_actor_types"] = mapped
+                changed += 1
+        elif obj.get("type") == "indicator" and not obj.get("description"):
+            obj["description"] = f"Indicador de compromiso confirmado en el análisis GMinst4ll: {obj.get('name', obj.get('pattern', 'sin nombre'))}."
+            changed += 1
+    return changed
+
+
+def update_stix() -> dict:
     bundle = json.loads(STIX.read_text(encoding="utf-8"))
     objects = bundle["objects"]
+    normalized = normalize_stix_objects(objects)
     malware_id = next(o["id"] for o in objects if o.get("type") == "malware")
     added = 0
     for url, role in URL_ROWS:
@@ -90,17 +117,19 @@ def update_stix() -> int:
     for filename in ["RuntimeBroker.exe", "Service Runtime Management Agent.exe"]:
         pattern = f"[file:name = '{filename}']"
         added += add_indicator(objects, f"filename {filename}", pattern, "Host artifact/masquerading name confirmed in static or dynamic analysis", malware_id)
-    if added:
+    if added or normalized:
         STIX.write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return added
+    return {"added": added, "normalized": normalized}
 
 
 def main() -> None:
+    stix_result = update_stix()
     added = {
         "urls": upsert_csv(IOC / "urls.csv", ["url", "role"], URL_ROWS),
         "mutex": upsert_csv(IOC / "mutex.csv", ["mutex", "note"], MUTEX_ROWS),
         "artifacts": upsert_csv(IOC / "artifacts.csv", ["artifact", "role", "source"], ARTIFACT_ROWS),
-        "stix_indicators": update_stix(),
+        "stix_indicators": stix_result["added"],
+        "stix_normalized": stix_result["normalized"],
     }
     print(json.dumps(added, indent=2))
 

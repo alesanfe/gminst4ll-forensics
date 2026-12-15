@@ -20,8 +20,8 @@
       "name": "GMinst4ll Stealer",
       "is_family": false,
       "malware_types": [
-        "stealer",
-        "loader",
+        "spyware",
+        "downloader",
         "remote-access-trojan"
       ],
       "description": "InfoStealer/Loader camuflado como minero GMiner. TREZ_cor->SystemSP->GitHub payloads->Pulsar RAT->Telegram exfil."
@@ -37,7 +37,7 @@
         "boycots563"
       ],
       "threat_actor_types": [
-        "cybercriminal"
+        "criminal"
       ],
       "description": "Actor OSINT: repo GitHub wlt56 (251 commits) como C2; geoloc Eslovaquia. Confianza: media (fuente eliminada)."
     },
@@ -64,7 +64,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash Windows_Compatibility_Agent.exe."
     },
     {
       "type": "indicator",
@@ -79,7 +80,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash Windows_Compatibility_Agent_Host.exe."
     },
     {
       "type": "indicator",
@@ -94,7 +96,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash kamzat.exe."
     },
     {
       "type": "indicator",
@@ -109,7 +112,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash postevak.exe."
     },
     {
       "type": "indicator",
@@ -124,7 +128,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash GMinst4ll 2.03.rar."
     },
     {
       "type": "indicator",
@@ -139,7 +144,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash beket.rar."
     },
     {
       "type": "indicator",
@@ -154,7 +160,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash appy.exe."
     },
     {
       "type": "indicator",
@@ -169,7 +176,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash SystemSP.rar."
     },
     {
       "type": "indicator",
@@ -184,7 +192,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 95
+      "confidence": 95,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: hash appy_patched.exe."
     },
     {
       "type": "indicator",
@@ -199,7 +208,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url config paste."
     },
     {
       "type": "indicator",
@@ -214,7 +224,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url config paste."
     },
     {
       "type": "indicator",
@@ -229,7 +240,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url stage-2 download."
     },
     {
       "type": "indicator",
@@ -244,7 +256,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url exfil endpoint."
     },
     {
       "type": "indicator",
@@ -259,7 +272,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url C2 poll."
     },
     {
       "type": "indicator",
@@ -274,7 +288,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url IOC dead-drop."
     },
     {
       "type": "indicator",
@@ -289,7 +304,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 85
+      "confidence": 85,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: url github payload."
     },
     {
       "type": "indicator",
@@ -304,7 +320,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 80
+      "confidence": 80,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: domain C2 config dead-drop."
     },
     {
       "type": "indicator",
@@ -319,7 +336,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 80
+      "confidence": 80,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: domain payload staging."
     },
     {
       "type": "indicator",
@@ -334,7 +352,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 80
+      "confidence": 80,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: domain exfiltration."
     },
     {
       "type": "indicator",
@@ -349,7 +368,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 80
+      "confidence": 80,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: domain IOC dead-drop."
     },
     {
       "type": "indicator",
@@ -364,7 +384,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 80
+      "confidence": 80,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: domain C2 payload host."
     },
     {
       "type": "indicator",
@@ -379,7 +400,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 80
+      "confidence": 80,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: domain distribution."
     },
     {
       "type": "indicator",
@@ -394,7 +416,8 @@
       "indicator_types": [
         "malicious-activity"
       ],
-      "confidence": 70
+      "confidence": 70,
+      "description": "Indicador de compromiso confirmado en el análisis GMinst4ll: campaign mutex."
     },
     {
       "type": "relationship",

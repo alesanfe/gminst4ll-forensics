@@ -74,3 +74,7 @@ Hallazgos materiales:
 
 Las 12 reglas siguen parseando como YAML y `sigma convert -t splunk -p splunk_windows detection/sigma --skip-unsupported` termina con código 0 tras las correcciones.
 
+## 9. Validación consolidada de schemas (16/12/2026)
+
+`reports/analysis/DETECTION-SCHEMA-VALIDATION.md` consolida la revalidación de YARA/Sigma/STIX/Suricata: 4/4 reglas YARA compilan con `yara-python 4.5.4`; 12/12 Sigma convierten con `sigma-cli 4.1.2`; el bundle STIX 2.1 es válido con `stix2-validator 3.3.2`; y Suricata 7.0.7 carga 8/8 reglas con 0 fallos. Las advertencias STIX restantes son exclusivamente IDs UUIDv5 deterministas conservados por trazabilidad; las advertencias de vocabulario y descripciones fueron corregidas.
+

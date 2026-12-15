@@ -66,3 +66,9 @@ Resultados materiales:
 - El resto de reglas sin coincidencias queda correctamente clasificado como no validado por ausencia de telemetría/campaña o laguna de ventana, no como comportamiento refutado.
 
 Esto cierra sustantivamente la revisión práctica de las reglas Sigma existentes (`P2-028`) y deja `P2-029` parcialmente cerrado: validación local documentada contra la telemetría disponible, sin medición de falsos positivos en producción.
+
+## Addendum 2026-12-16: validación de schemas YARA/STIX/Suricata
+
+`reports/analysis/DETECTION-SCHEMA-VALIDATION.md` cierra `F19-014` para alcance v2. Resultados: 4/4 reglas YARA compilan con `yara-python 4.5.4`; 12/12 reglas Sigma parsean/convierten con `sigma-cli 4.1.2`; el bundle STIX 2.1 es válido con `stix2-validator 3.3.2`; Suricata 7.0.7 carga 8/8 reglas con 0 fallos.
+
+Se corrigieron las advertencias STIX materiales de vocabulario/descripciones mediante `scripts/static/update_iocs_stix.py` (`stix_normalized=25`). Persisten solo advertencias `{103}` por IDs UUIDv5 deterministas, conservados deliberadamente por trazabilidad; no son errores de schema. La validación Suricata es de motor/sintaxis, no replay PCAP ni eficacia en producción.

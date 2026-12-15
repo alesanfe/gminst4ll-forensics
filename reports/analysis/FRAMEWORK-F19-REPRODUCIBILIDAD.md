@@ -18,7 +18,7 @@
 | Script | Función | Validación |
 |---|---|---|
 | `scripts/static/postevak_unpack.py` | replica la clave XOR 72 y capas zlib/base64/marshal hasta payload final | regenera artefactos y compara hash esperado |
-| `scripts/static/update_iocs_stix.py` | inserta indicadores STIX 2.1 deduplicados | generó 7 indicadores nuevos sin romper JSON |
+| `scripts/static/update_iocs_stix.py` | inserta indicadores STIX 2.1 deduplicados y normaliza advertencias de vocabulario/descripciones | generó 7 indicadores nuevos sin romper JSON; en F19-014 normalizó 25 objetos/campos y dejó el bundle válido con `stix2-validator 3.3.2` |
 | `scripts/static/run_fast_triage.py` | hash TLSH/PE metadata/entropía/cards | generó artifact-cards JSON/CSV; filtrado posterior necesario para artefactos auxiliares |
 | `scripts/gen_inventory.py` | inventario maestro read-only de `malware_samples` | generó INVENTORY_MASTER e inventory-master.json |
 | `scripts/detection/validate_sigma_sysmon.py` | validación offline del subconjunto Sigma usado por el repo contra Sysmon EVTX/XML/JSONL | validó 12 reglas contra 37.631 eventos; detectó un falso negativo y un falso positivo reales |
