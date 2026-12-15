@@ -27,3 +27,39 @@ La VM `gminst4ll-analysis` tiene los procesos vivos y FakeNet activo: muchas tar
 
 ## Nota de continuidad
 Sesión anterior agotada tras construir el laboratorio. Para ejecutar v2 sistemáticamente: continuar en sesión fresca empezando por (1) completar capturas dinámicas pendientes en la VM, (2) fase 02 triage técnico automatizable, (3) cierres formales fases 00/14/15-18.
+
+---
+
+## Actualización sesión 12/15 (continuación dinámica + triage F02/F03)
+
+### Ejecutado y commiteado
+
+**F02/F03 triage técnico y PE profundo** (parcial sustancial):
+- 7 ejecutables parseados completos: timestamps, TLS callbacks, overlays, Rich headers, PDBs.
+- **`TREZ_cor 4.52.3.exe`: PDB `token_extractor.pdb`** + TLS callback `0x1408f2040` + overlay de
+  **861.834.240 bytes (98,4% del archivo)** con 55 firmas PE, 55 gzip, 38 RAR-like internas.
+- **`rust_executables/appy.exe` es un loader DISTINTO del Pulsar .NET**: PDB `base64_loader.pdb`,
+  TLS callback, nativo — no confundir con `pulsar_appy.exe`.
+- Similitud TLSH cuantificada: **kamzat↔WCA diff 15** (casi idénticos — confirma hallazgo pyc);
+  resto de la familia PyInstaller 130–177 (parentesco estructural).
+- Salidas en `derived/triage/` + `derived/lab/` (carving overlay en curso).
+
+**F13 infraestructura dead-drop reconstruida** (`reports/analysis/DINAMICO-INFRA-DEADDROP.md`):
+- FakeNet personalizado sirviendo contenido real de los pastebins/Dropbox/GitHub documentados.
+- Vía HTTP validada end-to-end. Bloqueo único identificado: listener TLS de FakeNet 3.5.
+- REQUESTS_CA_BUNDLE configurado; CA fakenet en almacén raíz del guest.
+- 5 PCAPs en la VM pendientes de extracción (SNIs de intentos del malware).
+
+### Estado vivo del laboratorio
+
+- VM `gminst4ll-analysis` **encendida** con: fakenet custom operativo (HTTP), CA instalada,
+  tooling en `C:\tools` (procdump, scripts clipper/persistencia), staging en `C:\stage`,
+  volcados `kamzat_full.dmp`/`pulsar_full.dmp` ya en host (`derived/lab/dyn/dumps/`).
+- Snapshots: `clean-tooled` (válido), `infected-chain-live` (NO fiable — incompleto).
+
+### Bloqueantes concretos para próxima sesión (en orden)
+
+1. Resolver listener TLS FakeNet (o pivot a mitm host-side en 192.168.56.1).
+2. Relanzar cadena completa → observar progresión real, persistencia, clipper.
+3. Extraer PCAPs (SNI evidence) — copyfrom necesita sintaxis corregida.
+4. Carving overlay TREZ (55 PEs embebidos), blob cifrado postevak, loader base64.
