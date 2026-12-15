@@ -109,3 +109,33 @@ Detalle probatorio en `reports/analysis/DINAMICO-INFRA-DEADDROP.md` §6.
 3. Analizar memoria completa y certificado/claves C2 de Pulsar.
 4. Depurar TREZ/SystemSP: TREZ residente dormido (1 hilo/CPU 0, sin red) en la ventana observada.
 5. Revisar blob cifrado postevak y overlay TREZ pendientes de F04/F03.
+
+## Actualización sesión 12/15 — C2 Pulsar emulado y clipper positivo (10:05 UTC)
+
+### F07/F13: avance mayor
+
+1. **Config Pulsar descifrada:** versión `1.6.6`, dead-drop
+   `https://pastebin.com/raw/H2JvSRJP`, tag `HAX1`, mutex `126cc3d8-...`, `Logs`, `SubDir`,
+   `Service Runtime Management Agent.exe`, `TaskServiceUpdate`, certificado pinneado y firma.
+2. **Validación criptográfica corregida:** firma RSA/SHA256 del mensaje `masterKey`; la primera
+   variante de laboratorio falló por doble hash. Variante final parcheada SHA256
+   `fb021688cd2e89495faabcf026a2426114e8fd22e5c51d47a07eb1552ed5ea95`.
+3. **C2 emulado:** paste reconstruido `127.0.0.1:4444`; cliente conectó TLSv1.2 al listener propio y
+   envió `ClientIdentification`. Servidor respondió `ClientIdentificationResult(true)` subtype37.
+4. **Framing protobuf-net validado:** subtype36 identificación, subtype21 clipboard status,
+   subtype59 `DoGetAddress`, subtype60 `DoSendAddress`.
+5. **Clipper confirmado dinámicamente:** BTC canario fue sustituido por dirección sintética
+   controlada tras el intercambio `DoGetAddress`/`DoSendAddress`. Evidencia en
+   `derived/lab/dyn/pulsar-c2-run/`.
+6. **Persistencia no observada por configuración:** instalación/startup están desactivadas en esta
+   build aunque los nombres de persistencia existen en la configuración.
+
+### Estado de tareas relacionadas
+
+- F07 Pulsar: config/C2/clipper pasan de parcial a **HECHO dinámico controlado**; pendiente reversing
+  más fino de comandos restantes y módulos.
+- F13 dinámico: infra dead-drop+C2 operativa y reproducible en laboratorio.
+- F16/17 detecciones: nuevos artefactos de alto valor — TLS pin, H2JvSRJP, mutex, tag HAX1,
+  framing protobuf-net, subtypes y flujo clipper.
+- Pendiente: TREZ/SystemSP sigue sin progresión; memoria completa del C2 vivo y Sysmon EVTX aún no
+  analizados sistemáticamente; comandos C2 distintos de clipper no ejercitados.

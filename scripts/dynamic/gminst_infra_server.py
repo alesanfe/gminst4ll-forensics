@@ -7,6 +7,7 @@ HTTP y HTTPS directos sin depender del diverter WinDivert de FakeNet-NG.
 
 import hashlib
 import os
+import re
 import socket
 import ssl
 import struct
@@ -21,6 +22,7 @@ DATA_DIR = ROOT / "data"
 CERT_DIR = ROOT / "certs"
 LOG_DIR = ROOT / "logs"
 POST_DIR = LOG_DIR / "posts"
+C2_DIR = LOG_DIR / "c2_frames"
 HIT_LOG = LOG_DIR / "infra_hits.log"
 
 TOKEN_PASTE = b"7675556882:AAFmXL2ulANf1nvaIiWfB6rSypRdsGFqrtU\n6820575341"
@@ -173,6 +175,13 @@ def select_response(method: str, host: str, target: str, body: bytes):
         return 200, TOKEN_PASTE, "text/plain", "token-paste"
     if "e3s5ittz" in full:
         return 200, SYSTEMSP_PASTE, "text/plain", "systemsp-paste"
+    if "h2jvsrjp" in full:
+        hosts_file = DATA_DIR / "pulsar_hosts.txt"
+        if hosts_file.exists():
+            hosts = hosts_file.read_bytes().strip()
+        else:
+            hosts = b"127.0.0.1:4444"
+        return 200, hosts, "text/plain", "pulsar-c2-hosts"
     if "systemsp.rar" in full or ("dropbox" in host and "5awp2xpk4r65t6dz0bmcu" in full):
         status, data, ctype = serve_file(DATA_DIR / "SystemSP.rar")
         return status, data, ctype, "systemsp-rar"
@@ -229,6 +238,194 @@ def handle_http_client(conn: socket.socket, addr, tls_enabled: bool) -> None:
             conn.close()
         except Exception:
             pass
+
+
+def read_varint(data: bytes, pos: int = 0):
+    value = 0
+    shift = 0
+    while pos < len(data) and shift < 35:
+        byte = data[pos]
+        pos += 1
+        value |= (byte & 0x7F) << shift
+        if not byte & 0x80:
+            return value, pos
+        shift += 7
+    raise ValueError("invalid varint")
+
+
+def write_varint(value: int) -> bytes:
+    out = bytearray()
+    while True:
+        byte = value & 0x7F
+        value >>= 7
+        if value:
+            out.append(byte | 0x80)
+        else:
+            out.append(byte)
+            return bytes(out)
+
+
+def wrap_subtype(subtype_index: int, inner: bytes) -> bytes:
+    key = write_varint((subtype_index << 3) | 2)
+    return key + write_varint(len(inner)) + inner
+
+
+def first_length_delimited(frame: bytes):
+    try:
+        key, pos = read_varint(frame, 0)
+        field = key >> 3
+        wire = key & 7
+        if wire != 2:
+            return field, wire, b""
+        length, pos = read_varint(frame, pos)
+        return field, wire, frame[pos:pos + length]
+    except Exception:
+        return 0, 0, b""
+
+
+def first_string_field(message: bytes, wanted_field: int = 1) -> str:
+    pos = 0
+    while pos < len(message):
+        try:
+            key, pos = read_varint(message, pos)
+        except ValueError:
+            return ""
+        field = key >> 3
+        wire = key & 7
+        if wire == 0:
+            try:
+                _value, pos = read_varint(message, pos)
+            except ValueError:
+                return ""
+        elif wire == 2:
+            try:
+                length, pos = read_varint(message, pos)
+            except ValueError:
+                return ""
+            value = message[pos:pos + length]
+            pos += length
+            if field == wanted_field:
+                return value.decode("utf-8", "replace")
+        else:
+            return ""
+    return ""
+
+
+def c2_identification_result() -> bytes:
+    # ClientIdentificationResult subtype 37, ProtoMember(1) bool Result=true.
+    return wrap_subtype(37, b"\x08\x01")
+
+
+def c2_send_address(address: str) -> bytes:
+    # DoSendAddress subtype 60, ProtoMember(1) string Address.
+    raw = address.encode("utf-8")
+    inner = b"\x0a" + write_varint(len(raw)) + raw
+    return wrap_subtype(60, inner)
+
+
+def send_c2_frame(conn: socket.socket, payload: bytes, peer: str, label: str) -> None:
+    conn.sendall(struct.pack("<I", len(payload)) + payload)
+    log(f"C2-TX {peer} label={label} len={len(payload)} sha256={hashlib.sha256(payload).hexdigest()}")
+
+
+def ascii_strings(data: bytes, minimum: int = 4, limit: int = 12):
+    values = []
+    for match in re.finditer(rb"[ -~]{%d,}" % minimum, data):
+        text = match.group(0).decode("ascii", "replace")
+        values.append(text[:120])
+        if len(values) >= limit:
+            break
+    return values
+
+
+def handle_c2_client(raw_conn: socket.socket, addr, context: ssl.SSLContext) -> None:
+    peer = f"{addr[0]}:{addr[1]}"
+    conn = None
+    try:
+        conn = context.wrap_socket(raw_conn, server_side=True)
+        log(f"C2-TLS {peer} version={conn.version()} cipher={conn.cipher()}")
+        conn.settimeout(10)
+        buf = b""
+        frame_index = 0
+        while True:
+            try:
+                chunk = conn.recv(65536)
+            except socket.timeout:
+                continue
+            if not chunk:
+                log(f"C2-CLOSE {peer}")
+                break
+            log(f"C2-RX {peer} bytes={len(chunk)} sha256={hashlib.sha256(chunk).hexdigest()}")
+            buf += chunk
+            while len(buf) >= 4:
+                frame_len = struct.unpack("<I", buf[:4])[0]
+                if frame_len <= 0 or frame_len > 10 * 1024 * 1024:
+                    log(f"C2-FRAME-INVALID {peer} len={frame_len} buffered={len(buf)}")
+                    C2_DIR.mkdir(parents=True, exist_ok=True)
+                    (C2_DIR / f"{int(time.time() * 1000)}_{peer.replace(':', '_')}_invalid.bin").write_bytes(buf)
+                    buf = b""
+                    break
+                if len(buf) < 4 + frame_len:
+                    break
+                frame = buf[4:4 + frame_len]
+                buf = buf[4 + frame_len:]
+                frame_index += 1
+                C2_DIR.mkdir(parents=True, exist_ok=True)
+                safe_peer = peer.replace(":", "_")
+                path = C2_DIR / f"{int(time.time() * 1000)}_{safe_peer}_frame{frame_index}.bin"
+                path.write_bytes(frame)
+                strings = ascii_strings(frame)
+                suffix = " strings=" + repr(strings) if strings else ""
+                log(f"C2-FRAME {peer} index={frame_index} len={frame_len} sha256={hashlib.sha256(frame).hexdigest()}{suffix}")
+                subtype, _wire, inner = first_length_delimited(frame)
+                if subtype == 36:
+                    # ClientIdentification: accept the client so it starts processing commands.
+                    send_c2_frame(conn, c2_identification_result(), peer, "ClientIdentificationResult")
+                elif subtype == 59:
+                    # DoGetAddress: the clipper detected a wallet type and asks the operator
+                    # for the replacement address. Serve a clearly synthetic lab address.
+                    wallet_type = first_string_field(inner) or "BTC"
+                    replacement = {
+                        "BTC": "1LABCLIPT3ST11111111111111111111",
+                        "LTC": "LLABCLIPT3ST111111111111111",
+                        "ETH": "0x1111111111111111111111111111111111111111",
+                    }.get(wallet_type, "1LABCLIPT3ST11111111111111111111")
+                    log(f"C2-CLIPPER-REQUEST {peer} type={wallet_type} replacement={replacement}")
+                    send_c2_frame(conn, c2_send_address(replacement), peer, "DoSendAddress")
+    except (ssl.SSLError, ConnectionResetError, ConnectionAbortedError) as exc:
+        log(f"C2-END {peer} {type(exc).__name__}: {exc}")
+    except Exception as exc:
+        log(f"C2-ERROR {peer} {type(exc).__name__}: {exc}")
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+        else:
+            try:
+                raw_conn.close()
+            except Exception:
+                pass
+
+
+def c2_listener(port: int = 4444) -> None:
+    cert = DATA_DIR / "pulsar_labc2.crt"
+    key = DATA_DIR / "pulsar_labc2.key"
+    if not cert.exists() or not key.exists():
+        log("C2-DISABLED missing pulsar_labc2 cert/key")
+        return
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(str(cert), str(key))
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind(("0.0.0.0", port))
+    sock.listen(64)
+    log(f"C2-LISTEN tls tcp/{port}")
+    while True:
+        conn, addr = sock.accept()
+        log(f"C2-CONNECT {addr[0]}:{addr[1]}")
+        threading.Thread(target=handle_c2_client, args=(conn, addr, context), daemon=True).start()
 
 
 def load_tls_context(cn: str):
@@ -293,10 +490,11 @@ def main() -> None:
         threading.Thread(target=dns_server, args=(53,), daemon=True),
         threading.Thread(target=tcp_listener, args=(80, False), daemon=True),
         threading.Thread(target=tcp_listener, args=(443, True), daemon=True),
+        threading.Thread(target=c2_listener, args=(4444,), daemon=True),
     ]
     for thread in threads:
         thread.start()
-    print("gminst-infra-server listening on udp/53 tcp/80 tcp/443", flush=True)
+    print("gminst-infra-server listening on udp/53 tcp/80 tcp/443 tls-c2/4444", flush=True)
     while True:
         time.sleep(3600)
 

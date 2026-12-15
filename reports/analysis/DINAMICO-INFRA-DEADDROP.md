@@ -229,3 +229,110 @@ Ya no es TLS. Los siguientes bloqueos son: reconstruir/inferir el contenido de
 `pastebin.com/raw/H2JvSRJP`, emular el C2 de Pulsar si procede, observar persistencia tras una
 respuesta válida y depurar TREZ/SystemSP como vector independiente. TREZ siguió residente pero
 sin red/progresión atribuible en esta campaña.
+
+## 7. C2 Pulsar emulado y clipper activado (15/12/2026, 10:05 UTC)
+
+### 7.1 Parche controlado del pin criptográfico
+
+Para emular el C2 sin alterar la lógica del cliente se generó una variante de laboratorio de
+`pulsar_appy.exe` que sustituye dos blobs cifrados de configuración: el certificado pinneado y la
+firma RSA asociada. El parche preserva tamaño y estructura del user-string heap de .NET.
+
+Hallazgo clave: la firma no se genera sobre `SHA256(masterKey)` como mensaje ya hasheado, sino
+sobre `masterKey` usando RSA/SHA256; `VerifyHash` recibe el digest precalculado
+`SHA256(masterKey)`. La primera iteración firmó el hash y produjo doble hash, por lo que el cliente
+salía antes de resolver el dead-drop. La corrección se validó verificando también la firma original
+contra la clave pública original.
+
+Artefactos de laboratorio:
+
+- patcher: `scripts/dynamic/patch_pulsar_labcert.py`;
+- binario parcheado final SHA256 `fb021688cd2e89495faabcf026a2426114e8fd22e5c51d47a07eb1552ed5ea95`;
+- certificado laboratorio SHA256 `d5b1f49c9fa3ded2e450a1d206f95a1100ce6f466fa306c848a34ad1cfbbf9c4`;
+- firma laboratorio SHA256 `f6d612e59e327be671ae886557b88f42c49800eb061640ff1a7eb4bfaa7acc8a`.
+
+El binario original SHA256 `5b20cb36abbacc69ee5d0c7008f1ad081db2767625659b4bb8eba6ecc511bd2a`
+permanece preservado; la variante parcheada solo se usa para ejecución controlada.
+
+### 7.2 Dead-drop y conexión TLS C2
+
+El contenido mínimo suficiente del dead-drop dinámico quedó validado experimentalmente como una
+lista `host:puerto` en texto claro. En laboratorio se sirvió:
+
+```text
+127.0.0.1:4444
+```
+
+`kamzat` repitió la cadena completa y lanzó la variante parcheada desde
+`C:\SbR0hoXIYa\appy.exe`. El cliente estableció conexión TLS persistente:
+
+```text
+TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384
+127.0.0.1:57558 -> 127.0.0.1:4444
+```
+
+En el frame de identificación de 714 bytes se observaron versión `1.6.6`, Windows 10 Pro 64 Bit,
+cuenta `Admin`, país `United States/US`, ID
+`3074EB62BF86B16C040E0E7B9C649EE151AED66BD3768A6F60E7A0C722CC7577B`, usuario `analyst`, equipo
+`ANALYSIS-VM`, tag `HAX1` y clave `73DFD4EE13E7B50468F7BC26F31DD5F1B55A8173`.
+
+### 7.3 Tipos protobuf-net confirmados dinámicamente
+
+La numeración inferida del orden de clases en Pulsar.Common quedó validada por los frames recibidos:
+
+- subtype 13 `SetStatus` — mensajes de error/telemetría;
+- subtype 20 `SetUserActiveWindowStatus` — frame vacío de 3 bytes en la ventana observada;
+- subtype 21 `SetUserClipboardStatus` — texto del portapapeles;
+- subtype 36 `ClientIdentification` — identificación inicial;
+- subtype 37 `ClientIdentificationResult` — respuesta de aceptación enviada por laboratorio;
+- subtype 59 `DoGetAddress` — solicitud clipper de dirección de reemplazo;
+- subtype 60 `DoSendAddress` — respuesta clipper con dirección controlada.
+
+El servidor laboratorio responde ahora `ClientIdentificationResult(Result=true)` con frame subtype37
+y responde a `DoGetAddress` con `DoSendAddress` subtype60.
+
+### 7.4 Clipper activado dinámicamente — resultado positivo
+
+Prueba controlada:
+
+```text
+portapapeles inicial: 1NEWCLIPT3STABCDEFGHIJKLMNOP
+después de 8 s:       1LABCLIPT3ST11111111111111111111
+después de 15 s:      1LABCLIPT3ST11111111111111111111
+```
+
+Telemetría C2 correspondiente:
+
+```text
+C2-FRAME subtype21 ClipboardText=1NEWCLIPT3STABCDEFGHIJKLMNOP
+C2-FRAME subtype59 Type=BTC
+C2-CLIPPER-REQUEST type=BTC replacement=1LABCLIPT3ST11111111111111111111
+C2-TX DoSendAddress len=37
+C2-FRAME subtype21 ClipboardText=1LABCLIPT3ST11111111111111111111
+```
+
+Esto confirma dinámicamente el flujo completo del clipper: monitor `WM_CLIPBOARDUPDATE`, regex BTC,
+envío del contenido al C2, solicitud `DoGetAddress(BTC)`, recepción `DoSendAddress` y sustitución
+local del portapapeles. La dirección de reemplazo es sintética y controlada por laboratorio. El
+comportamiento observado es de la lógica original del cliente, ejecutada con certificado/firma
+sustituidos para emulación.
+
+### 7.5 Persistencia en esta build
+
+No aparecieron `AppData\Roaming\SubDir`, `Service Runtime Management Agent.exe`, valores Run/RunOnce
+ni tarea `TaskServiceUpdate`. Esto no es una ausencia de capacidad: la configuración descifrada muestra
+que esta build tiene desactivadas las flags de instalación/persistencia (`6mlKoJy774BXI=false`,
+`KFnu2wW0aq=false`). Los nombres `SubDir`, `Service Runtime Management Agent.exe` y
+`TaskServiceUpdate` sí forman parte de la configuración, pero la muestra observada no estaba
+configurada para instalarlos.
+
+### 7.6 Evidencias persistidas
+
+- `derived/lab/dyn/pulsar-c2-run/` — frames protobuf-net capturados, log C2 y validación clipboard;
+- `derived/lab/dyn/pulsar-c2-run/infra_hits_after_clipper.log`;
+- `derived/lab/dyn/pulsar-c2-run/clipper-validation.txt`;
+- `scripts/dynamic/gminst_infra_server.py` — ahora incluye listener C2 y respuestas protobuf-net;
+- `scripts/dynamic/patch_pulsar_labcert.py` — parche controlado certificado+firma.
+
+Limitaciones: la ejecución usó certificado/firma de laboratorio y `start.zip` sintético; el C2 real,
+contenido original del paste y wallets reales del operador siguen sin estar preservados.
