@@ -30,3 +30,85 @@ Dato discriminante pendiente: en las campañas originales de diciembre la cadena
 ## Estado de la correlación endpoint-red
 
 El método queda validado sobre los datos de campaña originales (ver ATTRIBUTION-SURICATA-SYSMON.md). La repetición unificada en ventana única queda **pendiente del lanzamiento interactivo de TREZ**; todo el tooling y la infraestructura quedan listos y documentados para completarla en una sesión breve.
+
+---
+
+## Experimento final: sesión interactiva + clicker hipervisor (07:15–07:55 UTC)
+
+### Montaje
+
+Tras resolver todos los bloqueos de plataforma documentados arriba, se ejecutó el
+experimento definitivo con la pila completa:
+
+1. **Dependencias runtime**: `vcruntime140.dll` + `vcruntime140_1.dll` copiadas a
+   `C:\tools` — **causa raíz confirmada del síntoma "proceso cáscara"** (0 CPU, 1 hilo,
+   1 MB WS, nunca ejecuta): sin las DLL el loader de Windows falla silenciosamente en
+   sesión 0. Con las DLL presentes TREZ ejecuta código real inmediatamente
+   (cpu=0.45, 3 hilos, 9 MB WS).
+2. **Cadena de confianza TLS**: el emisor real de los certificados per-SNI de la infra
+   es `CN=fakenet.flare` (no `CN=fakenet_static_ca`). Instalados ambos en el almacén
+   raíz del guest con certutil. Verificado por handshake manual con
+   `TcpClient`+`SslStream`: el servidor presenta certificados correctos per-SNI
+   (p. ej. CN=pastebin.com, emisor CN=fakenet.flare, TLS 1.2). Los tests con
+   `Invoke-WebRequest` de PowerShell 5.1 son artefactos no fiables (TLS 1.0 por
+   defecto + interferencia de proxy) — no usar para validar.
+3. **Lanzamiento en sesión interactiva**: `schtasks /create /tn trezrun ... /it` +
+   `/run`, para escapar de la invisibilidad de sesión 0. Confirmado por Sysmon:
+   TREZ corre en session=1.
+4. **Desbloqueo de consola por hipervisor**: la pantalla de bloqueo se desbloqueó
+   inyectando tecla + password + Enter por `controlvm keyboardputstring/scancodes`.
+
+### Resultado decisivo
+
+- **El diálogo señuelo "System Exception" es real y aparece en la sesión interactiva**:
+  capturado en screenshot (`console16.png`): *"The application encountered an unexpected
+  system fault. Fault code: 0x80004005. Memory access violation at module offset
+  0x7FFA3B2C. Runtime execution halted."* — exactamente el descrito en el reversing.
+  **Esta es la causa del estado `Wait/UserRequest`**: el hilo principal espera el click
+  en un modal que en sesión 0 es invisible.
+- **Click en OK inyectado por hipervisor** (Enter, scancode `1c 9c`): el diálogo se
+  cerró (verificado por screenshot), pero los hilos cayeron de 3→1 y el proceso quedó
+  moribundo — **sin progresión de cadena**, coherente con lo documentado en campañas
+  previas ("al pulsar OK el proceso terminó").
+- **Evidencia Sysmon definitiva** (109 eventos EID 1/3/22 de la ventana 07:15–07:55,
+  `sysmon-final-interactive.xml`): TREZ fue creado una sola vez (EID 1, 07:45:07 vía
+  schtasks) y en toda su vida:
+  - **0 eventos EID 3** (ninguna conexión TCP — ni siquiera un intento);
+  - **0 eventos EID 22** (ninguna consulta DNS — ni siquiera un intento);
+  - **0 procesos hijo** (ninguna persistencia, bcdedit, ni extracción);
+  - **0 consultas de dominios de campaña por cualquier proceso** en toda la ventana;
+  - marcador `seksys7netsy`, `archive.rar`, `TXT1` nunca creados.
+
+### Conclusión
+
+TREZ en arranque normal, incluso con red completamente funcional, DNS desviado, TLS
+confiable, infra dead-drop respondiendo y ejecución interactiva con clicker, **ejecuta
+únicamente el señuelo visual y nada más**. Esto valida con evidencia la hipótesis del
+reversing estático (DINAMICO-INFRA-DEADDROP.md): la cadena de extracción+ejecución
+está diseñada para la **fase 2 en modo seguro** (safeboot), no para el arranque normal;
+la fase 1 en arranque normal sería persistencia+configuración de safeboot+reinicio,
+pero ni siquiera esa fase deja rastro observable en esta ejecución — posibles causas
+acotadas: (a) el binario detecta el entorno de análisis por alguna vía no cubierta;
+(b) alguna precondición adicional desconocida (p. ej. el gate E3s5iTTz sigue siendo
+pre-red, ver TREZ-E3-GATE-STATIC-20261216.md); (c) la variante `_skipscan` difiere del
+binario original de la campaña.
+
+### Hallazgos de plataforma adicionales (valor reusable)
+
+- **Inyección de teclado por hipervisor** desbloquea pantallas de bloqueo y permite
+  operar la sesión interactiva sin canal guestcontrol — pero es muy lenta: las cadenas
+  largas se truncan si se envía Enter demasiado pronto; requiere pausas de segundos.
+- El diálogo Ejecutar (Win+R) confirma privilegios de administrador en el guest.
+- La sesión interactiva se bloquea por inactividad en pocos minutos — planificar los
+  experimentos con clicker en consecuencia (el bloqueo no detiene los procesos).
+- Patrón de exfiltración robusto validado: archivos en guest + base64 por stdout.
+- El bug recurrente de backslash final antes de comilla en strings Python dentro de
+  heredocs: usar `chr(92)` para rutas Windows.
+
+### Trabajo pendiente derivado
+
+- Repetir el experimento con arranque en **modo seguro** (bcdedit safeboot) para
+  validar la fase 2 documentada — requiere preparar la infra para sobrevivir al
+  arranque seguro o aceptar red ausente en esa fase.
+- Validar la hipótesis del gate E3s5iTTz con tokens Discord sembrados (DPAPI+AES-GCM)
+  — pendiente documentado en DINAMICO-INFRA-DEADDROP.md.
