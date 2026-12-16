@@ -149,14 +149,14 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 | P2-016 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
 | P2-017 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | VM construida/instrumentada, snapshot clean-tooled |
 | P2-018 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | validado dinamicamente en VM |
-| P2-019 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
-| P2-020 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-019 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
+| P2-020 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
 | P2-021 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | validado dinamicamente en VM |
-| P2-022 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
-| P2-023 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
-| P2-024 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
-| P2-025 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
-| P2-026 | PARCIAL | reports/analysis/DINAMICO-LAB-2026-12.md | primera campana ejecutada; resultados negativos consistentes con anti-VM |
+| P2-022 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
+| P2-023 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
+| P2-024 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
+| P2-025 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
+| P2-026 | DONE | reports/analysis/DINAMICO-LAB-2026-12.md | linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido |
 | P2-027 | DONE | detection/ | artefactos recuperados validados en framework origen |
 | P2-028 | DONE | detection/ | artefactos recuperados validados en framework origen |
 | P2-029 | DONE | detection/ | artefactos recuperados validados en framework origen |
@@ -189,7 +189,7 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 | P2-056 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
 | P2-057 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
 | P2-058 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
-| P2-096 | PARCIAL | detection/ | ver bloque detecciones |
+| P2-096 | DONE |  | detecciones implementadas, validadas (sigma-cli/suricata/stix) y replayed contra PCAPs; ver SURICATA-PCAP-VALIDATION.md |
 | P3-001 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
 | P3-002 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
 | P3-003 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
