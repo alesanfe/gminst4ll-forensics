@@ -112,3 +112,54 @@ binario original de la campaña.
   arranque seguro o aceptar red ausente en esa fase.
 - Validar la hipótesis del gate E3s5iTTz con tokens Discord sembrados (DPAPI+AES-GCM)
   — pendiente documentado en DINAMICO-INFRA-DEADDROP.md.
+
+---
+
+## Experimento de extracción forzada y seeding de tokens (09:59–10:08 UTC)
+
+### Hipótesis y montaje
+
+El reversing documenta que el binario `_safe` ya contiene el parche `RUNNING`→`XXXXXXX`
+que fuerza la rama de extracción del batch embebido en arranque normal
+(`scripts/dynamic/patch_trez_systemsp_safe.py`). Se probaron dos experimentos decisivos:
+
+**A. Extracción con precondiciones completas** (T0 09:59:30 UTC):
+`UnRAR.exe` instalado en `C:\Program Files\WinRAR\` (primera ruta que busca el batch),
+`SystemSP.rar` de la infra pre-posicionado como `C:\ProgramData\archive.rar`,
+marcadores limpiados. Resultado a t+70s: **TREZ salió sin crear TXT1** — el batch
+nunca se dropeó ni ejecutó pese a tener todas sus precondiciones resueltas.
+
+**B. Seeding de tokens Discord DPAPI+AES-GCM** (`seed_master.ps1` del reversing,
+T0 10:03:12 UTC): clave maestra Chromium protegida con DPAPI-CurrentUser + token
+AES-GCM realista sembrado en `%APPDATA%\discord\Local Storage\leveldb`, lanzamiento
+de TREZ y auto-monitoreo de 240 s. Resultado: en las 24 muestras de 10 s:
+- TREZ **nunca aparece** en la lista de procesos (muere en segundos tras el arranque);
+- `files[]` vacío siempre — ni TXT1/TXT2/archive.rar;
+- `maxvbs=False` en todo el ciclo;
+- `infra_bytes` congelado en 96647 — **cero actividad de red nueva en 240 s**;
+- `MpCmdRun.exe` (escáner de Defender) activo durante todo el experimento pese a las
+  exclusiones configuradas.
+
+### Conclusión definitiva de la línea dinámica
+
+Con todas las precondiciones documentadas resueltas (runtime, TLS, DNS, infra
+dead-drop, extractor, archive pre-posicionado, tokens Discord sembrados, ejecución
+interactiva con clicker), **el binario TREZ_systemsp_safe nunca progresa más allá
+del señuelo visual en arranque normal**: el bloqueo está en la lógica Rust aguas
+arriba del drop del batch y de cualquier red — consistente con la hipótesis de
+reversing de una cadena async que no completa (gate E3 pre-red documentado en
+TREZ-E3-GATE-STATIC-20261216.md). La actividad persistente de `MpCmdRun.exe` es
+un factor de interferencia adicional no descartable pese a las exclusiones.
+
+**Estado de la hipótesis del gate de descarga**: el experimento de seeding se
+ejecutó por primera vez con telemetría completa y resultado negativo — no se pudo
+validar la hipótesis de que el scan de tokens vacío bloquea la cadena, porque el
+proceso no sobrevive lo suficiente para alcanzar esa fase de forma observable.
+
+### Trabajo pendiente que requeriría nuevo enfoque
+
+- Depuración con instrumentación (debugger/ETW interno) en vez de observación externa.
+- Variante con el diálogo señuelo parcheado (nop) para eliminar el bloqueo modal
+  del thread principal — documentado como hipótesis de bloqueo de la cadena async.
+- Investigar la interferencia de Defender con exclusiones en binarios de 875 MB
+  con overlay extremo.
