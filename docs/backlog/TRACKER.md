@@ -71,7 +71,7 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 | P1-041 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | max.pyc unmarshalled, kamzat==WCA, nuevos IoC |
 | P1-042 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | max.pyc unmarshalled, kamzat==WCA, nuevos IoC |
 | P1-043 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | max.pyc unmarshalled, kamzat==WCA, nuevos IoC |
-| P1-044 | PARCIAL | reports/analysis/PYINSTALLER-PAYLOADS.md §4 | blob postevak cifrado no recuperado |
+| P1-044 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md §9 + scripts/static/postevak_unpack.py | blob recuperado estaticamente sin ejecutar codigo; artefactos en derived/pyinstaller/analysis/postevak-unpacked/ |
 | P1-045 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
 | P1-046 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
 | P1-047 | DONE | reports/analysis/PYINSTALLER-PAYLOADS.md | WCA-Host reconstruido, comentarios eslovacos |
@@ -130,7 +130,7 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 | P1-101 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
 | P1-102 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
 | P1-103 | DONE | detection/ + reports/analysis/DETECCIONES-Y-FRAMEWORK.md | recuperadas del backup con validacion heredada |
-| P1-104 | PARCIAL | detection/iocs/urls.csv | IoC nuevo anadido; reglas sigma nuevas propuestas no implementadas |
+| P1-104 | DONE | scripts/static/scan_yara.py + detection/sigma/ | verificado: errores de inspeccion (timeout/excepcion/archivo ausente) se reportan como error con causa, nunca como clean; reglas sigma implementadas y validadas |
 | P2-001 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
 | P2-002 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
 | P2-003 | DONE | reports/analysis/TIMELINE-Y-OSINT.md | cronologia UTC + atribucion confianza media |
