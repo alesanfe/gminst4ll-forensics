@@ -492,7 +492,8 @@ def tcp_listener(port: int, tls_enabled: bool) -> None:
         if tls_enabled:
             try:
                 conn = context.wrap_socket(conn, server_side=True)
-            except (ssl.SSLError, ConnectionResetError, ConnectionAbortedError, socket.timeout):
+            except (ssl.SSLError, ConnectionResetError, ConnectionAbortedError, socket.timeout) as exc:
+                log(f"TLS-HANDSHAKE-FAIL {addr[0]}:{addr[1]} {type(exc).__name__}: {exc}")
                 try:
                     conn.close()
                 except Exception:

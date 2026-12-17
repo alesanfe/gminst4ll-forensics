@@ -35,4 +35,6 @@ yara_rules/
 
 # Artefactos derivados de malware (regenerables, ver evidence/inventory)
 derived/
-derived/
+
+# Build artifacts Rust regenerables
+scripts/dynamic/e3dbg/target/
