@@ -29,13 +29,16 @@ Caveats importantes:
 2. Ampliar infra fake para GitHub/raw.githubusercontent si se quiere capturar el segundo stage.
 3. Decidir si se borra `f27-safemode.core` mistimed (~8,7 GB). No borrar sin confirmación explícita.
 
-## 3. Commit consolidado F22–F27 (pendiente deliberado)
+## 3. Commit consolidado F22–F27 — COMPLETADO LOCALMENTE
 
-Nada commiteado del trabajo dinámico: informes F22-F27, e3dbg/, vboxcore2raw.py,
-extract_disk_evidence.py, analyze_sysmon_timeline.py, inspect_windows_hives.py,
-harness F27, publicación v2, release/. Hacer como paso propio cuidadoso:
-revisar `git status`, separar artefactos grandes (`derived/` ignorable), mensajes por fase.
-Incluir en docs permanentes las lecciones operativas nuevas.
+Consolidación ya commiteada en local, sin push:
+
+- `b51ab66` — herramientas y evidencia analítica dinámica F22-F27
+- `3fa5a07` — paquete editorial y release candidate v2
+- `f6fbdf9` — backlog operativo post-F27
+
+`derived/` sigue ignorado; cores/EVTX/imágenes grandes no entran al repo. No hacer push
+hasta decisión explícita del usuario y cierre de P3-017/P3-018 si aplica.
 
 ## 4. Mejoras de tooling derivadas de F26/F27 (alto valor)
 
