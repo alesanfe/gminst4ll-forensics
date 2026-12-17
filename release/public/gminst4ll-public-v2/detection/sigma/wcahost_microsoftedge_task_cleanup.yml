@@ -1,0 +1,26 @@
+title: GMinst4ll WCA-Host - MicrosoftEdge Scheduled Task Cleanup
+id: eee0d6b5-3eeb-4ff9-9ac9-af371bc416ab
+status: experimental
+description: Detecta borrado de tareas MicrosoftEdgeUpdateTaskMachine* observado como limpieza/anti-masquerading en WCA-Host
+author: Cognition AI
+date: 2026-12-16
+references:
+    - reports/analysis/PYINSTALLER-PAYLOADS.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains|all:
+            - '/delete'
+            - 'MicrosoftEdgeUpdateTaskMachine'
+    condition: selection
+falsepositives:
+    - Reparación o administración manual de Microsoft Edge Update; revisar contexto y proceso padre
+level: medium
+tags:
+    - attack.defense_evasion
+    - attack.t1070
+    - attack.t1562.001

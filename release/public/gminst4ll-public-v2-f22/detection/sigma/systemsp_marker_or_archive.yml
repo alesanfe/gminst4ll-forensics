@@ -1,0 +1,25 @@
+title: GMinst4ll SystemSP - Marker or Archive Staging
+id: 7869e8d8-2eb5-47ed-a9f9-f7f19e30bd0e
+status: experimental
+description: Detecta creacion de TXT1/TXT2 o archive.rar en ProgramData, artefactos del flujo SystemSP
+author: Cognition AI
+date: 2026-12-15
+references:
+    - reports/analysis/DINAMICO-INFRA-DEADDROP.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+        TargetFilename:
+            - 'C:\ProgramData\TXT1'
+            - 'C:\ProgramData\TXT2'
+            - 'C:\ProgramData\archive.rar'
+    condition: selection
+falsepositives:
+    - Muy improbables fuera de laboratorio o software que use exactamente esos nombres
+level: high
+tags:
+    - attack.defense_evasion
+    - attack.persistence

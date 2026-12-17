@@ -1,0 +1,24 @@
+title: GMinst4ll Pulsar Loader - Process Guard Runtime Observer Execution
+id: 9c0f9054-9fa3-4d73-96f1-933b08950d37
+status: experimental
+description: Detecta ejecución del artefacto esperado en start.zip con nombre Process Guard Runtime Observer.exe
+author: Cognition AI
+date: 2026-12-16
+references:
+    - reports/analysis/PYINSTALLER-PAYLOADS.md
+    - reports/analysis/DINAMICO-INFRA-DEADDROP.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\Process Guard Runtime Observer.exe'
+    condition: selection
+falsepositives:
+    - Software de monitorización legítimo con ese nombre exacto; no se observó como componente estándar de Windows
+level: high
+tags:
+    - attack.execution
+    - attack.t1204
+    - attack.t1036

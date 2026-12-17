@@ -1,0 +1,9 @@
+artifact,role,source
+%TEMP%\RuntimeBroker.exe,postevak reinstaller masquerade,postevak layer4-final.py
+%TEMP%\patchupdate411.flag,kamzat/WCA execution-once marker,max.pyc and WCA-Host
+%TEMP%\seksys7netsy,TREZ execution/reinfection marker; fake System Exception path,TREZ reversing+dynamic
+C:\ProgramData\TXT1,SystemSP staging marker,embedded dlldll.bat
+C:\ProgramData\TXT2,SystemSP completion marker,embedded dlldll.bat/SystemSP
+C:\ProgramData\archive.rar,downloaded SystemSP archive,TREZ dynamic
+C:\ProgramData\SystemSP\SystemSP\max.vbs,extracted SystemSP launcher,SystemSP.rar
+Service Runtime Management Agent.exe,Pulsar installed filename,Pulsar encrypted config

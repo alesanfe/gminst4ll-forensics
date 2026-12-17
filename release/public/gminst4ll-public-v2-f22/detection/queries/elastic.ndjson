@@ -1,0 +1,8 @@
+{"description": "GMinst4ll — Elastic queries (EQL/KQL). Save as detection rules or Timeline templates.", "queries": [
+{"name": "Winlogon UserInit persistence", "type": "eql", "query": "registry where registry.path : \"*\\\\CurrentVersion\\\\Winlogon\\\\UserInit\" and registry.value : \"*wscript*\""},
+{"name": "Campaign wscript execution", "type": "eql", "query": "process where process.name : \"wscript.exe\" and process.command_line : (\"*SystemSP*\", \"*WinDate32*\", \"*max.vbs*\", \"*rodendron.vbs*\")"},
+{"name": "C2 domain connections", "type": "kql", "query": "destination.domain : (\"pastebin.com\" and url.path : (\"*/raw/FgUMQ9vE*\",\"*/raw/E3s5iTTz*\")) or destination.domain : \"api.telegram.org\" and url.path : \"*bot0000000000*\" or url.full : \"*boycots563/wlt56*\" or url.full : \"*Over_Media6257*\""},
+{"name": "Campaign file drops", "type": "kql", "query": "file.path : (\"*\\\\SystemSP\\\\*\", \"*\\\\WinDate32\\\\*\")"},
+{"name": "hosts file tamper", "type": "kql", "query": "file.path : \"*\\\\drivers\\\\etc\\\\hosts\" and process.name : (\"cmd.exe\",\"wscript.exe\",\"powershell.exe\")"},
+{"name": "Campaign hashes", "type": "kql", "query": "file.hash.sha256 : (\"d70c31b02f88ad239507c47c9fbde3353b5b93b6892e48bf5ba25322aa667e77\",\"eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699\",\"4c6284337a4065cb397d02a8a67c460d0f1eee56f6a5af79534521606c695840\",\"ea9ca99f7fd90071074649b1de5a004362f4aa3265809a26b48fa3b1017c90e2\")"}
+]}

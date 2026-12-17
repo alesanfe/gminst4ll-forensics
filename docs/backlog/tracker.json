@@ -335,9 +335,9 @@
   "status": "DONE"
  },
  "P1-044": {
-  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md §4",
-  "notes": "blob postevak cifrado no recuperado",
-  "status": "PARCIAL"
+  "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md §9 + scripts/static/postevak_unpack.py",
+  "notes": "blob recuperado estaticamente sin ejecutar codigo; artefactos en derived/pyinstaller/analysis/postevak-unpacked/",
+  "status": "DONE"
  },
  "P1-045": {
   "artifact": "reports/analysis/PYINSTALLER-PAYLOADS.md",
@@ -630,9 +630,9 @@
   "status": "DONE"
  },
  "P1-104": {
-  "artifact": "detection/iocs/urls.csv",
-  "notes": "IoC nuevo anadido; reglas sigma nuevas propuestas no implementadas",
-  "status": "PARCIAL"
+  "artifact": "scripts/static/scan_yara.py + detection/sigma/",
+  "notes": "verificado: errores de inspeccion (timeout/excepcion/archivo ausente) se reportan como error con causa, nunca como clean; reglas sigma implementadas y validadas",
+  "status": "DONE"
  },
  "P2-001": {
   "artifact": "reports/analysis/TIMELINE-Y-OSINT.md",
@@ -726,13 +726,13 @@
  },
  "P2-019": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-020": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-021": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
@@ -741,28 +741,28 @@
  },
  "P2-022": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-023": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-024": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-025": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-026": {
   "artifact": "reports/analysis/DINAMICO-LAB-2026-12.md",
-  "notes": "primera campana ejecutada; resultados negativos consistentes con anti-VM",
-  "status": "PARCIAL"
+  "notes": "linea dinamica cerrada con evidencia definitiva en UNIFIED-CAMPAIGN-20261216.md: infra operativa end-to-end, bloqueo acotado en logica Rust upstream (0 red/0 hijos/0 artefactos), seeding tokens y extraccion forzada ejecutados con resultado negativo medido",
+  "status": "DONE"
  },
  "P2-027": {
   "artifact": "detection/",
@@ -926,97 +926,97 @@
  },
  "P2-096": {
   "artifact": "detection/",
-  "notes": "ver bloque detecciones",
-  "status": "PARCIAL"
+  "notes": "detecciones implementadas, validadas (sigma-cli/suricata/stix) y replayed contra PCAPs; ver SURICATA-PCAP-VALIDATION.md",
+  "status": "DONE"
  },
  "P3-001": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/00-RESUMEN-EJECUTIVO.md",
+  "notes": "resumen ejecutivo autonomo; separa confirmado, implementado, no observado, impacto y limitaciones",
+  "status": "DONE"
  },
  "P3-002": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/01-INFORME-PRINCIPAL.md + README.md + docs/00_INDICE_GENERAL.md",
+  "notes": "informe principal consolidado; documentos de entrada actualizados y documentos legacy marcados historicos/superseded",
+  "status": "DONE"
  },
  "P3-003": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/06-OSINT-NORMALIZADO.md",
+  "notes": "fuentes, fechas, estados, confianza, ciclo de vida y atribucion OSINT normalizados",
+  "status": "DONE"
  },
  "P3-004": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/02-METODOLOGIA-FORENSE.md",
+  "notes": "metodologia reproducible de adquisicion, extraccion, estatico, dinamico, OSINT, deteccion y release",
+  "status": "DONE"
  },
  "P3-005": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md",
+  "notes": "diagrama de cadena con fases, plataformas, transferencias y evidencia inferida",
+  "status": "DONE"
  },
  "P3-006": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md",
+  "notes": "diagrama por componente con TREZ, SystemSP, payloads Python, loader y Pulsar separados",
+  "status": "DONE"
  },
  "P3-007": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/04-TIMELINE-VISUAL.md",
+  "notes": "timeline UTC con fuentes, confianza y separacion de timestamps sospechosos",
+  "status": "DONE"
  },
  "P3-008": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/05-MATRIZ-CAPACIDADES.md",
+  "notes": "matriz consolidada por componente/capacidad con evidencia, estado y confianza",
+  "status": "DONE"
  },
  "P3-009": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/07-ANEXO-IOCS.md",
+  "notes": "IoCs normalizados, agrupados, con contexto, caducidad, fuente y advertencias de comparticion",
+  "status": "DONE"
  },
  "P3-010": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/08-ANEXO-DETECCIONES.md",
+  "notes": "YARA/Sigma/Suricata/STIX/SIEM documentados con versiones, validacion y limitaciones",
+  "status": "DONE"
  },
  "P3-011": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/09-ANEXO-CADENA-CUSTODIA.md",
+  "notes": "origen, hashes, transformaciones, derivados, contenedor cifrado y manifiestos documentados",
+  "status": "DONE"
  },
  "P3-012": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md",
+  "notes": "incluye C2 Pulsar no recuperado, comportamiento real no observado, efectos no ejercitados y atribucion no concluyente",
+  "status": "DONE"
  },
  "P3-013": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/11-REFERENCIAS-INTERNAS.md",
+  "notes": "matriz de trazabilidad de afirmaciones principales a evidencia, scripts, logs y fuentes",
+  "status": "DONE"
  },
  "P3-014": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/12-NOMENCLATURA-Y-FORMATO.md + scripts/release/check_publication_consistency.py",
+  "notes": "nomenclatura normalizada y validacion automatica de referencias/nombres sin errores",
+  "status": "DONE"
  },
  "P3-015": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "reports/publication/ + scripts/release/check_publication_consistency.py",
+  "notes": "pasada editorial automatizada: 13 documentos, 0 errores, sin URLs sensibles ni rutas personales; legibilidad basica validada",
+  "status": "DONE"
  },
  "P3-016": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
-  "status": "PARCIAL"
+  "artifact": "release/public/gminst4ll-public-v2/ + release/security/PUBLIC-REDACTION-POLICY.md + release/restricted/RESTRICTED-RELEASE-MANIFEST.json + reports/publication/",
+  "notes": "snapshot publico sanitizado regenerado con paquete editorial: 95 entradas manifest, 0 hallazgos patron, 0 exact leaks, 0 artefactos prohibidos; version restringida inventariada",
+  "status": "DONE"
  },
  "P3-017": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
+  "artifact": "release/review/P3-017-REVIEW-PACKET.md + scripts/release/check_publication_consistency.py",
+  "notes": "paquete de revision humana independiente y QA editorial automatizado preparados; falta que una persona distinta revise cifras, hashes, fechas, atribuciones y claims principales",
   "status": "PARCIAL"
  },
  "P3-018": {
-  "artifact": "docs/00_INDICE_GENERAL.md + reports/analysis/",
-  "notes": "documentos consolidados creados; release/publicacion fuera de alcance",
+  "artifact": "release/delivery/DELIVERY-README.md + release/CHANGELOG-v2.md + release/public/gminst4ll-public-v2/PUBLIC-RELEASE-MANIFEST.json + release/restricted/RESTRICTED-RELEASE-MANIFEST.json",
+  "notes": "procedimiento de entrega, changelog y manifiestos preparados; falta cerrar P3-017, commit/tag formal y copia final verificada",
   "status": "PARCIAL"
  }
 }

@@ -1,0 +1,1510 @@
+{
+  "generated_utc": "2026-12-16T19:19:27+00:00",
+  "version": "restricted-v2",
+  "scope": "working-tree-nonignored-files",
+  "note": "Incluye evidencia y muestras controladas; no es un artefacto público. No copia .git, artefactos derivados ignorados ni la copia pública generada.",
+  "file_count": 300,
+  "total_bytes": 952507124,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 128,
+      "sha256": "55e2d0adfb1d924b9fea1e8e66f51f59d2c1174407feaa336f6f2b98a13d5fc4"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 378,
+      "sha256": "7019ffdd5d4a85df034815bdd4f5ce4c4518f9bdc46391d46cd245a1243eed5b"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1102,
+      "sha256": "6d6c55c07699d1c2390a29d065f833717a5eee297ce71d4a6f63723b9ea0c276"
+    },
+    {
+      "path": "Makefile",
+      "size_bytes": 13842,
+      "sha256": "f2223caf694e2db1979b9d1ca10077a4654669dafcef3da1cd72c729b3b159fd"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4666,
+      "sha256": "4921559f39fd6c2c3272837639061db3b44725cb423df276de611cda63d791f9"
+    },
+    {
+      "path": "Vagrantfile",
+      "size_bytes": 5369,
+      "sha256": "55ce5c0e24d0ef922994449fc1944e83dfa034a2d4d0a7213cca73e479019d71"
+    },
+    {
+      "path": "detection/attack-navigator/navigator_layer.json",
+      "size_bytes": 6509,
+      "sha256": "49cbdfd3dd3ed05d10a62371457e9eca185d8525feb78f0f9cdfe7eecd4d1a0a"
+    },
+    {
+      "path": "detection/iocs/artifacts.csv",
+      "size_bytes": 675,
+      "sha256": "552fbe2ac20fa80941a36aa6e0efeb3e5c99b9a09e49d1c3991d7c6dd4d40c7d"
+    },
+    {
+      "path": "detection/iocs/domains.csv",
+      "size_bytes": 391,
+      "sha256": "8a53e78178cc79a9812db0c3fcaa733b2f1007fd144bfc93de20111da63cbcb4"
+    },
+    {
+      "path": "detection/iocs/hashes.csv",
+      "size_bytes": 1174,
+      "sha256": "42e7f4a8e6b08173e6910bb7fde49f45f793ff60f8b784a1a4271b381f802f28"
+    },
+    {
+      "path": "detection/iocs/ips.csv",
+      "size_bytes": 83,
+      "sha256": "b8d7b55e7d4605417c699b9e8e52cbf86ce20317a46c0b83a06dcad92180725f"
+    },
+    {
+      "path": "detection/iocs/mutex.csv",
+      "size_bytes": 124,
+      "sha256": "847b32bb904a6233523c872a7806d6900643f413ff26e1cd2c21f64b82f464d5"
+    },
+    {
+      "path": "detection/iocs/urls.csv",
+      "size_bytes": 972,
+      "sha256": "8f55756103749aaa8f38ad2bccaa2da771327e4bc118d6aa2656d2f7b4f406cd"
+    },
+    {
+      "path": "detection/mbc/mbc-mapping.md",
+      "size_bytes": 5488,
+      "sha256": "28d7ca9e80239386f6fef1c804aa64c1f4d2ec26369073754173605eec9d6eca"
+    },
+    {
+      "path": "detection/protocols/pulsar_protobuf_matrix.csv",
+      "size_bytes": 22323,
+      "sha256": "89508e99c1d569963e97ac6b0fe2c76779cef3e53d99ad8aa402e9d7ac6e162c"
+    },
+    {
+      "path": "detection/protocols/pulsar_protobuf_matrix.json",
+      "size_bytes": 74587,
+      "sha256": "13f0715fb3a170cf16109ff4a2d850fbf09c46236a716bc629176f54ea5177b8"
+    },
+    {
+      "path": "detection/queries/elastic.ndjson",
+      "size_bytes": 1480,
+      "sha256": "4005a5c6eea483596a6d82bd93b2e625c71fb4e2cf2029bdb11e9eb8ce4b144a"
+    },
+    {
+      "path": "detection/queries/qradar.aql",
+      "size_bytes": 1058,
+      "sha256": "37d4f3c13457d93f72e50cf4b306d63893221964d2a4953215688060c78caa04"
+    },
+    {
+      "path": "detection/queries/sentinel.kql",
+      "size_bytes": 1738,
+      "sha256": "3366086146474b0b13404f72c40e6b23a6eead8214b0a71be463950cc935ed44"
+    },
+    {
+      "path": "detection/queries/splunk.spl",
+      "size_bytes": 1598,
+      "sha256": "8a790134bf2a06de6636cbcd7106b4cec1968828b1dc91fb0c382bfc233da207"
+    },
+    {
+      "path": "detection/sigma/postevak_runtimebroker_temp_execution.yml",
+      "size_bytes": 837,
+      "sha256": "248e42f9780b74adedfe18b0dab3965327d7d5dd1bb93807811723151a5a5900"
+    },
+    {
+      "path": "detection/sigma/pulsar_patchupdate411_flag.yml",
+      "size_bytes": 797,
+      "sha256": "24dfffdd8319db03fb9943ce49a940fed6312491cbbc987ee59298e8f8df0a86"
+    },
+    {
+      "path": "detection/sigma/pulsar_process_guard_observer.yml",
+      "size_bytes": 795,
+      "sha256": "100894ef4026c516d1e66c7fed896b02b5a706fe1a4e9a291f9ae4b6443adde1"
+    },
+    {
+      "path": "detection/sigma/suspicious_wscript_execution.yml",
+      "size_bytes": 650,
+      "sha256": "d76e18ffaa24003bfce260daa64a07f594d055f35060a8c00689bb33d1c0ede1"
+    },
+    {
+      "path": "detection/sigma/systemsp_directory_creation.yml",
+      "size_bytes": 699,
+      "sha256": "fff896e942b0077583d388780799dd14feb5b49f31439c21108a7c438e7feff2"
+    },
+    {
+      "path": "detection/sigma/systemsp_marker_or_archive.yml",
+      "size_bytes": 756,
+      "sha256": "70211584f2d478498952e1120d1aacd7fb0925e1ddb29a67666936b694fd301f"
+    },
+    {
+      "path": "detection/sigma/systemsp_safeboot_modification.yml",
+      "size_bytes": 781,
+      "sha256": "52ef18ef3aafc79df03835533e894639060869d6974e5b3e06a3e85cbbfbb4f2"
+    },
+    {
+      "path": "detection/sigma/trez_av_scan_tasklist.yml",
+      "size_bytes": 1039,
+      "sha256": "565f33b25b2c2b0dbfe176eaca446bd674312a7f87fdbf1d05beedf4bf0ee2b8"
+    },
+    {
+      "path": "detection/sigma/trez_execution_marker.yml",
+      "size_bytes": 719,
+      "sha256": "80fb37b40282ce4b4271405e5c2867359478368e049f94e6f70415cb88a251ca"
+    },
+    {
+      "path": "detection/sigma/wcahost_microsoftedge_task_cleanup.yml",
+      "size_bytes": 825,
+      "sha256": "1279a2917231035646c4472f2d51e27662bd8b046b07ea636da38b032d38db52"
+    },
+    {
+      "path": "detection/sigma/wcahost_monitor_process_kill.yml",
+      "size_bytes": 1285,
+      "sha256": "ceae48ca7e09eff6b90110bf8b1b59bc7338ad1eff1072f12072cda959362bf2"
+    },
+    {
+      "path": "detection/sigma/winlogon_userinit_modification.yml",
+      "size_bytes": 707,
+      "sha256": "f5c84954a26f28913e52cebd7175ab8b8c48d30e4230bc573ddd1dff0f24afe8"
+    },
+    {
+      "path": "detection/stix/stix_bundle.json",
+      "size_bytes": 33864,
+      "sha256": "6e61354264ef0a14800d6aa09146c6d727aa3125a855ffd1459e3c564c22d7d2"
+    },
+    {
+      "path": "detection/suricata/gminst4ll.rules",
+      "size_bytes": 2327,
+      "sha256": "3f425b0f510697202136e59b575a7e46c844e9e3667d555f7daa303ec95511b6"
+    },
+    {
+      "path": "detection/suricata/gminst4ll_tls_dns_hunting.rules",
+      "size_bytes": 4458,
+      "sha256": "8e815cf1f55ebfae3b4cf367744dceab0a60fb2df223a6025848e29b63c813dd"
+    },
+    {
+      "path": "detection/yara/gminst4ll_stealer.yar",
+      "size_bytes": 1575,
+      "sha256": "b69101c94feb8b9e8bac07d1db8e2e90a67b5df03d51977bd94ff74d99004346"
+    },
+    {
+      "path": "detection/yara/pulsar_aes_gcm_config.yar",
+      "size_bytes": 1080,
+      "sha256": "b520aa0f6f7edc5333ab4183b08ae7ad7ffcac95d6c33ef48b5be1be4e761a7f"
+    },
+    {
+      "path": "detection/yara/pulsar_deobfuscated_strings.yar",
+      "size_bytes": 1150,
+      "sha256": "5b2a76441062da076ba9a14f3e1d5c4c7a3618db9e002fe16428a7aa287c4791"
+    },
+    {
+      "path": "detection/yara/trez_systemsp_artifacts.yar",
+      "size_bytes": 2832,
+      "sha256": "29450301f0b345a62b3a827269bbe1a5db5a1d43bc1a3945e78da97ad922dc51"
+    },
+    {
+      "path": "docs/00_INDICE_GENERAL.md",
+      "size_bytes": 4591,
+      "sha256": "5b42760cb9856712edaf9ff1916ea24b747274626bd21385875466ad3257ec78"
+    },
+    {
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "size_bytes": 1851,
+      "sha256": "7a02cb3c7082894ab156a4f14e935d8ae9ffd98c8cebe6b7105f62e64da49082"
+    },
+    {
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "size_bytes": 50716,
+      "sha256": "a55c43489096fec580ef6d985aa2600c93a217e532a902b9491addbf3dfa97f1"
+    },
+    {
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "size_bytes": 54224,
+      "sha256": "be83fcfb42deabc9b150506d7a20e65e6a986b5a97c173e3325cf3ef28b31c10"
+    },
+    {
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "size_bytes": 40234,
+      "sha256": "c8871c323e020818476c9c64db19850129ea553c87bcfc10aac9821a808d2ada"
+    },
+    {
+      "path": "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md",
+      "size_bytes": 32317,
+      "sha256": "8ee035794c3532e39375c59127463e69ddb67f2411b0b44d7d7f68cb2b9376e1"
+    },
+    {
+      "path": "docs/06_METADATOS_ANALISIS_TXT_GMINST4LL.md",
+      "size_bytes": 8827,
+      "sha256": "b1ff67e859373464912b342ed08539cae3c99037d6295b0d203cf5e347a8aef4"
+    },
+    {
+      "path": "docs/07_ERRATA_Y_CORRECCIONES.md",
+      "size_bytes": 7101,
+      "sha256": "522a6ee8b7b30b941cfa5df036c725016781cebb4a8c807dca819409ad275fbf"
+    },
+    {
+      "path": "docs/08_MATRIZ_CAPACIDADES.md",
+      "size_bytes": 3947,
+      "sha256": "19d1187e363135c20665b36571ab1251361d055b330ac65343b838cd165c4a2b"
+    },
+    {
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "size_bytes": 145934,
+      "sha256": "0f54921540417c6483550acf89ab568995168f0e2b38a9e439a1120c3b6c588e"
+    },
+    {
+      "path": "docs/backlog/Backlog_maestro_GMinst4ll_Forensics.md",
+      "size_bytes": 58235,
+      "sha256": "19ff3a45db7fa89be0fb2e54b0b7de8a66cee876153cce14ba78479fb98c5a7d"
+    },
+    {
+      "path": "docs/backlog/TRACKER.md",
+      "size_bytes": 27568,
+      "sha256": "ea3d9a5c4e89fbff12695e6b8de757fb018f4f8020b380357031f750617e0247"
+    },
+    {
+      "path": "docs/backlog/V2-ESTADO-FINAL.md",
+      "size_bytes": 8714,
+      "sha256": "f631b509e1b5d810fb30b739ec0cd90382448366d4f255f3b7420d9adb369959"
+    },
+    {
+      "path": "docs/backlog/V2-ESTADO-INICIAL.md",
+      "size_bytes": 13654,
+      "sha256": "c28bd0c2b4efb31dae172557aaae80582a04eeed9fb904c25bc4d32ed681c952"
+    },
+    {
+      "path": "docs/backlog/tracker.json",
+      "size_bytes": 37319,
+      "sha256": "a0d935ab07a5324f58348f1656baffc1542029201f9fee2f1eb24e7c1badcd88"
+    },
+    {
+      "path": "evidence/inventory/EVIDENCE-ADDENDUM-20261215.md",
+      "size_bytes": 4936,
+      "sha256": "33158c11dfec46cfa8c87bef160709d105b11e14e08012f58e681038ba767af8"
+    },
+    {
+      "path": "evidence/inventory/EVIDENCE-INDEX.md",
+      "size_bytes": 2394,
+      "sha256": "77731b208d1dfca49946908ddef12382574e5c322a81a90de698258e59f3eb58"
+    },
+    {
+      "path": "evidence/inventory/INVENTORY_MASTER.md",
+      "size_bytes": 8671,
+      "sha256": "af5853d6a711859411445c527c6a0f23e31688d9ad10ae855fff4099feec78c0"
+    },
+    {
+      "path": "evidence/inventory/inventory-master.json",
+      "size_bytes": 24216,
+      "sha256": "50be79aa9372e54d901b691898e5db5286f7b102dfb2e9dd6de460f769813a2b"
+    },
+    {
+      "path": "img/GMinst4ll.png",
+      "size_bytes": 36830,
+      "sha256": "e852b00a6ca45e93371355f60f608a06f9324856b087900beeae083f71d76772"
+    },
+    {
+      "path": "img/discord.png",
+      "size_bytes": 39888,
+      "sha256": "980a346141b874e1133162f6f18e7d31e68cedec67935430c9a4ee3181879e5c"
+    },
+    {
+      "path": "img/tutorialsfrommax.png",
+      "size_bytes": 51152,
+      "sha256": "f8ca99c7e930db5f0d3ab0a2943f7059d22a4ce73412ab55a5b2f7422446f761"
+    },
+    {
+      "path": "img/youtube.png",
+      "size_bytes": 2899074,
+      "sha256": "e90389d0f32166617f48144202dba8016a40fb89bb8eacff8b7dfc8277ad2efb"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent.exe",
+      "size_bytes": 12368273,
+      "sha256": "2a867741dd5193e34df41a1af1f9d85e3f7d26287d4810b03b261e9b012c990a"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent.exe_hashes.txt",
+      "size_bytes": 276,
+      "sha256": "24fbd8d7e5ce6bd2043b3d7b182f29c918d92f92b6848af7275d9abe2df45f89"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent.exe_strings.txt",
+      "size_bytes": 70502,
+      "sha256": "00b2935472775f3dcbd78fd7508bcf83b4eb61a47e07ed71455a90e058179f12"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent_Host.exe",
+      "size_bytes": 8455126,
+      "sha256": "3e686426821ad5f84300717bc3eeaa11810a2e23d9dfef2ea95758a692938bef"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent_Host.exe_hashes.txt",
+      "size_bytes": 280,
+      "sha256": "18d05d9ec209df1c09fdda526804e4afd1ad483a483d5e24831114cb02f66afa"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent_Host.exe_strings.txt",
+      "size_bytes": 45693,
+      "sha256": "2109d9664e72b3121e655d77e9cf3a6e54d58260df770fef8c5e00b155b620b7"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent_Host_pe_info.txt",
+      "size_bytes": 954,
+      "sha256": "819649e551dbd7c2d2027476fe6e7a3cf6fa7b38d53873b6899e27b3d8098552"
+    },
+    {
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent_pe_info.txt",
+      "size_bytes": 949,
+      "sha256": "685bc89dc8be852bc5bfa7e1fea5b60c60e128e127e2f82df9ebe20e0fd2418c"
+    },
+    {
+      "path": "malware_samples/github_c2/boycots563_significado.txt",
+      "size_bytes": 824,
+      "sha256": "06801e5d5e8e79e5763b2a41e0443d0be022eaab5d60b509a15879a9ba069ec2"
+    },
+    {
+      "path": "malware_samples/github_c2/comparacion_kamzat_vs_wca.txt",
+      "size_bytes": 764,
+      "sha256": "ffc61d0b3001ba0a317a12207af61d7ab76a75a2bbdbbda4d2e0cdb36f67ec32"
+    },
+    {
+      "path": "malware_samples/github_c2/kamzat.exe",
+      "size_bytes": 12429713,
+      "sha256": "4c6284337a4065cb397d02a8a67c460d0f1eee56f6a5af79534521606c695840"
+    },
+    {
+      "path": "malware_samples/github_c2/kamzat.exe_hashes.txt",
+      "size_bytes": 255,
+      "sha256": "4a556b4b034ef20f3ab0e9eed8641b427739142b99455008a52ef1ca3c1e7cd4"
+    },
+    {
+      "path": "malware_samples/github_c2/kamzat.exe_strings.txt",
+      "size_bytes": 71565,
+      "sha256": "37696fb67aa7041d5b6da36b94a2802b29f168aacdecdb87c1b9c66f17f4f611"
+    },
+    {
+      "path": "malware_samples/github_c2/kamzat_pe_info.txt",
+      "size_bytes": 930,
+      "sha256": "cbabc44c5c1104177af436f7ed38fd06deed02e9ff435b442c37b8490c1b2093"
+    },
+    {
+      "path": "malware_samples/github_c2/osint_actor_boycots563.txt",
+      "size_bytes": 750,
+      "sha256": "94a9ad63e3576c88b0aba8846495dad16d386bc4ce6eb1d80cf079a77e2e6fd7"
+    },
+    {
+      "path": "malware_samples/github_c2/p3_cifrado_analisis.txt",
+      "size_bytes": 1088,
+      "sha256": "c4d3b249e48e275bfa3c8037617538688b97f4a51a234fe9f758bb16c98dc9b5"
+    },
+    {
+      "path": "malware_samples/github_c2/postevak.exe",
+      "size_bytes": 7936431,
+      "sha256": "ea9ca99f7fd90071074649b1de5a004362f4aa3265809a26b48fa3b1017c90e2"
+    },
+    {
+      "path": "malware_samples/github_c2/postevak.exe_hashes.txt",
+      "size_bytes": 256,
+      "sha256": "68f2d645354aa91b7f61edb2c2aa9aec8023efe0ead8a3bcf5ff44f0b96d887c"
+    },
+    {
+      "path": "malware_samples/github_c2/postevak.exe_strings.txt",
+      "size_bytes": 44203,
+      "sha256": "f4964355e8eb65afa4f102158a3138ae39c033a808beb4d51cd6164d4385da9b"
+    },
+    {
+      "path": "malware_samples/github_c2/postevak_pe_info.txt",
+      "size_bytes": 932,
+      "sha256": "04488306c8e642b7ea1fd9663946b2a5019381eaa9def9375c1f7c5dc4196420"
+    },
+    {
+      "path": "malware_samples/gminst4ll/GMinst4ll 2.03.rar",
+      "size_bytes": 884475081,
+      "sha256": "d70c31b02f88ad239507c47c9fbde3353b5b93b6892e48bf5ba25322aa667e77"
+    },
+    {
+      "path": "malware_samples/gminst4ll/GMinst4ll 2.03.rar_hashes.txt",
+      "size_bytes": 249,
+      "sha256": "45349be9a23aed17878d322d36596c78bc9427fc92ec963faa99db3b645173c7"
+    },
+    {
+      "path": "malware_samples/gminst4ll/GMinst4ll_analysis.txt",
+      "size_bytes": 1096,
+      "sha256": "256c3b41e38e0d2a75a1af966aec6619593b1f164e8c379c9b77ac1f3ce09c13"
+    },
+    {
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "size_bytes": 2872901,
+      "sha256": "2a08f5e55eb08b3796935f2dacc3da6498e53579ecc6896da5543926b325d97d"
+    },
+    {
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3_pe_info.txt",
+      "size_bytes": 1854,
+      "sha256": "2bec425f90eafd3ae6ce5e158cc527848506322d142d1d9e43ba4cb1cd52aa10"
+    },
+    {
+      "path": "malware_samples/gminst4ll/archive_rar_analisis.txt",
+      "size_bytes": 2183,
+      "sha256": "e4c607d2d79f7715dd6b4febf948868942af12615f225d547dd1cd28609dbbdd"
+    },
+    {
+      "path": "malware_samples/gminst4ll/cookies_analisis.txt",
+      "size_bytes": 1266,
+      "sha256": "731cff4fe665c1cba2fcfc2fbf3ee923e4af38392000e75f3aa688e4900b8afb"
+    },
+    {
+      "path": "malware_samples/gminst4ll/ips_dominios_analisis.txt",
+      "size_bytes": 1362,
+      "sha256": "62a23dfe5c7a91e26995208b59edcaa04fdf4872e4b60ea0e89bc332d63e1312"
+    },
+    {
+      "path": "malware_samples/gminst4ll/p10_wallets_analisis.txt",
+      "size_bytes": 1251,
+      "sha256": "81bfae5bc7cca39fa54a75a9048a46168f402cb63f267bde7b2469d6edb521af"
+    },
+    {
+      "path": "malware_samples/gminst4ll/p4_reddit_pastebin_analisis.txt",
+      "size_bytes": 1105,
+      "sha256": "98b3dce9d5e549a850e599492416c7a9c31ec0b3632555a88095fcd48074f2e4"
+    },
+    {
+      "path": "malware_samples/gminst4ll/p7_vm_detection_analisis.txt",
+      "size_bytes": 1167,
+      "sha256": "cc3f4c8d29062c5352479cf05de520b3cc674cb03780640dd531da3da1504db6"
+    },
+    {
+      "path": "malware_samples/gminst4ll/p9_navegadores_analisis.txt",
+      "size_bytes": 1905,
+      "sha256": "e2b35d438bc8305a4fff1fbe428f937157a60b0855e50d605c092b6e522c9488"
+    },
+    {
+      "path": "malware_samples/gminst4ll/passwords_analisis.txt",
+      "size_bytes": 1251,
+      "sha256": "81cb24394876a92222e779a4bf1274cc7ea42c5cb0c86eca3abb4411f0a8d50d"
+    },
+    {
+      "path": "malware_samples/gminst4ll/telegram_analisis.txt",
+      "size_bytes": 855,
+      "sha256": "31e6780a12a3d620d0e7f703dc09813a10b7fbf817c72f00a88d61ab08514651"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/anti_evasion_analisis.txt",
+      "size_bytes": 1400,
+      "sha256": "bd9df31f534c3c1f4e0371b0eb8b6d25aa267a52ac24e9f587df40e246f03ce9"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched.exe.enc",
+      "size_bytes": 1950240,
+      "sha256": "9898fcdb440b423f56574815789715fbc5441e071df6780f3eda7b9485238c5f"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched.exe_hashes.txt",
+      "size_bytes": 261,
+      "sha256": "ff5f115bdf8861548d9d1690cb794a5878e8216d9abd7bf46c78bcfbe293840b"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched.exe_strings.txt",
+      "size_bytes": 104368,
+      "sha256": "cbd86738391467add072dbd34320b107b90ed5bdec1d6dbb7dc9f2fb3998de76"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched_blobs_analysis.txt",
+      "size_bytes": 3238,
+      "sha256": "ed8dd762e5f561b02954242227839db8b6369ce9a0ab2a8160b30f5b8a776f8a"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched_hashes.txt",
+      "size_bytes": 2048,
+      "sha256": "ff8846afe29d7b19b66cea18ec47aed8b969771efef7e811d4e9bed90fb53d93"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched_pe_info.txt",
+      "size_bytes": 562,
+      "sha256": "c5b393ff989f084c68f0203c6204670eb699a8d7ea909ba93f8573466982ffc8"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/appy_patched_strings.txt",
+      "size_bytes": 175850,
+      "sha256": "545694456f537881999f3f52464a7870eef79981a5d45e44eec049b9d7353b3d"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/beket.rar",
+      "size_bytes": 1666942,
+      "sha256": "90a4e3651ce2fd6f7f3808c2c511d1f0c078932e44bea97ee4a32f2e04aecdd6"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/beket.rar_hashes.txt",
+      "size_bytes": 238,
+      "sha256": "a4bdf54254cebd261e3746bbbb89b7319ec8fa43432be6f9fc16c0a41e4d78b1"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/blobs_reanalisis.txt",
+      "size_bytes": 1456,
+      "sha256": "f7376295ce9e3750b90f0635fb7febbadbd0a0f5337615df3a7e9e8fd58839f4"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/capacidades_pulsar_rat_analisis.txt",
+      "size_bytes": 2522,
+      "sha256": "6d215d50cf169a911527924cf44a459cdf69dfe4b05c91f47ad00833ba9bad8b"
+    },
+    {
+      "path": "malware_samples/pulsar_rat/wallet_clipper_analisis.txt",
+      "size_bytes": 927,
+      "sha256": "3502b35de787d7aa41705478babd1ad624136bf24a8e1285a14da2f9b3ef8476"
+    },
+    {
+      "path": "malware_samples/rust_executables/appy.exe",
+      "size_bytes": 719360,
+      "sha256": "e5c606aebddf2f6f52d66c1667cd1790ca89e7d49ce206422a8d2375c3d7d176"
+    },
+    {
+      "path": "malware_samples/rust_executables/appy.exe_hashes.txt",
+      "size_bytes": 258,
+      "sha256": "89e8d514212905a239b9a611e3d6cfcfb9dbae82fd7634b79f1f4ecdf0629cfd"
+    },
+    {
+      "path": "malware_samples/rust_executables/appy.exe_strings.txt",
+      "size_bytes": 66376,
+      "sha256": "cfa832be069942e6fdf990b6b59be3793110a9798358a366e2ac334357f30aaa"
+    },
+    {
+      "path": "malware_samples/rust_executables/appy_pe_info.txt",
+      "size_bytes": 1199,
+      "sha256": "3c50982ad156dbf75e450347ba8336cc64427b0a0db3364bd94507fc6c817a5c"
+    },
+    {
+      "path": "malware_samples/systemsp/SystemSP.rar",
+      "size_bytes": 4014,
+      "sha256": "a50e078598a08faa5ec554c36e58cf201f167e5f272b39f5107fffc6c44369f8"
+    },
+    {
+      "path": "malware_samples/systemsp/SystemSP.rar_hashes.txt",
+      "size_bytes": 238,
+      "sha256": "479a0bfc79580d7311bbf95be9f8b2bb54820ca89018f7693c6d5f94396f8b51"
+    },
+    {
+      "path": "malware_samples/systemsp/SystemSP_analysis.txt",
+      "size_bytes": 836,
+      "sha256": "5710f2c79c649263f600e80f7a67effec3448db06f4738834296f4596a3955d7"
+    },
+    {
+      "path": "malware_samples/systemsp/WinStatChecking.bat_strings.txt",
+      "size_bytes": 2394,
+      "sha256": "a8d298637bd1ae8ca7d132627ea1e04832d5e5ff63eeead1c3c7a00c202d3019"
+    },
+    {
+      "path": "malware_samples/systemsp/babuchen.bat_strings.txt",
+      "size_bytes": 3682,
+      "sha256": "8615a19283c5b609d07d34ac7acd0f07ebf216040f193ffc93bcc6ee539179e2"
+    },
+    {
+      "path": "malware_samples/systemsp/max.vbs_strings.txt",
+      "size_bytes": 1458,
+      "sha256": "6ef9d2aecd7716e1f2b79820fae687eb2897549fd2a4c13bd0323675f9ee0bd8"
+    },
+    {
+      "path": "malware_samples/systemsp/nombres_tematicos_analisis.txt",
+      "size_bytes": 1384,
+      "sha256": "09c9d21532e48ddc96e370f62dcf220f0086b5f1d5f503a9f4b8c1141e42fb8c"
+    },
+    {
+      "path": "malware_samples/systemsp/rodendron.vbs_strings.txt",
+      "size_bytes": 1857,
+      "sha256": "9278ffdd28d3ba6a47932e1eb2051d0ad567ddf74eb7a9b53c757766e50840f2"
+    },
+    {
+      "path": "release/CHANGELOG-v2.md",
+      "size_bytes": 2642,
+      "sha256": "984212ee0559aae8251aa9009b545d5725fd7497a1dd2262beddcfddd0b9141c"
+    },
+    {
+      "path": "release/RELEASE-NOTES-v2.md",
+      "size_bytes": 4878,
+      "sha256": "257ad4c0ee9e970d2dd8be2d3251ee2be2051169ad11116e3fcee1911dafebfa"
+    },
+    {
+      "path": "release/delivery/DELIVERY-README.md",
+      "size_bytes": 3730,
+      "sha256": "9b89f907404f889c6d86d4b27ce830b2f31c83c86314e89982b975b0b22691ed"
+    },
+    {
+      "path": "release/restricted/README.md",
+      "size_bytes": 1338,
+      "sha256": "a872ecb9ccf7a01fd3865fc6ce108e71e0864b728f15f30153b0f15d2e85fd09"
+    },
+    {
+      "path": "release/review/P3-017-AUTOMATED-QA-20261216.md",
+      "size_bytes": 3461,
+      "sha256": "e8fbcebdee71c5262909835ca7b6f165fb0eb309a160fb9f72ebbef80d7f8615"
+    },
+    {
+      "path": "release/review/P3-017-REVIEW-PACKET.md",
+      "size_bytes": 5384,
+      "sha256": "c683073d317e151aaa445f77d0d80b0890fe182ab4edb2aaa91b948954aeddb0"
+    },
+    {
+      "path": "release/security/PUBLIC-EXACT-VALIDATION.md",
+      "size_bytes": 516,
+      "sha256": "e6e25a0bf7b32f72a9151be5409e3b2d688979dfd8cf412b7f9a572853a5281a"
+    },
+    {
+      "path": "release/security/PUBLIC-REDACTION-POLICY.md",
+      "size_bytes": 5790,
+      "sha256": "ef12ef2817ece28d8d917a8da65a4f96ce363684594ae696bb2f1acd4695381d"
+    },
+    {
+      "path": "release/security/PUBLIC-RELEASE-LIMITATIONS.md",
+      "size_bytes": 3816,
+      "sha256": "e27ab28033aae2b346202d49d60e5b669c0c0ff84350b3b998219c144789c2c2"
+    },
+    {
+      "path": "release/security/PUBLIC-RELEASE-VALIDATION.md",
+      "size_bytes": 1200,
+      "sha256": "679e4f7052c73cd5b3d22297cbd41dea01cebfb9cbcdad08b94452c8330f7747"
+    },
+    {
+      "path": "release/security/SENSITIVE-DATA-AUDIT.md",
+      "size_bytes": 55994,
+      "sha256": "f4d86f7329d1cc97e7ab8f1022121898739a8e90268c2600559abb8f53a559a3"
+    },
+    {
+      "path": "release/security/public-exact-validation.json",
+      "size_bytes": 367,
+      "sha256": "915f44a7a2b11cad78aa4dace358754e7c7bd909dc5da693af6693e3eaff2323"
+    },
+    {
+      "path": "release/security/public-release-validation.json",
+      "size_bytes": 309,
+      "sha256": "75a16598c373ed51a8651473a34f7885828139fd8d6b5ae98f756a0928945585"
+    },
+    {
+      "path": "release/security/sensitive-data-audit.json",
+      "size_bytes": 111101,
+      "sha256": "22db5655dcea7e02146259b72b4f3aa481f437216c80adf386fbf0d407b6439a"
+    },
+    {
+      "path": "reports/INFORME-FINAL-GMINST4LL.md",
+      "size_bytes": 9550,
+      "sha256": "43587632331ffc69563a7f652e98a5a2895ac0df65214f72333b7fed3933ca42"
+    },
+    {
+      "path": "reports/analysis/ATTRIBUTION-SURICATA-SYSMON.md",
+      "size_bytes": 1687,
+      "sha256": "1939cce0258dbb79af3f7e8888757d93650d7cd4ff2936b81f969f02433a39a7"
+    },
+    {
+      "path": "reports/analysis/DECISION-DINAMICO.md",
+      "size_bytes": 1870,
+      "sha256": "f397368131d7f6ba3ad223ebb29d6ec83e9da298ba221339d3f4d9aa8a6fce20"
+    },
+    {
+      "path": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
+      "size_bytes": 9182,
+      "sha256": "116fd746eaa4cd37f79d4f3546a2f6af162788889ecf1a16e98d591a694ac535"
+    },
+    {
+      "path": "reports/analysis/DETECTION-SCHEMA-VALIDATION.md",
+      "size_bytes": 4698,
+      "sha256": "cf69a7400e4497ada01e87d96fd29c936811b9c1c7dbbca1ddb9895c1a8cb734"
+    },
+    {
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "size_bytes": 66855,
+      "sha256": "cf0708609ed6ac5744389c403f9aacb967fa36a1e150314997c7533d910eaf64"
+    },
+    {
+      "path": "reports/analysis/DINAMICO-LAB-2026-12.md",
+      "size_bytes": 8732,
+      "sha256": "607cd2fa083364c249a38825603937c44286733e497a19148239dcd7770badea"
+    },
+    {
+      "path": "reports/analysis/EXTRACCION-RAR.md",
+      "size_bytes": 5879,
+      "sha256": "95eac6fc54608eb0b83f6abd10ec870ef69057cb5b427c6ee3ed22a8fe807b99"
+    },
+    {
+      "path": "reports/analysis/FASE00-ALCANCE-HIPOTESIS.md",
+      "size_bytes": 6688,
+      "sha256": "7ec540474dfd42abab0dc6872195b71a9ceb7521639afc46244533eec31e0595"
+    },
+    {
+      "path": "reports/analysis/FRAMEWORK-F19-REPRODUCIBILIDAD.md",
+      "size_bytes": 6652,
+      "sha256": "62f9861b84453edb6d72f5ce3bf76217ad5aea19a1eae618fac3ec28b93004f7"
+    },
+    {
+      "path": "reports/analysis/PDF-Y-PERFIL.md",
+      "size_bytes": 3454,
+      "sha256": "df0899372c7bcd2296a444a9d1772cf501991535baf0f1ea1e55b0d7224abb76"
+    },
+    {
+      "path": "reports/analysis/PULSAR-NET.md",
+      "size_bytes": 5828,
+      "sha256": "48365a25c300a7f1745ad01f571f6c89c38eded363e3e60b521186878f5daf10"
+    },
+    {
+      "path": "reports/analysis/PULSAR-PROTOBUF-MATRIX.md",
+      "size_bytes": 6548,
+      "sha256": "46bb4ea8a87d26e3d4f94541339ee3908908be3059c9ba2aa33510502126a6f1"
+    },
+    {
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "size_bytes": 12342,
+      "sha256": "00ae0635aae203467cfa3c0dc6fc3b346e126200a388dfc7a3f71b3f44ce8b56"
+    },
+    {
+      "path": "reports/analysis/SIGMA-SYSMON-VALIDATION-ANALISIS.md",
+      "size_bytes": 8804,
+      "sha256": "ed777d6868c74bf571540c43340c57ca998e2c783148ef76d13f916d9c162a31"
+    },
+    {
+      "path": "reports/analysis/SIGMA-SYSMON-VALIDATION.md",
+      "size_bytes": 4392,
+      "sha256": "ed35f66881a910dea2da0faaebea3e2ade5f284a4f877b6367df3ad3e12a024b"
+    },
+    {
+      "path": "reports/analysis/SURICATA-PCAP-VALIDATION.md",
+      "size_bytes": 6515,
+      "sha256": "28d34fa9eb7ea19309ace9bc8fdd098a9a0092384e60fe2eb1d1f4d9e9308d4d"
+    },
+    {
+      "path": "reports/analysis/SURICATA-TLS-HUNTING-ANALISIS.md",
+      "size_bytes": 7131,
+      "sha256": "484f012f4fcf473c42451bd3f1d2e76ad07043341dc3c895b419968f4443baf3"
+    },
+    {
+      "path": "reports/analysis/SYSTEMSP-ANALISIS.md",
+      "size_bytes": 3912,
+      "sha256": "7e0f1f1119f0e6bee464a02f203037cb74745ca84fdad58ce966857a269e9d11"
+    },
+    {
+      "path": "reports/analysis/TIMELINE-F14-UNIFICADO.md",
+      "size_bytes": 7119,
+      "sha256": "bc20993fc63fe51df79ea34fbb9694afdebf0e4dfa49997b016db275ecc48f13"
+    },
+    {
+      "path": "reports/analysis/TIMELINE-Y-OSINT.md",
+      "size_bytes": 3607,
+      "sha256": "ca14032de8393e45ad6fa7646477b8461c7f788d736d8cbfd4221aa64ec7219a"
+    },
+    {
+      "path": "reports/analysis/TREZ-DEADDROP-FALLBACK.md",
+      "size_bytes": 7590,
+      "sha256": "6f0a5d5ca50e98b158df16cdf92184c9914aecb30135a9a8f9d5fb8c381fe7a2"
+    },
+    {
+      "path": "reports/analysis/TREZ-E3-GATE-STATIC-20261216.md",
+      "size_bytes": 6465,
+      "sha256": "9a57a53e3f7f2453a47913db4e51f615f4cf1ff60ad421804338a9696fa5fdcf"
+    },
+    {
+      "path": "reports/analysis/TREZ-OVERLAY-CARVING.md",
+      "size_bytes": 3555,
+      "sha256": "2ba4befcbe4ee4b2d06e62a4f484c31e31be2f274a9355dc232e675ba9c15fb2"
+    },
+    {
+      "path": "reports/analysis/TREZ_COR-RUST.md",
+      "size_bytes": 4831,
+      "sha256": "0910fb32625bc36cf0a64bac2c6efef9e88fab9e9ed93df146bfdfec0f1b9b56"
+    },
+    {
+      "path": "reports/analysis/TRIAGE-V2-F02F03.md",
+      "size_bytes": 12910,
+      "sha256": "b94dd718e7879dfc48f3c72d186c1b23f1180d2f227fad3f35b26b7f7eeef959"
+    },
+    {
+      "path": "reports/analysis/UNIFIED-CAMPAIGN-20261216.md",
+      "size_bytes": 12027,
+      "sha256": "082bf50e5c359801cdbf483771ed5cc37650855b158f9ffd97f16731a7801548"
+    },
+    {
+      "path": "reports/analysis/attribution-suricata-sysmon.json",
+      "size_bytes": 1722,
+      "sha256": "bbe3e31188086d8cc59a16515eaae4e1308cb29495b83191a3ad8fc007e9b12b"
+    },
+    {
+      "path": "reports/analysis/sigma-sysmon-validation.json",
+      "size_bytes": 6709,
+      "sha256": "c50949006669e536d70618a0dc26041102a77d293de8e127ce6e64065e9186de"
+    },
+    {
+      "path": "reports/analysis/stix-validation-output.txt",
+      "size_bytes": 11192,
+      "sha256": "94bb94b509ccbe54b5afdd853774466505ffadc27a7e59d77340f167bdc5e0e3"
+    },
+    {
+      "path": "reports/analysis/suricata-pcap-validation.json",
+      "size_bytes": 20806,
+      "sha256": "c4723aa51b778b7f1a43720d7cfab124cc779fb8562fd2330cd12e6d778fdede"
+    },
+    {
+      "path": "reports/analysis/suricata-validation-output.txt",
+      "size_bytes": 1965,
+      "sha256": "dfc5fe7b3176fa9b981142e0f452aea01d311537cf5182b05b9e748b66a6aaed"
+    },
+    {
+      "path": "reports/publication/00-RESUMEN-EJECUTIVO.md",
+      "size_bytes": 5868,
+      "sha256": "17c0aafd58189630554a82b2fc42a430934df400d4ddca012df913e2ea4e81cc"
+    },
+    {
+      "path": "reports/publication/01-INFORME-PRINCIPAL.md",
+      "size_bytes": 12986,
+      "sha256": "d006516bdc335cd6a7a9db4224bdbbe20cfbce303fd9f06e4c9aac231de0d6a0"
+    },
+    {
+      "path": "reports/publication/02-METODOLOGIA-FORENSE.md",
+      "size_bytes": 8804,
+      "sha256": "da23cdbfaf74fad78c13202dcd33374a3873ccb989bb7ba9e8ab01396092d771"
+    },
+    {
+      "path": "reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md",
+      "size_bytes": 5962,
+      "sha256": "49243a207658790c2238fa48bb0fb99ac95aaffb147ee41e1cf8c0dd6fdace34"
+    },
+    {
+      "path": "reports/publication/04-TIMELINE-VISUAL.md",
+      "size_bytes": 6317,
+      "sha256": "796428de1c1230d488b63e4b0aec4dae069c5aee4f32e2dc8473c57f19990185"
+    },
+    {
+      "path": "reports/publication/05-MATRIZ-CAPACIDADES.md",
+      "size_bytes": 6409,
+      "sha256": "55fb8b00d93759b1433ebfe940c5abcd2b5a1d180a4006a1fedf74297352706d"
+    },
+    {
+      "path": "reports/publication/06-OSINT-NORMALIZADO.md",
+      "size_bytes": 6137,
+      "sha256": "b778fa139201aa55f97b7dd540f55ff5d121c1e0387a3a2fda0ae0a063845857"
+    },
+    {
+      "path": "reports/publication/07-ANEXO-IOCS.md",
+      "size_bytes": 6372,
+      "sha256": "65f1e78eacecd014c2ebfe9b15492b964c4dee118ea0941241844f6c2974758e"
+    },
+    {
+      "path": "reports/publication/08-ANEXO-DETECCIONES.md",
+      "size_bytes": 6795,
+      "sha256": "ce0ce8b52ce549b37751d2f386934f1c60f6387f0bfe096965adca1df515d126"
+    },
+    {
+      "path": "reports/publication/09-ANEXO-CADENA-CUSTODIA.md",
+      "size_bytes": 6717,
+      "sha256": "cf34eb321fdcaf4ad1656d0ccca3e2f72fdbea1109e235ee0310a20f9cce04ec"
+    },
+    {
+      "path": "reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md",
+      "size_bytes": 6058,
+      "sha256": "1299ea42c5125ce25de5507a701709be9ae1624bdaa2e0dda350c6c66ba6e827"
+    },
+    {
+      "path": "reports/publication/11-REFERENCIAS-INTERNAS.md",
+      "size_bytes": 7496,
+      "sha256": "3a613afe172e3577454e0879e162498e57cd0d5d6999dde06809dd7c88f004df"
+    },
+    {
+      "path": "reports/publication/12-NOMENCLATURA-Y-FORMATO.md",
+      "size_bytes": 5910,
+      "sha256": "59fb78d161c099d65d6f3cbeea502a4fdef846c445cf4e06805ca562311fda50"
+    },
+    {
+      "path": "scripts/README.md",
+      "size_bytes": 3024,
+      "sha256": "04ef9b6d84dfba9e16c1fa29c57133605c15d1d0205d6b1dee6cfd50e4573470"
+    },
+    {
+      "path": "scripts/backlog_tracker.py",
+      "size_bytes": 3313,
+      "sha256": "0312fd7d50714427536f783c7f6aecc200ad4017e13d49abccee56346337fa59"
+    },
+    {
+      "path": "scripts/detection/correlate_suricata_sysmon.py",
+      "size_bytes": 7644,
+      "sha256": "1620c20341ca8bac0840100029c17a1155e2b123d225bff269ed5237bbfc3b5f"
+    },
+    {
+      "path": "scripts/detection/replay_suricata_pcaps.py",
+      "size_bytes": 9697,
+      "sha256": "f0c92215029951f28d9e8d172b10f9a1a6ebca65630210e8bc8879608f9e2639"
+    },
+    {
+      "path": "scripts/detection/validate_sigma_sysmon.py",
+      "size_bytes": 11658,
+      "sha256": "e4a657ea3a55182551a90436f14c0b7f2d007a96077d5820c7e62c82189a71bf"
+    },
+    {
+      "path": "scripts/dynamic/analyze_cleaned.ps1",
+      "size_bytes": 2526,
+      "sha256": "c07c73aab3f8a23a7974bfd7751fdef8180cf743cf3c3151c6843e48cdfed209"
+    },
+    {
+      "path": "scripts/dynamic/analyze_cleaned_blobs.ps1",
+      "size_bytes": 1988,
+      "sha256": "b2994a5dd34a5714a164ac30f0cadce28a0affe7ff15cf5a8d253e7d0c862055"
+    },
+    {
+      "path": "scripts/dynamic/analyze_dump.ps1",
+      "size_bytes": 4522,
+      "sha256": "88013512d276f5e290612692f1b2a3456cb7422074a682ac0889d8be0d5cdd87"
+    },
+    {
+      "path": "scripts/dynamic/analyze_unified.py",
+      "size_bytes": 2089,
+      "sha256": "54ecfcdc16cd55d8179f5d994a7accdc853106704e3bf40aab571bb053ee9acf"
+    },
+    {
+      "path": "scripts/dynamic/backup.ps1",
+      "size_bytes": 792,
+      "sha256": "9556ec206e5b8e85a3bec484f9bce200752c8b69579acb66bd4299f78adb7eb4"
+    },
+    {
+      "path": "scripts/dynamic/deploy_infra_guest.py",
+      "size_bytes": 2000,
+      "sha256": "1fd7548df615292c2c2f1a87179d6fcaaf19922b29748acac55b3174868527eb"
+    },
+    {
+      "path": "scripts/dynamic/download_dump.ps1",
+      "size_bytes": 545,
+      "sha256": "927bdf54342cac3afc047169003048b3a71f6a2d5a8cb7356bc781a74d1549d9"
+    },
+    {
+      "path": "scripts/dynamic/dynamic_analysis.ps1",
+      "size_bytes": 6860,
+      "sha256": "e357b2f3bb4c29e921117be04d9b0a171e64d77978caebdce6274d30a783b04b"
+    },
+    {
+      "path": "scripts/dynamic/get_crash_log.ps1",
+      "size_bytes": 1370,
+      "sha256": "4d1325828981b55739c2f230c3620832876588a23ff2571237c4479f883ae76a"
+    },
+    {
+      "path": "scripts/dynamic/gminst_infra_server.py",
+      "size_bytes": 19668,
+      "sha256": "d9f39415baa0b3bfe85a4a417a0d55c73250959fd79633943d1c67003026d85c"
+    },
+    {
+      "path": "scripts/dynamic/parse_fakenet_pcap.py",
+      "size_bytes": 15130,
+      "sha256": "486a4cbbaa14afcd5e63a5dc9cf5a788b035da6283d9253355ab8a618f8ce3ec"
+    },
+    {
+      "path": "scripts/dynamic/parse_sysmon_evtx.py",
+      "size_bytes": 3421,
+      "sha256": "5518de6d65d76e5e739ae1f1cf732c49f129892aa858e138c402a5e119503934"
+    },
+    {
+      "path": "scripts/dynamic/patch_pulsar_labcert.py",
+      "size_bytes": 8710,
+      "sha256": "1bff0978e49321215b693a5dc7fef92217dd661cd5a8305edc8aecae39736c35"
+    },
+    {
+      "path": "scripts/dynamic/patch_trez_systemsp_safe.py",
+      "size_bytes": 2714,
+      "sha256": "10d60d1bb12014709e0511bef00d2d3b07ce346b8fb0a2a7d8253dfdac1690fc"
+    },
+    {
+      "path": "scripts/dynamic/restore_clean.ps1",
+      "size_bytes": 1244,
+      "sha256": "fb005798769a3b7d7ccdae57cd7156e9f9f6dda659bf625daf1bdc5adcf61e78"
+    },
+    {
+      "path": "scripts/dynamic/run_and_dump.ps1",
+      "size_bytes": 793,
+      "sha256": "4349c7fc9b33b46be5093dbb491fc03559cb49ff43964c79b08cd78fd6be69d6"
+    },
+    {
+      "path": "scripts/dynamic/run_unified_campaign.py",
+      "size_bytes": 5091,
+      "sha256": "aee301aadb8e3d82e52d6f53d22ab51cdcfccf24de4c170cc83b1d06c492ce29"
+    },
+    {
+      "path": "scripts/dynamic/seed_discord_trez.ps1",
+      "size_bytes": 3594,
+      "sha256": "cf1f57943002b409f0eab9350b5d5618ebfb5fffb8a55e9229d8d027332b235b"
+    },
+    {
+      "path": "scripts/dynamic/send_patched.ps1",
+      "size_bytes": 1915,
+      "sha256": "a34b1c74aac808fa78ef205798260ac30edf4282320929cea5c717e170f2a450"
+    },
+    {
+      "path": "scripts/dynamic/send_patched_winrm.ps1",
+      "size_bytes": 772,
+      "sha256": "05c10f4bc1a66f88723d9512fe206ad8d62a30d3e551d7bdd92fb346bab3ccb5"
+    },
+    {
+      "path": "scripts/dynamic/trez_experiment_pack.ps1",
+      "size_bytes": 3705,
+      "sha256": "8d39dde44e44a5bb43ce43c5eff15958e65244ada8757dcd3ebcbdbafe93155d"
+    },
+    {
+      "path": "scripts/dynamic/unified_campaign_guest.ps1",
+      "size_bytes": 2847,
+      "sha256": "1c689168cb5db5ec5a42dc585b9cdf933a296000db59ea867ea25b94ebce0fc5"
+    },
+    {
+      "path": "scripts/dynamic/vbox_guest.py",
+      "size_bytes": 3154,
+      "sha256": "183dc248a130231dd19f50cea8290e8b39d377f64c465bc73e5722c71f0fb075"
+    },
+    {
+      "path": "scripts/gen_inventory.py",
+      "size_bytes": 4858,
+      "sha256": "6853294bca6a8e92532ed9e87c5750c1cc6954430a5b9e9b6f6c940d645448ec"
+    },
+    {
+      "path": "scripts/make_b64.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_cctor_il.py",
+      "size_bytes": 5316,
+      "sha256": "fc5fd7e896d899bb8e61713176e6c4e123671d38b73290d6723a4266e42e24b2"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_cctor_target.py",
+      "size_bytes": 8916,
+      "sha256": "2f444658297bbfd9a87c6490672b979a6a631b849a2bbe3f9971807ca260abb1"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_extract_c2.py",
+      "size_bytes": 7684,
+      "sha256": "45c6cd00f9d9dce25dbff907435646bda3b736128eda036005c5335c25bae003"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_extract_cleaned.py",
+      "size_bytes": 2001,
+      "sha256": "f92bdbe7a94a2cb184f2a3593e65c6682bc6a4d452420153f11074ee0d089251"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_find_antivm.py",
+      "size_bytes": 1629,
+      "sha256": "dd8de47198b5d5064e317fcc27f2202bd44088e075570d06b490e3090b8a0bf3"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_find_blobs.py",
+      "size_bytes": 7598,
+      "sha256": "80a8675d7bf5df0ec99296cbd9f664b8834ef691afa7c9286b754a84bcd7725a"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_key_trace.py",
+      "size_bytes": 6664,
+      "sha256": "7d0847fa46f3fd988c048d1e85ede39d768dab91e21074e0186daabcc0c560b2"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_map.py",
+      "size_bytes": 5103,
+      "sha256": "0c11e0c1ce35a2b402af3a99d81383948be26ed42d2e8d8b9a463d37e90208b5"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_patch.py",
+      "size_bytes": 6362,
+      "sha256": "bca1b834d7bd7082b3358f8781f2d96c25e6e2462d82c61e5b40e44f1226051d"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_patch_win.py",
+      "size_bytes": 2240,
+      "sha256": "f3c8b5d5c7c81751dbbaebc10d8061867bc43c5c7e750b60674177db2286fd30"
+    },
+    {
+      "path": "scripts/pulsar/pulsar_us_raw.py",
+      "size_bytes": 5923,
+      "sha256": "50440d93c9b48c5675bb4f5b3a47533f957f567dcb4d56722ffc64b4fb2cde97"
+    },
+    {
+      "path": "scripts/release/audit_sensitive_data.py",
+      "size_bytes": 15868,
+      "sha256": "c1899c1fe972c8651f3156b02e1917d25896f48c5176e7bafadc45b4f022871d"
+    },
+    {
+      "path": "scripts/release/build_public_release.py",
+      "size_bytes": 17237,
+      "sha256": "e9967cda92a5818d616ffa7cd3a6fad567340b6c5c1c1601d668a83d84fa15f4"
+    },
+    {
+      "path": "scripts/release/build_restricted_manifest.py",
+      "size_bytes": 4108,
+      "sha256": "74f456bea3c6238ce491958cdf1170f423ee68c8331ebf1ac2dacc02fef1d60b"
+    },
+    {
+      "path": "scripts/release/check_publication_consistency.py",
+      "size_bytes": 5309,
+      "sha256": "991ff693f53c0597542ad485e57fc2c2cb20893bc5773cb058ebba64b422d997"
+    },
+    {
+      "path": "scripts/release/validate_public_release.py",
+      "size_bytes": 7107,
+      "sha256": "2b48f7af20750e0b9714469672dfc413235b9b21eb2f770c3271059e0b1ea031"
+    },
+    {
+      "path": "scripts/run_all_analysis.sh",
+      "size_bytes": 5745,
+      "sha256": "0eda7fdc92e2f05c3b1a83c15eab37396e8f6e5c22de46e16b32f61660211017"
+    },
+    {
+      "path": "scripts/static/analyze_binwalk.sh",
+      "size_bytes": 921,
+      "sha256": "da24c200cad1ce13c8f0fc2f3c01e3cfdf994a690e16fb61be662f56d4c53745"
+    },
+    {
+      "path": "scripts/static/analyze_capa.py",
+      "size_bytes": 1920,
+      "sha256": "b498554065dad718201491043d7293d5b8d13f95e81df5a5002725709ebbadf8"
+    },
+    {
+      "path": "scripts/static/analyze_pev.sh",
+      "size_bytes": 1187,
+      "sha256": "6cabda42a8cbc746d50891cc021a11a29eaf0ad83325a2dcd9e98396a5f66fec"
+    },
+    {
+      "path": "scripts/static/analyze_radare2.sh",
+      "size_bytes": 1715,
+      "sha256": "08d089f99a5df3722db9dbdad6c4033d0765cd844e8693ddc7196962149a017d"
+    },
+    {
+      "path": "scripts/static/analyze_ssdeep.py",
+      "size_bytes": 3448,
+      "sha256": "4bb3c5d20eaf27bdf714bcdeddf5376964239a3e31cbaa9c437ea8c0ce6559a3"
+    },
+    {
+      "path": "scripts/static/carve_overlay_signatures.py",
+      "size_bytes": 4893,
+      "sha256": "896bc067ec5d879ee72ecd7a46276e7f5156951f9cd51eb3333d8042bebeeea4"
+    },
+    {
+      "path": "scripts/static/dnfile_inspect.py",
+      "size_bytes": 436,
+      "sha256": "4b96ec4237929392c0bd0a593a58afa493e61bb69cce1f1159889e4e4426898d"
+    },
+    {
+      "path": "scripts/static/extract_floss_strings.py",
+      "size_bytes": 1969,
+      "sha256": "d6e22420e14fb12add22f60506369177bd6e34b86de4dda35f85a11a82996617"
+    },
+    {
+      "path": "scripts/static/extract_hashes.py",
+      "size_bytes": 2548,
+      "sha256": "f1976f973e72d709fe49cb4b1552a99d2bba1f4ad74eea822e6da77f87e8efe2"
+    },
+    {
+      "path": "scripts/static/extract_pe_info.py",
+      "size_bytes": 4041,
+      "sha256": "03bd863293273005494cda1f6a914edc1c78d78456f85eacfa16cafc3f9a2698"
+    },
+    {
+      "path": "scripts/static/extract_pulsar_message_matrix.py",
+      "size_bytes": 7400,
+      "sha256": "acf83b4a624dc941942caaad2869d53d368e385c3cf7b148f00fd11c06c6d127"
+    },
+    {
+      "path": "scripts/static/extract_strings.py",
+      "size_bytes": 4390,
+      "sha256": "d4e8dcdaf4d289c834d08b4bb14ab27d99425b262e68dd4975924f0cc3a80236"
+    },
+    {
+      "path": "scripts/static/postevak_unpack.py",
+      "size_bytes": 3879,
+      "sha256": "db74bcf864dc4f6830282ae24251bb00f91546cc9d3dae0bbc5714487b3ad6e3"
+    },
+    {
+      "path": "scripts/static/scan_clamav.sh",
+      "size_bytes": 961,
+      "sha256": "84aa713c4a7f7031c8e19510212ba3f044273fb1b27af621c1c3400d6f5747c1"
+    },
+    {
+      "path": "scripts/static/scan_yara.py",
+      "size_bytes": 2771,
+      "sha256": "25da7dcba2656f19b6464403e943ccd04081bda7d5203c062c3d9c6e70829cdd"
+    },
+    {
+      "path": "scripts/static/trez_reversing_utils.py",
+      "size_bytes": 7374,
+      "sha256": "ff05fa604f7b5b83b31d311702c429bd3e71b94b223af35aa161fa1229153c3d"
+    },
+    {
+      "path": "scripts/static/triage_enrich.py",
+      "size_bytes": 7346,
+      "sha256": "52168b516a97d21e8be71c0da8eb6ed51af51f4dd5f8c3a6f0f468fea1941ba4"
+    },
+    {
+      "path": "scripts/static/update_iocs_stix.py",
+      "size_bytes": 6536,
+      "sha256": "c42e73473943e2f44edaa9b2f0d5b3c3c9fcf56dbd3a67d5a1234554c2bacb45"
+    },
+    {
+      "path": "scripts/utils/make_b64.py",
+      "size_bytes": 252,
+      "sha256": "5cfb9512dda246fee3757c4f5bc55ed3218430382589e2de08cac716b58dff76"
+    },
+    {
+      "path": "scripts/utils/transfer_via_vagrant.py",
+      "size_bytes": 2481,
+      "sha256": "7bd352fe32e858f425a16df8d5d76987531cd2a6a577c28bc06324026c6760ed"
+    },
+    {
+      "path": "scripts/utils/verify_appy_patched_enc.py",
+      "size_bytes": 1298,
+      "sha256": "cb1758f5f672a046d4482919d38fb70f91211ae37d5c296e2fe6aceb93fead6d"
+    },
+    {
+      "path": "tools/de4dot-cex.zip",
+      "size_bytes": 2829058,
+      "sha256": "c726cbd18b894ca63b7f6a565c6c86ef512b96e68119c6502cdf64a51f6a1c78"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/COPYING",
+      "size_bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.ICSharpCode.SharpZipLib.txt",
+      "size_bytes": 1811,
+      "sha256": "a9cb8a4b8969e7ddf2927e07bcc17754a0d3b46a22ed94556cc912c750182c1f"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.QuickLZ.txt",
+      "size_bytes": 470,
+      "sha256": "c71f55ac4d4ccf5e61010dbd6cdecc3f18587b85e65f02067072b0917f977150"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.de4dot.txt",
+      "size_bytes": 845,
+      "sha256": "6e65194ea8cd9e773fcade7ee7a8ed6d906a3731ffb5e32fda0079f0f214a23f"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.dnlib.txt",
+      "size_bytes": 1225,
+      "sha256": "0eb3e7de2d66b28ad0c1f1757c1e2217e252debdb5a6dd566674e63974517a57"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.lzma.txt",
+      "size_bytes": 612,
+      "sha256": "50fbd61a1377396f5fcbbcf1163f6ac608c4e937dc068c41a3a3098e3394a58c"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.lzmat.txt",
+      "size_bytes": 1182,
+      "sha256": "ebb6d5803fbe705e0e28005c2b92acc3cae107b8313d391b5c3907f5be72dc8a"
+    },
+    {
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.randomc.txt",
+      "size_bytes": 248,
+      "sha256": "352b4c545ad033ffccfcfd4109cd63bf4dd43511afef59e105791bc3e12824ba"
+    },
+    {
+      "path": "tools/de4dot-cex/Test.Rename.Dll.dll",
+      "size_bytes": 63488,
+      "sha256": "bcd9fad8e3ab87b4be7d6996d1defcd96a8fe74b0a87a4d445dc34e775a85f6e"
+    },
+    {
+      "path": "tools/de4dot-cex/Test.Rename.Dll.pdb",
+      "size_bytes": 179712,
+      "sha256": "a60f44c168f64513c9f852319486028c68ca54c9fa41aa6ae0008b7bf1bf0413"
+    },
+    {
+      "path": "tools/de4dot-cex/Test.Rename.exe",
+      "size_bytes": 6656,
+      "sha256": "d1dabe9689eb3eb171cba233c700186016b0cd179db1b08f07338dbcd050d60c"
+    },
+    {
+      "path": "tools/de4dot-cex/Test.Rename.pdb",
+      "size_bytes": 19968,
+      "sha256": "e7d57b75a9a0cf11f1247c70de255604c7932148548e4ec8101708f3a457bf5f"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyData.dll",
+      "size_bytes": 61952,
+      "sha256": "2e91c540553e6432f24d4fb6b6b407eafd393b958bdff56fafaf615def9afa67"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyData.pdb",
+      "size_bytes": 126464,
+      "sha256": "478fed113f925f8cfe8ebb33cf1d5d825081b856f2eb7d5f38e56c350c017d01"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20-x64.exe",
+      "size_bytes": 5120,
+      "sha256": "e2d749f5b5e7eb849ab5cc72a19481e569335fc6a414dc65ab570ac0f6ba70ea"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20-x64.exe.config",
+      "size_bytes": 214,
+      "sha256": "357c03e99f43f0426f376cfede6524aa5e26387a3c1bd5ee61714df43e9dbfb6"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20-x64.pdb",
+      "size_bytes": 13824,
+      "sha256": "b1135d92b335c58cf813c14a9dbd20a4889dc7f3d168e40f2001bd956ba89d36"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20.exe",
+      "size_bytes": 5632,
+      "sha256": "4cc35f8e121ae20b813aeefb9beea4d20e5d4b70c86292f0f335469fa6da9ace"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20.exe.config",
+      "size_bytes": 214,
+      "sha256": "357c03e99f43f0426f376cfede6524aa5e26387a3c1bd5ee61714df43e9dbfb6"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20.pdb",
+      "size_bytes": 13824,
+      "sha256": "fc9a0d1cd893f54c336d2b35fba92453cdb7ee8aa41518813c80d167c1c9b34a"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40-x64.exe",
+      "size_bytes": 5120,
+      "sha256": "0276195ef3678753d666d556aa3154bc5103eaf28bf484f07eda6e3d3228dc0b"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40-x64.exe.config",
+      "size_bytes": 208,
+      "sha256": "f586a52e0e29cc8fe05d6a255f6a3fbc8d14fca8560788f63830962f2d5f1383"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40-x64.pdb",
+      "size_bytes": 13824,
+      "sha256": "e2b9489081952833b622ba4a549693caab302042779ef053f6e76386b233d30a"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40.exe",
+      "size_bytes": 5632,
+      "sha256": "a222c177c52c07014542abced00feae38889f9aef7cfac7227c3f5feeb7d1eae"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40.exe.config",
+      "size_bytes": 208,
+      "sha256": "f586a52e0e29cc8fe05d6a255f6a3fbc8d14fca8560788f63830962f2d5f1383"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40.pdb",
+      "size_bytes": 13824,
+      "sha256": "1062a4a60131b77390b5aa9cecdf3b2506ab1d6376c1330419cfbf94c569f182"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-x64.exe",
+      "size_bytes": 5120,
+      "sha256": "d20081dfe78fe10346d70644d92b43934a703dc9207255a3a4ab88ba4246f00e"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-x64.exe.config",
+      "size_bytes": 252,
+      "sha256": "aed6224c24f14853f35cd6077e68b3721bf5055b43d64724437e8164ada025b7"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer-x64.pdb",
+      "size_bytes": 13824,
+      "sha256": "1f4218d4c9ae0621922a615e70b6abd7e5e552130301a42254aea227e4b2aef8"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer.exe",
+      "size_bytes": 5632,
+      "sha256": "1e9c9f02eff87555bc4bb7c59346fc194fbea3e91c4f9faa61609382735fcc40"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer.exe.config",
+      "size_bytes": 252,
+      "sha256": "aed6224c24f14853f35cd6077e68b3721bf5055b43d64724437e8164ada025b7"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/AssemblyServer.pdb",
+      "size_bytes": 13824,
+      "sha256": "f5920e1ed7a5999fa87163fd201d0f6694c80aa29458a0851e620dc59e162f23"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/BeaEngine.dll",
+      "size_bytes": 250880,
+      "sha256": "2fbe38190fec83b2414ea50c137b1cd12acfa0b8e090abb7afdf56e20357968d"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/LinqBridge.dll",
+      "size_bytes": 62976,
+      "sha256": "acb589d7708040e016cf3f25dfc3309d2366a58c85fdb79fa6295c07f95acaa4"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.blocks.dll",
+      "size_bytes": 146432,
+      "sha256": "ba197b4b6a19ce6242256639a3f641575c77108a07d5fcd3ac13f1d38bfcf98f"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.blocks.pdb",
+      "size_bytes": 448000,
+      "sha256": "2f34ef9acb87f1bad0aa23841907e5b226ef977cc76c815382250ecd1151f725"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.code.dll",
+      "size_bytes": 1171456,
+      "sha256": "c6d7d8616d74179dbef9ce441f02cdfd2b0eaaec55bce1d209c86f196ce55135"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.code.pdb",
+      "size_bytes": 2915840,
+      "sha256": "2f1fe823b84f12a11a7f3e19bb60583d69ef71a1ac57240ca3d532d27eb63451"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.cui.dll",
+      "size_bytes": 43520,
+      "sha256": "ac7b8dfb428d46cd31f3fca3c4002ba01a3acd67dc2998e11941d519f34cb792"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.cui.pdb",
+      "size_bytes": 71168,
+      "sha256": "029cba4deec4c81d7176e148f7bcfffbe262006b9d6cd8e69e56a34d9a027267"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.mdecrypt.dll",
+      "size_bytes": 22016,
+      "sha256": "1f765abd720d9b38561826b4c034416156bf9e9903d9062c83e6aafc0b197d47"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/de4dot.mdecrypt.pdb",
+      "size_bytes": 36352,
+      "sha256": "002e7884add7a16a1364158ba36de3ab2ea7924d49ab053a7f4b2bc23b6bc5fd"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/dnlib.dll",
+      "size_bytes": 970752,
+      "sha256": "1b9e108e458c30655f98bb681bc6162b39c08e781264f2181e18be297d7b22d2"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/dnlib.pdb",
+      "size_bytes": 2909696,
+      "sha256": "1c546cf8c8f281cb11590eccc74f6dd99e076eddee3fc6b2f789b7c7ef9c6a04"
+    },
+    {
+      "path": "tools/de4dot-cex/bin/dnlib.xml",
+      "size_bytes": 1811904,
+      "sha256": "138046cd15f4d276f0736e0bd21d0b9ec65fd9a4d7de9cff57f5432fc3338a57"
+    },
+    {
+      "path": "tools/de4dot-cex/de4dot-x64.exe",
+      "size_bytes": 4608,
+      "sha256": "31892c6ba09d5ec1ad774b036a57936221b788cc2bb7af34e803b97b466a6e8d"
+    },
+    {
+      "path": "tools/de4dot-cex/de4dot-x64.exe.config",
+      "size_bytes": 369,
+      "sha256": "caba4f4bfa95539f0dc3dfa3ec1229b325bf1c307bd666a3889fdf96421f5407"
+    },
+    {
+      "path": "tools/de4dot-cex/de4dot-x64.pdb",
+      "size_bytes": 13824,
+      "sha256": "e4b0e708e323f699175c1fac7c44ee73966fc4f4c26b4482a4b66f79e0016230"
+    },
+    {
+      "path": "tools/de4dot-cex/de4dot.exe",
+      "size_bytes": 5632,
+      "sha256": "0dd150d75641089f7cc7de58e064ce6d091a2dad87f69fa812321838efff0752"
+    },
+    {
+      "path": "tools/de4dot-cex/de4dot.exe.config",
+      "size_bytes": 369,
+      "sha256": "caba4f4bfa95539f0dc3dfa3ec1229b325bf1c307bd666a3889fdf96421f5407"
+    },
+    {
+      "path": "tools/de4dot-cex/de4dot.pdb",
+      "size_bytes": 13824,
+      "sha256": "99e8df9d42ff03da8b52acaaae554b9fd09c7887cf4955872f4aea28a0a7eb66"
+    }
+  ]
+}

@@ -189,28 +189,28 @@ Generado por `scripts/backlog_tracker.py`. No editar a mano.
 | P2-056 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
 | P2-057 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
 | P2-058 | DONE | reports/analysis/DETECCIONES-Y-FRAMEWORK.md §4 | decision: no restaurar framework, preservado en backup |
-| P2-096 | DONE |  | detecciones implementadas, validadas (sigma-cli/suricata/stix) y replayed contra PCAPs; ver SURICATA-PCAP-VALIDATION.md |
-| P3-001 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-002 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-003 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-004 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-005 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-006 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-007 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-008 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-009 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-010 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-011 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-012 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-013 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-014 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-015 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-016 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-017 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
-| P3-018 | PARCIAL | docs/00_INDICE_GENERAL.md + reports/analysis/ | documentos consolidados creados; release/publicacion fuera de alcance |
+| P2-096 | DONE | detection/ | detecciones implementadas, validadas (sigma-cli/suricata/stix) y replayed contra PCAPs; ver SURICATA-PCAP-VALIDATION.md |
+| P3-001 | DONE | reports/publication/00-RESUMEN-EJECUTIVO.md | resumen ejecutivo autonomo; separa confirmado, implementado, no observado, impacto y limitaciones |
+| P3-002 | DONE | reports/publication/01-INFORME-PRINCIPAL.md + README.md + docs/00_INDICE_GENERAL.md | informe principal consolidado; documentos de entrada actualizados y documentos legacy marcados historicos/superseded |
+| P3-003 | DONE | reports/publication/06-OSINT-NORMALIZADO.md | fuentes, fechas, estados, confianza, ciclo de vida y atribucion OSINT normalizados |
+| P3-004 | DONE | reports/publication/02-METODOLOGIA-FORENSE.md | metodologia reproducible de adquisicion, extraccion, estatico, dinamico, OSINT, deteccion y release |
+| P3-005 | DONE | reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md | diagrama de cadena con fases, plataformas, transferencias y evidencia inferida |
+| P3-006 | DONE | reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md | diagrama por componente con TREZ, SystemSP, payloads Python, loader y Pulsar separados |
+| P3-007 | DONE | reports/publication/04-TIMELINE-VISUAL.md | timeline UTC con fuentes, confianza y separacion de timestamps sospechosos |
+| P3-008 | DONE | reports/publication/05-MATRIZ-CAPACIDADES.md | matriz consolidada por componente/capacidad con evidencia, estado y confianza |
+| P3-009 | DONE | reports/publication/07-ANEXO-IOCS.md | IoCs normalizados, agrupados, con contexto, caducidad, fuente y advertencias de comparticion |
+| P3-010 | DONE | reports/publication/08-ANEXO-DETECCIONES.md | YARA/Sigma/Suricata/STIX/SIEM documentados con versiones, validacion y limitaciones |
+| P3-011 | DONE | reports/publication/09-ANEXO-CADENA-CUSTODIA.md | origen, hashes, transformaciones, derivados, contenedor cifrado y manifiestos documentados |
+| P3-012 | DONE | reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md | incluye C2 Pulsar no recuperado, comportamiento real no observado, efectos no ejercitados y atribucion no concluyente |
+| P3-013 | DONE | reports/publication/11-REFERENCIAS-INTERNAS.md | matriz de trazabilidad de afirmaciones principales a evidencia, scripts, logs y fuentes |
+| P3-014 | DONE | reports/publication/12-NOMENCLATURA-Y-FORMATO.md + scripts/release/check_publication_consistency.py | nomenclatura normalizada y validacion automatica de referencias/nombres sin errores |
+| P3-015 | DONE | reports/publication/ + scripts/release/check_publication_consistency.py | pasada editorial automatizada: 13 documentos, 0 errores, sin URLs sensibles ni rutas personales; legibilidad basica validada |
+| P3-016 | DONE | release/public/gminst4ll-public-v2/ + release/security/PUBLIC-REDACTION-POLICY.md + release/restricted/RESTRICTED-RELEASE-MANIFEST.json + reports/publication/ | snapshot publico sanitizado regenerado con paquete editorial: 95 entradas manifest, 0 hallazgos patron, 0 exact leaks, 0 artefactos prohibidos; version restringida inventariada |
+| P3-017 | PARCIAL | release/review/P3-017-REVIEW-PACKET.md + scripts/release/check_publication_consistency.py | paquete de revision humana independiente y QA editorial automatizado preparados; falta que una persona distinta revise cifras, hashes, fechas, atribuciones y claims principales |
+| P3-018 | PARCIAL | release/delivery/DELIVERY-README.md + release/CHANGELOG-v2.md + release/public/gminst4ll-public-v2/PUBLIC-RELEASE-MANIFEST.json + release/restricted/RESTRICTED-RELEASE-MANIFEST.json | procedimiento de entrega, changelog y manifiestos preparados; falta cerrar P3-017, commit/tag formal y copia final verificada |
 
 ## Resumen
 
-- DONE: 176
-- PARCIAL: 28
+- DONE: 202
+- PARCIAL: 2
 - TOTAL: 204

@@ -1,0 +1,34 @@
+// GMinst4ll campaign — Microsoft Sentinel KQL
+// Técnica: T1547.001 (Winlogon UserInit), T1059.005 (wscript), T1102 (web services C2), T1041 (Telegram exfil)
+
+// 1. Modificación de UserInit para persistencia
+DeviceRegistryEvents
+| where RegistryKey has "CurrentVersion\\Winlogon" and RegistryValueName == "UserInit"
+| where RegistryValueData has "wscript"
+| project TimeGenerated, DeviceName, InitiatingProcessFileName, RegistryValueData
+
+// 2. Ejecución de wscript desde %PROGRAMDATA%\SystemSP o WinDate32
+| union (
+    DeviceProcessEvents
+    | where FileName =~ "wscript.exe"
+    | where ProcessCommandLine has_any ("SystemSP", "WinDate32", "max.vbs", "rodendron.vbs", "WinMainTELE.vbs")
+    | project TimeGenerated, DeviceName, ProcessCommandLine, InitiatingProcessFileName
+)
+
+// 3. Conexiones a infraestructura C2 de la campaña
+DeviceNetworkEvents
+| where RemoteUrl has_any ("pastebin.com/raw/FgUMQ9vE", "pastebin.com/raw/E3s5iTTz",
+                          "api.telegram.org/bot0000000000",
+                          "reddit.com/user/Over_Media6257", "github.com/boycots563")
+| project TimeGenerated, DeviceName, InitiatingProcessFileName, RemoteUrl, RemoteIP
+
+// 4. Creación de archivos en rutas de persistencia de la campaña
+DeviceFileEvents
+| where FolderPath has_any ("\\SystemSP\\", "\\WinDate32\\")
+| project TimeGenerated, DeviceName, FileName, FolderPath, InitiatingProcessFileName
+
+// 5. Bloqueo de dominios AV vía hosts (T1562.001)
+DeviceFileEvents
+| where FolderPath endswith "\\drivers\\etc\\hosts"
+| where InitiatingProcessFileName in~ ("cmd.exe", "wscript.exe", "powershell.exe")
+| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine

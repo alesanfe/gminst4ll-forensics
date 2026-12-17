@@ -1,0 +1,28 @@
+# GMinst4ll campaign — Splunk SPL
+
+# 1. Winlogon UserInit modification (Sysmon EID 13, T1547.001)
+index=sysmon EventCode=13 TargetObject="*CurrentVersion\\Winlogon\\UserInit" Details="*wscript*"
+| table _time host Image TargetObject Details
+
+# 2. Suspicious wscript from campaign paths (EID 1, T1059.005)
+index=sysmon EventCode=1 Image="*\\wscript.exe" CommandLine IN ("*SystemSP*","*WinDate32*","*max.vbs*","*rodendron.vbs*")
+| table _time host Image CommandLine ParentImage
+
+# 3. C2 infrastructure connections (EID 3, T1102/T1041)
+index=sysmon EventCode=3 (DestinationHostname="*pastebin.com*" OR DestinationHostname="*api.telegram.org*" OR DestinationHostname="*boycots563*")
+| table _time host Image DestinationHostname DestinationIp DestinationPort
+
+# 4. Campaign file drops (EID 11)
+index=sysmon EventCode=11 TargetFilename IN ("*\\SystemSP\\*","*\\WinDate32\\*")
+| table _time host Image TargetFilename
+
+# 5. hosts file tampering (T1562.001)
+index=sysmon EventCode=11 TargetFilename="*\\drivers\\etc\\hosts" Image IN ("*cmd.exe","*wscript.exe","*powershell.exe")
+| table _time host Image CommandLine
+
+# 6. Hash-based detection — process creation matching campaign SHA256 (EID 1)
+index=sysmon EventCode=1 Hashes IN ("SHA256=d70c31b02f88ad239507c47c9fbde3353b5b93b6892e48bf5ba25322aa667e77",
+"SHA256=eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699",
+"SHA256=4c6284337a4065cb397d02a8a67c460d0f1eee56f6a5af79534521606c695840",
+"SHA256=ea9ca99f7fd90071074649b1de5a004362f4aa3265809a26b48fa3b1017c90e2")
+| table _time host Image Hashes CommandLine

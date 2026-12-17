@@ -1,0 +1,127 @@
+subtype,message,namespace,direction,category,field_count,fields,dynamic_evidence,confidence
+1,KematianZipMessage,Pulsar.Common.Models,unknown,otros/core,0,,,inferred_metadata_order
+2,FileTransferRequest,Pulsar.Common.Messages,server_to_client,otros/core,2,1:int Id; 2:string RemotePath,,inferred_metadata_order
+3,DoCreateRegistryValue,Pulsar.Common.Messages,server_to_client,otros/core,2,1:string KeyPath; 2:RegistryValueKind Kind,,inferred_metadata_order
+4,DoDeleteRegistryValue,Pulsar.Common.Messages,server_to_client,otros/core,2,1:string KeyPath; 2:string ValueName,,inferred_metadata_order
+5,DoRenameRegistryKey,Pulsar.Common.Messages,server_to_client,otros/core,3,1:string ParentPath; 2:string OldKeyName; 3:string NewKeyName,,inferred_metadata_order
+6,GetChangeRegistryValueResponse,Pulsar.Common.Messages,client_to_server,otros/core,4,1:string KeyPath; 2:RegValueData Value; 3:bool IsError; 4:string ErrorMsg,,inferred_metadata_order
+7,GetDeleteRegistryValueResponse,Pulsar.Common.Messages,client_to_server,otros/core,4,1:string KeyPath; 2:string ValueName; 3:bool IsError; 4:string ErrorMsg,,inferred_metadata_order
+8,GetRegistryKeysResponse,Pulsar.Common.Messages,client_to_server,otros/core,4,1:RegSeekerMatch[] Matches; 2:string RootKey; 3:bool IsError; 4:string ErrorMsg,,inferred_metadata_order
+9,DoStartupItemAdd,Pulsar.Common.Messages,server_to_client,otros/core,1,1:StartupItem StartupItem,,inferred_metadata_order
+10,DoStartupItemRemove,Pulsar.Common.Messages,server_to_client,otros/core,1,1:StartupItem StartupItem,,inferred_metadata_order
+11,GetSystemInfoResponse,Pulsar.Common.Messages,client_to_server,otros/core,1,"1:List<Tuple<string, string>> SystemInfos",respuesta GetSystemInfo validada en laboratorio,observed_dynamic
+12,DoClientReconnect,Pulsar.Common.Messages,server_to_client,otros/core,0,,,inferred_metadata_order
+13,GetDebugLog,Pulsar.Common.Messages,server_to_client,otros/core,1,1:string Log,,inferred_metadata_order
+14,GetKeyloggerLogsDirectoryResponse,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string LogsDirectory,respuesta directorio keylogger validada en laboratorio,observed_dynamic
+15,GetPasswordsResponse,Pulsar.Common.Messages,client_to_server,otros/core,1,1:List<RecoveredAccount> RecoveredAccounts,,inferred_metadata_order
+16,GetMonitorsResponse,Pulsar.Common.Messages,client_to_server,otros/core,1,1:int Number,,inferred_metadata_order
+17,PingRequest,Pulsar.Common.Messages,server_to_client,core/c2,0,,,inferred_metadata_order
+18,PingResponse,Pulsar.Common.Messages,client_to_server,core/c2,0,,,inferred_metadata_order
+19,SetStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string Message,,inferred_metadata_order
+20,SetUserActiveWindowStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string WindowTitle,,inferred_metadata_order
+21,SetUserClipboardStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string ClipboardText,estado clipboard validado en laboratorio,observed_dynamic
+22,SetUserStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:UserStatus Message,,inferred_metadata_order
+23,DoVisitWebsite,Pulsar.Common.Messages.UserSupport.Website,server_to_client,control-remoto/administración,2,1:string Url; 2:bool Hidden,,inferred_metadata_order
+24,DoChat,Pulsar.Common.Messages.UserSupport.RemoteChat,server_to_client,control-remoto/administración,2,1:string PacketDms; 2:string User,,inferred_metadata_order
+25,DoChatAction,Pulsar.Common.Messages.UserSupport.RemoteChat,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+26,DoKillChatForm,Pulsar.Common.Messages.UserSupport.RemoteChat,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+27,DoStartChatForm,Pulsar.Common.Messages.UserSupport.RemoteChat,server_to_client,control-remoto/administración,5,1:string Title; 2:string WelcomeMessage; 3:bool TopMost; 4:bool DisableClose; 5:bool DisableType,,inferred_metadata_order
+28,GetChat,Pulsar.Common.Messages.UserSupport.RemoteChat,server_to_client,control-remoto/administración,1,1:string Message,,inferred_metadata_order
+29,DoShowMessageBox,Pulsar.Common.Messages.UserSupport.MessageBox,server_to_client,control-remoto/administración,4,1:string Caption; 2:string Text; 3:string Button; 4:string Icon,,inferred_metadata_order
+30,DoExecScript,Pulsar.Common.Messages.UserSupport.MessageBox,server_to_client,control-remoto/administración,3,1:string Language; 2:string Script; 3:bool Hidden,,inferred_metadata_order
+31,DoSendQuickCommand,Pulsar.Common.Messages.QuickCommands,server_to_client,control-remoto/administración,2,1:string Command; 2:string Host,,inferred_metadata_order
+32,DoDisableTaskManager,Pulsar.Common.Messages.QuickCommands,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+33,DoEnableTaskManager,Pulsar.Common.Messages.QuickCommands,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+34,GetPreviewImage,Pulsar.Common.Messages.Preview,server_to_client,consulta/telemetría,2,2:int Quality; 3:int DisplayIndex,,inferred_metadata_order
+35,GetPreviewResponse,Pulsar.Common.Messages.Preview,client_to_server,consulta/telemetría,12,1:byte[] Image; 2:int Quality; 3:int Monitor; 4:Resolution Resolution; 5:string CPU; 6:string GPU; 7:string RAM; 8:string Uptime; 9:string AV; 10:string MainBrowser; 11:bool HasWebcam; 12:string AFKTime,,inferred_metadata_order
+36,ClientIdentification,Pulsar.Common.Messages.Other,client_to_server,core/c2,12,1:string Version; 2:string OperatingSystem; 3:string AccountType; 4:string Country; 5:string CountryCode; 6:int ImageIndex; 7:string Id; 8:string Username; 9:string PcName; 10:string Tag; 11:string EncryptionKey; 12:byte[] Signature,identificación cliente validada en laboratorio,observed_dynamic
+37,ClientIdentificationResult,Pulsar.Common.Messages.Other,server_to_client,core/c2,1,1:bool Result,respuesta/aceptación C2 validada en laboratorio,observed_dynamic
+38,StartProcessOnMonitor,Pulsar.Common.Messages.Other,server_to_client,otros/core,2,1:string Application; 2:int MonitorID,,inferred_metadata_order
+39,GetAvailableWebcams,Pulsar.Common.Messages.Webcam,server_to_client,vigilancia/control-intrusivo,0,,,inferred_metadata_order
+40,GetAvailableWebcamsResponse,Pulsar.Common.Messages.Webcam,client_to_server,vigilancia/control-intrusivo,1,1:string[] Webcams,,inferred_metadata_order
+41,GetWebcam,Pulsar.Common.Messages.Webcam,server_to_client,vigilancia/control-intrusivo,7,1:bool CreateNew; 2:int Quality; 3:int DisplayIndex; 4:RemoteWebcamStatus Status; 5:bool UseGPU; 6:int FramesRequested; 7:bool IsBufferedMode,,inferred_metadata_order
+42,GetWebcamResponse,Pulsar.Common.Messages.Webcam,client_to_server,vigilancia/control-intrusivo,7,1:byte[] Image; 2:int Quality; 3:int Monitor; 4:Resolution Resolution; 5:long Timestamp; 6:bool IsLastRequestedFrame; 7:float FrameRate,,inferred_metadata_order
+43,DoInstallVirtualMonitor,Pulsar.Common.Messages.Monitoring.VirtualMonitor,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+44,DoUninstallVirtualMonitor,Pulsar.Common.Messages.Monitoring.VirtualMonitor,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+45,DoDrawingEvent,Pulsar.Common.Messages.Monitoring.RemoteDesktop,server_to_client,vigilancia/control-intrusivo,9,1:int X; 2:int Y; 3:int PrevX; 4:int PrevY; 5:int StrokeWidth; 6:int ColorArgb; 7:bool IsEraser; 8:bool IsClearAll; 9:int MonitorIndex,,inferred_metadata_order
+46,DoKeyboardEvent,Pulsar.Common.Messages.Monitoring.RemoteDesktop,server_to_client,vigilancia/control-intrusivo,2,1:byte Key; 2:bool KeyDown,,inferred_metadata_order
+47,DoMouseEvent,Pulsar.Common.Messages.Monitoring.RemoteDesktop,server_to_client,vigilancia/control-intrusivo,5,1:MouseAction Action; 2:bool IsMouseDown; 3:int X; 4:int Y; 5:int MonitorIndex,,inferred_metadata_order
+48,GetDesktop,Pulsar.Common.Messages.Monitoring.RemoteDesktop,server_to_client,vigilancia/control-intrusivo,7,1:bool CreateNew; 2:int Quality; 3:int DisplayIndex; 4:RemoteDesktopStatus Status; 5:bool UseGPU; 6:int FramesRequested; 7:bool IsBufferedMode,,inferred_metadata_order
+49,GetDesktopResponse,Pulsar.Common.Messages.Monitoring.RemoteDesktop,client_to_server,vigilancia/control-intrusivo,7,1:byte[] Image; 2:int Quality; 3:int Monitor; 4:Resolution Resolution; 5:long Timestamp; 6:bool IsLastRequestedFrame; 7:float FrameRate,,inferred_metadata_order
+50,GetMonitors,Pulsar.Common.Messages.Monitoring.RemoteDesktop,server_to_client,vigilancia/control-intrusivo,0,,,inferred_metadata_order
+51,GetBrowsers,Pulsar.Common.Messages.Monitoring.Query,server_to_client,consulta/telemetría,0,,,inferred_metadata_order
+52,GetBrowsersResponse,Pulsar.Common.Messages.Monitoring.Query.Browsers,client_to_server,consulta/telemetría,1,1:List<QueryBrowsers> QueryBrowsers,,inferred_metadata_order
+53,GetPasswords,Pulsar.Common.Messages.Monitoring.Passwords,server_to_client,vigilancia/control-intrusivo,0,,,inferred_metadata_order
+54,GetKeyloggerLogsDirectory,Pulsar.Common.Messages.Monitoring.KeyLogger,server_to_client,vigilancia/control-intrusivo,0,,,inferred_metadata_order
+55,DoHVNCInput,Pulsar.Common.Messages.Monitoring.HVNC,server_to_client,vigilancia/control-intrusivo,3,1:uint msg; 2:int wParam; 3:int lParam,,inferred_metadata_order
+56,GetHVNCDesktop,Pulsar.Common.Messages.Monitoring.HVNC,server_to_client,vigilancia/control-intrusivo,7,1:bool CreateNew; 2:int Quality; 3:int DisplayIndex; 4:RemoteDesktopStatus Status; 5:bool UseGPU; 6:int FramesRequested; 7:bool IsBufferedMode,,inferred_metadata_order
+57,GetHVNCDesktopResponse,Pulsar.Common.Messages.Monitoring.HVNC,client_to_server,vigilancia/control-intrusivo,7,1:byte[] Image; 2:int Quality; 3:int Monitor; 4:Resolution Resolution; 5:long Timestamp; 6:bool IsLastRequestedFrame; 7:float Fps,,inferred_metadata_order
+58,StartHVNCProcess,Pulsar.Common.Messages.Monitoring.HVNC,server_to_client,vigilancia/control-intrusivo,3,1:string Path; 2:string Arguments; 3:bool DontCloneProfile,,inferred_metadata_order
+59,DoGetAddress,Pulsar.Common.Messages.Monitoring.Clipboard,client_to_server,vigilancia/control-intrusivo,1,1:string Type,solicitud clipper BTC validada en laboratorio,observed_dynamic
+60,DoSendAddress,Pulsar.Common.Messages.Monitoring.Clipboard,server_to_client,vigilancia/control-intrusivo,1,1:string Address,respuesta clipper BTC validada en laboratorio,observed_dynamic
+61,SendClipboardData,Pulsar.Common.Messages.Monitoring.Clipboard,client_to_server,vigilancia/control-intrusivo,1,1:string ClipboardText,,inferred_metadata_order
+62,DoBSOD,Pulsar.Common.Messages.FunStuff,server_to_client,disruptivo/persistencia/elevación,1,1:string Message,,inferred_metadata_order
+63,DoChangeWallpaper,Pulsar.Common.Messages.FunStuff,server_to_client,disruptivo/persistencia/elevación,3,1:string Message; 2:byte[] ImageData; 3:string ImageFormat,,inferred_metadata_order
+64,DoHideTaskbar,Pulsar.Common.Messages.FunStuff,server_to_client,disruptivo/persistencia/elevación,1,1:string Message,,inferred_metadata_order
+65,DoSwapMouseButtons,Pulsar.Common.Messages.FunStuff,server_to_client,disruptivo/persistencia/elevación,1,1:string Message,,inferred_metadata_order
+66,DoIlluminati,Pulsar.Common.Messages.FunStuff.GDI,server_to_client,disruptivo/persistencia/elevación,1,1:string Message,,inferred_metadata_order
+67,DoScreenCorrupt,Pulsar.Common.Messages.FunStuff.GDI,server_to_client,disruptivo/persistencia/elevación,1,1:string Message,,inferred_metadata_order
+68,DoClientDisconnect,Pulsar.Common.Messages.ClientManagement,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+69,DoClientUninstall,Pulsar.Common.Messages.ClientManagement,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+70,DoElevateSystem,Pulsar.Common.Messages.ClientManagement,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+71,AddCustomFileWinRE,Pulsar.Common.Messages.ClientManagement.WinRE,server_to_client,disruptivo/persistencia/elevación,2,1:string Path; 2:string Arguments,,inferred_metadata_order
+72,DoAddWinREPersistence,Pulsar.Common.Messages.ClientManagement.WinRE,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+73,DoRemoveWinREPersistence,Pulsar.Common.Messages.ClientManagement.WinRE,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+74,DoAskElevate,Pulsar.Common.Messages.ClientManagement.UAC,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+75,DoDeElevate,Pulsar.Common.Messages.ClientManagement.UAC,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+76,DoUACBypass,Pulsar.Common.Messages.ClientManagement.UAC,server_to_client,disruptivo/persistencia/elevación,0,,,inferred_metadata_order
+77,GetMicrophone,Pulsar.Common.Messages.Audio,server_to_client,vigilancia/control-intrusivo,4,1:bool CreateNew; 2:int DeviceIndex; 3:int Bitrate; 4:bool Destroy,,inferred_metadata_order
+78,GetMicrophoneDevice,Pulsar.Common.Messages.Audio,server_to_client,vigilancia/control-intrusivo,0,,,inferred_metadata_order
+79,GetMicrophoneDeviceResponse,Pulsar.Common.Messages.Audio,client_to_server,vigilancia/control-intrusivo,1,"1:List<Tuple<int, string>> DeviceInfos",,inferred_metadata_order
+80,GetMicrophoneResponse,Pulsar.Common.Messages.Audio,client_to_server,vigilancia/control-intrusivo,2,1:byte[] Audio; 2:int Device,,inferred_metadata_order
+81,GetOutput,Pulsar.Common.Messages.Audio,server_to_client,vigilancia/control-intrusivo,4,1:bool CreateNew; 2:int DeviceIndex; 3:int Bitrate; 4:bool Destroy,,inferred_metadata_order
+82,GetOutputDevice,Pulsar.Common.Messages.Audio,server_to_client,vigilancia/control-intrusivo,0,,,inferred_metadata_order
+83,GetOutputDeviceResponse,Pulsar.Common.Messages.Audio,client_to_server,vigilancia/control-intrusivo,1,"1:List<Tuple<int, string>> DeviceInfos",,inferred_metadata_order
+84,GetOutputResponse,Pulsar.Common.Messages.Audio,client_to_server,vigilancia/control-intrusivo,2,1:byte[] Audio; 2:int Device,,inferred_metadata_order
+85,DoCloseConnection,Pulsar.Common.Messages.Administration.TCPConnections,server_to_client,control-remoto/administración,4,1:string LocalAddress; 2:ushort LocalPort; 3:string RemoteAddress; 4:ushort RemotePort,,inferred_metadata_order
+86,GetConnections,Pulsar.Common.Messages.Administration.TCPConnections,server_to_client,control-remoto/administración,0,,,inferred_metadata_order
+87,GetConnectionsResponse,Pulsar.Common.Messages.Administration.TCPConnections,client_to_server,control-remoto/administración,1,1:TcpConnection[] Connections,,inferred_metadata_order
+88,DoProcessDump,Pulsar.Common.Messages.Administration.TaskManager,server_to_client,control-remoto/administración,1,1:int Pid,,inferred_metadata_order
+89,DoProcessDumpResponse,Pulsar.Common.Messages.Administration.TaskManager,client_to_server,control-remoto/administración,7,1:bool Result; 2:string DumpPath; 3:long Length; 4:int Pid; 5:string ProcessName; 6:string FailureReason; 7:long UnixTime,,inferred_metadata_order
+90,DoProcessEnd,Pulsar.Common.Messages.Administration.TaskManager,server_to_client,control-remoto/administración,1,1:int Pid,,inferred_metadata_order
+91,DoProcessResponse,Pulsar.Common.Messages.Administration.TaskManager,client_to_server,control-remoto/administración,2,1:ProcessAction Action; 2:bool Result,,inferred_metadata_order
+92,DoProcessStart,Pulsar.Common.Messages.Administration.TaskManager,server_to_client,control-remoto/administración,4,1:string DownloadUrl; 2:string FilePath; 3:bool IsUpdate; 4:bool ExecuteInMemoryDotNet,,inferred_metadata_order
+93,DoSuspendProcess,Pulsar.Common.Messages.Administration.TaskManager,server_to_client,control-remoto/administración,1,1:int Pid,,inferred_metadata_order
+94,GetProcesses,Pulsar.Common.Messages.Administration.TaskManager,server_to_client,control-remoto/administración,0,,consulta procesos validada en laboratorio,observed_dynamic
+95,GetProcessesResponse,Pulsar.Common.Messages.Administration.TaskManager,client_to_server,control-remoto/administración,2,1:Pulsar.Common.Models.Process[] Processes; 2:int? RatPid,respuesta procesos validada en laboratorio,observed_dynamic
+96,GetSystemInfo,Pulsar.Common.Messages.Administration.SystemInfo,server_to_client,consulta/telemetría,0,,,inferred_metadata_order
+97,GetStartupItems,Pulsar.Common.Messages.Administration.StartupManager,server_to_client,consulta/telemetría,0,,,inferred_metadata_order
+98,GetStartupItemsResponse,Pulsar.Common.Messages.Administration.StartupManager,client_to_server,consulta/telemetría,1,1:List<StartupItem> StartupItems,,inferred_metadata_order
+99,ReverseProxyConnect,Pulsar.Common.Messages.Administration.ReverseProxy,server_to_client,proxy/c2-channel,3,1:int ConnectionId; 2:string Target; 3:int Port,,inferred_metadata_order
+100,ReverseProxyConnectResponse,Pulsar.Common.Messages.Administration.ReverseProxy,client_to_server,proxy/c2-channel,5,1:int ConnectionId; 2:bool IsConnected; 3:byte[] LocalAddress; 4:int LocalPort; 5:string HostName,,inferred_metadata_order
+101,ReverseProxyData,Pulsar.Common.Messages.Administration.ReverseProxy,bidirectional_data_transfer,proxy/c2-channel,2,1:int ConnectionId; 2:byte[] Data,,inferred_metadata_order
+102,ReverseProxyDisconnect,Pulsar.Common.Messages.Administration.ReverseProxy,server_to_client,proxy/c2-channel,1,1:int ConnectionId,,inferred_metadata_order
+103,DoShellExecute,Pulsar.Common.Messages.Administration.RemoteShell,server_to_client,vigilancia/control-intrusivo,1,1:string Command,,inferred_metadata_order
+104,DoShellExecuteResponse,Pulsar.Common.Messages.Administration.RemoteShell,client_to_server,vigilancia/control-intrusivo,2,1:string Output; 2:bool IsError,,inferred_metadata_order
+105,DoChangeRegistryValue,Pulsar.Common.Messages.Administration.RegistryEditor,server_to_client,control-remoto/administración,2,1:string KeyPath; 2:RegValueData Value,,inferred_metadata_order
+106,DoCreateRegistryKey,Pulsar.Common.Messages.Administration.RegistryEditor,server_to_client,control-remoto/administración,1,1:string ParentPath,,inferred_metadata_order
+107,DoDeleteRegistryKey,Pulsar.Common.Messages.Administration.RegistryEditor,server_to_client,control-remoto/administración,2,1:string ParentPath; 2:string KeyName,,inferred_metadata_order
+108,DoLoadRegistryKey,Pulsar.Common.Messages.Administration.RegistryEditor,server_to_client,control-remoto/administración,1,1:string RootKeyName,,inferred_metadata_order
+109,DoRenameRegistryValue,Pulsar.Common.Messages.Administration.RegistryEditor,server_to_client,control-remoto/administración,3,1:string KeyPath; 2:string OldValueName; 3:string NewValueName,,inferred_metadata_order
+110,GetCreateRegistryKeyResponse,Pulsar.Common.Messages.Administration.RegistryEditor,client_to_server,control-remoto/administración,4,1:string ParentPath; 2:RegSeekerMatch Match; 3:bool IsError; 4:string ErrorMsg,,inferred_metadata_order
+111,GetCreateRegistryValueResponse,Pulsar.Common.Messages.Administration.RegistryEditor,client_to_server,control-remoto/administración,4,1:string KeyPath; 2:RegValueData Value; 3:bool IsError; 4:string ErrorMsg,,inferred_metadata_order
+112,GetDeleteRegistryKeyResponse,Pulsar.Common.Messages.Administration.RegistryEditor,client_to_server,control-remoto/administración,4,1:string ParentPath; 2:string KeyName; 3:bool IsError; 4:string ErrorMsg,,inferred_metadata_order
+113,GetRenameRegistryKeyResponse,Pulsar.Common.Messages.Administration.RegistryEditor,client_to_server,control-remoto/administración,5,1:string ParentPath; 2:string OldKeyName; 3:string NewKeyName; 4:bool IsError; 5:string ErrorMsg,,inferred_metadata_order
+114,GetRenameRegistryValueResponse,Pulsar.Common.Messages.Administration.RegistryEditor,client_to_server,control-remoto/administración,5,1:string KeyPath; 2:string OldValueName; 3:string NewValueName; 4:bool IsError; 5:string ErrorMsg,,inferred_metadata_order
+115,DoPathDelete,Pulsar.Common.Messages.Administration.FileManager,server_to_client,control-remoto/administración,2,1:string Path; 2:FileType PathType,,inferred_metadata_order
+116,DoPathRename,Pulsar.Common.Messages.Administration.FileManager,server_to_client,control-remoto/administración,3,1:string Path; 2:string NewPath; 3:FileType PathType,,inferred_metadata_order
+117,DoZipFolder,Pulsar.Common.Messages.Administration.FileManager,server_to_client,control-remoto/administración,3,1:string SourcePath; 2:string DestinationPath; 3:int CompressionLevel,,inferred_metadata_order
+118,FileTransferCancel,Pulsar.Common.Messages.Administration.FileManager,server_to_client,control-remoto/administración,2,1:int Id; 2:string Reason,,inferred_metadata_order
+119,FileTransferChunk,Pulsar.Common.Messages.Administration.FileManager,bidirectional_data_transfer,control-remoto/administración,5,1:int Id; 2:string FilePath; 3:long FileSize; 4:FileChunk Chunk; 5:string FileExtension,,inferred_metadata_order
+120,FileTransferComplete,Pulsar.Common.Messages.Administration.FileManager,bidirectional_data_transfer,control-remoto/administración,2,1:int Id; 2:string FilePath,,inferred_metadata_order
+121,GetDirectory,Pulsar.Common.Messages.Administration.FileManager,server_to_client,control-remoto/administración,1,1:string RemotePath,,inferred_metadata_order
+122,GetDirectoryResponse,Pulsar.Common.Messages.Administration.FileManager,client_to_server,control-remoto/administración,2,1:string RemotePath; 2:FileSystemEntry[] Items,,inferred_metadata_order
+123,GetDrives,Pulsar.Common.Messages.Administration.FileManager,server_to_client,control-remoto/administración,0,,consulta drives validada en laboratorio,observed_dynamic
+124,GetDrivesResponse,Pulsar.Common.Messages.Administration.FileManager,client_to_server,control-remoto/administración,1,1:Drive[] Drives,respuesta drives validada en laboratorio,observed_dynamic
+125,SetStatusFileManager,Pulsar.Common.Messages.Administration.FileManager,client_to_server,control-remoto/administración,2,1:string Message; 2:bool SetLastDirectorySeen,,inferred_metadata_order
+126,DoShutdownAction,Pulsar.Common.Messages.Administration.Actions,server_to_client,disruptivo/persistencia/elevación,1,1:ShutdownAction Action,,inferred_metadata_order

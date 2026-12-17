@@ -1,5 +1,9 @@
 # Errata, correcciones, convenciones de certeza y limitaciones
 
+> **ESTADO DEL DOCUMENTO: histórico / superseded — 2026-12-16.**  
+> Errata histórica intermedia. Las limitaciones vigentes están en `reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md`; varias limitaciones listadas aquí ya fueron cerradas en v2.  
+> Si contradice `reports/publication/` o `reports/INFORME-FINAL-GMINST4LL.md`, prevalece la versión editorial vigente.
+
 **Fecha:** 2026-12-14
 **Base:** backlog maestro P0-001 a P0-012 (`docs/backlog/`)
 **Alcance:** corrige contradicciones de los documentos 01–05, define la terminología de certeza aplicable a todo el expediente y recoge las limitaciones explícitas del análisis.

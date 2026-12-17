@@ -1,0 +1,29 @@
+[1] Notice: suricata: This is Suricata version 7.0.7 RELEASE running in SYSTEM mode
+[1] Info: cpu: CPUs/cores online: 14
+[1] Info: suricata: Running suricata under test mode
+[1] Info: suricata: Setting engine mode to IDS mode by default
+[1] Info: exception-policy: master exception-policy set to: auto
+[1] Info: logopenfile: fast output device (regular) initialized: fast.log
+[1] Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1] Info: logopenfile: stats output device (regular) initialized: stats.log
+[1] Info: detect: 1 rule files processed. 8 rules successfully loaded, 0 rules failed, 0
+[1] Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1] Info: detect: 8 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 8 inspect application layer, 0 are decoder event only
+[1] Perf: detect: TCP toserver: 1 port groups, 1 unique SGH's, 0 copies
+[1] Perf: detect: TCP toclient: 0 port groups, 0 unique SGH's, 0 copies
+[1] Perf: detect: UDP toserver: 0 port groups, 0 unique SGH's, 0 copies
+[1] Perf: detect: UDP toclient: 0 port groups, 0 unique SGH's, 0 copies
+[1] Perf: detect: OTHER toserver: 0 proto groups, 0 unique SGH's, 0 copies
+[1] Perf: detect: OTHER toclient: 0 proto groups, 0 unique SGH's, 0 copies
+[1] Perf: detect: Unique rule groups: 1
+[1] Perf: detect: Builtin MPM "toserver TCP packet": 0
+[1] Perf: detect: Builtin MPM "toclient TCP packet": 0
+[1] Perf: detect: Builtin MPM "toserver TCP stream": 0
+[1] Perf: detect: Builtin MPM "toclient TCP stream": 0
+[1] Perf: detect: Builtin MPM "toserver UDP packet": 0
+[1] Perf: detect: Builtin MPM "toclient UDP packet": 0
+[1] Perf: detect: Builtin MPM "other IP packet": 0
+[1] Perf: detect: AppLayer MPM "toserver http_uri (http)": 2
+[1] Perf: detect: AppLayer MPM "toserver http_uri (http2)": 2
+[1] Notice: suricata: Configuration provided was successfully loaded. Exiting.
+[1] Perf: host: host memory usage: 398144 bytes, maximum: 33554432

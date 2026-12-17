@@ -1,0 +1,70 @@
+{
+  "attribution": [
+    {
+      "domain": "pastebin.com",
+      "image": "<unknown process>",
+      "count": 2,
+      "first": "2026-12-15T11:22:43.1299645Z",
+      "last": "2026-12-15T11:22:43.7697725Z",
+      "event_ids": [
+        22
+      ]
+    },
+    {
+      "domain": "www.reddit.com",
+      "image": "C:\\tools\\TREZ_cor.exe",
+      "count": 1,
+      "first": "2026-12-15T11:22:42.4671163Z",
+      "last": "2026-12-15T11:22:42.4671163Z",
+      "event_ids": [
+        22
+      ]
+    }
+  ],
+  "dns_to_connect": [
+    {
+      "dns_time": "2026-12-15T11:22:42.4671163Z",
+      "domain": "www.reddit.com",
+      "image": "C:\\tools\\TREZ_cor.exe",
+      "eid3_same_process": [
+        {
+          "time": "2026-12-15T11:22:42.5046833Z",
+          "dest": "127.0.0.1:443"
+        }
+      ]
+    },
+    {
+      "dns_time": "2026-12-15T11:22:43.1299645Z",
+      "domain": "pastebin.com",
+      "image": "<unknown process>",
+      "eid3_same_process": [
+        {
+          "time": "2026-12-15T11:22:43.1693602Z",
+          "dest": "127.0.0.1:443"
+        },
+        {
+          "time": "2026-12-15T11:22:43.8310192Z",
+          "dest": "127.0.0.1:443"
+        }
+      ]
+    },
+    {
+      "dns_time": "2026-12-15T11:22:43.7697725Z",
+      "domain": "pastebin.com",
+      "image": "<unknown process>",
+      "eid3_same_process": [
+        {
+          "time": "2026-12-15T11:22:43.1693602Z",
+          "dest": "127.0.0.1:443"
+        },
+        {
+          "time": "2026-12-15T11:22:43.8310192Z",
+          "dest": "127.0.0.1:443"
+        }
+      ]
+    }
+  ],
+  "sysmon_events_scanned": 37399,
+  "sysmon_eid3_22": 983,
+  "suricata_alerts_available": 27
+}

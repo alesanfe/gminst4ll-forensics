@@ -1,5 +1,9 @@
 # Metadatos de Análisis de Archivos .txt - GMinst4ll
 
+> **ESTADO DEL DOCUMENTO: histórico / superseded — 2026-12-16.**  
+> Documento histórico de metadatos iniciales. Usar los informes de `reports/analysis/` y `reports/publication/` para conclusiones vigentes.  
+> Si contradice `reports/publication/` o `reports/INFORME-FINAL-GMINST4LL.md`, prevalece la versión editorial vigente.
+
 **Fecha:** 13 de junio de 2026  
 **Analista:** Análisis forense de malware  
 **Documento:** Metadatos del análisis estático de archivos .txt

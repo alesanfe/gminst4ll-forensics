@@ -1,0 +1,3284 @@
+{
+  "generated_utc": "2026-12-16T15:02:39+00:00",
+  "root": "gminst4ll-forensics",
+  "scope": "git tracked files",
+  "files_scanned": 269,
+  "text_files_scanned": 217,
+  "skipped_large_or_binary": 52,
+  "counts_by_category": {
+    "archive_or_barrier_password": 34,
+    "dead_drop_url": 40,
+    "direct_payload_url": 53,
+    "email_address": 28,
+    "live_malware_sample": 9,
+    "personal_or_operator_handle": 6,
+    "telegram_bot_endpoint": 7,
+    "telegram_bot_token": 5,
+    "telegram_chat_id": 7,
+    "third_party_binary_tool": 19,
+    "windows_user_path": 17
+  },
+  "counts_by_severity": {
+    "critical": 14,
+    "high": 67,
+    "medium": 144
+  },
+  "files_with_findings": {
+    "README.md": 10,
+    "detection/iocs/urls.csv": 11,
+    "detection/stix/stix_bundle.json": 11,
+    "detection/yara/gminst4ll_stealer.yar": 1,
+    "docs/01_INFORME_PRINCIPAL_GMINST4LL.md": 7,
+    "docs/02_BITACORA_FASES_GMINST4LL.md": 15,
+    "docs/03_IOCS_Y_DETECCION_GMINST4LL.md": 15,
+    "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md": 15,
+    "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md": 5,
+    "docs/06_METADATOS_ANALISIS_TXT_GMINST4LL.md": 3,
+    "docs/08_MATRIZ_CAPACIDADES.md": 2,
+    "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md": 8,
+    "docs/backlog/Backlog_maestro_GMinst4ll_Forensics.md": 1,
+    "docs/backlog/V2-ESTADO-INICIAL.md": 2,
+    "malware_samples/github_c2/Windows_Compatibility_Agent.exe": 1,
+    "malware_samples/github_c2/Windows_Compatibility_Agent.exe_strings.txt": 1,
+    "malware_samples/github_c2/Windows_Compatibility_Agent_Host.exe": 1,
+    "malware_samples/github_c2/kamzat.exe": 1,
+    "malware_samples/github_c2/kamzat.exe_strings.txt": 1,
+    "malware_samples/github_c2/postevak.exe": 1,
+    "malware_samples/github_c2/postevak.exe_strings.txt": 1,
+    "malware_samples/gminst4ll/GMinst4ll 2.03.rar": 1,
+    "malware_samples/gminst4ll/GMinst4ll_analysis.txt": 1,
+    "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt": 25,
+    "malware_samples/gminst4ll/archive_rar_analisis.txt": 1,
+    "malware_samples/gminst4ll/ips_dominios_analisis.txt": 4,
+    "malware_samples/gminst4ll/p4_reddit_pastebin_analisis.txt": 3,
+    "malware_samples/gminst4ll/telegram_analisis.txt": 1,
+    "malware_samples/pulsar_rat/appy_patched.exe.enc": 1,
+    "malware_samples/pulsar_rat/beket.rar": 1,
+    "malware_samples/rust_executables/appy.exe": 1,
+    "malware_samples/rust_executables/appy.exe_strings.txt": 1,
+    "malware_samples/systemsp/SystemSP.rar": 1,
+    "malware_samples/systemsp/SystemSP_analysis.txt": 1,
+    "malware_samples/systemsp/rodendron.vbs_strings.txt": 1,
+    "reports/INFORME-FINAL-GMINST4LL.md": 1,
+    "reports/analysis/DINAMICO-INFRA-DEADDROP.md": 9,
+    "reports/analysis/EXTRACCION-RAR.md": 1,
+    "reports/analysis/PDF-Y-PERFIL.md": 2,
+    "reports/analysis/PULSAR-NET.md": 1,
+    "reports/analysis/PYINSTALLER-PAYLOADS.md": 7,
+    "reports/analysis/SIGMA-SYSMON-VALIDATION.md": 1,
+    "reports/analysis/SYSTEMSP-ANALISIS.md": 1,
+    "reports/analysis/TIMELINE-F14-UNIFICADO.md": 1,
+    "reports/analysis/TIMELINE-Y-OSINT.md": 2,
+    "reports/analysis/TREZ-DEADDROP-FALLBACK.md": 2,
+    "reports/analysis/TREZ-E3-GATE-STATIC-20261216.md": 1,
+    "reports/analysis/TREZ_COR-RUST.md": 1,
+    "reports/analysis/TRIAGE-V2-F02F03.md": 2,
+    "reports/analysis/sigma-sysmon-validation.json": 1,
+    "scripts/dynamic/backup.ps1": 1,
+    "scripts/dynamic/gminst_infra_server.py": 2,
+    "scripts/dynamic/send_patched.ps1": 1,
+    "scripts/dynamic/vbox_guest.py": 1,
+    "scripts/static/triage_enrich.py": 1,
+    "scripts/static/update_iocs_stix.py": 4,
+    "scripts/utils/verify_appy_patched_enc.py": 1,
+    "tools/de4dot-cex.zip": 1,
+    "tools/de4dot-cex/LICENSES/LICENSE.QuickLZ.txt": 1,
+    "tools/de4dot-cex/LICENSES/LICENSE.de4dot.txt": 2,
+    "tools/de4dot-cex/LICENSES/LICENSE.dnlib.txt": 2,
+    "tools/de4dot-cex/LICENSES/LICENSE.lzmat.txt": 1,
+    "tools/de4dot-cex/Test.Rename.Dll.dll": 1,
+    "tools/de4dot-cex/Test.Rename.exe": 1,
+    "tools/de4dot-cex/bin/AssemblyData.dll": 1,
+    "tools/de4dot-cex/bin/AssemblyServer-CLR20-x64.exe": 1,
+    "tools/de4dot-cex/bin/AssemblyServer-CLR20.exe": 1,
+    "tools/de4dot-cex/bin/AssemblyServer-CLR40-x64.exe": 1,
+    "tools/de4dot-cex/bin/AssemblyServer-CLR40.exe": 1,
+    "tools/de4dot-cex/bin/AssemblyServer-x64.exe": 1,
+    "tools/de4dot-cex/bin/AssemblyServer.exe": 1,
+    "tools/de4dot-cex/bin/BeaEngine.dll": 1,
+    "tools/de4dot-cex/bin/LinqBridge.dll": 1,
+    "tools/de4dot-cex/bin/de4dot.blocks.dll": 1,
+    "tools/de4dot-cex/bin/de4dot.code.dll": 1,
+    "tools/de4dot-cex/bin/de4dot.cui.dll": 1,
+    "tools/de4dot-cex/bin/de4dot.mdecrypt.dll": 1,
+    "tools/de4dot-cex/bin/dnlib.dll": 1,
+    "tools/de4dot-cex/de4dot-x64.exe": 1,
+    "tools/de4dot-cex/de4dot.exe": 1
+  },
+  "findings": [
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent.exe",
+      "line": null,
+      "size_bytes": 12368273,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent_Host.exe",
+      "line": null,
+      "size_bytes": 8455126,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/github_c2/kamzat.exe",
+      "line": null,
+      "size_bytes": 12429713,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/github_c2/postevak.exe",
+      "line": null,
+      "size_bytes": 7936431,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/gminst4ll/GMinst4ll 2.03.rar",
+      "line": null,
+      "size_bytes": 884475081,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/pulsar_rat/appy_patched.exe.enc",
+      "line": null,
+      "size_bytes": 1950240,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/pulsar_rat/beket.rar",
+      "line": null,
+      "size_bytes": 1666942,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/rust_executables/appy.exe",
+      "line": null,
+      "size_bytes": 719360,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "live_malware_sample",
+      "severity": "critical",
+      "path": "malware_samples/systemsp/SystemSP.rar",
+      "line": null,
+      "size_bytes": 4014,
+      "recommended_action": "Excluir del release público; conservar solo en evidencia restringida con control de acceso y aviso de manipulación.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_token",
+      "severity": "critical",
+      "path": "detection/yara/gminst4ll_stealer.yar",
+      "line": 21,
+      "value_sha256_16": "3807bc813bddb317",
+      "value_length": 46,
+      "recommended_action": "Redactar el token completo en público; conservarlo solo como IoC restringido si sigue siendo necesario.",
+      "occurrences": 1,
+      "lines": [
+        21
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_token",
+      "severity": "critical",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 417,
+      "value_sha256_16": "3807bc813bddb317",
+      "value_length": 46,
+      "recommended_action": "Redactar el token completo en público; conservarlo solo como IoC restringido si sigue siendo necesario.",
+      "occurrences": 1,
+      "lines": [
+        417
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_token",
+      "severity": "critical",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 245,
+      "value_sha256_16": "3807bc813bddb317",
+      "value_length": 46,
+      "recommended_action": "Redactar el token completo en público; conservarlo solo como IoC restringido si sigue siendo necesario.",
+      "occurrences": 2,
+      "lines": [
+        245,
+        297
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_token",
+      "severity": "critical",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 435,
+      "value_sha256_16": "3807bc813bddb317",
+      "value_length": 46,
+      "recommended_action": "Redactar el token completo en público; conservarlo solo como IoC restringido si sigue siendo necesario.",
+      "occurrences": 1,
+      "lines": [
+        435
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_token",
+      "severity": "critical",
+      "path": "scripts/dynamic/gminst_infra_server.py",
+      "line": 28,
+      "value_sha256_16": "3807bc813bddb317",
+      "value_length": 46,
+      "recommended_action": "Redactar el token completo en público; conservarlo solo como IoC restringido si sigue siendo necesario.",
+      "occurrences": 1,
+      "lines": [
+        28
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "README.md",
+      "line": 187,
+      "value_sha256_16": "32657601a8b6fe50",
+      "value_length": 35,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        187
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "README.md",
+      "line": 231,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        231
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "README.md",
+      "line": 232,
+      "value_sha256_16": "656a31df55b47cce",
+      "value_length": 80,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        232
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 4,
+      "value_sha256_16": "3044a862aab66599",
+      "value_length": 73,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        4
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 8,
+      "value_sha256_16": "ca3285ac921a68bc",
+      "value_length": 87,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 10,
+      "value_sha256_16": "a4fa6acd72754ec3",
+      "value_length": 64,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 11,
+      "value_sha256_16": "28de8a95bb1ff22a",
+      "value_length": 120,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        11
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 12,
+      "value_sha256_16": "ddb65307c796c244",
+      "value_length": 119,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        12
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 238,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        238
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 302,
+      "value_sha256_16": "656a31df55b47cce",
+      "value_length": 80,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        302
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 702,
+      "value_sha256_16": "a52406489e44b3ba",
+      "value_length": 55,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        702
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 724,
+      "value_sha256_16": "5b3a5671ba1ce50d",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        724
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 746,
+      "value_sha256_16": "0a7c7b4f5779b81c",
+      "value_length": 111,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        746
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 139,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 2,
+      "lines": [
+        139,
+        236
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 238,
+      "value_sha256_16": "4e6687735d8305c7",
+      "value_length": 36,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        238
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 396,
+      "value_sha256_16": "372718c2b2a22ec2",
+      "value_length": 39,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        396
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 413,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 2,
+      "lines": [
+        413,
+        506
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 547,
+      "value_sha256_16": "4e6687735d8305c7",
+      "value_length": 36,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        547
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 620,
+      "value_sha256_16": "32657601a8b6fe50",
+      "value_length": 35,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        620
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 636,
+      "value_sha256_16": "e64757a2066d8a1e",
+      "value_length": 39,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        636
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 789,
+      "value_sha256_16": "16715851f33dbe08",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        789
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 215,
+      "value_sha256_16": "16715851f33dbe08",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        215
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 219,
+      "value_sha256_16": "7d958edc7ed99fbe",
+      "value_length": 70,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        219
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 694,
+      "value_sha256_16": "656a31df55b47cce",
+      "value_length": 80,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 4,
+      "lines": [
+        694,
+        939,
+        1193,
+        1203
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 695,
+      "value_sha256_16": "a52406489e44b3ba",
+      "value_length": 55,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        695
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 696,
+      "value_sha256_16": "32657601a8b6fe50",
+      "value_length": 35,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        696
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 697,
+      "value_sha256_16": "09e99bef913e114f",
+      "value_length": 29,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        697
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 935,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        935
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 128,
+      "value_sha256_16": "7d958edc7ed99fbe",
+      "value_length": 70,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 4,
+      "lines": [
+        128,
+        179,
+        531,
+        551
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 458,
+      "value_sha256_16": "16715851f33dbe08",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        458
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 471,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        471
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 668,
+      "value_sha256_16": "656a31df55b47cce",
+      "value_length": 80,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 2,
+      "lines": [
+        668,
+        680
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 703,
+      "value_sha256_16": "32657601a8b6fe50",
+      "value_length": 35,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 2,
+      "lines": [
+        703,
+        747
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 849,
+      "value_sha256_16": "a52406489e44b3ba",
+      "value_length": 55,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        849
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md",
+      "line": 226,
+      "value_sha256_16": "4e6687735d8305c7",
+      "value_length": 36,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        226
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 563,
+      "value_sha256_16": "4a3af8bb9235005f",
+      "value_length": 39,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        563
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 566,
+      "value_sha256_16": "6b2fcd52cfc8a2dd",
+      "value_length": 36,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        566
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 577,
+      "value_sha256_16": "b818a5d64bb7d092",
+      "value_length": 40,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        577
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 578,
+      "value_sha256_16": "80af7c34fc2fdbc8",
+      "value_length": 41,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        578
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 2131,
+      "value_sha256_16": "5b3a5671ba1ce50d",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        2131
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "malware_samples/gminst4ll/ips_dominios_analisis.txt",
+      "line": 11,
+      "value_sha256_16": "5b3a5671ba1ce50d",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        11
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "malware_samples/systemsp/rodendron.vbs_strings.txt",
+      "line": 10,
+      "value_sha256_16": "656a31df55b47cce",
+      "value_length": 80,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 571,
+      "value_sha256_16": "5b3a5671ba1ce50d",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        571
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 32,
+      "value_sha256_16": "0a7c7b4f5779b81c",
+      "value_length": 111,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        32
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 34,
+      "value_sha256_16": "db64ab63b3512400",
+      "value_length": 53,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        34
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 58,
+      "value_sha256_16": "656a31df55b47cce",
+      "value_length": 80,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        58
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 130,
+      "value_sha256_16": "a52406489e44b3ba",
+      "value_length": 55,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 2,
+      "lines": [
+        130,
+        141
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "scripts/dynamic/gminst_infra_server.py",
+      "line": 30,
+      "value_sha256_16": "a596266ac0c59512",
+      "value_length": 65,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        30
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "scripts/static/update_iocs_stix.py",
+      "line": 15,
+      "value_sha256_16": "a52406489e44b3ba",
+      "value_length": 55,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        15
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "scripts/static/update_iocs_stix.py",
+      "line": 16,
+      "value_sha256_16": "5b3a5671ba1ce50d",
+      "value_length": 114,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        16
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "scripts/static/update_iocs_stix.py",
+      "line": 17,
+      "value_sha256_16": "0a7c7b4f5779b81c",
+      "value_length": 111,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        17
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.de4dot.txt",
+      "line": 20,
+      "value_sha256_16": "48b76ef022fb5174",
+      "value_length": 31,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        20
+      ]
+    },
+    {
+      "type": "content",
+      "category": "direct_payload_url",
+      "severity": "high",
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.dnlib.txt",
+      "line": 24,
+      "value_sha256_16": "96522643fdcd5917",
+      "value_length": 30,
+      "recommended_action": "Defangar o redactar parámetros en público si el enlace puede descargar material activo; conservar exacto solo en restringido.",
+      "occurrences": 1,
+      "lines": [
+        24
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "README.md",
+      "line": 233,
+      "value_sha256_16": "fdb02c290b866274",
+      "value_length": 38,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 1,
+      "lines": [
+        233
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 5,
+      "value_sha256_16": "92862a5620fabbf4",
+      "value_length": 51,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 1,
+      "lines": [
+        5
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "detection/iocs/urls.csv",
+      "line": 6,
+      "value_sha256_16": "7771f44067b3756b",
+      "value_length": 49,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 1,
+      "lines": [
+        6
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 254,
+      "value_sha256_16": "92862a5620fabbf4",
+      "value_length": 51,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 1,
+      "lines": [
+        254
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 270,
+      "value_sha256_16": "7771f44067b3756b",
+      "value_length": 49,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 1,
+      "lines": [
+        270
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 799,
+      "value_sha256_16": "fdb02c290b866274",
+      "value_length": 38,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 2,
+      "lines": [
+        799,
+        800
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_bot_endpoint",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 217,
+      "value_sha256_16": "fdb02c290b866274",
+      "value_length": 38,
+      "recommended_action": "Sustituir por endpoint redactado en público; el bot ID forma parte del material de autenticación.",
+      "occurrences": 4,
+      "lines": [
+        217,
+        218,
+        936,
+        937
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "README.md",
+      "line": 188,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 2,
+      "lines": [
+        188,
+        244
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 157,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 1,
+      "lines": [
+        157
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 760,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 2,
+      "lines": [
+        760,
+        771
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 250,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 2,
+      "lines": [
+        250,
+        711
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 441,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 2,
+      "lines": [
+        441,
+        574
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md",
+      "line": 97,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 1,
+      "lines": [
+        97
+      ]
+    },
+    {
+      "type": "content",
+      "category": "telegram_chat_id",
+      "severity": "high",
+      "path": "malware_samples/gminst4ll/telegram_analisis.txt",
+      "line": 14,
+      "value_sha256_16": "4f405c637253fd80",
+      "value_length": 10,
+      "recommended_action": "Redactar el identificador numérico en público; describirlo como chat ID de exfiltración.",
+      "occurrences": 1,
+      "lines": [
+        14
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "README.md",
+      "line": 28,
+      "value_sha256_16": "e4ac7c04eba2bb01",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        28
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "README.md",
+      "line": 34,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        34
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 101,
+      "value_sha256_16": "de3918690a691d4c",
+      "value_length": 7,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 2,
+      "lines": [
+        101,
+        112
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 250,
+      "value_sha256_16": "e4ac7c04eba2bb01",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 3,
+      "lines": [
+        250,
+        254,
+        264
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 523,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 3,
+      "lines": [
+        523,
+        557,
+        1253
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 1265,
+      "value_sha256_16": "de3918690a691d4c",
+      "value_length": 7,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 2,
+      "lines": [
+        1265,
+        1266
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 146,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        146
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 15,
+      "value_sha256_16": "e4ac7c04eba2bb01",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        15
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 21,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 3,
+      "lines": [
+        21,
+        589,
+        731
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 270,
+      "value_sha256_16": "6041d72dc32c6cde",
+      "value_length": 10,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        270
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md",
+      "line": 217,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 3,
+      "lines": [
+        217,
+        251,
+        259
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md",
+      "line": 490,
+      "value_sha256_16": "6dbcc99da8562f7b",
+      "value_length": 8,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        490
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/08_MATRIZ_CAPACIDADES.md",
+      "line": 10,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/08_MATRIZ_CAPACIDADES.md",
+      "line": 35,
+      "value_sha256_16": "3b97b8eff0244f74",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        35
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 110,
+      "value_sha256_16": "b02bf7ebfd593b0e",
+      "value_length": 11,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        110
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 131,
+      "value_sha256_16": "5dfc86d1089eec7f",
+      "value_length": 11,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        131
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 373,
+      "value_sha256_16": "2daf5a7240150afc",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 2,
+      "lines": [
+        373,
+        541
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/GMinst4ll_analysis.txt",
+      "line": 2,
+      "value_sha256_16": "e4ac7c04eba2bb01",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 67840,
+      "value_sha256_16": "2b59a0bd18a94d08",
+      "value_length": 3,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        67840
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/archive_rar_analisis.txt",
+      "line": 24,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        24
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "malware_samples/systemsp/SystemSP_analysis.txt",
+      "line": 2,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/INFORME-FINAL-GMINST4LL.md",
+      "line": 36,
+      "value_sha256_16": "3b97b8eff0244f74",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        36
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 497,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        497
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 595,
+      "value_sha256_16": "aa33996d60e89311",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        595
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 801,
+      "value_sha256_16": "3b97b8eff0244f74",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        801
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/EXTRACCION-RAR.md",
+      "line": 42,
+      "value_sha256_16": "0b2c6b193891023c",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        42
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 84,
+      "value_sha256_16": "3b97b8eff0244f74",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        84
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/SYSTEMSP-ANALISIS.md",
+      "line": 7,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/TIMELINE-F14-UNIFICADO.md",
+      "line": 51,
+      "value_sha256_16": "3b97b8eff0244f74",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        51
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/TRIAGE-V2-F02F03.md",
+      "line": 15,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 2,
+      "lines": [
+        15,
+        92
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "reports/analysis/TRIAGE-V2-F02F03.md",
+      "line": 88,
+      "value_sha256_16": "3b97b8eff0244f74",
+      "value_length": 4,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        88
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "scripts/dynamic/vbox_guest.py",
+      "line": 18,
+      "value_sha256_16": "ceb969f320cba2e5",
+      "value_length": 14,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        18
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "scripts/static/triage_enrich.py",
+      "line": 35,
+      "value_sha256_16": "805b23382001a7af",
+      "value_length": 5,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        35
+      ]
+    },
+    {
+      "type": "content",
+      "category": "archive_or_barrier_password",
+      "severity": "medium",
+      "path": "scripts/utils/verify_appy_patched_enc.py",
+      "line": 4,
+      "value_sha256_16": "b9776d7ddf459c9a",
+      "value_length": 3,
+      "recommended_action": "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+      "occurrences": 1,
+      "lines": [
+        4
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "README.md",
+      "line": 229,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        229
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "README.md",
+      "line": 230,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        230
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/iocs/urls.csv",
+      "line": 2,
+      "value_sha256_16": "298939ba352dedf0",
+      "value_length": 40,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/iocs/urls.csv",
+      "line": 3,
+      "value_sha256_16": "3c6f40d6a58c79d5",
+      "value_length": 40,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        3
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/iocs/urls.csv",
+      "line": 7,
+      "value_sha256_16": "2c4b5d8b4d6b1f65",
+      "value_length": 74,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/iocs/urls.csv",
+      "line": 9,
+      "value_sha256_16": "eb00491520c55751",
+      "value_length": 40,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        9
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 206,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        206
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 222,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        222
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 286,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        286
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "detection/stix/stix_bundle.json",
+      "line": 680,
+      "value_sha256_16": "781f11c433b3a7f0",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        680
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 137,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        137,
+        234
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 138,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        138,
+        235
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/01_INFORME_PRINCIPAL_GMINST4LL.md",
+      "line": 140,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        140,
+        237
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 411,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 3,
+      "lines": [
+        411,
+        505,
+        783
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 412,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        412,
+        784
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/02_BITACORA_FASES_GMINST4LL.md",
+      "line": 414,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        414,
+        794
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 213,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        213,
+        934
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 214,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        214,
+        933
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 216,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        216,
+        938
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 430,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        430
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 453,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        453
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "docs/backlog/V2-ESTADO-INICIAL.md",
+      "line": 87,
+      "value_sha256_16": "781f11c433b3a7f0",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        87,
+        118
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 2062,
+      "value_sha256_16": "71110c49a94c8823",
+      "value_length": 54,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        2062
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 2221,
+      "value_sha256_16": "2184cd3575068f8a",
+      "value_length": 91,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        2221
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 2223,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        2223
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/ips_dominios_analisis.txt",
+      "line": 7,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/ips_dominios_analisis.txt",
+      "line": 8,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/ips_dominios_analisis.txt",
+      "line": 9,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        9
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/p4_reddit_pastebin_analisis.txt",
+      "line": 9,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        9
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/p4_reddit_pastebin_analisis.txt",
+      "line": 10,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/p4_reddit_pastebin_analisis.txt",
+      "line": 11,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        11
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 50,
+      "value_sha256_16": "5b31e03fc7b902b1",
+      "value_length": 32,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        50
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 182,
+      "value_sha256_16": "781f11c433b3a7f0",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 3,
+      "lines": [
+        182,
+        199,
+        399
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 445,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        445
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 635,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        635
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/PULSAR-NET.md",
+      "line": 42,
+      "value_sha256_16": "781f11c433b3a7f0",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        42
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/TREZ-DEADDROP-FALLBACK.md",
+      "line": 16,
+      "value_sha256_16": "173abe9d76d83110",
+      "value_length": 70,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        16,
+        52
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/TREZ-DEADDROP-FALLBACK.md",
+      "line": 20,
+      "value_sha256_16": "afb5eb93f952fd2c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 2,
+      "lines": [
+        20,
+        71
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "reports/analysis/TREZ-E3-GATE-STATIC-20261216.md",
+      "line": 36,
+      "value_sha256_16": "cd05cc0ad4a9e18c",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        36
+      ]
+    },
+    {
+      "type": "content",
+      "category": "dead_drop_url",
+      "severity": "medium",
+      "path": "scripts/static/update_iocs_stix.py",
+      "line": 14,
+      "value_sha256_16": "781f11c433b3a7f0",
+      "value_length": 33,
+      "recommended_action": "Publicar preferentemente defangado y con caducidad/contexto; no tratar como IoC de bloqueo vigente sin verificación.",
+      "occurrences": 1,
+      "lines": [
+        14
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "docs/06_METADATOS_ANALISIS_TXT_GMINST4LL.md",
+      "line": 215,
+      "value_sha256_16": "46434cca93b7ebb5",
+      "value_length": 17,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        215
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "docs/06_METADATOS_ANALISIS_TXT_GMINST4LL.md",
+      "line": 217,
+      "value_sha256_16": "1f77a2aff344a20c",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        217
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/github_c2/Windows_Compatibility_Agent.exe_strings.txt",
+      "line": 3948,
+      "value_sha256_16": "1f77a2aff344a20c",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        3948
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/github_c2/kamzat.exe_strings.txt",
+      "line": 3991,
+      "value_sha256_16": "1f77a2aff344a20c",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        3991
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/github_c2/postevak.exe_strings.txt",
+      "line": 2828,
+      "value_sha256_16": "1f77a2aff344a20c",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        2828
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 359,
+      "value_sha256_16": "46434cca93b7ebb5",
+      "value_length": 17,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 8,
+      "lines": [
+        359,
+        3938,
+        3940,
+        3985,
+        3986,
+        3998,
+        3999,
+        4000
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 13587,
+      "value_sha256_16": "99e7fa0e8bb3300f",
+      "value_length": 6,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        13587
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 37002,
+      "value_sha256_16": "66f50dc18af07a14",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        37002
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 41509,
+      "value_sha256_16": "68a18d9b93b0fb6a",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        41509
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 46819,
+      "value_sha256_16": "5f044afc5c4c9059",
+      "value_length": 8,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        46819
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 88221,
+      "value_sha256_16": "6330d22276ad686f",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        88221
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 94034,
+      "value_sha256_16": "cf6edfd11e9f9ef0",
+      "value_length": 6,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        94034
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 101583,
+      "value_sha256_16": "f4446cbffa94642b",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        101583
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 107051,
+      "value_sha256_16": "b1c78ea9a1aef5a9",
+      "value_length": 8,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        107051
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 111745,
+      "value_sha256_16": "763031f2e9b700ee",
+      "value_length": 8,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        111745
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 116209,
+      "value_sha256_16": "1c6764d68f266021",
+      "value_length": 8,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        116209
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 127454,
+      "value_sha256_16": "b80c4bd4e88f550f",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        127454
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 140537,
+      "value_sha256_16": "d83e5762197e2ba8",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        140537
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 165340,
+      "value_sha256_16": "e26c5c1a48f472f6",
+      "value_length": 11,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        165340
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 166705,
+      "value_sha256_16": "3ea0125021f3ebdf",
+      "value_length": 9,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        166705
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 170325,
+      "value_sha256_16": "87d3c2aa1df7b8a0",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        170325
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 174116,
+      "value_sha256_16": "16c6b3c5106130bd",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        174116
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 176687,
+      "value_sha256_16": "3618fa43c77b8841",
+      "value_length": 7,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        176687
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 209034,
+      "value_sha256_16": "832b2626bff3a544",
+      "value_length": 8,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        209034
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.QuickLZ.txt",
+      "line": 4,
+      "value_sha256_16": "7c8307953e6612d5",
+      "value_length": 15,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        4
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.de4dot.txt",
+      "line": 2,
+      "value_sha256_16": "efd7b2b7766f8be8",
+      "value_length": 16,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.dnlib.txt",
+      "line": 2,
+      "value_sha256_16": "efd7b2b7766f8be8",
+      "value_length": 16,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        2
+      ]
+    },
+    {
+      "type": "content",
+      "category": "email_address",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/LICENSES/LICENSE.lzmat.txt",
+      "line": 25,
+      "value_sha256_16": "200fc1f7dd3e8331",
+      "value_length": 14,
+      "recommended_action": "Redactar correos salvo que sean IoC necesarios y no identifiquen a terceros.",
+      "occurrences": 1,
+      "lines": [
+        25
+      ]
+    },
+    {
+      "type": "content",
+      "category": "personal_or_operator_handle",
+      "severity": "medium",
+      "path": "README.md",
+      "line": 188,
+      "value_sha256_16": "15c88359e147319c",
+      "value_length": 9,
+      "recommended_action": "Valorar seudónimo/handle como dato personal o de atribución; redactar salvo necesidad defensiva justificada.",
+      "occurrences": 2,
+      "lines": [
+        188,
+        343
+      ]
+    },
+    {
+      "type": "content",
+      "category": "personal_or_operator_handle",
+      "severity": "medium",
+      "path": "docs/03_IOCS_Y_DETECCION_GMINST4LL.md",
+      "line": 712,
+      "value_sha256_16": "15c88359e147319c",
+      "value_length": 9,
+      "recommended_action": "Valorar seudónimo/handle como dato personal o de atribución; redactar salvo necesidad defensiva justificada.",
+      "occurrences": 1,
+      "lines": [
+        712
+      ]
+    },
+    {
+      "type": "content",
+      "category": "personal_or_operator_handle",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 162,
+      "value_sha256_16": "c575a1a968151f4f",
+      "value_length": 17,
+      "recommended_action": "Valorar seudónimo/handle como dato personal o de atribución; redactar salvo necesidad defensiva justificada.",
+      "occurrences": 1,
+      "lines": [
+        162
+      ]
+    },
+    {
+      "type": "content",
+      "category": "personal_or_operator_handle",
+      "severity": "medium",
+      "path": "docs/04_OSINT_Y_CAMPANA_GMINST4LL.md",
+      "line": 740,
+      "value_sha256_16": "15c88359e147319c",
+      "value_length": 9,
+      "recommended_action": "Valorar seudónimo/handle como dato personal o de atribución; redactar salvo necesidad defensiva justificada.",
+      "occurrences": 2,
+      "lines": [
+        740,
+        901
+      ]
+    },
+    {
+      "type": "content",
+      "category": "personal_or_operator_handle",
+      "severity": "medium",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 101,
+      "value_sha256_16": "c575a1a968151f4f",
+      "value_length": 17,
+      "recommended_action": "Valorar seudónimo/handle como dato personal o de atribución; redactar salvo necesidad defensiva justificada.",
+      "occurrences": 1,
+      "lines": [
+        101
+      ]
+    },
+    {
+      "type": "content",
+      "category": "personal_or_operator_handle",
+      "severity": "medium",
+      "path": "reports/analysis/TIMELINE-Y-OSINT.md",
+      "line": 30,
+      "value_sha256_16": "15c88359e147319c",
+      "value_length": 9,
+      "recommended_action": "Valorar seudónimo/handle como dato personal o de atribución; redactar salvo necesidad defensiva justificada.",
+      "occurrences": 1,
+      "lines": [
+        30
+      ]
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex.zip",
+      "line": null,
+      "size_bytes": 2829058,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/Test.Rename.Dll.dll",
+      "line": null,
+      "size_bytes": 63488,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/Test.Rename.exe",
+      "line": null,
+      "size_bytes": 6656,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyData.dll",
+      "line": null,
+      "size_bytes": 61952,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20-x64.exe",
+      "line": null,
+      "size_bytes": 5120,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR20.exe",
+      "line": null,
+      "size_bytes": 5632,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40-x64.exe",
+      "line": null,
+      "size_bytes": 5120,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyServer-CLR40.exe",
+      "line": null,
+      "size_bytes": 5632,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyServer-x64.exe",
+      "line": null,
+      "size_bytes": 5120,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/AssemblyServer.exe",
+      "line": null,
+      "size_bytes": 5632,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/BeaEngine.dll",
+      "line": null,
+      "size_bytes": 250880,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/LinqBridge.dll",
+      "line": null,
+      "size_bytes": 62976,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/de4dot.blocks.dll",
+      "line": null,
+      "size_bytes": 146432,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/de4dot.code.dll",
+      "line": null,
+      "size_bytes": 1171456,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/de4dot.cui.dll",
+      "line": null,
+      "size_bytes": 43520,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/de4dot.mdecrypt.dll",
+      "line": null,
+      "size_bytes": 22016,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/bin/dnlib.dll",
+      "line": null,
+      "size_bytes": 970752,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/de4dot-x64.exe",
+      "line": null,
+      "size_bytes": 4608,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "file",
+      "category": "third_party_binary_tool",
+      "severity": "medium",
+      "path": "tools/de4dot-cex/de4dot.exe",
+      "line": null,
+      "size_bytes": 5632,
+      "recommended_action": "Excluir binarios de terceros del release público salvo licencia y necesidad explícita; documentar cómo obtenerlos.",
+      "occurrences": 1,
+      "lines": []
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "docs/05_PENDIENTES_Y_PLAN_GMINST4LL.md",
+      "line": 215,
+      "value_sha256_16": "8389568e484d2461",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        215
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "docs/06_METADATOS_ANALISIS_TXT_GMINST4LL.md",
+      "line": 209,
+      "value_sha256_16": "9baf3a40312f3984",
+      "value_length": 3,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        209
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "docs/backlog/Backlog_GMinst4ll_Forensics_v2_por_fases.md",
+      "line": 1022,
+      "value_sha256_16": "efee614420c57ddd",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        1022
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "docs/backlog/Backlog_maestro_GMinst4ll_Forensics.md",
+      "line": 424,
+      "value_sha256_16": "efee614420c57ddd",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        424
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "docs/backlog/V2-ESTADO-INICIAL.md",
+      "line": 147,
+      "value_sha256_16": "f44ceb062e35dfee",
+      "value_length": 7,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        147
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "malware_samples/gminst4ll/TREZ_cor 4.52.3.exe_strings.txt",
+      "line": 2059,
+      "value_sha256_16": "9baf3a40312f3984",
+      "value_length": 3,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1115,
+      "lines": [
+        2059,
+        2060,
+        2061,
+        2140,
+        2145,
+        2146,
+        2149,
+        2150,
+        2151,
+        2152,
+        2155,
+        2157,
+        2162,
+        2163,
+        2165,
+        2175,
+        2183,
+        2187,
+        2191,
+        2193,
+        2198,
+        2200,
+        2201,
+        2232,
+        2238
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "malware_samples/rust_executables/appy.exe_strings.txt",
+      "line": 9,
+      "value_sha256_16": "9baf3a40312f3984",
+      "value_length": 3,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 40,
+      "lines": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/DINAMICO-INFRA-DEADDROP.md",
+      "line": 155,
+      "value_sha256_16": "f44ceb062e35dfee",
+      "value_length": 7,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 2,
+      "lines": [
+        155,
+        353
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/PDF-Y-PERFIL.md",
+      "line": 38,
+      "value_sha256_16": "efee614420c57ddd",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        38
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/PDF-Y-PERFIL.md",
+      "line": 48,
+      "value_sha256_16": "64286152a0bd3b95",
+      "value_length": 6,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        48
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
+      "line": 96,
+      "value_sha256_16": "9baf3a40312f3984",
+      "value_length": 3,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        96
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/SIGMA-SYSMON-VALIDATION.md",
+      "line": 56,
+      "value_sha256_16": "f44ceb062e35dfee",
+      "value_length": 7,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 2,
+      "lines": [
+        56,
+        57
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/TIMELINE-Y-OSINT.md",
+      "line": 40,
+      "value_sha256_16": "2e8da6abcce0761e",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        40
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/TREZ_COR-RUST.md",
+      "line": 8,
+      "value_sha256_16": "9baf3a40312f3984",
+      "value_length": 3,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "reports/analysis/sigma-sysmon-validation.json",
+      "line": 145,
+      "value_sha256_16": "f44ceb062e35dfee",
+      "value_length": 7,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 2,
+      "lines": [
+        145,
+        156
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "scripts/dynamic/backup.ps1",
+      "line": 4,
+      "value_sha256_16": "8389568e484d2461",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 2,
+      "lines": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "content",
+      "category": "windows_user_path",
+      "severity": "medium",
+      "path": "scripts/dynamic/send_patched.ps1",
+      "line": 3,
+      "value_sha256_16": "8389568e484d2461",
+      "value_length": 5,
+      "recommended_action": "Normalizar como C:\\Users\\<usuario> en público; conservar valor exacto solo si es evidencia relevante restringida.",
+      "occurrences": 1,
+      "lines": [
+        3
+      ]
+    }
+  ]
+}

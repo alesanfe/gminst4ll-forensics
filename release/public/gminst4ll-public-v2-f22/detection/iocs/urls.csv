@@ -1,0 +1,12 @@
+url,role
+<URL-SENSIBLE-REDACTADA> paste
+<URL-SENSIBLE-REDACTADA> paste
+<URL-SENSIBLE-REDACTADA> download
+hxxps://api.telegram.org/bot<redacted>/sendDocument,exfil endpoint
+hxxps://api.telegram.org/bot<redacted>/getUpdates,C2 poll
+<URL-SENSIBLE-REDACTADA> dead-drop
+<URL-SENSIBLE-REDACTADA> payload
+<URL-SENSIBLE-REDACTADA> config dead-drop
+<URL-SENSIBLE-REDACTADA> kamzat reinstaller
+<URL-SENSIBLE-REDACTADA> SystemSP stage-2 download URL
+<URL-SENSIBLE-REDACTADA> start.zip stage-3 downloader; nuevo 2026-12-14 max.pyc

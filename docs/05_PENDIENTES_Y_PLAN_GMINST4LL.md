@@ -1,5 +1,9 @@
 # Pendientes y Plan de Investigación - GMinst4ll 2.03.rar
 
+> **ESTADO DEL DOCUMENTO: histórico / superseded — 2026-12-16.**  
+> Documento histórico de planificación. Muchas preguntas ya están cerradas; usar `reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md` y el tracker para el estado actual.  
+> Si contradice `reports/publication/` o `reports/INFORME-FINAL-GMINST4LL.md`, prevalece la versión editorial vigente.
+
 **Fecha:** 11-13 de junio de 2026  
 **Analista:** Análisis forense de malware  
 **Documento:** Backlog analítico y trabajo futuro

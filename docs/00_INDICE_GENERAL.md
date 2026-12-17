@@ -1,214 +1,81 @@
-# Índice General - Análisis de Malware GMinst4ll 2.03.rar
+# Índice general — GMinst4ll Forensics v2
 
-**Fecha:** 11-13 de junio de 2026  
-**Analista:** Análisis forense de malware
+**Estado:** índice editorial vigente, actualizado 2026-12-16
 
----
+## 1. Documentación vigente
 
-## Estructura de Documentos
+Usar primero el paquete editorial consolidado:
 
-Los documentos han sido organizados en 6 documentos principales para facilitar la navegación y el uso:
+| Documento | Contenido |
+|---|---|
+| `reports/publication/00-RESUMEN-EJECUTIVO.md` | resumen autónomo para dirección/DFIR |
+| `reports/publication/01-INFORME-PRINCIPAL.md` | informe principal consolidado |
+| `reports/publication/02-METODOLOGIA-FORENSE.md` | metodología y reproducción |
+| `reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md` | cadena de infección y arquitectura |
+| `reports/publication/04-TIMELINE-VISUAL.md` | timeline UTC con fuentes/confianza |
+| `reports/publication/05-MATRIZ-CAPACIDADES.md` | capacidades por componente/evidencia/confianza |
+| `reports/publication/06-OSINT-NORMALIZADO.md` | fuentes OSINT, ciclo de vida y atribución |
+| `reports/publication/07-ANEXO-IOCS.md` | indicadores normalizados y advertencias |
+| `reports/publication/08-ANEXO-DETECCIONES.md` | YARA/Sigma/Suricata/STIX/SIEM |
+| `reports/publication/09-ANEXO-CADENA-CUSTODIA.md` | custodia, hashes y transformaciones |
+| `reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md` | limitaciones y preguntas abiertas |
+| `reports/publication/11-REFERENCIAS-INTERNAS.md` | trazabilidad de afirmaciones |
+| `reports/publication/12-NOMENCLATURA-Y-FORMATO.md` | nomenclatura y guía editorial |
 
-```mermaid
-graph TD
-    A[README.md] --> B[00_INDICE_GENERAL.md]
-    B --> C[01_INFORME_PRINCIPAL.md]
-    B --> D[02_BITACORA_FASES.md]
-    B --> E[03_IOCS_Y_DETECCION.md]
-    B --> F[04_OSINT_Y_CAMPANA.md]
-    B --> G[05_PENDIENTES_Y_PLAN.md]
-    B --> H[06_METADATOS_ANALISIS.md]
-    
-    C --> I[Resumen Ejecutivo]
-    C --> J[Capacidades Malware]
-    C --> K[MITRE ATT&CK]
-    
-    D --> L[Timeline de Fases]
-    D --> M[Comandos Ejecutados]
-    
-    E --> N[Hashes]
-    E --> O[Reglas YARA]
-    E --> P[Reglas Sigma]
-    
-    F --> Q[Flujo de Infección]
-    F --> R[Infraestructura C2]
-    F --> S[Actor OSINT]
-    
-    G --> T[Preguntas Pendientes]
-    G --> U[Roadmap]
-    
-    H --> V[Archivos Analizados]
-    H --> W[Herramientas]
-    
-    style A fill:#4CAF50
-    style B fill:#2196F3
-    style C fill:#FF9800
-    style D fill:#FF9800
-    style E fill:#FF9800
-    style F fill:#FF9800
-    style G fill:#FF9800
-    style H fill:#FF9800
-```
+## 2. Evidencia técnica detallada
 
-### 1. Informe Principal
-**Documento sintético con hallazgos clave (máximo 10-15 páginas)**
+`reports/analysis/` contiene los informes por línea de investigación. Los más importantes son:
 
-📄 [01_INFORME_PRINCIPAL_GMINST4LL.md](01_INFORME_PRINCIPAL_GMINST4LL.md)
-- Resumen ejecutivo
-- Alcance y limitaciones
-- Datos de la muestra
-- Hallazgos confirmados
-- Capacidades inferidas
-- IoCs consolidados
-- Mapeo MITRE ATT&CK
-- Detección y hunting
-- Riesgo e impacto
-- Contención y remediación
-- Conclusión
+- `DINAMICO-INFRA-DEADDROP.md` — dinámica TREZ/SystemSP/Pulsar, infra simulada, limitaciones.
+- `TIMELINE-F14-UNIFICADO.md` — cronología estática+dinámica y matriz cruzada.
+- `PYINSTALLER-PAYLOADS.md` — kamzat/WCA/postevak/WCA-Host.
+- `PULSAR-NET.md` y `PULSAR-PROTOBUF-MATRIX.md` — Pulsar .NET y protocolo.
+- `SYSTEMSP-ANALISIS.md` — scripts SystemSP.
+- `TREZ-OVERLAY-CARVING.md` — refutación del overlay como contenedor.
+- `TREZ-E3-GATE-STATIC-20261216.md` — gate pre-red `E3s5iTTz`.
+- `DETECCIONES-Y-FRAMEWORK.md` y `DETECTION-SCHEMA-VALIDATION.md` — detecciones y validación.
+- `SIGMA-SYSMON-VALIDATION-ANALISIS.md` — validación Sigma contra Sysmon.
+- `SURICATA-TLS-HUNTING-ANALISIS.md` — hunting pasivo TLS/DNS.
+- `UNIFIED-CAMPAIGN-20261216.md` — campaña unificada y límites de laboratorio.
 
----
+## 3. Artefactos operativos
 
-### 2. Bitácora de Fases
-**Proceso real de análisis por las 15 fases del proyecto**
+| Carpeta | Uso |
+|---|---|
+| `detection/` | reglas YARA/Sigma/Suricata, IoCs, STIX, queries SIEM, ATT&CK/MBC |
+| `evidence/inventory/` | inventario, índices de evidencia y cadena de custodia |
+| `release/security/` | política de publicación, auditoría y validación de redacción |
+| `release/restricted/` | manifiesto de versión restringida |
+| `release/public/gminst4ll-public-v2/` | snapshot público sanitizado generado |
+| `scripts/release/` | construcción/validación de versiones públicas y restringidas |
+| `scripts/detection/` | validadores y replay de detecciones |
 
-📄 [02_BITACORA_FASES_GMINST4LL.md](02_BITACORA_FASES_GMINST4LL.md)
-- Fase 1: Preparación del Entorno Seguro ✅
-- Fase 2: Análisis Estático Básico del RAR ✅
-- Fase 3: Análisis de Metadatos y Estructura ✅
-- Fase 4: Escaneo con ClamAV ⚠️
-- Fase 5: Análisis de Strings y Patrones ✅
-- Fase 6: Extracción Controlada en Sandbox ✅
-- Fase 7: Análisis de Archivos Extraídos ✅
-- Fase 8: Análisis con YARA Rules ✅
-- Fase 9: Ingeniería Inversa Básica ✅
-- Fase 10: Análisis OSINT ✅
-- Fase 11: Preparación VM Windows ✅
-- Fase 12: Análisis Dinámico ⏳
-- Fase 13: Análisis de Tráfico de Red ⏳
-- Fase 14: Análisis de Persistencia ⏳
-- Fase 15: Reporte Final ✅
+## 4. Documentos históricos
 
----
+Los documentos `docs/01..08` pertenecen a las fases iniciales o a estados intermedios de la investigación. Se conservan para trazabilidad, pero no son la referencia vigente cuando difieran del paquete editorial. En particular:
 
-### 3. IoCs y Detección
-**Indicadores de compromiso y reglas operativas**
+- `01_INFORME_PRINCIPAL_GMINST4LL.md` — informe inicial superseded por `reports/publication/01-INFORME-PRINCIPAL.md`.
+- `02_BITACORA_FASES_GMINST4LL.md` — bitácora histórica con estados intermedios.
+- `03_IOCS_Y_DETECCION_GMINST4LL.md` — material inicial de IoCs; usar anexos actuales y `detection/`.
+- `04_OSINT_Y_CAMPANA_GMINST4LL.md` — OSINT inicial; usar `06-OSINT-NORMALIZADO.md`.
+- `05_PENDIENTES_Y_PLAN_GMINST4LL.md` — plan histórico; muchas preguntas ya están cerradas.
+- `07_ERRATA_Y_CORRECCIONES.md` — errata intermedia; limitaciones vigentes en el anexo actual.
+- `08_MATRIZ_CAPACIDADES.md` — matriz intermedia; usar `05-MATRIZ-CAPACIDADES.md`.
 
-📄 [03_IOCS_Y_DETECCION_GMINST4LL.md](03_IOCS_Y_DETECCION_GMINST4LL.md)
-- Hashes (SHA256, MD5, SHA1, ssdeep)
-- Archivos y rutas
-- Mutex
-- Claves de registro
-- URLs, dominios e IPs
-- Artefactos sensibles de campaña
-- Regla YARA
-- Reglas Sigma
-- Recomendaciones EDR/AV
-- Consultas SIEM (Splunk, ELK, KQL)
+## 5. Backlog y estado
 
----
+- `docs/backlog/TRACKER.md` — estado renderizado de tareas.
+- `docs/backlog/tracker.json` — fuente máquina del tracker.
+- `docs/backlog/V2-ESTADO-FINAL.md` — cierre técnico v2.
+- `docs/backlog/Backlog_maestro_GMinst4ll_Forensics.md` — definiciones y criterios de aceptación.
 
-### 4. OSINT y Campaña
-**Infraestructura de distribución y análisis de campaña**
+## 6. Regla de precedencia
 
-📄 [04_OSINT_Y_CAMPANA_GMINST4LL.md](04_OSINT_Y_CAMPANA_GMINST4LL.md)
-- Resumen de campaña
-- Plataformas de distribución (YouTube, Tumblr, MediaFire, Discord)
-- Análisis por plataforma
-- Variantes identificadas
-- Clustering y relaciones
-- Timeline de campaña
-- Indicadores de engaño
-- Recomendaciones de OSINT
+Si un documento histórico contradice el paquete editorial o el informe final, prevalece esta orden:
 
----
+1. `reports/publication/`
+2. `reports/INFORME-FINAL-GMINST4LL.md`
+3. `reports/analysis/` específico de la línea técnica
+4. documentos históricos `docs/`
 
-### 5. Pendientes y Plan
-**Backlog analítico y trabajo futuro**
-
-📄 [05_PENDIENTES_Y_PLAN_GMINST4LL.md](05_PENDIENTES_Y_PLAN_GMINST4LL.md)
-- Resumen de estado
-- 10 preguntas abiertas críticas
-- Prioridades de investigación (Alta/Media/Baja)
-- Hipótesis a validar
-- Herramientas y recursos necesarios
-- Comandos y procedimientos previstos
-- Timeline propuesto
-- Riesgos y mitigaciones
-
----
-
-### 6. Metadatos de Análisis
-**Metadatos del análisis estático de archivos .txt**
-
-📄 [06_METADATOS_ANALISIS_TXT_GMINST4LL.md](06_METADATOS_ANALISIS_TXT_GMINST4LL.md)
-- 39 archivos .txt analizados
-- Herramientas utilizadas
-- Metodología de análisis
-- Estadísticas de IoCs extraídos
-
----
-
-## Convención de Evidencia
-
-- **Confirmado:** Observado directa y repetiblemente
-- **Inferido con alta confianza:** Respaldado por múltiples artefactos estáticos
-- **Hipótesis:** Plausible pero no validado
-- **Pendiente:** Requiere análisis dinámico o de memoria
-
----
-
-## Resumen de Estado
-
-| Documento | Estado |
-|-----------|--------|
-| 01 Informe Principal | ✅ Completo |
-| 02 Bitácora de Fases | 11/15 fases completadas |
-| 03 IoCs y Detección | ✅ Completo |
-| 04 OSINT y Campaña | ✅ Completo |
-| 05 Pendientes y Plan | ✅ Completo |
-| 06 Metadatos de Análisis | ✅ Completo |
-
----
-
-## Archivos de Referencia
-
-**Documento fuente completo:** `ANALISIS_MALWARE.md` (archivado como referencia)
-
-**Archivos auxiliares:**
-- `Makefile` - Automatización de comandos de análisis
-- `Vagrantfile` - Configuración de VMs de análisis
-
----
-
-## Cómo Usar Esta Documentación
-
-**Para ejecutivos/stakeholders:**
-→ Leer `01_INFORME_PRINCIPAL_GMINST4LL.md` únicamente
-
-**Para analistas técnicos que replican el análisis:**
-→ Usar `02_BITACORA_FASES_GMINST4LL.md` como guía de laboratorio
-
-**Para equipos de seguridad/blue team:**
-→ Implementar IoCs de `03_IOCS_Y_DETECCION_GMINST4LL.md`
-
-**Para investigadores de amenazas:**
-→ Expandir OSINT usando `04_OSINT_Y_CAMPANA_GMINST4LL.md`
-
-**Para continuar el análisis:**
-→ Seguir `05_PENDIENTES_Y_PLAN_GMINST4LL.md`
-
-## Documentos añadidos 2026-12-14 (backlog maestro)
-
-- `docs/07_ERRATA_Y_CORRECCIONES.md` — errata P0, convención de certeza, limitaciones
-- `docs/08_MATRIZ_CAPACIDADES.md` — matriz componente→capacidad→evidencia→confianza
-- `docs/backlog/TRACKER.md` — estado de las 204 tareas del backlog
-- `reports/analysis/EXTRACCION-RAR.md` — extracción verificada 25/25, discrepancia 19/25
-- `reports/analysis/PYINSTALLER-PAYLOADS.md` — reversing PyInstaller (kamzat≡WCA, postevak, WCA-Host)
-- `reports/analysis/TREZ_COR-RUST.md` — reversing Rust consolidado
-- `reports/analysis/SYSTEMSP-ANALISIS.md` — los 4 scripts como operación única
-- `reports/analysis/PDF-Y-PERFIL.md` — PDF señuelo y profile1.ini
-- `reports/analysis/PULSAR-NET.md` — Pulsar .NET consolidado
-- `reports/analysis/TIMELINE-Y-OSINT.md` — cronología UTC y atribución
-- `reports/analysis/DECISION-DINAMICO.md` — decisión formal dinámica diferida
-- `reports/analysis/DETECCIONES-Y-FRAMEWORK.md` — detecciones recuperadas + decisión framework
-- `detection/` — reglas YARA/Sigma/Suricata/STIX/IoCs recuperadas del framework
+Esta regla evita interpretar estados intermedios de investigación como conclusiones actuales.

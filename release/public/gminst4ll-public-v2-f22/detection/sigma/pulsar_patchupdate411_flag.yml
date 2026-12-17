@@ -1,0 +1,25 @@
+title: GMinst4ll Pulsar Loader - Patchupdate Execution Marker
+id: 0204ee31-f1f1-43d8-bc2e-86455df48ec6
+status: experimental
+description: Detecta la marca de ejecución única patchupdate411.flag creada por max.pyc/WCA antes de lanzar el flujo Pulsar
+author: Cognition AI
+date: 2026-12-16
+references:
+    - reports/analysis/PYINSTALLER-PAYLOADS.md
+    - reports/analysis/DINAMICO-INFRA-DEADDROP.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+        TargetFilename|endswith: '\patchupdate411.flag'
+    condition: selection
+falsepositives:
+    - Muy improbable; requeriría software legítimo usando exactamente el mismo nombre de marca
+level: high
+tags:
+    - attack.execution
+    - attack.defense_evasion
+    - attack.t1204
+    - attack.t1070

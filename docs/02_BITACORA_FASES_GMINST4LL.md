@@ -1,5 +1,9 @@
 # Bitácora de Fases - Análisis GMinst4ll 2.03.rar + SystemSP.rar
 
+> **ESTADO DEL DOCUMENTO: histórico / superseded — 2026-12-16.**  
+> Bitácora cronológica histórica. Contiene estados intermedios y comandos de fases ya superadas; no usar como fuente de conclusiones actuales.  
+> Si contradice `reports/publication/` o `reports/INFORME-FINAL-GMINST4LL.md`, prevalece la versión editorial vigente.
+
 **Fecha:** 11-13 de junio de 2026  
 **Analista:** Análisis forense de malware  
 **Archivos:** GMinst4ll 2.03.rar (muestra principal) | SystemSP.rar (payload secundario — descargado desde Dropbox C2)

@@ -1,0 +1,93 @@
+# Anexo de limitaciones y preguntas no resueltas — GMinst4ll v2
+
+**Propósito:** evitar sobreafirmaciones y dejar explícito qué está probado, qué no y por qué.
+
+## 1. Limitaciones de evidencia
+
+| Limitación | Impacto | Interpretación correcta |
+|---|---|---|
+| No hay endpoint víctima | no hay telemetría real de compromiso | todo comportamiento procede de lab/código/OSINT |
+| No hay memoria de víctima | no se puede validar ejecución real ni inyección en proceso legítimo | las capacidades se clasifican como implementadas/observadas en lab |
+| No hay red/proxy de víctima | no hay confirmación de exfiltración real | Telegram queda implementado, no observado |
+| OSINT depende de snapshots | algunas fuentes ya no existen | las capturas archivadas son la evidencia primaria |
+| Historial Git y evidence contienen datos sensibles | publicación directa no es segura | usar snapshot público sanitizado |
+
+## 2. Limitaciones técnicas principales
+
+### 2.1 TREZ/GMinst4ll
+
+- El gate `E3s5iTTz` está acotado como dependencia pre-red; la causa exacta del fallo dentro de la lógica Rust sigue sin identificarse a nivel de línea.
+- La cadena TREZ→SystemSP fue validada con infraestructura simulada y variantes/payloads controlados; no se afirma que el binario original completara todos los efectos dañinos en arranque normal.
+- Experimentos con variantes forzadas muestran sensibilidad a contexto de ejecución, interferencia de Defender, precondiciones y posibles bloqueos async. Esto no invalida la lógica de staging observada, pero limita su generalización.
+- No hay evidencia suficiente de descifrado efectivo de contraseñas guardadas; sí de acceso a tokens/cookies/material de sesión.
+
+### 2.2 SystemSP
+
+- Sus efectos destructivos están confirmados en código, pero no se observaron porque la validación usó scripts neutralizados.
+- El reinicio/safeboot real y el sabotaje completo de defensas no se ejecutaron por seguridad.
+- `TXT1/TXT2` y staging sí se observaron en laboratorio.
+
+### 2.3 kamzat/WCA/postevak
+
+- `start.zip` original no está disponible; no se puede afirmar su contenido exacto.
+- kamzat/WCA están confirmados como equivalentes funcionales, pero la cobertura dinámica de todas sus ramas es incompleta.
+- postevak está completamente desempaquetado, pero eso no implica que cada ejecución real complete reinstalación.
+
+### 2.4 Pulsar RAT
+
+- La configuración original del C2 de producción de Pulsar no fue recuperada; la validación usó configuración/emulación de laboratorio y material de dead-drop disponible.
+- Comandos intrusivos como HVNC, shell, webcam o manipulación de archivos no se ejercitaron; esas capacidades quedan implementadas pero no observadas.
+- Clipper BTC validado; otras monedas dependen de configuración/activación y no se observaron dinámicamente.
+- No hay comportamiento dinámico en víctima real; toda observación procede de laboratorio aislado.
+- Configuración C2 y certificados están analizados en lab, pero no hay C2 real de actor.
+
+### 2.5 Detecciones
+
+- Validación de schema/backend completada; eficacia en producción no demostrada.
+- Algunas reglas no tienen verdaderos positivos porque la telemetría no cubre todos los componentes.
+- Las reglas HTTP sobre plataformas públicas requieren inspección TLS o visibilidad equivalente.
+- Dominios genéricos no son indicadores maliciosos aislados.
+
+## 3. Limitaciones de atribución
+
+- La hipótesis de operador centroeuropeo/eslovaco alias `max` es de confianza media.
+- Ningún indicio es excluyente: idioma, timestamps, rutas, alias, plantillas o plataforma de subida.
+- No hay identidad real confirmada.
+- La atribución no debe publicarse como acusación ni usarse para investigación personal fuera de contexto defensivo.
+
+## 4. Preguntas no resueltas
+
+| Pregunta | Estado | Siguiente paso si se retoma |
+|---|---|---|
+| Causa exacta línea a línea del gate `E3s5iTTz` | acotada pero no resuelta | depuración/instrumentación Rust dirigida |
+| Contenido original de `start.zip` | no disponible | solo nueva evidencia externa lo resolvería |
+| Efectos destructivos completos de SystemSP en host real | no observados por diseño seguro | solo en sacrificial lab con snapshot y aceptación de daño |
+| Activación de clipper para monedas distintas de BTC | no observada | emulación/config C2 adicional |
+| Cobertura dinámica completa de WCA-Host/postevak | parcial | campaña dedicada con telemetría suficiente |
+| Identidad real del operador | no establecida | fuera de alcance defensivo actual |
+
+## 5. Frases que no deben aparecer en comunicación externa
+
+- “El malware exfiltró por Telegram” — incorrecto: implementado, no observado.
+- “SystemSP destruyó antivirus en ejecución” — incorrecto: código confirmado, efectos neutralizados.
+- “Pulsar fue usado para espiar webcam/HVNC” — incorrecto: capacidad implementada, comandos no ejercitados.
+- “El autor es una persona eslovaca concreta” — incorrecto: atribución hipotética de confianza media.
+- “Los enlaces siguen activos/deben bloquearse” — incorrecto sin verificación reciente: infraestructura histórica/volátil.
+
+## 6. Resumen de aceptación de riesgo analítico
+
+Las incertidumbres restantes no impiden el cierre técnico v2 porque:
+
+1. la cadena y componentes principales están reconstruidos con evidencia suficiente;
+2. las capacidades están separadas por componente y nivel de prueba;
+3. las detecciones tienen validación de schema y cobertura documentada;
+4. las lagunas están delimitadas y no se ocultan;
+5. la publicación externa puede hacerse sin secretos ni muestras.
+
+## 7. Referencias
+
+- `reports/INFORME-FINAL-GMINST4LL.md`
+- `reports/analysis/TIMELINE-F14-UNIFICADO.md`
+- `reports/analysis/DINAMICO-INFRA-DEADDROP.md`
+- `reports/analysis/UNIFIED-CAMPAIGN-20261216.md`
+- `docs/07_ERRATA_Y_CORRECCIONES.md` — documento histórico de errata; este anexo es la referencia editorial vigente

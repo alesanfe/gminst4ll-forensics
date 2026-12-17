@@ -1,5 +1,9 @@
 # Matriz componente → capacidad → evidencia → confianza
 
+> **ESTADO DEL DOCUMENTO: histórico / superseded — 2026-12-16.**  
+> Matriz histórica intermedia. La matriz corregida y consolidada vigente es `reports/publication/05-MATRIZ-CAPACIDADES.md`.  
+> Si contradice `reports/publication/` o `reports/INFORME-FINAL-GMINST4LL.md`, prevalece la versión editorial vigente.
+
 **Fecha:** 2026-12-14 | **Tarea:** P0-002 | Convención de niveles en `docs/07_ERRATA_Y_CORRECCIONES.md` §2.
 
 ## GMinst4ll / TREZ_cor (Rust, stage-1)

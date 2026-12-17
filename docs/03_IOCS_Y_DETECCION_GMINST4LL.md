@@ -1,5 +1,9 @@
 # IoCs y Detección - GMinst4ll 2.03.rar
 
+> **ESTADO DEL DOCUMENTO: histórico / superseded — 2026-12-16.**  
+> Documento histórico de IoCs y detección inicial. La referencia vigente es `reports/publication/07-ANEXO-IOCS.md`, `reports/publication/08-ANEXO-DETECCIONES.md` y `detection/`.  
+> Si contradice `reports/publication/` o `reports/INFORME-FINAL-GMINST4LL.md`, prevalece la versión editorial vigente.
+
 **Fecha:** 11-13 de junio de 2026  
 **Analista:** Análisis forense de malware  
 **Documento:** Indicadores de Compromiso y Reglas de Detección

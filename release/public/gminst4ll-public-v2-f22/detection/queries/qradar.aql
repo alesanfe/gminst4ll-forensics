@@ -1,0 +1,24 @@
+-- GMinst4ll campaign — IBM QRadar AQL/reference-set notes
+
+-- 1. Reference set import:
+--    detection/iocs/hashes.csv  -> refset "GMINST4LL_HASHES" (sha256)
+--    detection/iocs/domains.csv -> refset "GMINST4LL_DOMAINS"
+--    detection/iocs/urls.csv    -> refset "GMINST4LL_URLS"
+
+-- 2. Events hitting campaign URLs (requires URL in payload or QNI)
+SELECT qidname(qid) AS event, sourceip, destinationip, UTF8(payload) AS payload
+FROM events
+WHERE UTF8(payload) ILIKE ANY ('%FgUMQ9vE%','%E3s5iTTz%','%bot0000000000%','%Over_Media6257%','%boycots563/wlt56%','%SystemSP.rar%')
+LAST 24 HOURS;
+
+-- 3. Registry/UserInit persistence from Windows events
+SELECT qidname(qid) AS event, hostname, UTF8(payload) AS payload
+FROM events
+WHERE UTF8(payload) ILIKE '%Winlogon%UserInit%' AND UTF8(payload) ILIKE '%wscript%'
+LAST 24 HOURS;
+
+-- 4. Campaign file paths
+SELECT qidname(qid) AS event, hostname, UTF8(payload) AS payload
+FROM events
+WHERE UTF8(payload) ILIKE ANY ('%SystemSP%','%WinDate32%','%max.vbs%','%rodendron.vbs%')
+LAST 24 HOURS;

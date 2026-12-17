@@ -1,0 +1,587 @@
+{
+  "generated_utc": "2026-12-15T20:16:04+00:00",
+  "image": "jasonish/suricata:7.0.7@sha256:b76d6bc42a572757d01b9289f1da250c6414ae69183505f694f75cd14025129f",
+  "methodology": {
+    "checksums": "disabled with -k none because lab/loopback captures contain offload-invalid checksums",
+    "address_groups": "HOME_NET and EXTERNAL_NET overridden to any only for loopback lab replay"
+  },
+  "rulesets": {
+    "uri_http_original": {
+      "path": "detection\\suricata\\gminst4ll.rules",
+      "sha256": "3f425b0f510697202136e59b575a7e46c844e9e3667d555f7daa303ec95511b6"
+    },
+    "dns_tls_hunting": {
+      "path": "detection\\suricata\\gminst4ll_tls_dns_hunting.rules",
+      "sha256": "8e815cf1f55ebfae3b4cf367744dceab0a60fb2df223a6025848e29b63c813dd"
+    }
+  },
+  "pcaps": [
+    {
+      "path": "derived/lab/dyn/evidence-20261215-fakenet/packets_20261215_072817.pcap",
+      "sha256": "dc9355e536486b58e740a57b8eb7b2b377e60ae735d77b66e2d4c02985c2937a",
+      "size": 104403,
+      "runs": [
+        {
+          "ruleset": "uri_http_original",
+          "returncode": 0,
+          "packets_read": 587,
+          "alerts_total": 0,
+          "alerts_by_signature": [],
+          "alerts": [],
+          "event_types": {
+            "dns": 76,
+            "fileinfo": 40,
+            "flow": 80,
+            "http": 33,
+            "stats": 1,
+            "tls": 6
+          },
+          "engine_output_tail": [
+            "i: suricata: This is Suricata version 7.0.7 RELEASE running in USER mode",
+            "i: threads: Threads created -> RX: 1 W: 14 FM: 1 FR: 1   Engine started.",
+            "i: suricata: Signal Received.  Stopping engine.",
+            "i: pcap: read 1 file, 587 packets, 94987 bytes"
+          ]
+        },
+        {
+          "ruleset": "dns_tls_hunting",
+          "returncode": 0,
+          "packets_read": 587,
+          "alerts_total": 10,
+          "alerts_by_signature": [
+            {
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "count": 3
+            },
+            {
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "count": 1
+            },
+            {
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "count": 3
+            },
+            {
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "count": 1
+            },
+            {
+              "sid": 9000122,
+              "signature": "GMINST4LL TLS sequence Pastebin then Dropbox within 15m",
+              "count": 1
+            },
+            {
+              "sid": 9000124,
+              "signature": "GMINST4LL DNS sequence Pastebin then Dropbox within 15m",
+              "count": 1
+            }
+          ],
+          "alerts": [
+            {
+              "timestamp": "2026-12-15T07:28:29.462326+0000",
+              "src": "192.168.56.102:63162",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:28:30.155242+0000",
+              "src": "192.168.56.102:65092",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:29:51.906562+0000",
+              "src": "127.0.0.1:57630",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:29:51.886471+0000",
+              "src": "192.168.56.102:55754",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:28:29.538760+0000",
+              "src": "127.0.0.1:57620",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:28:30.264507+0000",
+              "src": "127.0.0.1:57624",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:38:23.020813+0000",
+              "src": "127.0.0.1:57647",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000122,
+              "signature": "GMINST4LL TLS sequence Pastebin then Dropbox within 15m",
+              "severity": 1,
+              "tls_sni": "www.dropbox.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:38:23.020813+0000",
+              "src": "127.0.0.1:57647",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "severity": 1,
+              "tls_sni": "www.dropbox.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:38:22.679873+0000",
+              "src": "192.168.56.102:63082",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000124,
+              "signature": "GMINST4LL DNS sequence Pastebin then Dropbox within 15m",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:38:22.679873+0000",
+              "src": "192.168.56.102:63082",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "severity": 1,
+              "dns_rrname": null
+            }
+          ],
+          "event_types": {
+            "alert": 10,
+            "dns": 76,
+            "fileinfo": 40,
+            "flow": 80,
+            "http": 33,
+            "stats": 1,
+            "tls": 6
+          },
+          "engine_output_tail": [
+            "i: suricata: This is Suricata version 7.0.7 RELEASE running in USER mode",
+            "i: threads: Threads created -> RX: 1 W: 14 FM: 1 FR: 1   Engine started.",
+            "i: suricata: Signal Received.  Stopping engine.",
+            "i: pcap: read 1 file, 587 packets, 94987 bytes"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "derived/lab/dyn/evidence-20261215-fakenet/packets_20261215_074631.pcap",
+      "sha256": "508e7fd1dcc24f021cd505c1b5cedbbb3c59336a0d4e484b69c56039b5b62d04",
+      "size": 160997,
+      "runs": [
+        {
+          "ruleset": "uri_http_original",
+          "returncode": 0,
+          "packets_read": 747,
+          "alerts_total": 0,
+          "alerts_by_signature": [],
+          "alerts": [],
+          "event_types": {
+            "dns": 88,
+            "fileinfo": 26,
+            "flow": 93,
+            "http": 27,
+            "stats": 1,
+            "tls": 23
+          },
+          "engine_output_tail": [
+            "i: suricata: This is Suricata version 7.0.7 RELEASE running in USER mode",
+            "i: threads: Threads created -> RX: 1 W: 14 FM: 1 FR: 1   Engine started.",
+            "i: suricata: Signal Received.  Stopping engine.",
+            "i: pcap: read 1 file, 747 packets, 149021 bytes"
+          ]
+        },
+        {
+          "ruleset": "dns_tls_hunting",
+          "returncode": 0,
+          "packets_read": 747,
+          "alerts_total": 10,
+          "alerts_by_signature": [
+            {
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "count": 4
+            },
+            {
+              "sid": 9000105,
+              "signature": "GMINST4LL hunt DNS github.com",
+              "count": 1
+            },
+            {
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "count": 4
+            },
+            {
+              "sid": 9000115,
+              "signature": "GMINST4LL hunt TLS SNI github.com",
+              "count": 1
+            }
+          ],
+          "alerts": [
+            {
+              "timestamp": "2026-12-15T07:48:10.132592+0000",
+              "src": "192.168.56.102:63306",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:52:20.100109+0000",
+              "src": "127.0.0.1:57676",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "severity": 1,
+              "tls_sni": "www.dropbox.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:49:41.316578+0000",
+              "src": "192.168.56.102:49770",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:49:41.366098+0000",
+              "src": "127.0.0.1:57673",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "severity": 1,
+              "tls_sni": "www.dropbox.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T07:52:20.010242+0000",
+              "src": "192.168.56.102:51260",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T07:48:10.194053+0000",
+              "src": "127.0.0.1:57667",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "severity": 1,
+              "tls_sni": "www.dropbox.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T08:48:35.768020+0000",
+              "src": "127.0.0.1:57716",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000115,
+              "signature": "GMINST4LL hunt TLS SNI github.com",
+              "severity": 1,
+              "tls_sni": "github.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T08:48:35.142393+0000",
+              "src": "192.168.56.102:61251",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000102,
+              "signature": "GMINST4LL hunt DNS www.dropbox.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T08:48:35.652274+0000",
+              "src": "192.168.56.102:50491",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000105,
+              "signature": "GMINST4LL hunt DNS github.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T08:48:35.249879+0000",
+              "src": "127.0.0.1:57715",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000112,
+              "signature": "GMINST4LL hunt TLS SNI www.dropbox.com",
+              "severity": 1,
+              "tls_sni": "www.dropbox.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            }
+          ],
+          "event_types": {
+            "alert": 10,
+            "dns": 88,
+            "fileinfo": 26,
+            "flow": 93,
+            "http": 27,
+            "stats": 1,
+            "tls": 23
+          },
+          "engine_output_tail": [
+            "i: suricata: This is Suricata version 7.0.7 RELEASE running in USER mode",
+            "i: threads: Threads created -> RX: 1 W: 14 FM: 1 FR: 1   Engine started.",
+            "i: suricata: Signal Received.  Stopping engine.",
+            "i: pcap: read 1 file, 747 packets, 149021 bytes"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "derived/lab/dyn/pcap/packets_20261215_003136.pcap",
+      "sha256": "7bafebf9ed8c3f1a264970229422a27cc0b4428576fd457dd3ff29b6328d8d10",
+      "size": 809198,
+      "runs": [
+        {
+          "ruleset": "uri_http_original",
+          "returncode": 0,
+          "packets_read": 4279,
+          "alerts_total": 1,
+          "alerts_by_signature": [
+            {
+              "sid": 9000001,
+              "signature": "GMINST4LL C2 config Pastebin FgUMQ9vE",
+              "count": 1
+            }
+          ],
+          "alerts": [
+            {
+              "timestamp": "2026-12-15T00:31:40.390886+0000",
+              "src": "127.0.0.1:57295",
+              "dest": "127.0.0.1:80",
+              "proto": "TCP",
+              "app_proto": "http",
+              "sid": 9000001,
+              "signature": "GMINST4LL C2 config Pastebin FgUMQ9vE",
+              "severity": 1,
+              "http_host": "pastebin.com",
+              "http_url": "/raw/FgUMQ9vE"
+            }
+          ],
+          "event_types": {
+            "alert": 1,
+            "dns": 558,
+            "fileinfo": 177,
+            "flow": 556,
+            "http": 168,
+            "stats": 1,
+            "tls": 123
+          },
+          "engine_output_tail": [
+            "i: suricata: This is Suricata version 7.0.7 RELEASE running in USER mode",
+            "i: threads: Threads created -> RX: 1 W: 14 FM: 1 FR: 1   Engine started.",
+            "i: suricata: Signal Received.  Stopping engine.",
+            "i: pcap: read 1 file, 4279 packets, 740710 bytes"
+          ]
+        },
+        {
+          "ruleset": "dns_tls_hunting",
+          "returncode": 0,
+          "packets_read": 4279,
+          "alerts_total": 7,
+          "alerts_by_signature": [
+            {
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "count": 3
+            },
+            {
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "count": 4
+            }
+          ],
+          "alerts": [
+            {
+              "timestamp": "2026-12-15T00:31:40.318652+0000",
+              "src": "192.168.56.102:56530",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T00:31:41.111371+0000",
+              "src": "127.0.0.1:57297",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T00:34:41.207984+0000",
+              "src": "192.168.56.102:53619",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T00:31:40.578426+0000",
+              "src": "192.168.56.102:53771",
+              "dest": "192.168.56.102:53",
+              "proto": "UDP",
+              "app_proto": "dns",
+              "sid": 9000101,
+              "signature": "GMINST4LL hunt DNS pastebin.com",
+              "severity": 1,
+              "dns_rrname": null
+            },
+            {
+              "timestamp": "2026-12-15T00:31:41.002311+0000",
+              "src": "127.0.0.1:57296",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T00:34:41.414896+0000",
+              "src": "127.0.0.1:57299",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            },
+            {
+              "timestamp": "2026-12-15T00:34:41.668180+0000",
+              "src": "127.0.0.1:57300",
+              "dest": "127.0.0.1:443",
+              "proto": "TCP",
+              "app_proto": "tls",
+              "sid": 9000111,
+              "signature": "GMINST4LL hunt TLS SNI pastebin.com",
+              "severity": 1,
+              "tls_sni": "pastebin.com",
+              "tls_ja3": null,
+              "tls_ja4": null
+            }
+          ],
+          "event_types": {
+            "alert": 7,
+            "dns": 558,
+            "fileinfo": 177,
+            "flow": 556,
+            "http": 168,
+            "stats": 1,
+            "tls": 123
+          },
+          "engine_output_tail": [
+            "i: suricata: This is Suricata version 7.0.7 RELEASE running in USER mode",
+            "i: threads: Threads created -> RX: 1 W: 14 FM: 1 FR: 1   Engine started.",
+            "i: suricata: Signal Received.  Stopping engine.",
+            "i: pcap: read 1 file, 4279 packets, 740710 bytes"
+          ]
+        }
+      ]
+    }
+  ]
+}
