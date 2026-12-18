@@ -505,16 +505,20 @@ def tcp_listener(port: int, tls_enabled: bool) -> None:
 def main() -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     POST_DIR.mkdir(parents=True, exist_ok=True)
+    dns_port = int(os.environ.get("GMINST_INFRA_DNS_PORT", "53"))
+    http_port = int(os.environ.get("GMINST_INFRA_HTTP_PORT", "80"))
+    https_port = int(os.environ.get("GMINST_INFRA_HTTPS_PORT", "443"))
+    c2_port = int(os.environ.get("GMINST_INFRA_C2_PORT", "4444"))
     log("GMINST-INFRA-START")
     threads = [
-        threading.Thread(target=dns_server, args=(53,), daemon=True),
-        threading.Thread(target=tcp_listener, args=(80, False), daemon=True),
-        threading.Thread(target=tcp_listener, args=(443, True), daemon=True),
-        threading.Thread(target=c2_listener, args=(4444,), daemon=True),
+        threading.Thread(target=dns_server, args=(dns_port,), daemon=True),
+        threading.Thread(target=tcp_listener, args=(http_port, False), daemon=True),
+        threading.Thread(target=tcp_listener, args=(https_port, True), daemon=True),
+        threading.Thread(target=c2_listener, args=(c2_port,), daemon=True),
     ]
     for thread in threads:
         thread.start()
-    print("gminst-infra-server listening on udp/53 tcp/80 tcp/443 tls-c2/4444", flush=True)
+    print(f"gminst-infra-server listening on udp/{dns_port} tcp/{http_port} tcp/{https_port} tls-c2/{c2_port}", flush=True)
     while True:
         time.sleep(3600)
 

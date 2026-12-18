@@ -26,7 +26,12 @@ Caveats importantes:
    - F26 queda confirmado como wait-loop `dlldll.bat`/`timeout /t 2`; F27 como progresión posterior a `babuchen`/`TXT2`.
    - No hay ejecución viva demostrada de WinDate32/WCA en memoria; hits físicos son residuales/no atribuidos.
    - Hallazgo metodológico: los dumps crudos `windows.memmap` contenían cientos de MB fuera de userland; usar `extract_memmap_userland.py` antes de atribuir strings por proceso.
-2. Segunda etapa WinDate32 ya recuperada estáticamente de `appy.exe` Rust; ver `reports/analysis/APPY-WINDATE32-STATIC-20261217.md`. Una corrida F28 dinámica es opcional y debe centrarse en validar WCA→appy/WinDate32 con CA fake instalada en Trusted Root + servidor con logging `TLS-HANDSHAKE-FAIL`.
+2. Segunda etapa WinDate32 ya recuperada estáticamente de `appy.exe` Rust; ver `reports/analysis/APPY-WINDATE32-STATIC-20261217.md`. Una corrida F28 dinámica es opcional y debe centrarse en validar WCA→appy/WinDate32. **Preparación infra COMPLETADA (2026-12-18):**
+   - exe reconstruido desde fuente actual con `TLS-HANDSHAKE-FAIL` verificado comportamentalmente (smoke test host: `SSLError: HTTP_REQUEST` logueado).
+   - endpoints WCA/WCA-Host verificados funcionalmente (200, tamaños exactos 12368273/8455126).
+   - `scripts/dynamic/install_fake_ca_guest.py` creado para instalar `fakenet_static_ca` en Trusted Root del guest (sin probar en vivo: VM pausada).
+   - trampa de staging corregida: `infra-server-deploy/data/SystemSP.rar` era un stub neutralizado de 2398 bytes; ahora es el original pristine (sha256 `a50e0785...`, 4014 bytes, idéntico al archive.rar que el malware realmente descarga). Stub preservado como `SystemSP_stub_neutralized.rar` y variante congelada como `SystemSP_frozen.rar` (sha256 `d650635b...`).
+   - Pendiente para F28: instalar CA en guest, elegir original-vs-frozen explícitamente en prep, y ejecutar ciclo.
 3. Decidir si se borra `f27-safemode.core` mistimed (~8,7 GB). No borrar sin confirmación explícita.
 
 ## 2bis. Hallazgo WinDate32 ya incorporado (2026-12-17)
@@ -51,9 +56,8 @@ hasta decisión explícita del usuario y cierre de P3-017/P3-018 si aplica.
 
 - ~~Promover `gc.py` genérico a `scripts/dynamic/`~~ **COMPLETADO (2026-12-18):** `scripts/dynamic/vbox_guest.py` ya existía como helper genérico y ahora incorpora `probe`/`run` además de `ps`/`copyto`/`copyfrom`, sin MSYS mangling y con `EncodedCommand`.
 - ~~Promover/generalizar `f27_capture_only.py`~~ **COMPLETADO (2026-12-18):** creado `scripts/dynamic/vbox_safemode_capture.py` con detección de Safe Mode por píxeles, revalidación pre-pausa, `controlvm pause` antes de `dumpvmcore`, parámetros CLI y validación contra screenshots F27. Pendiente solo integración opcional de freeze post-extract en un harness de ciclo completo.
-- Generalizar `extract_disk_evidence.py` con listas configurables de artefactos. **Parcialmente cubierto:** ya genera `extraction-manifest.jsonl` con SHA256 por archivo; pendiente parametrizar `EXACT_FILES`/`RECURSIVE_DIRS`/`INVENTORY_DIRS` por CLI o config.
-- Harness limpio que inserte el freeze de `babuchen` después de extracción (o repaquete RAR)
-  antes del primer reboot, evitando reactivación manual sobre estado contaminado.
+- ~~Generalizar `extract_disk_evidence.py`~~ **COMPLETADO (2026-12-18):** `--config` JSON + `--exact-file`/`--recursive-dir`/`--inventory-dir` repetibles + `--no-defaults`; listas resueltas quedan registradas en `extraction-summary.json`.
+- ~~Harness freeze de `babuchen`~~ **COMPLETADO (2026-12-18) vía repaquete RAR:** `scripts/dynamic/freeze_systemsp_rar.py` extrae con UnRAR, sustituye `shutdown /r /t 5 /f` por `timeout /t N /nobreak` (original comentado), reconstruye RAR5 con cabeceras cifradas y misma contraseña `zoroz`, y verifica re-extrayendo. Probado end-to-end con el artefacto real. La integración es trivial porque `SystemSP.rar` servido es byte-idéntico al `archive.rar` que `dlldll.bat` extrae: basta staging de la variante congelada, sin parcheo guest ni reactivación manual. Pendiente solo el orquestador de ciclo completo (opcional).
 
 ## 5. P3-017 — revisión humana independiente (PARCIAL)
 
@@ -83,6 +87,9 @@ Estado verificado: `gminst4ll-analysis` sigue `paused`, 8 GB RAM, sin NICs, en e
 - MSYS bash convierte `/c` en `C:\` — nunca invocar VBoxManage guestcontrol desde bash.
 - infra.zip debe incluir `support/UnRAR.exe` + SystemSP original; prep con aserción GO/NO-GO.
 - Apagado ACPI post-captura preserva disco íntegro para extracción offline pytsk3.
+- PyInstaller comprime el bytecode: los strings del source NO aparecen en el exe; verificar comportamentalmente (smoke test), nunca por búsqueda de strings.
+- Rebuild infra exe: `python -m PyInstaller --onefile --noconfirm --clean --name gminst-infra-server scripts/dynamic/gminst_infra_server.py` y copiar a `infra-server-deploy/`.
+- En host Windows, SO_REUSEADDR permite binds solapados y un servicio en 127.0.0.1:80 intercepta el smoke test; usar overrides `GMINST_INFRA_*_PORT` y curl.exe (Invoke-WebRequest puede usar proxy del sistema).
 
 ## Estado del laboratorio ahora
 

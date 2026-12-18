@@ -268,12 +268,35 @@ def select_windows_fs(img, rows):
         raise RuntimeError(f"no se pudo abrir un filesystem Windows: {exc}") from exc
 
 
+def load_lists(args):
+    exact = [] if args.no_defaults else list(EXACT_FILES)
+    recursive = [] if args.no_defaults else list(RECURSIVE_DIRS)
+    inventory = [] if args.no_defaults else list(INVENTORY_DIRS)
+    if args.config:
+        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        exact = list(config.get("exact_files", exact))
+        recursive = list(config.get("recursive_dirs", recursive))
+        inventory = list(config.get("inventory_dirs", inventory))
+    exact.extend(args.exact_file or [])
+    recursive.extend(args.recursive_dir or [])
+    inventory.extend(args.inventory_dir or [])
+    dedup = lambda items: list(dict.fromkeys(items))
+    return dedup(exact), dedup(recursive), dedup(inventory)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("image")
     parser.add_argument("outdir")
     parser.add_argument("--max-depth", type=int, default=10)
+    parser.add_argument("--config", help="JSON con claves exact_files/recursive_dirs/inventory_dirs; reemplaza los defaults de cada clave presente")
+    parser.add_argument("--exact-file", action="append", help="ruta guest exacta adicional; puede repetirse")
+    parser.add_argument("--recursive-dir", action="append", help="directorio guest adicional a copiar recursivo; puede repetirse")
+    parser.add_argument("--inventory-dir", action="append", help="directorio guest adicional a inventariar; puede repetirse")
+    parser.add_argument("--no-defaults", action="store_true", help="no usar las listas F26 por defecto")
     args = parser.parse_args()
+
+    exact_files, recursive_dirs, inventory_dirs = load_lists(args)
 
     image = Path(args.image)
     out_root = Path(args.outdir)
@@ -288,16 +311,17 @@ def main():
     errors = []
     extracted = []
     with open(out_root / "extraction-manifest.jsonl", "w", encoding="utf-8") as manifest, open(out_root / "inventory.jsonl", "w", encoding="utf-8") as inventory:
-        for root in INVENTORY_DIRS:
+        for root in inventory_dirs:
             inventory_dir(fs, root, inventory)
-        for source in EXACT_FILES:
+        for source in exact_files:
             extracted.append(copy_file(fs, source, extracted_root, manifest, errors))
-        for source in RECURSIVE_DIRS:
+        for source in recursive_dirs:
             extracted.extend(copy_dir_recursive(fs, source, extracted_root, manifest, errors, max_depth=args.max_depth))
 
     summary = {
         "image": str(image),
         "image_size": image.stat().st_size,
+        "lists": {"exact_files": exact_files, "recursive_dirs": recursive_dirs, "inventory_dirs": inventory_dirs},
         "partition_table": rows,
         "selected_partition": selected_row,
         "selected_offset": offset,
