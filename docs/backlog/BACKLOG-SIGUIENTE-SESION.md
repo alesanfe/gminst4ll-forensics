@@ -96,3 +96,20 @@ Estado verificado: `gminst4ll-analysis` sigue `paused`, 8 GB RAM, sin NICs, en e
 - VM `gminst4ll-analysis` quedó **pausada** en Safe Mode instrumental tras la captura; `babuchen` está congelado por `timeout /t 3600` en la ventana capturada. La VM sigue sin NICs.
 - Evidencia F27 en `derived/lab/dyn/f27-systemsp/` incluye dos cores grandes; vigilar espacio.
 - Evidencia F26 completa en `derived/lab/dyn/f26-systemsp/recovery/` (~78 GB).
+
+## 3. F28 — primer intento ejecutado (2026-12-18), bloqueo diagnosticado, relanzable
+
+Leer `derived/lab/dyn/f28-systemsp/F28-INCIDENCIAS.md` — contiene el diagnostico completo.
+Resumen: ciclo lanzado tras resolver DOS causas raiz (Defender mataba el exe nuevo de infra;
+e3dbg necesita timeout_ms explicito), pero TREZ se cuelga al inicio de main_orchestrator cuando
+la infra esta viva. Teoria principal: handshake TLS deadlocked en el exe PyInstaller reconstruido
+(verificable en host con openssl s_client). F27 demostro que la cadena completa cabe en <90 s.
+La VM queda RUNNING con todo el staging preparado (CA, hosts, exclusiones, infra viva) — no revertir.
+Pasos ordenados en F28-INCIDENCIAS.md seccion "Fixes pendientes".
+
+## 4. P3-017 — pre-pass completado, pendiente sign-off humano
+
+`release/review/P3-017-PREPASS-RESULT.md`: veredicto APTO con correcciones aplicadas.
+Inconsistencia editorial pre-F27 detectada y corregida en 4 documentos (la validacion end-to-end
+uso el SystemSP original byte-identico). Snapshot publico regenerado y revalidado (116 archivos, 0 fugas).
+Pendiente unico: sign-off humano del propietario → luego P3-018 (tag+push) puede ejecutarse.
