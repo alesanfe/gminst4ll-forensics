@@ -21,11 +21,11 @@ Caveats importantes:
 
 ## 2. Siguiente análisis técnico de mayor valor
 
-1. Analizar en profundidad `f27-safemode-recapture.rawmem`:
-   - memoria de `cmd.exe`/`timeout.exe` de `babuchen`;
-   - handles, environment blocks, comandos restantes;
-   - restos de `wscript`, `powershell`, UnRAR;
-   - comparación con el core F26 (wait_loop sin extracción).
+1. **COMPLETADO (2026-12-18):** análisis profundo de `f27-safemode-recapture.rawmem` y comparación con F26 documentados en `reports/analysis/F27-MEMORIA-DEEP-20261218.md`.
+   - Confirmadas dos cadenas vivas `cmd.exe`/`timeout.exe` de `babuchen` con `SAFEBOOT_OPTION=MINIMAL` y `scriptDir` heredado.
+   - F26 queda confirmado como wait-loop `dlldll.bat`/`timeout /t 2`; F27 como progresión posterior a `babuchen`/`TXT2`.
+   - No hay ejecución viva demostrada de WinDate32/WCA en memoria; hits físicos son residuales/no atribuidos.
+   - Hallazgo metodológico: los dumps crudos `windows.memmap` contenían cientos de MB fuera de userland; usar `extract_memmap_userland.py` antes de atribuir strings por proceso.
 2. Segunda etapa WinDate32 ya recuperada estáticamente de `appy.exe` Rust; ver `reports/analysis/APPY-WINDATE32-STATIC-20261217.md`. Una corrida F28 dinámica es opcional y debe centrarse en validar WCA→appy/WinDate32 con CA fake instalada en Trusted Root + servidor con logging `TLS-HANDSHAKE-FAIL`.
 3. Decidir si se borra `f27-safemode.core` mistimed (~8,7 GB). No borrar sin confirmación explícita.
 
@@ -83,6 +83,8 @@ Estado verificado: `gminst4ll-analysis` sigue `paused`, 8 GB RAM, sin NICs, en e
 - PowerShell interpreta `{default}` como scriptblock; citarlo en `bcdedit`.
 - `dlldll.bat` re-extrae `archive.rar` y sobrescribe patches en `SystemSP`; aplicar freeze post-extract.
 - Los timestamps Sysmon de F27 retroceden en Safe Mode; usar record IDs como orden causal.
+- No atribuir strings escaneando `pid.dmp` crudos de `windows.memmap`: filtrar primero rangos userland y correlacionar con handles/procesos/Sysmon.
+- Respetar espaciado exacto de comandos (`timeout  /t` puede llevar doble espacio en la línea de comando real).
 - MSYS bash convierte `/c` en `C:\` — nunca invocar VBoxManage guestcontrol desde bash.
 - infra.zip debe incluir `support/UnRAR.exe` + SystemSP original; prep con aserción GO/NO-GO.
 - Apagado ACPI post-captura preserva disco íntegro para extracción offline pytsk3.
