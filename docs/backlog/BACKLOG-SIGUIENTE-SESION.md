@@ -51,7 +51,7 @@ hasta decisión explícita del usuario y cierre de P3-017/P3-018 si aplica.
 
 - ~~Promover `gc.py` genérico a `scripts/dynamic/`~~ **COMPLETADO (2026-12-18):** `scripts/dynamic/vbox_guest.py` ya existía como helper genérico y ahora incorpora `probe`/`run` además de `ps`/`copyto`/`copyfrom`, sin MSYS mangling y con `EncodedCommand`.
 - ~~Promover/generalizar `f27_capture_only.py`~~ **COMPLETADO (2026-12-18):** creado `scripts/dynamic/vbox_safemode_capture.py` con detección de Safe Mode por píxeles, revalidación pre-pausa, `controlvm pause` antes de `dumpvmcore`, parámetros CLI y validación contra screenshots F27. Pendiente solo integración opcional de freeze post-extract en un harness de ciclo completo.
-- Generalizar `extract_disk_evidence.py` con manifiesto de hashes incorporado.
+- Generalizar `extract_disk_evidence.py` con listas configurables de artefactos. **Parcialmente cubierto:** ya genera `extraction-manifest.jsonl` con SHA256 por archivo; pendiente parametrizar `EXACT_FILES`/`RECURSIVE_DIRS`/`INVENTORY_DIRS` por CLI o config.
 - Harness limpio que inserte el freeze de `babuchen` después de extracción (o repaquete RAR)
   antes del primer reboot, evitando reactivación manual sobre estado contaminado.
 
