@@ -1,3 +1,4 @@
 ip,note
 8.8.8.8,DNS connectivity check (not C2)
 127.0.0.1,local bind port 34254
+194.59.30.238,WinDate32 PowerShell C2 endpoint port 4782 observed in active dead-drops 2026-12-17; volatile

@@ -3,6 +3,24 @@
 **Objetivo:** permitir que una persona distinta del analista revise consistencia técnica, editorial y de publicación antes del release formal.  
 **Estado:** preparado para revisión humana; no constituye revisión completada.
 
+## 0. Addendum post-F27/WinDate32 (2026-12-18)
+
+El snapshot público fue regenerado tras incorporar la recuperación estática de la segunda etapa WinDate32. La revisión humana debe incluir además:
+
+- `reports/analysis/APPY-WINDATE32-STATIC-20261217.md`;
+- `reports/analysis/F27-SYSTEMSP-SAFEMODE-20261217.md` §6.4;
+- nuevas reglas Sigma `windate32_*.yml`;
+- IoCs nuevos `194.59.30.238:4782`, dead-drops WinDate32 y rutas `C:\ProgramData\WinDate32\*`.
+
+Controles automáticos repetidos tras regeneración:
+
+- `check_publication_consistency.py`: 13 documentos, 0 errores, 0 advertencias;
+- validación exacta del snapshot: 109 archivos, 0 fugas exactas, 0 artefactos prohibidos;
+- auditoría sensible del snapshot: 0 hallazgos, 0 critical/high;
+- `windate32_runtime_management_task.yml`: true positive offline contra Sysmon F27 record 582719.
+
+Nota de interpretación: la recuperación WinDate32 es evidencia estática del `appy.exe` Rust preservado, no ejecución observada en F27. El endpoint `194.59.30.238:4782` procede de dead-drops activos consultados pasivamente; no se contactó el C2.
+
 ## 1. Alcance de la revisión
 
 Revisar como mínimo:

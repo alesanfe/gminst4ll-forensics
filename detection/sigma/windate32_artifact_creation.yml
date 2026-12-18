@@ -1,0 +1,22 @@
+title: GMinst4ll WinDate32 Second Stage Artifact Creation
+id: 9ad31fe7-1cc8-46b8-a243-9e64d7bb5101
+status: experimental
+description: Detecta creacion de artefactos bajo C:\ProgramData\WinDate32 usados por el cliente PowerShell embebido en appy.exe Rust
+author: Cognition AI
+date: 2026-12-17
+references:
+    - reports/analysis/APPY-WINDATE32-STATIC-20261217.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+        TargetFilename|startswith: 'C:\ProgramData\WinDate32\'
+    condition: selection
+falsepositives:
+    - Muy improbable; requeriria software legitimo usando exactamente el mismo directorio
+level: high
+tags:
+    - attack.t1059.001
+    - attack.t1059.005

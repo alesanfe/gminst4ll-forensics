@@ -6,4 +6,7 @@ C:\ProgramData\TXT1,SystemSP staging marker,embedded dlldll.bat
 C:\ProgramData\TXT2,SystemSP completion marker,embedded dlldll.bat/SystemSP
 C:\ProgramData\archive.rar,downloaded SystemSP archive,TREZ dynamic
 C:\ProgramData\SystemSP\SystemSP\max.vbs,extracted SystemSP launcher,SystemSP.rar
+C:\ProgramData\WinDate32\script.ps1,WinDate32 PowerShell RAT client materialized by appy.exe Rust,appy.exe embedded base64
+C:\ProgramData\WinDate32\WinMainTELE.vbs,WinDate32 hidden PowerShell launcher persisted by Runtime Management Agent,appy.exe Rust strings/rodendron.vbs
+C:\ProgramData\WinDate32\settings.txt,WinDate32 cached C2 endpoint,appy.exe embedded PowerShell
 Service Runtime Management Agent.exe,Pulsar installed filename,Pulsar encrypted config

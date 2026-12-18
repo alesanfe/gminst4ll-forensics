@@ -10,3 +10,7 @@ hxxps://api.telegram.org/bot<redacted>/getUpdates,C2 poll
 <URL-SENSIBLE-REDACTADA> kamzat reinstaller
 <URL-SENSIBLE-REDACTADA> SystemSP stage-2 download URL
 <URL-SENSIBLE-REDACTADA> start.zip stage-3 downloader; nuevo 2026-12-14 max.pyc
+<URL-SENSIBLE-REDACTADA> PowerShell C2 dead-drop; observed 194.59.30.238:4782
+hxxps://steamcommunity.com/profiles/76561198706468067/,WinDate32 PowerShell C2 dead-drop; observed 194.59.30.238:4782
+<URL-SENSIBLE-REDACTADA> PowerShell C2 dead-drop; content not verified due HTTP 403
+<URL-SENSIBLE-REDACTADA> PowerShell C2 dead-drop; observed 194.59.30.238:4782

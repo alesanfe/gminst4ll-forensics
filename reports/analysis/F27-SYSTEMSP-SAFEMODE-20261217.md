@@ -235,6 +235,12 @@ timeout.exe PID 2292           timeout /t 3600 /nobreak
 
 Es decir: el core contiene **la fase final de `babuchen` congelada en memoria** justo donde el malware habría reiniciado normalmente. La duplicidad de dos cadenas `cmd+babuchen+timeout` se atribuye a la reactivación sobre un estado ya contaminado/instrumentado, no debe interpretarse como comportamiento pristine duplicado.
 
+## 6.4 Addendum posterior: segunda etapa WinDate32 recuperada estáticamente
+
+Después de cerrar el ciclo F27, la brecha `WinMainTELE.vbs`/`Windows Compatibility Agent.exe` se redujo sustancialmente por análisis estático del `appy.exe` Rust ya preservado: contiene embebido el PowerShell completo de `C:\ProgramData\WinDate32\script.ps1` y las cadenas necesarias para materializar `WinMainTELE.vbs`. El addendum completo está en `reports/analysis/APPY-WINDATE32-STATIC-20261217.md`.
+
+Consecuencia para interpretar F27: la descarga de `Windows Compatibility Agent.exe` no se materializó en la corrida, pero la cadena posterior ya no es desconocida. F27 sigue siendo evidencia de intento/persistencia anticipada; la capacidad concreta del cliente PowerShell queda probada estáticamente por el artefacto embebido.
+
 ## 7. Lecciones operativas nuevas
 
 1. **vcruntime side-by-side**: e3dbg puede parecer vivo sin llegar jamás a `main()` si faltan `vcruntime140*.dll`; no habrá jsonl ni spawn.
@@ -245,7 +251,7 @@ Es decir: el core contiene **la fase final de `babuchen` congelada en memoria** 
 6. **guestcontrol sigue siendo frágil**: procesos `cmd.exe` huérfanos o sesiones en estado `starting` bloquean nuevas sesiones. Reiniciar `VBoxService` dentro del guest recupera el canal. Evitar sondas concurrentes.
 7. **Safe Mode no tiene guestcontrol**; toda la observación crítica debe ser host-side por screenshots/pixels.
 8. **No usar timestamps Sysmon como orden causal en esta ventana**; usar record IDs.
-9. **La infra fake debe ampliarse a GitHub/raw.githubusercontent** si se quiere observar el segundo stage solicitado por `rodendron.vbs`.
+9. **La barrera GitHub no era solo contenido/ruta**: la infra ya contenía certificado y payload, pero el guest no confiaba en `fakenet-static-ca` y el binario desplegado no tenía logging `TLS-HANDSHAKE-FAIL`. Una corrida F28 debe instalar la CA en Trusted Root y usar el servidor con logging TLS.
 
 ## 8. Inventario de evidencia principal
 
@@ -282,7 +288,7 @@ Análisis generados:
 
 1. **Análisis profundo del core**: extraer memoria de los `cmd.exe`/`timeout.exe`, inspeccionar handles, environment blocks, comandos en memoria y restos de `wscript`/PowerShell.
 2. **Harness permanente**: promover `gc.py` y la lógica de `f27_capture_only.py` a `scripts/dynamic/`, con detección de Safe Mode por píxeles, revalidación pre-pausa y freeze post-extract integrado.
-3. **Infra fake GitHub**: implementar respuesta para `github.com/boycots563/wlt56/raw/main/Windows%20Compatibility%20Agent.exe` y rutas `raw.githubusercontent.com` si se quiere observar la segunda etapa.
+3. **Segunda etapa WinDate32**: ya recuperada estáticamente en `APPY-WINDATE32-STATIC-20261217.md`; una corrida F28 dinámica es opcional y debería centrarse en validar la transición WCA→appy/WinDate32 instalando la CA fake en Trusted Root y usando logging TLS.
 4. **Decidir el primer core mistimed**: conservar como depuración o borrarlo explícitamente; ocupa ~8,7 GB y no es evidencia válida de Safe Mode.
 5. **Commit consolidado F22-F27** separando código/reportes de artefactos grandes.
 6. Reanudar P3-017 y P3-018 cuando el commit/documentación queden estabilizados.

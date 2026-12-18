@@ -16,7 +16,7 @@
 
 ### 2.1 TREZ/GMinst4ll
 
-- El gate `E3s5iTTz` está acotado como dependencia pre-red; la causa exacta del fallo dentro de la lógica Rust sigue sin identificarse a nivel de línea.
+- La instrumentación F22 posterior al cierre editorial confirmó que la ejecución normal alcanza E3 y que el error interno exacto de primer nivel es `tls connection init failed`, posterior a DNS/TCP y anterior a HTTP. La subcausa más probable es validación rustls/webpki del certificado autofirmado de laboratorio; queda pendiente una corrida HTTP de discrimen para cerrarla por completo.
 - La cadena TREZ→SystemSP fue validada con infraestructura simulada y variantes/payloads controlados; no se afirma que el binario original completara todos los efectos dañinos en arranque normal.
 - Experimentos con variantes forzadas muestran sensibilidad a contexto de ejecución, interferencia de Defender, precondiciones y posibles bloqueos async. Esto no invalida la lógica de staging observada, pero limita su generalización.
 - No hay evidencia suficiente de descifrado efectivo de contraseñas guardadas; sí de acceso a tokens/cookies/material de sesión.
@@ -59,9 +59,9 @@
 
 | Pregunta | Estado | Siguiente paso si se retoma |
 |---|---|---|
-| Causa exacta línea a línea del gate `E3s5iTTz` | acotada pero no resuelta | depuración/instrumentación Rust dirigida |
+| Causa exacta línea a línea del gate `E3s5iTTz` | TLS confirmado experimentalmente como <password-redacted> ambiental; con HTTP el paste se descarga y procesa | análisis línea a línea opcional, sin cambiar la conclusión operativa |
 | Contenido original de `start.zip` | no disponible | solo nueva evidencia externa lo resolvería |
-| Efectos destructivos completos de SystemSP en host real | no observados por diseño seguro | solo en sacrificial lab con snapshot y aceptación de daño |
+| Efectos destructivos completos de SystemSP en host real | ciclo operativo completo validado en VM aislada (F24) y eficacia anti-AV medida contra Avast real (F25): `net stop`/`sc stop` contra servicios Avast fracasan por autoprotección; el bypass real del operador es el safeboot, no los net stop; stall de ejecución libre reproducido con 2 AV distintos (consistente con scan-lock sobre la imagen de 836 MB) | confirmar detección comportamental post-scan y claves SafeBoot de Avast en una iteración con canal de control más estable |
 | Activación de clipper para monedas distintas de BTC | no observada | emulación/config C2 adicional |
 | Cobertura dinámica completa de WCA-Host/postevak | parcial | campaña dedicada con telemetría suficiente |
 | Identidad real del operador | no establecida | fuera de alcance defensivo actual |
@@ -69,7 +69,7 @@
 ## 5. Frases que no deben aparecer en comunicación externa
 
 - “El malware exfiltró por Telegram” — incorrecto: implementado, no observado.
-- “SystemSP destruyó antivirus en ejecución” — incorrecto: código confirmado, efectos neutralizados.
+- “SystemSP destruyó antivirus en ejecución” — incorrecto: en laboratorio sí se observaron intentos/comandos y debilitamiento Defender/Windows Update, pero no eficacia contra AV de terceros ni ejecución en víctima real.
 - “Pulsar fue usado para espiar webcam/HVNC” — incorrecto: capacidad implementada, comandos no ejercitados.
 - “El autor es una persona eslovaca concreta” — incorrecto: atribución hipotética de confianza media.
 - “Los enlaces siguen activos/deben bloquearse” — incorrecto sin verificación reciente: infraestructura histórica/volátil.
@@ -90,4 +90,9 @@ Las incertidumbres restantes no impiden el cierre técnico v2 porque:
 - `reports/analysis/TIMELINE-F14-UNIFICADO.md`
 - `reports/analysis/DINAMICO-INFRA-DEADDROP.md`
 - `reports/analysis/UNIFIED-CAMPAIGN-20261216.md`
+- `reports/analysis/F22-E3DBG-20261217.md` — instrumentación dirigida posterior al cierre v2
+- `reports/analysis/F23-SYSTEMSP-SACRIFICIAL-20261217.md` — corrida sacrificial controlada con SystemSP original, memoria y persistencia post-reboot
+- `reports/analysis/F24-TREZ-CICLO-COMPLETO-ORIGINAL-20261217.md` — ciclo operativo completo con batch embebido original intacto: safeboot real, extracción en modo seguro, doble persistencia
+- `reports/analysis/F25-EFICACIA-DEFENSAS-AVAST-20261217.md` — eficacia medida contra Avast real: autoprotección neutraliza net stop; stall reproducido
+- `reports/analysis/F23-MEMORIA-POSTREBOOT-VOLATILITY-20261217.md` — memoria post-reboot analizada con Volatility 3
 - `docs/07_ERRATA_Y_CORRECCIONES.md` — documento histórico de errata; este anexo es la referencia editorial vigente

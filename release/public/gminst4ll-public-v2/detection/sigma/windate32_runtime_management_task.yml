@@ -1,0 +1,30 @@
+title: GMinst4ll WinDate32 Runtime Management Agent Persistence
+id: 4a4a38ec-c3bd-4a06-ae76-c79a3f4f3652
+status: experimental
+description: Detecta creacion o ejecucion de la tarea Runtime Management Agent que lanza WinMainTELE.vbs desde WinDate32
+author: Cognition AI
+date: 2026-12-17
+references:
+    - reports/analysis/APPY-WINDATE32-STATIC-20261217.md
+    - reports/analysis/F27-SYSTEMSP-SAFEMODE-20261217.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_task_create:
+        EventID: 1
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains|all:
+            - 'Runtime Management Agent'
+            - 'WinMainTELE.vbs'
+    selection_wscript:
+        EventID: 1
+        Image|endswith: '\wscript.exe'
+        CommandLine|contains: 'WinDate32\WinMainTELE.vbs'
+    condition: selection_task_create or selection_wscript
+falsepositives:
+    - Muy improbable fuera de imitacion deliberada; el nombre de tarea y la ruta son especificos de la cadena
+level: critical
+tags:
+    - attack.t1053.005
+    - attack.t1059.005

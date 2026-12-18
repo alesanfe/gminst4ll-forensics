@@ -29,10 +29,14 @@
 | `%PROGRAMDATA%\TXT1` | marcador/staging SystemSP | artefacto host | SystemSP |
 | `%PROGRAMDATA%\TXT2` | marcador de finalización SystemSP | artefacto host | SystemSP |
 | `%PROGRAMDATA%\SystemSP\SystemSP\max.vbs` | launcher SystemSP extraído | ruta de instalación | SystemSP |
+| `%PROGRAMDATA%\WinDate32\script.ps1` | cliente PowerShell/RAT de segunda etapa | recuperado estáticamente de `appy.exe` Rust | `APPY-WINDATE32-STATIC-20261217.md` |
+| `%PROGRAMDATA%\WinDate32\WinMainTELE.vbs` | launcher VBS oculto de la segunda etapa | persistido por tarea `Runtime Management Agent` | `appy.exe` Rust/`rodendron.vbs` |
+| `%PROGRAMDATA%\WinDate32\settings.txt` | cache local del endpoint C2 | contiene `IPv4:puerto` resuelto desde dead-drops | PowerShell WinDate32 |
 | `dlldll.bat`, `dlldll.vbs` | staging/extracción SystemSP | artefactos intermedios | dinámica |
 | `max.vbs`, `babuchen.bat`, `rodendron.vbs`, `WinStatChecking.bat` | scripts SystemSP | nombres específicos del paquete | SystemSP.rar |
 | `Process Guard Runtime Observer.exe` | nombre usado por payload/Pulsar | masquerading | reversing |
 | `Service Runtime Management Agent.exe` | nombre de instalación Pulsar | masquerading | config/reversing |
+| tarea `Runtime Management Agent` | persistencia WinDate32 | ejecuta `WinMainTELE.vbs` en logon con privilegios altos | `rodendron.vbs`/F27 |
 | tarea `TaskServiceUpdate` | persistencia/camuflaje | validar contexto antes de bloquear | reversing |
 
 ## 3. Mutex y objetos de sincronización
@@ -52,6 +56,7 @@
 | Dropbox SystemSP | hosting stage-2 | histórico | URL exacta y parámetros sensibles restringidos |
 | Dropbox `start.zip` | hosting stage-3 | histórico | contenido original ausente |
 | GitHub payload repository | hosting ejecutables | eliminado/privado | snapshot OSINT restringido |
+| Dead-drops Pastebin/Steam/Reddit/GitHub WinDate32 | resolución mutable de C2 | activos al 2026-12-17 en tres fuentes | rutas exactas restringidas; ver `detection/iocs/urls.csv` |
 | Telegram Bot API | exfiltración/C2 ligero | implementado, no observado | token/chat exactos solo restringidos |
 | MediaFire/YouTube/Tumblr | distribución/engaño | histórico/reciclado | no usar dominio completo como IoC de bloqueo |
 
@@ -67,6 +72,7 @@
 |---|---|---|
 | `8.8.8.8` | DNS forzado/check de conectividad | no es C2 ni indicador malicioso aislado |
 | `127.0.0.1` / puerto local Pulsar | binding local observado en reversing/lab | no bloquear loopback; usar contexto de proceso |
+| `194.59.30.238:4782` | endpoint C2 WinDate32 observado en dead-drops activos | volátil; no se sondeó; validar antes de bloqueo/retrohunt; fuente `APPY-WINDATE32-STATIC-20261217.md` |
 
 ## 6. Tabla de uso recomendado
 

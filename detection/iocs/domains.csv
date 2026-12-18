@@ -5,3 +5,5 @@ api.telegram.org,exfiltration,bot7675556882 sendDocument/getUpdates
 www.reddit.com,IOC dead-drop,u/Over_Media6257 miks
 github.com,C2 payload host,boycots563/wlt56 (deleted/private)
 mediafire.com,distribution,GMinst4ll 2.03.rar lure
+steamcommunity.com,C2 config dead-drop,profiles/76561198706468067 WinDate32 PowerShell
+raw.githubusercontent.com,C2 config dead-drop,dizos4523/duk452dukekin New Text Document.txt

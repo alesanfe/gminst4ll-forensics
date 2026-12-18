@@ -48,6 +48,10 @@
 | WCA-Host mantiene/reinstala WCA | strings/bytecode | implementado | alta |
 | WCA-Host elimina monitores/procgov | strings/bytecode | intento confirmado | alta |
 | WCA-Host limpieza anti-forense TEMP/Prefetch/DNS | strings/bytecode | intento confirmado | alta |
+| Materialización `WinDate32\script.ps1`/`WinMainTELE.vbs` por `appy.exe` Rust | blob Base64 y strings recuperados en `APPY-WINDATE32-STATIC-20261217.md` | confirmado estáticamente | alta |
+| Resolución mutable de C2 mediante Pastebin/Steam/Reddit/GitHub | PowerShell WinDate32 recuperado + dead-drops activos | confirmado estáticamente; dead-drop vigente observado | alta |
+| Cliente RAT PowerShell con polling HTTPS y ejecución Base64/IEX | PowerShell WinDate32 recuperado | implementado; no observado dinámicamente | alta |
+| Persistencia `Runtime Management Agent` hacia `WinMainTELE.vbs` | `rodendron.vbs` + Sysmon F27 record 582719 | intento observado en lab | alta |
 
 ## 4. appy.exe / Pulsar RAT — control remoto
 
@@ -73,6 +77,7 @@
 | TREZ → Dropbox/SystemSP | infra/artefactos lab + reversing | confirmado con limitaciones | alta para staging |
 | SystemSP → GitHub payloads | `rodendron.vbs` | confirmado en código | alta |
 | kamzat/WCA → appy/Pulsar | `max.pyc` + telemetría | confirmado en lab/código | alta |
+| kamzat/WCA → `appy.exe` Rust → WinDate32 | URLs en `max.pyc` + blob embebido extraído | confirmado estáticamente | alta |
 | postevak → kamzat | payload final | confirmado estáticamente | alta |
 | WCA-Host → mantenimiento de WCA | bytecode/strings | confirmado en código | alta |
 | Autoría común alias «<redacted>» | nombres/rutas/reuso | probable, no identidad | media |

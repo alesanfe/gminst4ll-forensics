@@ -54,8 +54,8 @@ Incluye `GMinst4ll 2.03.rar`, `SystemSP.rar`, `beket.rar`, loader `appy.exe`, ej
 `malware_samples/pulsar_rat/appy_patched.exe` era eliminado repetidamente por Microsoft Defender en el host. Para preservar la evidencia sin exponer un ejecutable activo:
 
 1. el binario se sustituyó por `appy_patched.exe.enc`;
-2. el contenedor usa AES-256-CBC/PBKDF2 con contraseña de barrera documentada en la versión restringida;
-3. esa contraseña es barrera anti-ejecución accidental, no secreto de seguridad, y no se republica en este anexo;
+2. el contenedor usa AES-256-CBC/PBKDF2 con contraseña de <password-redacted> documentada en la versión restringida;
+3. esa contraseña es <password-redacted> anti-ejecución accidental, no secreto de seguridad, y no se republica en este anexo;
 4. `scripts/utils/verify_appy_patched_enc.py` verifica por streaming que el contenido descifrado conserva SHA-256 `eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699` sin escribir texto plano;
 5. la entrada de inventario se mantiene como evidencia original preservada en forma cifrada.
 

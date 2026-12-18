@@ -8,3 +8,5 @@ beket.rar,90a4e3651ce2fd6f7f3808c2c511d1f0c078932e44bea97ee4a32f2e04aecdd6,malwa
 appy.exe,e5c606aebddf2f6f52d66c1667cd1790ca89e7d49ce206422a8d2375c3d7d176,malware_samples/rust_executables/appy.exe
 SystemSP.rar,a50e078598a08faa5ec554c36e58cf201f167e5f272b39f5107fffc6c44369f8,malware_samples/systemsp/SystemSP.rar
 appy_patched.exe,eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699,from *_hashes.txt (locally absent)
+WinDate32-script.ps1-utf8,b4c483ae6812b93f59a72e78156c74ca817f73fad8817a31ca70f8d9c0ab6858,canonical UTF-8 text of PowerShell embedded in appy.exe Rust
+WinDate32-script.ps1-utf16le,c2b3088c708d8c27e20bd4ef136e67133fdaaab11956de0332e7e182c103a8d6,exact decoded UTF-16LE bytes embedded in appy.exe Rust

@@ -26,8 +26,15 @@ Caveats importantes:
    - handles, environment blocks, comandos restantes;
    - restos de `wscript`, `powershell`, UnRAR;
    - comparación con el core F26 (wait_loop sin extracción).
-2. Ampliar infra fake para GitHub/raw.githubusercontent si se quiere capturar el segundo stage.
+2. Segunda etapa WinDate32 ya recuperada estáticamente de `appy.exe` Rust; ver `reports/analysis/APPY-WINDATE32-STATIC-20261217.md`. Una corrida F28 dinámica es opcional y debe centrarse en validar WCA→appy/WinDate32 con CA fake instalada en Trusted Root + servidor con logging `TLS-HANDSHAKE-FAIL`.
 3. Decidir si se borra `f27-safemode.core` mistimed (~8,7 GB). No borrar sin confirmación explícita.
+
+## 2bis. Hallazgo WinDate32 ya incorporado (2026-12-17)
+
+- PowerShell completo extraído del blob Base64 de `appy.exe` Rust en offset `0x73c10` (16.404 chars → 12.302 bytes UTF-16LE).
+- Dead-drops activos en Pastebin/Steam/GitHub resolvían a `194.59.30.238:4782` el 2026-12-17; no se contactó el C2.
+- `WinMainTELE.vbs` reconstruido funcionalmente, no byte-exacto.
+- IoCs CSV, matriz editorial y tres reglas Sigma WinDate32 actualizados. `windate32_runtime_management_task.yml` tiene true positive contra F27 record 582719.
 
 ## 3. Commit consolidado F22–F27 — COMPLETADO LOCALMENTE
 
@@ -55,12 +62,15 @@ hasta decisión explícita del usuario y cierre de P3-017/P3-018 si aplica.
 
 ## 5. P3-017 — revisión humana independiente (PARCIAL)
 
-Revisión independiente del snapshot público `release/public/gminst4ll-public-v2/`
-antes del release formal. Checker automático ya pasó (0 hallazgos).
+La parte automatizada ya está actualizada tras WinDate32: snapshot público regenerado, validación exacta 109 archivos/0 fugas/0 prohibidos, auditoría sensible 0 hallazgos y addendum insertado en `release/review/P3-017-REVIEW-PACKET.md`. Sigue bloqueado el cierre porque exige revisión humana independiente; el agente no puede marcarla como completada.
 
 ## 6. P3-018 — release formal v2 (PARCIAL, depende de P3-017)
 
-Tag + push + notas cuando la revisión humana cierre.
+Tag + push + notas cuando la revisión humana cierre. No hacer push/tag solo con validación automática.
+
+## 6bis. Disposición VM — recomendación preparada
+
+Estado verificado: `gminst4ll-analysis` sigue `paused`, 8 GB RAM, sin NICs, en estado instrumental post-F27. Recomendación: no tratarla como limpia ni revertirla destructivamente sin confirmación. Como el core válido y la evidencia de disco/sysmon ya están extraídos, puede conservarse pausada solo si se necesita inspección interactiva adicional; si no, la siguiente acción segura sería apagarla y archivar/revertir mediante snapshot limpio, pero eso destruye el estado volátil actual y requiere confirmación explícita del usuario. Espacio libre C: ~72 GB; los tres artefactos grandes F27 ocupan ~24,7 GB.
 
 ## 7. Lecciones a consolidar en documentación permanente
 

@@ -10,7 +10,8 @@
 | `GMinst4ll 2.03.rar` contiene `TREZ_cor 4.52.3.exe` | inventario/extracción RAR | `reports/analysis/EXTRACCION-RAR.md`, `evidence/inventory/` | confirmado |
 | Overlay TREZ no contiene payload carvable | carving exhaustivo | `reports/analysis/TREZ-OVERLAY-CARVING.md` | confirmado negativo |
 | TREZ consulta Reddit/Pastebin | reversing + infra/lab | `reports/analysis/TREZ-DEADDROP-FALLBACK.md`, `DINAMICO-INFRA-DEADDROP.md` | confirmado en lab |
-| TREZ ejecuta `tasklist` | Sysmon EID1 + reversing | `reports/analysis/TIMELINE-F14-UNIFICADO.md` | observado en lab |
+| TREZ ejecuta `tasklist` | Sysmon EID1/EID5 + reversing + F22 run9 | `reports/analysis/TIMELINE-F14-UNIFICADO.md`, `reports/analysis/F22-E3DBG-20261217.md` | observado en lab |
+| TREZ alcanza E3 y falla antes de HTTP por TLS | breakpoints F22 + Sysmon DNS/TCP + ausencia de request HTTP | `reports/analysis/F22-E3DBG-20261217.md` | confirmado en lab |
 | Telegram está implementado pero no observado | reversing/endpoints + ausencia telemetría | `DINAMICO-INFRA-DEADDROP.md`, informe final | implementado/no observado |
 | TREZ descarga/stagea SystemSP | infra simulada + artefactos + logs | `TIMELINE-F14-UNIFICADO.md`, `DINAMICO-INFRA-DEADDROP.md` | observado en lab con limitaciones |
 | `seksys7netsy` es anti-reinfección | dinámica/repetición + reversing | `DINAMICO-INFRA-DEADDROP.md` | confirmado en lab |
@@ -52,6 +53,7 @@
 | Validación Sigma/Sysmon | `scripts/detection/validate_sigma_sysmon.py` | reporte de matches/errores por regla |
 | Replay Suricata | `scripts/detection/replay_suricata_pcaps.py` | alertas/replay por PCAP |
 | Correlación Sysmon-red | `scripts/detection/correlate_suricata_sysmon.py` | atribución proceso-dominio cuando cobertura lo permite |
+| Instrumentación dirigida TREZ/E3 | `scripts/dynamic/e3dbg/`, `scripts/dynamic/f22_run_guest.ps1` | traza JSONL de breakpoints en VM aislada |
 | Copia pública | `scripts/release/build_public_release.py` | snapshot sanitizado + manifest |
 | Auditoría sensible | `scripts/release/audit_sensitive_data.py` | hallazgos sin copiar valores |
 | Validación exacta pública | `scripts/release/validate_public_release.py` | 0 coincidencias si no hay fuga |
@@ -64,6 +66,10 @@
 - `reports/publication/` — paquete editorial consolidado vigente.
 - `reports/INFORME-FINAL-GMINST4LL.md` — informe técnico final compacto.
 - `reports/analysis/` — evidencia técnica detallada por línea de investigación.
+- `reports/analysis/F23-SYSTEMSP-SACRIFICIAL-20261217.md` — corrida sacrificial SystemSP original con memoria/persistencia.
+- `reports/analysis/F24-TREZ-CICLO-COMPLETO-ORIGINAL-20261217.md` — ciclo completo TREZ original: safeboot -> safe mode -> SystemSP end-to-end.
+- `reports/analysis/F25-EFICACIA-DEFENSAS-AVAST-20261217.md` — eficacia anti-AV medida contra Avast instalado: autoprotección bloquea net stop/sc stop.
+- `reports/analysis/F23-MEMORIA-POSTREBOOT-VOLATILITY-20261217.md` — análisis Volatility del core post-reboot: comandos de persistencia y descarga recuperados de memoria.
 - `detection/` — artefactos operativos de detección.
 - `evidence/inventory/` — custodia e inventario.
 - `release/security/` — política y validación de publicación.

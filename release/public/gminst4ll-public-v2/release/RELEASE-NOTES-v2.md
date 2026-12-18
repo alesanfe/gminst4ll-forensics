@@ -24,6 +24,7 @@
 ## Evidencia técnica detallada
 
 - Dinámica y dead-drop: `reports/analysis/DINAMICO-INFRA-DEADDROP.md`
+- Instrumentación F22/TLS: `reports/analysis/F22-E3DBG-20261217.md`
 - Payloads PyInstaller/postevak: `reports/analysis/PYINSTALLER-PAYLOADS.md`
 - Overlay TREZ refutado: `reports/analysis/TREZ-OVERLAY-CARVING.md`
 - Triage F02/F03: `reports/analysis/TRIAGE-V2-F02F03.md`
@@ -39,8 +40,9 @@
 - ATT&CK Navigator: `detection/attack-navigator/navigator_layer.json`
 - STIX/IoCs: `detection/stix/stix_bundle.json`, `detection/iocs/`
 - YARA/Sigma/Suricata/SIEM queries: `detection/`
-- Copia pública sanitizada: `release/public/gminst4ll-public-v2/`
-- Manifiesto público: `release/public/gminst4ll-public-v2/PUBLIC-RELEASE-MANIFEST.json`
+- Copia pública sanitizada estable: `release/public/gminst4ll-public-v2/`
+- Copia pública sanitizada con addendum F22: `release/public/gminst4ll-public-v2-f22/`
+- Manifiesto público F22: `release/public/gminst4ll-public-v2-f22/PUBLIC-RELEASE-MANIFEST.json`
 - Manifiesto restringido: `release/restricted/RESTRICTED-RELEASE-MANIFEST.json`
 - Changelog: `release/CHANGELOG-v2.md`
 
@@ -55,7 +57,8 @@
 - Reglas YARA, Sigma, STIX y Suricata validadas estructuralmente; Sigma además validada contra corpus Sysmon disponible.
 - Paquete editorial consolidado creado en `reports/publication/`.
 - Documentos de entrada actualizados y documentos legacy marcados como históricos/superseded.
-- Snapshot público sanitizado generado con 95 entradas de manifiesto y validado con 0 hallazgos de patrones, 0 fugas exactas y 0 artefactos prohibidos.
+- Snapshot público sanitizado generado inicialmente con 95 entradas de manifiesto y validado con 0 hallazgos de patrones, 0 fugas exactas y 0 artefactos prohibidos.
+- Extracción avanzada F22: ejecución normal de TREZ llega hasta E3; error interno exacto `tls connection init failed` antes de HTTP. Snapshot público aditivo `release/public/gminst4ll-public-v2-f22/` generado con 96 entradas y validado con 0 hallazgos.
 
 ## Notas de publicación
 
