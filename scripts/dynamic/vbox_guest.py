@@ -17,12 +17,33 @@ VM = os.environ.get("GMINST_VM", "gminst4ll-analysis")
 USER = os.environ.get("GMINST_VM_USER", "analyst")
 PASSWORD = os.environ.get("GMINST_VM_PASSWORD", "Malware2026!")
 POWERSHELL = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+CMD = r"C:\Windows\System32\cmd.exe"
 
 
 def run_vbox(args, timeout=60):
     cmd = [VBOXMANAGE, *args]
-    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
-    return proc.returncode, proc.stdout.decode("utf-8", "replace")
+    try:
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+        return proc.returncode, proc.stdout.decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        return -1, "SUBPROCESS-TIMEOUT\n"
+
+
+def guest_run(exe: str, exe_args=None, timeout=60, vm=VM, user=USER, password=PASSWORD):
+    args = [
+        "guestcontrol", vm, "run",
+        "--exe", exe,
+        "--username", user,
+        "--password", password,
+        "--wait-stdout", "--wait-stderr", "--timeout", str(timeout * 1000),
+        "--", *(exe_args or []),
+    ]
+    return run_vbox(args, timeout + 10)
+
+
+def probe(timeout=30, vm=VM, user=USER, password=PASSWORD):
+    code, out = guest_run(CMD, ["/c", "echo", "UP"], timeout=timeout, vm=vm, user=user, password=password)
+    return code, out, "UP" in out
 
 
 def guest_powershell(command: str, timeout=60, vm=VM, user=USER, password=PASSWORD):
@@ -61,6 +82,11 @@ def copyfrom(guest: str, host: Path, timeout=180, recursive=False, vm=VM, user=U
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="mode", required=True)
+    sub.add_parser("probe")
+    gr = sub.add_parser("run")
+    gr.add_argument("exe")
+    gr.add_argument("exe_args", nargs=argparse.REMAINDER)
+    gr.add_argument("--timeout", type=int, default=60)
     ps = sub.add_parser("ps")
     ps.add_argument("command")
     ps.add_argument("--timeout", type=int, default=60)
@@ -73,7 +99,13 @@ def main() -> int:
     cf.add_argument("--recursive", action="store_true")
     args = parser.parse_args()
 
-    if args.mode == "ps":
+    if args.mode == "probe":
+        code, out, ok = probe()
+        sys.stdout.write(("PROBE-OK\n" if ok else "PROBE-FAIL\n") + out)
+        return 0 if ok else 1
+    if args.mode == "run":
+        code, out = guest_run(args.exe, args.exe_args, timeout=args.timeout)
+    elif args.mode == "ps":
         code, out = guest_powershell(args.command, timeout=args.timeout)
     elif args.mode == "copyto":
         code, out = copyto(args.host, args.guest)
