@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-12-18T08:27:17+00:00",
+  "root": "gminst4ll-public-v2",
+  "scope": "working tree",
+  "files_scanned": 109,
+  "text_files_scanned": 109,
+  "skipped_large_or_binary": 0,
+  "counts_by_category": {},
+  "counts_by_severity": {},
+  "files_with_findings": {},
+  "findings": []
+}

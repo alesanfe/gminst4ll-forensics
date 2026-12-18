@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T08:25:44+00:00",
+  "generated_utc": "2026-12-18T12:32:43+00:00",
   "policy": "maximum-safety-public",
   "source_root": "gminst4ll-forensics",
   "files": [
@@ -229,6 +229,16 @@
       "sha256": "6d11c1532c56a901aa3252264ccfbffe2e46978c6210db497f37b7c04d126ebf"
     },
     {
+      "path": "release/security/PUBLIC-EXACT-VALIDATION-WINDATE32.json",
+      "size_bytes": 372,
+      "sha256": "1339b0a899433809534406e8bd434f45a3206426d00ae05c43d4166165b96de3"
+    },
+    {
+      "path": "release/security/PUBLIC-EXACT-VALIDATION-WINDATE32.md",
+      "size_bytes": 517,
+      "sha256": "84d658ba3e10bd9350c87e25ccc475a8a96109b95e7b03c0daf83be015dae837"
+    },
+    {
       "path": "release/security/PUBLIC-REDACTION-POLICY.md",
       "size_bytes": 5819,
       "sha256": "07801500c7d6b7eded40b04a5b17e66432395adf02d8e4012eaf0cf4fec88ac0"
@@ -237,6 +247,16 @@
       "path": "release/security/PUBLIC-RELEASE-LIMITATIONS.md",
       "size_bytes": 3816,
       "sha256": "e27ab28033aae2b346202d49d60e5b669c0c0ff84350b3b998219c144789c2c2"
+    },
+    {
+      "path": "release/security/PUBLIC-SENSITIVE-AUDIT-WINDATE32.json",
+      "size_bytes": 311,
+      "sha256": "764df74b6a91cdf173c145aae430d29aa3882040b20cf8b4f6314d13dd44ae26"
+    },
+    {
+      "path": "release/security/PUBLIC-SENSITIVE-AUDIT-WINDATE32.md",
+      "size_bytes": 1202,
+      "sha256": "6a895574c4a53dc50d64072f7e0df8efb93831b814883ae518899897b829735e"
     },
     {
       "path": "reports/INFORME-FINAL-GMINST4LL.md",
@@ -312,6 +332,11 @@
       "path": "reports/analysis/F26-TELEMETRIA-SAFEMODE-20261217.md",
       "size_bytes": 13671,
       "sha256": "20689d3e78cfc58b10f94104795a35d42ecc533f084b08150c9850a7c339af30"
+    },
+    {
+      "path": "reports/analysis/F27-MEMORIA-DEEP-20261218.md",
+      "size_bytes": 16452,
+      "sha256": "898bb7948c3cc83949f141487d1e6c8ced465137fbca51c23b327898c5c42a5e"
     },
     {
       "path": "reports/analysis/F27-SYSTEMSP-SAFEMODE-20261217.md",
@@ -440,13 +465,13 @@
     },
     {
       "path": "reports/publication/00-RESUMEN-EJECUTIVO.md",
-      "size_bytes": 5868,
-      "sha256": "17c0aafd58189630554a82b2fc42a430934df400d4ddca012df913e2ea4e81cc"
+      "size_bytes": 6166,
+      "sha256": "e6f9e5fe9e62bb92a4730a024e231c851c497b9ce4edeca62809cb4fce919d2b"
     },
     {
       "path": "reports/publication/01-INFORME-PRINCIPAL.md",
-      "size_bytes": 12986,
-      "sha256": "d006516bdc335cd6a7a9db4224bdbbe20cfbce303fd9f06e4c9aac231de0d6a0"
+      "size_bytes": 13327,
+      "sha256": "2476a98172cd32b8591e2fdbcd84a899dbdb68f58987856be88839faedc4b8d9"
     },
     {
       "path": "reports/publication/02-METODOLOGIA-FORENSE.md",
@@ -465,8 +490,8 @@
     },
     {
       "path": "reports/publication/05-MATRIZ-CAPACIDADES.md",
-      "size_bytes": 7231,
-      "sha256": "17d345d231be68873d8e3403a7097344f24bf74fbbc3e1f08eed92b2195758f5"
+      "size_bytes": 7291,
+      "sha256": "762e5c4b6f818f2c4e58a0818421da9d76af8110803766b432da2ebc51e6493a"
     },
     {
       "path": "reports/publication/06-OSINT-NORMALIZADO.md",
@@ -490,8 +515,8 @@
     },
     {
       "path": "reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md",
-      "size_bytes": 7632,
-      "sha256": "413bafb481ceb43664001cf27e6db7b1b690d8ad81bfc5fdae9d71e214651ea5"
+      "size_bytes": 8181,
+      "sha256": "5efe444bddf1e541ac3b5d83c3f9e4a293a6976b9552535e1693a15c4e348df0"
     },
     {
       "path": "reports/publication/11-REFERENCIAS-INTERNAS.md",
@@ -545,7 +570,7 @@
     }
   ],
   "counts": {
-    "files": 108,
+    "files": 113,
     "learned_token_values": 1,
     "learned_chat_ids": 1,
     "learned_bot_ids": 1,

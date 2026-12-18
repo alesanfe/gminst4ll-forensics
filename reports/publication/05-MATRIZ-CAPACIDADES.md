@@ -16,7 +16,7 @@
 | Scan AV con `tasklist` | Sysmon EID1 cmd/tasklist + reversing | observado en lab | alta |
 | Exfiltración Telegram `sendDocument` | endpoint/reversing | implementado, no observado | alta como implementación |
 | Descarga SystemSP.rar | infra simulada + artefacto `archive.rar` + variante instrumentada | observado en lab con limitaciones | alta para staging |
-| Activación safeboot/reinicio | scripts/embedded batch | intento confirmado; efecto real no probado | media/alta |
+| Activación safeboot/reinicio | scripts/embedded batch + Sysmon F27 (rec 425055/425235) | ejecutado en lab F27 | alta |
 | Wallets propias | corregido: sin evidencia; strings `trust` son CAs | no observado | alta |
 | Anti-VM propio | corregido: strings eran MIME/Qt | no observado | alta |
 
@@ -26,12 +26,12 @@
 |---|---|---|---|
 | Persistencia UserInit | `max.vbs`/script extraído | intento confirmado | alta |
 | Exclusiones Defender | `max.vbs` | intento confirmado | alta |
-| Killer/sabotaje AV y Windows Update/WinRE | `babuchen.bat` | intento confirmado; efecto real no observado | alta como intención |
+| Killer/sabotaje AV y Windows Update/WinRE | `babuchen.bat` + Sysmon F27 | comandos ejecutados en lab F27; eficacia destructiva no evaluable sin AV reales | alta como intención |
 | Persistencia RunOnceEx de rodendron | `babuchen.bat` | intento confirmado | alta |
 | Hosts poisoning dominios AV y DNS forzado | `WinStatChecking.bat` | intento confirmado | alta |
 | Descarga posterior desde GitHub | `rodendron.vbs` | confirmado en código | alta |
 | Creación `TXT1/TXT2` y staging `archive.rar` | artefactos de laboratorio | observado en lab | alta |
-| Safeboot minimal y retorno a normalidad | secuencia batch/script | intento confirmado; efecto neutralizado | media/alta |
+| Safeboot minimal y retorno a normalidad | secuencia batch/script + Sysmon F27 | observado end-to-end en lab aislado F27 | alta |
 
 ## 3. kamzat / Windows_Compatibility_Agent / postevak — payloads Python
 

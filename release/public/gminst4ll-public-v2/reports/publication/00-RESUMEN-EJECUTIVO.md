@@ -14,7 +14,7 @@ No es una cadena lineal simple. Es una arquitectura redundante: varios component
 
 ## Qué está confirmado
 
-- La cadena de staging TREZ → dead-drops → Dropbox → SystemSP fue reproducida en laboratorio con infraestructura simulada y una variante/payload neutralizados.
+- La cadena de staging TREZ → dead-drops → Dropbox → SystemSP fue reproducida en laboratorio con infraestructura simulada. La corrida F27 la ejecutó con el `SystemSP.rar` original byte-idéntico (SHA-256 `a50e0785…`): safeboot real activado por el malware, extracción en Safe Mode, ejecución de `max.vbs`/`babuchen.bat`, reinicio final y persistencia WinDate32 anticipada quedaron observados en Sysmon; campañas previas usaron variantes neutralizadas.
 - `kamzat` y `Windows_Compatibility_Agent` son esencialmente el mismo downloader; comparten `max.pyc` y presentan similitud casi total.
 - `postevak` fue desempaquetado por completo sin ejecutar el payload: su capa final reinstala `kamzat` como `%TEMP%\RuntimeBroker.exe` y se autoborra.
 - Pulsar RAT ejecuta en la VM de laboratorio y no quedó bloqueado por VirtualBox. Se validaron identificación, comandos benignos y clipper BTC mediante el protocolo protobuf-net.

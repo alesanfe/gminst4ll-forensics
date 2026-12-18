@@ -100,7 +100,7 @@ SystemSP contiene cuatro scripts que operan como una sola operación:
 - `rodendron.vbs`: descarga de payloads desde GitHub.
 - `WinStatChecking.bat`: poisoning de hosts/DNS y comprobaciones.
 
-Los efectos dañinos están confirmados en código. En la validación end-to-end se utilizó una variante neutralizada; por tanto, staging y ejecución de la maquinaria quedaron observados, pero no el daño real sobre defensas o arranque.
+Los efectos dañinos están confirmados en código. En la corrida F27 se ejecutó el paquete original byte-idéntico en la VM aislada: safeboot real, extracción completa en Safe Mode, ejecución de los scripts originales, sabotaje de servicios/registro como comandos y reinicio final quedaron observados en Sysmon (informe F27). Lo que sigue sin evaluarse es la eficacia destructiva real contra antivirus de terceros o datos de víctima, ausentes en la VM limpia; campañas previas a F27 usaron variantes neutralizadas.
 
 ### 4.3 kamzat, WCA y postevak
 
@@ -138,7 +138,7 @@ La documentación OSINT normalizada está en `reports/publication/06-OSINT-NORMA
 | Componente | Capacidades principales | Estado |
 |---|---|---|
 | TREZ/GMinst4ll | stealer Chromium/Discord, dead-drop resolver, Telegram, scan AV, staging SystemSP | confirmado/implementado; Telegram no observado |
-| SystemSP | persistencia, safeboot, sabotaje AV/Update/WinRE, hosts/DNS, despliegue posterior | intento confirmado en código; efectos destructivos neutralizados en lab |
+| SystemSP | persistencia, safeboot, sabotaje AV/Update/WinRE, hosts/DNS, despliegue posterior | ejecución original observada en F27 (safeboot, extracción Safe Mode, reinicio); eficacia destructiva no evaluable sin AV/víctima |
 | kamzat/WCA | descarga `start.zip`/`appy.exe`, marcador de ejecución única | confirmado |
 | postevak | crypter multicapa y reinstalación de kamzat como RuntimeBroker | confirmado estáticamente |
 | WCA-Host | mantenimiento, reinstalación, anti-forense, anti-monitorización | confirmado en código |
