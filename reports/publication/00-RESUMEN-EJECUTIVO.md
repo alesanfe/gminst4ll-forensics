@@ -32,7 +32,7 @@ Si se ejecuta en un host real, el conjunto puede comprometer confidencialidad e 
 - control remoto, keylogging, acceso a archivos, webcam/audio y escritorio oculto mediante Pulsar;
 - robo financiero mediante sustitución de direcciones cripto en portapapeles.
 
-La disponibilidad del host también puede degradarse si SystemSP aplica cambios de arranque, bloqueos de defensas o reinicios. Esos efectos destructivos están confirmados en código, pero no se observaron en ejecución real porque la validación de laboratorio usó componentes neutralizados.
+La disponibilidad del host también puede degradarse si SystemSP aplica cambios de arranque, bloqueos de defensas o reinicios. Esos efectos destructivos están confirmados en código y sus comandos llegaron a ejecutarse con la muestra original byte-idéntica (F27/F28), pero su impacto real no es evaluable en una VM limpia sin servicios de terceros ni datos de víctima que proteger.
 
 ## Qué no está probado o sigue limitado
 
@@ -51,6 +51,7 @@ La disponibilidad del host también puede degradarse si SystemSP aplica cambios 
 3. **La detección debe ser multicapa:** host/Sysmon, YARA sobre ficheros, DNS/TLS-SNI y correlación temporal.
 4. **La contención exige más que borrar binarios:** revocar sesiones, revisar persistencia, recuperar configuración de arranque y reconstruir si hubo sabotaje de defensas.
 5. **La investigación técnica v2 está cerrada**, salvo revisión humana cruzada y empaquetado final. Las incertidumbres restantes están explicitadas y no se presentan como hechos.
+6. **La cadena completa fue validada end-to-end en laboratorio (F28, 2026-12-19):** desde el dropper hasta el canal C2 del RAT de segunda etapa, incluyendo descarga byte-exacta de payloads, materialización byte-idéntica de WinDate32 y tasking C2 interactivo verificado contra infraestructura simulada. El único eslabón no caracterizado es el contenido del payload original de `start.zip`.
 
 ## Acciones recomendadas ante una detección real
 

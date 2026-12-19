@@ -106,6 +106,7 @@ Los efectos dañinos están confirmados en código. En la corrida F27 se ejecut�
 
 - `kamzat.exe` y `Windows_Compatibility_Agent.exe` son esencialmente el mismo downloader: mismo `max.pyc`, ssdeep 99 y TLSH diff 15.
 - Descargan `start.zip` y `appy.exe` desde servicios públicos.
+- Validado dinámicamente end-to-end en F28 (2026-12-19): descarga byte-exacta, extracción AES `zoro`, flag `patchupdate411.flag`, directorio oculto aleatorio y lanzamiento de ambos payloads, todo observado en hits log y artefactos guest. La barrera TLS del downloader Python (certifi, no el almacén Windows) quedó caracterizada y documentada.
 - Crean `%TEMP%\patchupdate411.flag` como marcador de ejecución única.
 - `postevak.exe` quedó completamente desempaquetado: XOR 72, zlib/base64/marshal y payload final que reinstala `kamzat` como `%TEMP%\RuntimeBroker.exe` antes de autoborrarse.
 - `Windows_Compatibility_Agent_Host.exe` implementa mantenimiento, reinstalación, limpieza de artefactos y terminación de herramientas de monitorización.
@@ -115,6 +116,7 @@ Los efectos dañinos están confirmados en código. En la corrida F27 se ejecut�
 ### 4.4 appy.exe y Pulsar RAT
 
 - `appy.exe` materializa o conduce a Pulsar RAT .NET.
+- F28 confirmó dinámicamente la materialización de WinDate32 byte-exacta y observó el canal C2 del RAT PowerShell en vivo: check-in POST con telemetría PCINFO, polling GET cada 15-22 s a `/api/client/<base64-hwid>` y tasking por scripts Base64/IEX verificado bidireccionalmente contra infraestructura simulada.
 - Pulsar implementa keylogger, HVNC, shell, webcam, audio, archivos, registry, proxy y clipboard/clipper.
 - La validación de laboratorio confirmó identificación de cliente, procesamiento de comandos benignos y flujo clipper BTC mediante subtypes protobuf-net 59/60.
 - La configuración C2 está protegida con AES-GCM y certificado/firma pinneados.

@@ -1,12 +1,12 @@
 # Validación exacta de versión pública — P3-016
 
-Generado UTC: `2026-12-18T12:23:56+00:00`
+Generado UTC: `2026-12-19T16:36:26+00:00`
 
 Esta validación compara la copia pública contra valores exactos aprendidos en memoria desde el expediente restringido. No copia secretos en claro.
 
 ## Resumen
 
-- Archivos escaneados: **109**
+- Archivos escaneados: **115**
 - Coincidencias exactas de valores sensibles: **0**
 - Artefactos prohibidos: **0**
 - Resultado: **OK**

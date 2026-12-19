@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T12:32:43+00:00",
+  "generated_utc": "2026-12-19T16:36:06+00:00",
   "policy": "maximum-safety-public",
   "source_root": "gminst4ll-forensics",
   "files": [
@@ -15,8 +15,8 @@
     },
     {
       "path": "detection/iocs/artifacts.csv",
-      "size_bytes": 1049,
-      "sha256": "8cfb08d9d618d4dbb8bc23f8444bac515ab0cad27f3567612891b813ba212321"
+      "size_bytes": 1332,
+      "sha256": "06863aa98ee45c7cd5a488aa8d91e7bb5ebc6b40e2801048e37844422fdf75e0"
     },
     {
       "path": "detection/iocs/domains.csv",
@@ -40,8 +40,8 @@
     },
     {
       "path": "detection/iocs/urls.csv",
-      "size_bytes": 893,
-      "sha256": "62014f1596107b7b3c416d42a0d578cbb81db67047d1fa07b5f708dfd4144569"
+      "size_bytes": 982,
+      "sha256": "a02fb11388a36188271dbf804e2cdb27e1b9f185a67726ebacfb25c1783c4232"
     },
     {
       "path": "detection/mbc/mbc-mapping.md",
@@ -344,6 +344,11 @@
       "sha256": "e9a15d1da4c9693f245c7bf2351fe4c0893c6834c3254006eb6272b130f01de0"
     },
     {
+      "path": "reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md",
+      "size_bytes": 15949,
+      "sha256": "d745b88376a6d1b59bfe4cb6e771002d8690c0e412f2ee1c32435ba1d4b8ff13"
+    },
+    {
       "path": "reports/analysis/FASE00-ALCANCE-HIPOTESIS.md",
       "size_bytes": 6699,
       "sha256": "1cd83aad597745b5131d29dec3a8ab6dfd3123716feafcfd0ed36dcbb99116e7"
@@ -465,13 +470,13 @@
     },
     {
       "path": "reports/publication/00-RESUMEN-EJECUTIVO.md",
-      "size_bytes": 6166,
-      "sha256": "e6f9e5fe9e62bb92a4730a024e231c851c497b9ce4edeca62809cb4fce919d2b"
+      "size_bytes": 6651,
+      "sha256": "912b0494ba729f3e7616aa14b4a214420d7e7584d3f0390740b92524a9d613d1"
     },
     {
       "path": "reports/publication/01-INFORME-PRINCIPAL.md",
-      "size_bytes": 13327,
-      "sha256": "2476a98172cd32b8591e2fdbcd84a899dbdb68f58987856be88839faedc4b8d9"
+      "size_bytes": 14019,
+      "sha256": "31512a73d09615d15b23fe82622a97f0e4d9dc4e539d07f17315fbc8642cf488"
     },
     {
       "path": "reports/publication/02-METODOLOGIA-FORENSE.md",
@@ -490,8 +495,8 @@
     },
     {
       "path": "reports/publication/05-MATRIZ-CAPACIDADES.md",
-      "size_bytes": 7291,
-      "sha256": "762e5c4b6f818f2c4e58a0818421da9d76af8110803766b432da2ebc51e6493a"
+      "size_bytes": 7469,
+      "sha256": "885376bb80544548c8f862f503f6d5bc19f7309d9f7190117753e542d686e923"
     },
     {
       "path": "reports/publication/06-OSINT-NORMALIZADO.md",
@@ -515,8 +520,8 @@
     },
     {
       "path": "reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md",
-      "size_bytes": 8181,
-      "sha256": "5efe444bddf1e541ac3b5d83c3f9e4a293a6976b9552535e1693a15c4e348df0"
+      "size_bytes": 8539,
+      "sha256": "a7cc5d71016c439e19470484b053664c305dc86ea0fda88fbb9d4ccc010268b5"
     },
     {
       "path": "reports/publication/11-REFERENCIAS-INTERNAS.md",
@@ -570,7 +575,7 @@
     }
   ],
   "counts": {
-    "files": 113,
+    "files": 114,
     "learned_token_values": 1,
     "learned_chat_ids": 1,
     "learned_bot_ids": 1,

@@ -25,7 +25,8 @@
 
 - La corrida F27 ejecutó el paquete original byte-idéntico en la VM aislada: safeboot real, extracción completa en Safe Mode, ejecución de `max.vbs`/`babuchen.bat`, creación de `TXT2`, reinicio final y retorno a modo normal quedaron observados en Sysmon (recs 425055-582719; informe F27).
 - Los comandos de sabotaje (parada de servicios AV, borrado de Windows Update/WinRE, reagentc) se ejecutaron realmente, pero su eficacia destructiva no es evaluable: la VM limpia no tiene antivirus de terceros, datos de víctima ni servicios que proteger.
-- Lo que sigue sin observarse: impacto destructivo efectivo contra productos instalados, descarga materializada de `Windows Compatibility Agent.exe` (fallo TLS en F27) y ejecución dinámica de la segunda etapa WinDate32 — esta última ya recuperada estáticamente de `appy.exe`.
+- El ciclo F28 (2026-12-19) superó el fallo TLS de F27: la descarga de `Windows Compatibility Agent.exe` se materializó byte-exacta, la cadena completó hasta WinDate32 (script.ps1 byte-idéntico a la predicción estática) y el canal C2 quedó observado con tasking interactivo verificado. Ver `reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md`.
+- Lo que sigue sin observarse: impacto destructivo efectivo contra productos instalados, y el contenido del `Process Guard Runtime Observer.exe` original de `start.zip` — la validación dinámica usó un sustituto sintético; el resto de la cadena es íntegramente la muestra real.
 
 ### 2.3 kamzat/WCA/postevak
 

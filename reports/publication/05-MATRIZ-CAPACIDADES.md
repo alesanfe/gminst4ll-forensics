@@ -38,9 +38,9 @@
 | Capacidad | Evidencia principal | Estado | Confianza |
 |---|---|---|---|
 | kamzat ≡ WCA | mismo `max.pyc`, ssdeep 99, TLSH diff 15 | confirmado | alta |
-| Descarga `start.zip` | URL/lógica en `max.pyc` | implementado; contenido original ausente | alta para la lógica |
+| Descarga `start.zip` | URL/lógica en `max.pyc` + hits log F28 | confirmado dinámicamente en lab (sustituto sintético); contenido original ausente | alta para la lógica |
 | Descarga `appy.exe` | URL/lógica en `max.pyc` + telemetría lab | confirmado en lab simulado | alta |
-| Directorio oculto y flag `patchupdate411.flag` | `max.pyc` | implementado | alta |
+| Directorio oculto y flag `patchupdate411.flag` | `max.pyc` + artefactos guest F28 (`C:\c6Ve8iQRqm`) | confirmado dinámicamente | alta |
 | postevak crypter multicapa | XOR 72 + zlib/base64/marshal reproducidos | confirmado estáticamente | alta |
 | postevak payload final recuperado | `scripts/static/postevak_unpack.py` + manifiesto | confirmado | alta |
 | Reinstalación kamzat como `%TEMP%\RuntimeBroker.exe` | payload final postevak | confirmado estáticamente | alta |
@@ -48,10 +48,10 @@
 | WCA-Host mantiene/reinstala WCA | strings/bytecode | implementado | alta |
 | WCA-Host elimina monitores/procgov | strings/bytecode | intento confirmado | alta |
 | WCA-Host limpieza anti-forense TEMP/Prefetch/DNS | strings/bytecode | intento confirmado | alta |
-| Materialización `WinDate32\script.ps1`/`WinMainTELE.vbs` por `appy.exe` Rust | blob Base64 y strings recuperados en `APPY-WINDATE32-STATIC-20261217.md` | confirmado estáticamente | alta |
-| Resolución mutable de C2 mediante Pastebin/Steam/Reddit/GitHub | PowerShell WinDate32 recuperado + dead-drops activos | confirmado estáticamente; dead-drop vigente observado | alta |
-| Cliente RAT PowerShell con polling HTTPS y ejecución Base64/IEX | PowerShell WinDate32 recuperado | implementado; no observado dinámicamente | alta |
-| Persistencia `Runtime Management Agent` hacia `WinMainTELE.vbs` | `rodendron.vbs` + Sysmon F27 record 582719 | intento observado en lab | alta |
+| Materialización `WinDate32\script.ps1`/`WinMainTELE.vbs` por `appy.exe` Rust | estático + dinámico F28 byte-exacto (sha256 canónico idéntico) | confirmado estática y dinámicamente | alta |
+| Resolución mutable de C2 mediante Pastebin/Steam/Reddit/GitHub | estático + rotación observada en vivo F28 con reintentos | confirmado dinámicamente en lab | alta |
+| Cliente RAT PowerShell con polling HTTPS y ejecución Base64/IEX | F28: polling 15-22 s observado + tasking interactivo verificado (canary ejecutado) | confirmado dinámicamente bidireccional | alta |
+| Persistencia `Runtime Management Agent` hacia `WinMainTELE.vbs` | `rodendron.vbs` + Sysmon F27 rec 582719 + F28 cadena completa | confirmado dinámicamente en lab | alta |
 
 ## 4. appy.exe / Pulsar RAT — control remoto
 
