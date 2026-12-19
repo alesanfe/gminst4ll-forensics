@@ -479,8 +479,43 @@ def make_tls_context():
     return base
 
 
+def accept_connection(conn: socket.socket, addr, tls_enabled: bool, context) -> None:
+    """Handshake TLS en el hilo de la conexion, nunca en el accept loop.
+
+    El diseno anterior hacia wrap_socket() en el bucle de aceptacion sin timeout:
+    una sola conexion que se quedara a medias (por ejemplo un cliente async que
+    abandona el socket tras conectar) bloqueaba el accept loop indefinidamente
+    y brickeaba todo el servicio TLS para las conexiones siguientes.
+    """
+    peer = f"{addr[0]}:{addr[1]}"
+    if tls_enabled:
+        try:
+            conn.settimeout(12)
+            conn = context.wrap_socket(conn, server_side=True)
+            conn.settimeout(20)
+            log(f"TLS-OK {peer} version={conn.version()}")
+        except (ssl.SSLError, ConnectionResetError, ConnectionAbortedError, socket.timeout, OSError) as exc:
+            log(f"TLS-HANDSHAKE-FAIL {peer} {type(exc).__name__}: {exc}")
+            try:
+                conn.close()
+            except Exception:
+                pass
+            return
+    handle_http_client(conn, addr, tls_enabled)
+
+
 def tcp_listener(port: int, tls_enabled: bool) -> None:
-    context = make_tls_context() if tls_enabled else None
+    context = None
+    if tls_enabled:
+        try:
+            context = make_tls_context()
+        except Exception as exc:
+            # Resiliencia de arranque: antes el RuntimeError mataba el hilo en
+            # silencio y el print optimista de main() seguia afirmando que el
+            # puerto TLS estaba escuchando.
+            log(f"TLS-DISABLED tcp/{port} make_tls_context: {type(exc).__name__}: {exc}")
+            print(f"WARNING: TLS tcp/{port} deshabilitado: {exc}", flush=True)
+            return
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind(("0.0.0.0", port))
@@ -489,17 +524,7 @@ def tcp_listener(port: int, tls_enabled: bool) -> None:
     log(f"HTTP-LISTEN {scheme} tcp/{port}")
     while True:
         conn, addr = sock.accept()
-        if tls_enabled:
-            try:
-                conn = context.wrap_socket(conn, server_side=True)
-            except (ssl.SSLError, ConnectionResetError, ConnectionAbortedError, socket.timeout) as exc:
-                log(f"TLS-HANDSHAKE-FAIL {addr[0]}:{addr[1]} {type(exc).__name__}: {exc}")
-                try:
-                    conn.close()
-                except Exception:
-                    pass
-                continue
-        threading.Thread(target=handle_http_client, args=(conn, addr, tls_enabled), daemon=True).start()
+        threading.Thread(target=accept_connection, args=(conn, addr, tls_enabled, context), daemon=True).start()
 
 
 def main() -> None:
