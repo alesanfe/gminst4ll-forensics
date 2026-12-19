@@ -113,3 +113,21 @@ Pasos ordenados en F28-INCIDENCIAS.md seccion "Fixes pendientes".
 Inconsistencia editorial pre-F27 detectada y corregida en 4 documentos (la validacion end-to-end
 uso el SystemSP original byte-identico). Snapshot publico regenerado y revalidado (116 archivos, 0 fugas).
 Pendiente unico: sign-off humano del propietario → luego P3-018 (tag+push) puede ejecutarse.
+
+
+---
+
+## Estado F28 endgame (2026-12-19, sesion continuada)
+
+COMPLETADO: cadena entera TREZ->SystemSP->rodendron->WCA->appy->WinDate32->C2
+observada end-to-end. Ver reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md.
+
+- VM gminst4ll-analysis: RUNNING con RAT WinDate32 polleando el C2 fake cada ~15-22s
+  y tasking interactivo verificado (canary ejecutandose). Estado de evidencia vivo
+  y estable. Decision pendiente: apagar/revertir (destruye el estado) o conservar.
+- ANTES de P3-018: los documentos de publicacion necesitan actualizacion con la
+  historia endgame F28 (WCA PyInstaller, max.py, certifi, tasking C2) y regenerar
+  el snapshot publico. La narrativa de capacidades cambia sustancialmente.
+- Mejora infra pendiente: cobertura DNS steamcommunity.com + ip-api.com.
+- Unico eslabon no caracterizado: Process Guard Runtime Observer.exe real.
+- P3-017/P3-018: sin cambios, esperan sign-off humano.

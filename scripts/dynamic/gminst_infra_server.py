@@ -224,6 +224,20 @@ def select_response(method: str, host: str, target: str, body: bytes):
         return status, data, ctype, "pulsar-appy"
     if "api.telegram.org" in host:
         return 200, b'{"ok":true,"result":{}}', "application/json", "telegram-capture"
+    if "/api/client/" in full:
+        # Canal C2 del RAT WinDate32: POST inicial con PCINFO JSON (queda
+        # capturado en POST_DIR) y polling GET cada ~15 s. Responder tasking
+        # con script canario que prueba la ejecucion remota en el guest.
+        canary_b64 = (
+            "IkMyLVRBU0tFRC1QUk9PRiAiICsgKEdldC1EYXRlIC1Gb3JtYXQgbykgKyAiIHBpZD0iICsgJFBJ"
+            "RCB8IEFkZC1Db250ZW50IC1QYXRoIEM6XGMyLWNhbmFyeS1wcm9vZi50eHQ="
+        )
+        body = (
+            '{"new_run": true, "user_type": "existing", "scripts": ["'
+            + canary_b64
+            + '"], "auto_load": false, "auto_load_script": []}'
+        ).encode("ascii")
+        return 200, body, "application/json", "windate32-c2-tasking"
     return 200, b"OK", "text/plain", "default"
 
 
