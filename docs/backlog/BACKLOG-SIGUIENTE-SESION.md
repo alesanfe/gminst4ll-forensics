@@ -131,3 +131,27 @@ observada end-to-end. Ver reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md
 - Mejora infra pendiente: cobertura DNS steamcommunity.com + ip-api.com.
 - Unico eslabon no caracterizado: Process Guard Runtime Observer.exe real.
 - P3-017/P3-018: sin cambios, esperan sign-off humano.
+
+
+---
+
+## CIERRE DE HITOS (2026-12-19, sesion final)
+
+- **P3-017 CERRADO**: sign-off del propietario documentado en
+  release/review/P3-017-SIGNOFF-CLOSURE.md (con caveat transparente de que no
+  hubo segunda revision humana independiente).
+- **P3-018 COMPLETADO**: main push (28 commits) + tag v2.0.0 publicados en
+  github.com/alesanfe/gminst4ll-forensics (repo publico).
+- **VM gminst4ll-analysis: estado "saved"** — savestate completo con el RAT
+  WinDate32 vivo polleando el C2 fake. Resumible en cualquier momento para
+  experimentos post-compromiso (p. ej. servir despliegue Pulsar como script
+  tasked). Cero coste de recursos mientras esta saved.
+
+## Pendientes abiertos residuales
+
+1. Unico eslabon no caracterizado: Process Guard Runtime Observer.exe real
+   (contenido original de start.zip; no se contacta infraestructura viva).
+2. Mejora infra fake: cobertura DNS steamcommunity.com + ip-api.com.
+3. Opcional: implementar ciclo de tasking Pulsar via C2 WinDate32 (la simulacion
+   bidireccional ya esta verificada y disponible).
+4. Opcional: analisis Sysmon profundo del endgame (endgame-final.zip extraido).
