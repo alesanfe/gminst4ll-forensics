@@ -193,6 +193,17 @@ def select_response(method: str, host: str, target: str, body: bytes):
         else:
             hosts = b"127.0.0.1:4444"
         return 200, hosts, "text/plain", "pulsar-c2-hosts"
+    # Dead-drops del RAT PowerShell de WinDate32 (appy.exe): el implante extrae
+    # el primer patron IPv4:puerto del contenido. Servir el loopback TLS-HTTP
+    # para maximizar la observabilidad del canal C2 (POST bodies capturados).
+    windate32_deaddrops = (
+        "e36wulax" in full,  # pastebin.com/raw/E36WULax
+        "76561198706468067" in full,  # steamcommunity.com/profiles/...
+        "shotpapaya2748" in full,  # reddit dead-drop
+        "dizos4523" in full or "duk452dukekin" in full,  # github raw dead-drop
+    )
+    if any(windate32_deaddrops):
+        return 200, b"127.0.0.1:443", "text/plain", "windate32-deaddrop-c2"
     if "systemsp.rar" in full or ("dropbox" in host and "5awp2xpk4r65t6dz0bmcu" in full):
         status, data, ctype = serve_file(DATA_DIR / "SystemSP.rar")
         return status, data, ctype, "systemsp-rar"

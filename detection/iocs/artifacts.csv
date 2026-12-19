@@ -10,3 +10,5 @@ C:\ProgramData\WinDate32\script.ps1,WinDate32 PowerShell RAT client materialized
 C:\ProgramData\WinDate32\WinMainTELE.vbs,WinDate32 hidden PowerShell launcher persisted by Runtime Management Agent,appy.exe Rust strings/rodendron.vbs
 C:\ProgramData\WinDate32\settings.txt,WinDate32 cached C2 endpoint,appy.exe embedded PowerShell
 Service Runtime Management Agent.exe,Pulsar installed filename,Pulsar encrypted config
+Process Guard Runtime Observer.exe,payload inside start.zip (AES zip password zoro); launched by max.py,max.py disassembly F28
+C:\<[a-zA-Z0-9]{10}> hidden directory,max.py staging directory pattern with Hidden attribute,max.py disassembly F28; observed C:\c6Ve8iQRqm
