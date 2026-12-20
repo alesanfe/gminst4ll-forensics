@@ -19,7 +19,7 @@ Referencias de custodia: `evidence/inventory/INVENTORY_MASTER.md`, `evidence/inv
 1. Inventariar muestras y artefactos preexistentes con `scripts/gen_inventory.py`.
 2. Registrar nombre, ruta, tamaño, tipo, rol y SHA-256 en `evidence/inventory/inventory-master.json`.
 3. Mantener identificadores estables `EV-*` para muestras, extraídos y artefactos dinámicos.
-4. No modificar contenedores ni ejecutables originales. Si Defender u otro control amenaza la custodia, preservar en contenedor cifrado de <password-redacted> y documentar la transformación.
+4. No modificar contenedores ni ejecutables originales. Si Defender u otro control amenaza la custodia, preservar en contenedor cifrado de barrera y documentar la transformación.
 5. Verificar integridad antes de usar copias y después de transferir evidencia.
 
 Resultado: 59 entradas iniciales en el inventario maestro, 10 muestras originales y 49 artefactos de análisis preexistentes; posteriores addendums cubren PCAPs, Sysmon, reversing y artefactos de laboratorio.

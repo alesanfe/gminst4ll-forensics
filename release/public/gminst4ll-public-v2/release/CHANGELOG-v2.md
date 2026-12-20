@@ -28,7 +28,7 @@
 ### Publicación y seguridad
 
 - Ampliado `scripts/release/build_public_release.py` para incluir `reports/publication/`.
-- Corregido el aprendizaje de contraseñas para no tratar palabras descriptivas como “<password-redacted>” como secretos.
+- Corregido el aprendizaje de contraseñas para no tratar palabras descriptivas como “barrera” como secretos.
 - Corregida la sustitución regex de alias/operador que contenía controles literales y una referencia de grupo inválida.
 - Regenerado snapshot público `release/public/gminst4ll-public-v2/`: 95 entradas de manifiesto.
 - Validación pública actual: 0 hallazgos por patrones, 0 fugas exactas, 0 artefactos prohibidos.
@@ -52,7 +52,7 @@
 
 ## Addendum experimental post-cierre — 2026-12-17
 
-- F22 ampliado con `run10`–`run12`: TLS quedó confirmado como <password-redacted> del gate Pastebin; con URLs HTTP de laboratorio la cadena avanzó E3 -> Dropbox -> `SystemSP.rar` -> extracción/ejecución con payload neutralizado.
+- F22 ampliado con `run10`–`run12`: TLS quedó confirmado como barrera del gate Pastebin; con URLs HTTP de laboratorio la cadena avanzó E3 -> Dropbox -> `SystemSP.rar` -> extracción/ejecución con payload neutralizado.
 - F23 ejecutó en VM aislada el `SystemSP.rar` original servido por infraestructura controlada. Se observaron exclusiones Defender, `UILockdown`, persistencia `UserInit`/`RunOnceEx`, sabotaje Windows Update/WinRE, reboot ordenado y ejecución post-reboot de `rodendron.vbs` con intento de descarga de segunda etapa.
 - Capturados tres cores de memoria VirtualBox; el más relevante es `f23run1-postreboot-rodendron.core` con persistencia/segunda etapa activa.
 - La VM fue restaurada al snapshot limpio tras copiar evidencia. Estos resultados son laboratorio, no ejecución en víctima real.

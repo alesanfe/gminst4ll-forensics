@@ -1,0 +1,30 @@
+title: GMinst4ll WCA max.py Payload Launch From Random Root Directory
+id: 9c4f82a3-5d6e-4f9b-8a2c-3b7d9e1f5a6b
+status: experimental
+description: Detecta la ejecucion de appy.exe o Process Guard Runtime Observer.exe desde directorios aleatorios de 10 caracteres en la raiz de C:\, incluyendo el lanzamiento por shell que realiza max.py via subprocess.Popen(shell=True)
+author: Cognition AI
+date: 2026-12-19
+references:
+    - reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_direct:
+        EventID: 1
+        Image|re: '^C:\\[A-Za-z0-9]{10}\\(appy\.exe|Process Guard Runtime Observer\.exe)$'
+    selection_shell_wrapper:
+        EventID: 1
+        Image|endswith: '\cmd.exe'
+        CommandLine|re: 'C:\\[A-Za-z0-9]{10}\\(appy\.exe|Process Guard Runtime Observer\.exe)'
+    selection_observer_anywhere:
+        EventID: 1
+        Image|endswith: '\Process Guard Runtime Observer.exe'
+    condition: 1 of selection_*
+falsepositives:
+    - El nombre Process Guard Runtime Observer.exe es un masquerade especifico de esta cadena; sin legitimidad conocida
+level: critical
+tags:
+    - attack.t1059
+    - attack.t1036.005
+    - attack.t1105

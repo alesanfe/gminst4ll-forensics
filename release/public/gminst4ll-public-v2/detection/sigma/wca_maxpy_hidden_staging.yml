@@ -1,0 +1,29 @@
+title: GMinst4ll WCA max.py Hidden Root Staging Directory
+id: 7b3e91f2-4c5d-4e8a-9f1b-2a6c8d0e4f5a
+status: experimental
+description: Detecta la creacion de archivos de la etapa max.py (start.zip, appy.exe, Process Guard Runtime Observer.exe) en directorios aleatorios de 10 caracteres en la raiz de C:\ creados con atributo oculto por el downloader PyInstaller
+author: Cognition AI
+date: 2026-12-19
+references:
+    - reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_zip:
+        EventID: 11
+        TargetFilename|re: '^C:\\[A-Za-z0-9]{10}\\start\.zip$'
+    selection_appy:
+        EventID: 11
+        TargetFilename|re: '^C:\\[A-Za-z0-9]{10}\\appy\.exe$'
+    selection_observer:
+        EventID: 11
+        TargetFilename|re: '^C:\\[A-Za-z0-9]{10}\\.*Process Guard Runtime Observer\.exe$'
+    condition: 1 of selection_*
+falsepositives:
+    - Muy improbable; software legitimo no instala componentes en directorios aleatorios de 10 caracteres en la raiz del sistema
+level: high
+tags:
+    - attack.t1074.001
+    - attack.t1036
+    - attack.t1105

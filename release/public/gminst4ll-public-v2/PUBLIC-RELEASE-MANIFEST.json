@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-19T16:36:06+00:00",
+  "generated_utc": "2026-12-20T08:48:37+00:00",
   "policy": "maximum-safety-public",
   "source_root": "gminst4ll-forensics",
   "files": [
@@ -124,6 +124,16 @@
       "sha256": "80fb37b40282ce4b4271405e5c2867359478368e049f94e6f70415cb88a251ca"
     },
     {
+      "path": "detection/sigma/wca_maxpy_hidden_staging.yml",
+      "size_bytes": 1158,
+      "sha256": "6ea159d59811b89ddb783f27eb2a8564425b58e0634b75c9a17910b3674100e6"
+    },
+    {
+      "path": "detection/sigma/wca_maxpy_payload_launch.yml",
+      "size_bytes": 1247,
+      "sha256": "7133660922f3440bf5e9bd69e3e1ea0851967463323672eeb520b9ce04ea557b"
+    },
+    {
       "path": "detection/sigma/wcahost_microsoftedge_task_cleanup.yml",
       "size_bytes": 825,
       "sha256": "1279a2917231035646c4472f2d51e27662bd8b046b07ea636da38b032d38db52"
@@ -190,8 +200,8 @@
     },
     {
       "path": "evidence/inventory/EVIDENCE-ADDENDUM-20261215.md",
-      "size_bytes": 4959,
-      "sha256": "4636d132d4ef6c0d8bde364b53681dc187ed2ddeb9d669b131fbc2ab2a25e316"
+      "size_bytes": 4947,
+      "sha256": "80fe80254c95e7085f2e664d4abcb04ec6849649c5fc2bba56973b90dd54a5c2"
     },
     {
       "path": "evidence/inventory/EVIDENCE-INDEX.md",
@@ -210,8 +220,8 @@
     },
     {
       "path": "release/CHANGELOG-v2.md",
-      "size_bytes": 6212,
-      "sha256": "9a62d20aabefdfdcfeb4096003256bc0b1f0a0650a611fc737a0507700058d9c"
+      "size_bytes": 6188,
+      "sha256": "53f3d10b21e561d4f7b6d90035aade1c9efa1476c2bfbd3f936585d58e5aa567"
     },
     {
       "path": "release/RELEASE-NOTES-v2.md",
@@ -240,8 +250,8 @@
     },
     {
       "path": "release/security/PUBLIC-REDACTION-POLICY.md",
-      "size_bytes": 5819,
-      "sha256": "07801500c7d6b7eded40b04a5b17e66432395adf02d8e4012eaf0cf4fec88ac0"
+      "size_bytes": 5807,
+      "sha256": "67929b9178841db19452e1168506b0e187b3f7aff4e5dc6811f011cd5c0fafe7"
     },
     {
       "path": "release/security/PUBLIC-RELEASE-LIMITATIONS.md",
@@ -305,13 +315,13 @@
     },
     {
       "path": "reports/analysis/F22-E3DBG-20261217.md",
-      "size_bytes": 17646,
-      "sha256": "972ad0d21588648ce03f42e4337f49b1c0883cd4c65b2d76918a497f24d80f2f"
+      "size_bytes": 17586,
+      "sha256": "7abfaf772f781538db3cba9989b37b608bc12e11c181c73475e5695cf013d5c1"
     },
     {
       "path": "reports/analysis/F23-MEMORIA-POSTREBOOT-VOLATILITY-20261217.md",
-      "size_bytes": 4375,
-      "sha256": "1acbea342ca03a0dfa1934fa729cd08540b0a4c16b40a8f004ecc884c58c9558"
+      "size_bytes": 4363,
+      "sha256": "1f9644c47e105619153ff357766c3bae1fdf5eb49bded4968593fb12d07f1d53"
     },
     {
       "path": "reports/analysis/F23-SYSTEMSP-SACRIFICIAL-20261217.md",
@@ -320,8 +330,8 @@
     },
     {
       "path": "reports/analysis/F24-TREZ-CICLO-COMPLETO-ORIGINAL-20261217.md",
-      "size_bytes": 7648,
-      "sha256": "0e89245b6723ac5c7d9288ea2518aac82f72282c7192344f18ef3a3b866daf8f"
+      "size_bytes": 7636,
+      "sha256": "d97f3bc6eec27d46f29bdda1b60f8a2750930673d75faaf96c7ec13c8ef260cd"
     },
     {
       "path": "reports/analysis/F25-EFICACIA-DEFENSAS-AVAST-20261217.md",
@@ -340,13 +350,18 @@
     },
     {
       "path": "reports/analysis/F27-SYSTEMSP-SAFEMODE-20261217.md",
-      "size_bytes": 16811,
-      "sha256": "e9a15d1da4c9693f245c7bf2351fe4c0893c6834c3254006eb6272b130f01de0"
+      "size_bytes": 16799,
+      "sha256": "ce4d9e09d638244232b3ce3f68a95aba2cb5e123861f7b249c8c7ee1b3aa244a"
+    },
+    {
+      "path": "reports/analysis/F28-ENDGAME-SYSMON-LINEAGE-20261220.md",
+      "size_bytes": 5709,
+      "sha256": "24beb1edd4fa242e0fbc22a2aa888d7171410c565c0d00c38f1672163c5644bd"
     },
     {
       "path": "reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md",
-      "size_bytes": 15949,
-      "sha256": "d745b88376a6d1b59bfe4cb6e771002d8690c0e412f2ee1c32435ba1d4b8ff13"
+      "size_bytes": 15925,
+      "sha256": "b8ab19669606d38dd426507b8fe2950270721d8d591d0964c7974a724b02e182"
     },
     {
       "path": "reports/analysis/FASE00-ALCANCE-HIPOTESIS.md",
@@ -475,13 +490,13 @@
     },
     {
       "path": "reports/publication/01-INFORME-PRINCIPAL.md",
-      "size_bytes": 14019,
-      "sha256": "31512a73d09615d15b23fe82622a97f0e4d9dc4e539d07f17315fbc8642cf488"
+      "size_bytes": 14007,
+      "sha256": "3cf9b4d137abdec3071b9ee4ff149f12232680b6c8340620754745b89691f093"
     },
     {
       "path": "reports/publication/02-METODOLOGIA-FORENSE.md",
-      "size_bytes": 8816,
-      "sha256": "883f80b8fa13e669e3817e41ee568b33a266db2014b0a254d97f860363231682"
+      "size_bytes": 8804,
+      "sha256": "da23cdbfaf74fad78c13202dcd33374a3873ccb989bb7ba9e8ab01396092d771"
     },
     {
       "path": "reports/publication/03-DIAGRAMAS-CADENA-Y-ARQUITECTURA.md",
@@ -515,13 +530,13 @@
     },
     {
       "path": "reports/publication/09-ANEXO-CADENA-CUSTODIA.md",
-      "size_bytes": 6741,
-      "sha256": "887ad9892d82feedee1ae1836894b6371ba537febebf25ed8fc0e94ef1981f78"
+      "size_bytes": 6717,
+      "sha256": "cf34eb321fdcaf4ad1656d0ccca3e2f72fdbea1109e235ee0310a20f9cce04ec"
     },
     {
       "path": "reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md",
-      "size_bytes": 8539,
-      "sha256": "a7cc5d71016c439e19470484b053664c305dc86ea0fda88fbb9d4ccc010268b5"
+      "size_bytes": 8527,
+      "sha256": "a571793c5b0fe1d7aea6ba0f14ed35a49c242795d77d4f67245375b532b3b8a8"
     },
     {
       "path": "reports/publication/11-REFERENCIAS-INTERNAS.md",
@@ -550,13 +565,13 @@
     },
     {
       "path": "scripts/release/audit_sensitive_data.py",
-      "size_bytes": 15880,
-      "sha256": "eca7916b360941e5bb75880bb3939436564fea7453161f38fae2e6bc78335315"
+      "size_bytes": 15868,
+      "sha256": "c1899c1fe972c8651f3156b02e1917d25896f48c5176e7bafadc45b4f022871d"
     },
     {
       "path": "scripts/release/build_public_release.py",
-      "size_bytes": 17249,
-      "sha256": "4508e3d2b32817d8a689a7c6100ba2b8f99bd5aecf185c328779d0cd9f90daa3"
+      "size_bytes": 17276,
+      "sha256": "61fc33d23ff69ee9121c5d4f87cfe84b0ecf48450a9d1d16cb808c0dfa0be568"
     },
     {
       "path": "scripts/release/build_restricted_manifest.py",
@@ -575,13 +590,13 @@
     }
   ],
   "counts": {
-    "files": 114,
+    "files": 117,
     "learned_token_values": 1,
     "learned_chat_ids": 1,
     "learned_bot_ids": 1,
     "learned_handles": 2,
     "learned_emails": 23,
-    "learned_password_values": 9
+    "learned_password_values": 8
   },
   "notes": [
     "Snapshot público sin .git, malware_samples, tools, derived ni evidencia dinámica.",

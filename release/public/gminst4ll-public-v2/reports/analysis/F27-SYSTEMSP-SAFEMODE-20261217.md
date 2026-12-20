@@ -251,7 +251,7 @@ Consecuencia para interpretar F27: la descarga de `Windows Compatibility Agent.e
 6. **guestcontrol sigue siendo frágil**: procesos `cmd.exe` huérfanos o sesiones en estado `starting` bloquean nuevas sesiones. Reiniciar `VBoxService` dentro del guest recupera el canal. Evitar sondas concurrentes.
 7. **Safe Mode no tiene guestcontrol**; toda la observación crítica debe ser host-side por screenshots/pixels.
 8. **No usar timestamps Sysmon como orden causal en esta ventana**; usar record IDs.
-9. **La <password-redacted> GitHub no era solo contenido/ruta**: la infra ya contenía certificado y payload, pero el guest no confiaba en `fakenet-static-ca` y el binario desplegado no tenía logging `TLS-HANDSHAKE-FAIL`. Una corrida F28 debe instalar la CA en Trusted Root y usar el servidor con logging TLS.
+9. **La barrera GitHub no era solo contenido/ruta**: la infra ya contenía certificado y payload, pero el guest no confiaba en `fakenet-static-ca` y el binario desplegado no tenía logging `TLS-HANDSHAKE-FAIL`. Una corrida F28 debe instalar la CA en Trusted Root y usar el servidor con logging TLS.
 
 ## 8. Inventario de evidencia principal
 

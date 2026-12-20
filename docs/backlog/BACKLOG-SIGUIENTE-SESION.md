@@ -151,7 +151,19 @@ observada end-to-end. Ver reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md
 
 1. Unico eslabon no caracterizado: Process Guard Runtime Observer.exe real
    (contenido original de start.zip; no se contacta infraestructura viva).
-2. Mejora infra fake: cobertura DNS steamcommunity.com + ip-api.com.
+2. ~~Mejora infra fake: cobertura DNS steamcommunity.com + ip-api.com~~ REENCUADRADO
+   con evidencia Sysmon EID22 (2026-12-20): el DNS fake ya es wildcard (responde
+   A/127.0.0.1 a cualquier query A/ANY), pero los eventos DNS del endgame muestran
+   que `steamcommunity.com` (17:06:23.944) e `ip-api.com` (17:08:18, 17:14:09)
+   devolvieron QueryResults VACIO mientras pastebin/reddit/raw.githubusercontent
+   resolvian a ::ffff:127.0.0.1 segundos antes y despues en el MISMO proceso
+   powershell.exe. No es cobertura ni orden de rotacion: es un fallo selectivo de
+   resolucion. Candidatos: (a) respuestas vacias a qtype AAAA que el resolver de
+   Windows interpreta como negativo del nombre completo en ciertos estados de
+   cache/timing; (b) race en el loop UDP secuencial del fake DNS con las queries
+   A+AAAA paralelas de Windows; (c) malformed response para ciertos nombres.
+   Test propuesto: sonda WebClient en guest por dead-drop + captura de las queries
+   exactas (qtype) con logging ampliado en dns_server.
 3. Opcional: implementar ciclo de tasking Pulsar via C2 WinDate32 (la simulacion
    bidireccional ya esta verificada y disponible).
 4. Opcional: analisis Sysmon profundo del endgame (endgame-final.zip extraido).

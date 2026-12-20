@@ -60,7 +60,7 @@
 
 | Pregunta | Estado | Siguiente paso si se retoma |
 |---|---|---|
-| Causa exacta línea a línea del gate `E3s5iTTz` | TLS confirmado experimentalmente como <password-redacted> ambiental; con HTTP el paste se descarga y procesa | análisis línea a línea opcional, sin cambiar la conclusión operativa |
+| Causa exacta línea a línea del gate `E3s5iTTz` | TLS confirmado experimentalmente como barrera ambiental; con HTTP el paste se descarga y procesa | análisis línea a línea opcional, sin cambiar la conclusión operativa |
 | Contenido original de `start.zip` | no disponible | solo nueva evidencia externa lo resolvería |
 | Efectos destructivos completos de SystemSP en host real | ciclo operativo completo validado en VM aislada (F24) y eficacia anti-AV medida contra Avast real (F25): `net stop`/`sc stop` contra servicios Avast fracasan por autoprotección; el bypass real del operador es el safeboot, no los net stop; stall de ejecución libre reproducido con 2 AV distintos (consistente con scan-lock sobre la imagen de 836 MB) | confirmar detección comportamental post-scan y claves SafeBoot de Avast en una iteración con canal de control más estable |
 | Activación de clipper para monedas distintas de BTC | no observada | emulación/config C2 adicional |

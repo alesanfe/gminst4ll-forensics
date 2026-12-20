@@ -81,6 +81,7 @@ PASSWORD_STOPWORDS = {
     "correcta", "correcto", "incorrecta", "incorrecto", "archivo", "contenedor",
     "extractor", "extraccion", "extracción", "cabeceras", "contenido", "para", "una",
     "uno", "unos", "unas", "original", "usuario", "guestcontrol", "zona", "operativa",
+    "barrera", "barrier",
 }
 SENSITIVE_QUERY_KEYS = ("rlkey", "st", "token", "sig", "signature", "key-pair-id", "access_token")
 

@@ -54,7 +54,7 @@ El ciclo completo duró **~7 minutos** desde el lanzamiento. La fase destructiva
 - Servicios `wuauserv`, `UsoSvc`, `WaaSMedicSvc` eliminados; `BITS` sobrevivió (igual que F23).
 - `safeboot` ausente en bcdedit final — babuchen lo eliminó según diseño.
 - `TXT1` ausente / `TXT2` presente — consistente con F23: los scripts eliminan TXT1.
-- `%TEMP%\Windows Compatibility Agent.exe` no descargado — <password-redacted> TLS del laboratorio para GitHub (misma limitación ambiental ya documentada).
+- `%TEMP%\Windows Compatibility Agent.exe` no descargado — barrera TLS del laboratorio para GitHub (misma limitación ambiental ya documentada).
 
 ## 5. Captura de memoria
 

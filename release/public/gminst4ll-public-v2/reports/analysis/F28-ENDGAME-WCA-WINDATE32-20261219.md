@@ -13,7 +13,7 @@ Este informe documenta la primera ejecución completa observada de la cadena de 
 
 1. **WCA (`Windows Compatibility Agent.exe`) es un binario PyInstaller cuyo script de entrada es `max.py`** — no Rust. Fue extraído y desensamblado completamente (Python 3.13, 89 entradas en el archive).
 2. `max.py` descarga `start.zip` (AES, contraseña `<password-redacted>`) y `appy.exe`; la extracción del zip es condición obligatoria para todo lo demás.
-3. **La <password-redacted> que impedía la cadena era la validación de certificados de `certifi`** (requests/urllib3), que no usa el almacén de Windows. Se resolvió en vivo parcheando `cacert.pem` en el directorio `_MEI` de extracción del PyInstaller con un watcher de 250 ms.
+3. **La barrera que impedía la cadena era la validación de certificados de `certifi`** (requests/urllib3), que no usa el almacén de Windows. Se resolvió en vivo parcheando `cacert.pem` en el directorio `_MEI` de extracción del PyInstaller con un watcher de 250 ms.
 4. Con el bypass, la cadena corrió sola: `start.zip` → extracción → `Process Guard Runtime Observer.exe` + `appy.exe` → **WinDate32 materializado byte-exacto a la predicción estática** → resolución de dead-drops → **polling C2 activo contra la infra fake cada 15-22 s**.
 5. **Corrección respecto al informe preliminar F28**: el `TLSV1_ALERT_UNKNOWN_CA` de las 14:09 NO era rustls — era el stack Python/certifi de max.py. `appy.exe` sí es Rust (confirmado por markers cargo), pero sus dead-drops los resuelve el PowerShell (o usa canal nativo del sistema), y en cualquier caso la validación de certificados del RAT está desactivada por diseño.
 
@@ -26,7 +26,7 @@ Este informe documenta la primera ejecución completa observada de la cadena de 
 | "El binario Rust usa rustls/webpki-roots y rechaza la CA del laboratorio" | El `unknown_ca` fue de **max.py (Python requests/certifi)**. WCA es PyInstaller, no Rust. |
 | "appy.exe no puede usar el almacén de Windows" | Los dead-drops TLS de la etapa appy/WinDate32 completaron handshake **TLS-OK** contra la infra fake con la CA en el almacén de Windows (y además el RAT PowerShell desactiva validación por diseño). |
 
-La lección general se mantiene pero se precisa: **los binarios Python/PyInstaller con requests validan contra certifi, no contra el almacén del sistema** — esto es resistencia MITM para el operador y una <password-redacted> de laboratorio que requiere parcheo del bundle certifi. La afirmación sobre rustls era incorrecta y queda retirada.
+La lección general se mantiene pero se precisa: **los binarios Python/PyInstaller con requests validan contra certifi, no contra el almacén del sistema** — esto es resistencia MITM para el operador y una barrera de laboratorio que requiere parcheo del bundle certifi. La afirmación sobre rustls era incorrecta y queda retirada.
 
 ---
 

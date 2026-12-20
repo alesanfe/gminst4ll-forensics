@@ -1,14 +1,14 @@
 # Auditoría de datos sensibles para publicación — P3-016
 
-Generado UTC: `2026-12-19T16:36:27+00:00`
+Generado UTC: `2026-12-20T08:48:50+00:00`
 Ámbito: `working tree`
 
 **Importante:** este informe no copia valores sensibles en claro. `value_sha256_16` es una huella truncada del valor encontrado; usar archivo/línea para revisar el original en la zona restringida.
 
 ## Resumen
 
-- Archivos considerados: 115
-- Archivos de texto escaneados: 115
+- Archivos considerados: 118
+- Archivos de texto escaneados: 118
 - Archivos binarios/grandes omitidos del escaneo textual: 0
 
 | Severidad | Hallazgos |

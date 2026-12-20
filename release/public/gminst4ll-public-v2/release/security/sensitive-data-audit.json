@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-19T16:36:27+00:00",
-  "root": "tmp-public-v3",
+  "generated_utc": "2026-12-20T08:48:50+00:00",
+  "root": "_tmp-build",
   "scope": "working tree",
-  "files_scanned": 115,
-  "text_files_scanned": 115,
+  "files_scanned": 118,
+  "text_files_scanned": 118,
   "skipped_large_or_binary": 0,
   "counts_by_category": {},
   "counts_by_severity": {},

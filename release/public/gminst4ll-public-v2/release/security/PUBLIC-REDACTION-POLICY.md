@@ -61,7 +61,7 @@ La versión restringida es el expediente controlado completo: árbol del reposit
 4. registro de entrega/acceso cuando se comparta;
 5. revisión antes de cualquier nueva exportación.
 
-La contraseña de <password-redacted> tipo `<password-redacted>` no constituye control de acceso: solo reduce ejecución accidental y borrado automático. No debe tratarse como protección de confidencialidad.
+La contraseña de barrera tipo `<password-redacted>` no constituye control de acceso: solo reduce ejecución accidental y borrado automático. No debe tratarse como protección de confidencialidad.
 
 ## 7. Puerta de validación antes de publicar
 

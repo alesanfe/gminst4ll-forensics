@@ -91,7 +91,7 @@ PATTERNS = [
         "archive_or_barrier_password",
         "medium",
         re.compile(r"(?i)\b(?:contrase(?:n|ñ)a|password|pwd)\b\s*(?:[:=])\s*[`'\"]?([A-Za-z0-9_.@$!%*?&-]{3,64})"),
-        "Revisar si la contraseña es operativa o simple <password-redacted> anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
+        "Revisar si la contraseña es operativa o simple barrera anti-ejecución; no publicarla salvo necesidad de manipulación segura.",
         1,
     ),
     PatternSpec(
