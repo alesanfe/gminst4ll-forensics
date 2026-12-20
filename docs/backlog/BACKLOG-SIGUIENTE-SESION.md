@@ -165,5 +165,25 @@ observada end-to-end. Ver reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md
    Test propuesto: sonda WebClient en guest por dead-drop + captura de las queries
    exactas (qtype) con logging ampliado en dns_server.
 3. Opcional: implementar ciclo de tasking Pulsar via C2 WinDate32 (la simulacion
-   bidireccional ya esta verificada y disponible).
-4. Opcional: analisis Sysmon profundo del endgame (endgame-final.zip extraido).
+   bidireccional ya esta verificada y disponible). La VM savestate permite
+   reanudarlo directamente.
+4. ~~Opcional: analisis Sysmon profundo del endgame~~ COMPLETADO (2026-12-20):
+   reports/analysis/F28-ENDGAME-SYSMON-LINEAGE-20261220.md — lineage de procesos
+   exacto, validacion de las dos reglas Sigma nuevas (true positives), evidencia
+   DNS del fallo selectivo, y leccion operativa: Get-WinEvent nativo exporta 530 MB
+   de evtx en ~2 min vs >10 min sin terminar de python-evtx.
+
+## Sesion 2026-12-20 (post-release): detecciones endgame + fix sanitizer
+
+- Dos reglas Sigma nuevas committeadas y publicadas: wca_maxpy_hidden_staging.yml
+  y wca_maxpy_payload_launch.yml, ambas validadas con true positives contra el
+  Sysmon real del endgame. Total reglas sigma: 17.
+- BUG SANITIZER corregido: "barrera" (palabra comun) se aprendia como password —
+  ironicamente desde el propio doc de QA que describia el bug — y aparecia como
+  <password-redacted> en todo el release v2.0.0 publicado. Fix: stopwords en
+  build_public_release.py + correccion del doc QA. El snapshot regenerado restaura
+  la legibilidad de ~10 documentos afectados. Leccion: el aprendizaje dinamico de
+  secretos es fragil a autoreferencias en documentos QA/auditoria.
+- Commit 47c7d90 pusheado a main PUBLICO. NOTA: main ahora diverge del tag v2.0.0
+  (mejoras de deteccion + fix sanitizer). Decision pendiente del propietario:
+  etiquetar v2.0.1 con estas correcciones o acumular para una v2.1 mayor.
