@@ -1291,3 +1291,15 @@ taskCommand = "schtasks /create /tn ""Runtime Management Agent"" /tr ""wscript.e
 - `04_OSINT_Y_CAMPANA_GMINST4LL.md` - Análisis de campaña
 - `05_PENDIENTES_Y_PLAN_GMINST4LL.md` - Trabajo pendiente
 - `06_METADATOS_ANALISIS_TXT_GMINST4LL.md` - Metadatos de análisis de archivos .txt
+
+
+---
+
+## Actualización post-publicación (2026-12-21): detecciones de la evolución v2026 e históricos
+
+Las reglas añadidas tras la publicación v2.2.0 cubren la cadena moderna y los artefactos históricos (todas en `detection/`):
+
+- **Sigma v2026/endgame**: `wcav2026_*` (minería, anti-forense, DNS hijack, exclusiones Defender, persistencia powercfg/GPU), `windate32_*` (RAT Rust, tarea Runtime Management, PowerShell oculto), `pulsar_*` (flag PatchUpdate411, Process Guard/Observer).
+- **Sigma históricos**: `akuzativ_dropbox_zip_bootstrap.yml` / `akuzativ_hidden_random_dir.yml` (bootstrapper zips anidados), `prysmax_cookie_theft_artifacts.yml` (outputs del stealer).
+- **YARA**: `clipper_multichain_wallets.yar` (wallets del actor + regex multi-chain + token Telegram), `akuzativ_bootstrapper.yar`, `polyglot_bat_junkvars.yar` (bats ofuscados con variables basura), `pulsar_aes_gcm_config.yar`, `trez_systemsp_artifacts.yar`.
+- IoCs normalizados en `detection/iocs/` (incluye Dropbox nanana.zip, ipwhois.app, dead-drops).

@@ -1,0 +1,28 @@
+title: GMinst4ll Prysmax - Cookie Theft Artifact Creation
+id: 5f2a8c61-4e7b-4d9a-b3c6-1a0e8f2d4b7c
+status: experimental
+description: |
+  Detecta la creacion de artefactos de salida del stealer Prysmax en esta
+  operacion: Prysmax_Cookies_.txt y el directorio %TEMP%\PrysmaxCookies,
+  usados para volcado de cookies Chrome/Edge antes de exfiltracion.
+references:
+  - reports/analysis/RUST-ARTIFACTS-PRYSMAX-20261221.md
+author: gminst4ll-forensics
+date: 2026-12-21
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|contains:
+      - 'Prysmax_Cookies_'
+      - '\PrysmaxCookies'
+      - '\Prysmax_Cookies'
+  condition: selection
+falsepositives:
+  - Ninguno conocido: nombres especificos del stealer
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1539
+  - attack.t1555.003

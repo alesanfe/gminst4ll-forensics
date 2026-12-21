@@ -1,0 +1,33 @@
+title: GMinst4ll Akuzativ - Dropbox Recursive-Zip Bootstrapper
+id: 7a1c4e92-3d5f-4b8a-9e6c-2f0a1b3d5e7f
+status: experimental
+description: |
+  Detecta la cadena del bootstrapper akuzativ (Service Runtime Observer.exe,
+  PyInstaller): descarga de zip desde Dropbox scl/fi seguida de creacion de
+  directorio aleatorio oculto en la raiz de C:\ y ejecucion del exe interno.
+  Predecesor de la cadena max.py/start.zip de WCA.
+references:
+  - reports/analysis/GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md
+author: gminst4ll-forensics
+date: 2026-12-21
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\Service Runtime Observer.exe'
+      - '\Service_Runtime_Observer.exe'
+  selection_child:
+    ParentImage|endswith:
+      - '\Service Runtime Observer.exe'
+      - '\Service_Runtime_Observer.exe'
+  condition: 1 of selection_*
+falsepositives:
+  - Software legítimo renombrado con el mismo nombre (improbable: nombre inventado por el actor)
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
+  - attack.t1105
+  - attack.t1564.001

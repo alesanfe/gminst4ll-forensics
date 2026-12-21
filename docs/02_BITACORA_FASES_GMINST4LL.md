@@ -1650,3 +1650,16 @@ python3 scripts/pulsar/pulsar_find_blobs.py <archivo>
 ## Referencias
 
 - `00_INDICE_GENERAL.md` — Índice general de documentación
+
+
+---
+
+## Actualización post-publicación (2026-12-21): evolución v2026 y endgame WinDate32/Pulsar
+
+Esta bitácora documenta la campaña de junio 2026. El análisis posterior del historial git del actor y de la evolución de su cadena quedó en `reports/analysis/` — lectura recomendada en orden:
+
+1. `GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md` — 2 años de evolución del arsenal (2024-12 → 2026-11): akuzativ, Fixer, zachar, PROMOTIO.BAT, WCA.
+2. `WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md` — pivote a minería/clipper multi-chain de la iteración v2026 (XMR + clipper de 8+ chains vía Telegram).
+3. `F28-ENDGAME-WCA-WINDATE32-20261219.md` — endgame completo: RAT WinDate32 (Rust, dead-drop pastebin/Steam), protocolo C2, despliegue de Pulsar.
+4. `APPY-V1-RUST-EARLIEST-20261221.md` y `APPY-V2026-WINDATE32-DIFF-20261220.md` — evolución del loader Rust (v1 2025-12-27 plaintext → v2 base64 → v2026).
+5. `CAPSTONE-PULSAR-TASKING-DEPLOY-20261221.md` — experimento capstone: Pulsar desplegado a través del canal de tasking del propio RAT en laboratorio aislado, connect-back verificado.
