@@ -26,6 +26,11 @@
 - Dinámica y dead-drop: `reports/analysis/DINAMICO-INFRA-DEADDROP.md`
 - Instrumentación F22/TLS: `reports/analysis/F22-E3DBG-20261217.md`
 - Payloads PyInstaller/postevak: `reports/analysis/PYINSTALLER-PAYLOADS.md`
+- Endgame WinDate32/Pulsar: `reports/analysis/F28-ENDGAME-WCA-WINDATE32-20261219.md`
+- Capstone deploy vía tasking: `reports/analysis/CAPSTONE-PULSAR-TASKING-DEPLOY-20261221.md`
+- Evolución v2026 clipper/miner: `reports/analysis/WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md`
+- Historial git del actor (2 años): `reports/analysis/GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md`
+- OSINT refresh/infra viva: `reports/analysis/OSINT-REFRESH-20261220.md`
 - Overlay TREZ refutado: `reports/analysis/TREZ-OVERLAY-CARVING.md`
 - Triage F02/F03: `reports/analysis/TRIAGE-V2-F02F03.md`
 - Timeline F14: `reports/analysis/TIMELINE-F14-UNIFICADO.md`

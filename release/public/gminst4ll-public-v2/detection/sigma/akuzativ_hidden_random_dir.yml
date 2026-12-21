@@ -1,0 +1,32 @@
+title: GMinst4ll Akuzativ - Hidden Random Directory in Drive Root
+id: 3b8e1f54-9c2d-4a7b-8f1e-5d0c9a2b4e6f
+status: experimental
+description: |
+  Detecta la creacion de directorios aleatorios con atributo hidden en la raiz
+  de C:\ (o raiz de otra unidad), firma del bootstrapper akuzativ y la cadena
+  WCA start.zip: attrib +h sobre directorio de nombre aleatorio en raiz.
+references:
+  - reports/analysis/GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md
+author: gminst4ll-forensics
+date: 2026-12-21
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\attrib.exe'
+    CommandLine|contains|all:
+      - '+h'
+      - 'C:\'
+  filter_systemdrive:
+    CommandLine|contains:
+      - 'C:\Windows'
+      - 'C:\Program Files'
+      - 'C:\Users'
+  condition: selection and not filter_systemdrive
+falsepositives:
+  - Administracion manual ocultando carpetas; revisar nombre del directorio (aleatorio 8-16 chars)
+level: medium
+tags:
+  - attack.defense_evasion
+  - attack.t1564.001

@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-21T19:42:54+00:00",
+  "generated_utc": "2026-12-21T23:09:01+00:00",
   "restricted_root": "gminst4ll-forensics",
-  "public_root": "C:/Users/alex0/Documents/Projects/gminst4ll-forensics/release/public/_tmp-build",
-  "files_scanned": 136,
+  "public_root": "C:/Users/alex0/Documents/Projects/gminst4ll-forensics/release/public/gminst4ll-public-v2",
+  "files_scanned": 148,
   "exact_value_findings": [],
   "forbidden_artifacts": [],
   "counts_by_severity": {},

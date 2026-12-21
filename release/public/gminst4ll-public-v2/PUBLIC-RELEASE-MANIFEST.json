@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T19:42:51+00:00",
+  "generated_utc": "2026-12-21T23:08:50+00:00",
   "policy": "maximum-safety-public",
   "source_root": "gminst4ll-forensics",
   "files": [
@@ -84,9 +84,24 @@
       "sha256": "8a790134bf2a06de6636cbcd7106b4cec1968828b1dc91fb0c382bfc233da207"
     },
     {
+      "path": "detection/sigma/akuzativ_dropbox_zip_bootstrap.yml",
+      "size_bytes": 1097,
+      "sha256": "0910ebab2914fc40b980a8e0412c7a3952fa7aafe2ca1495da4e56473b475fc7"
+    },
+    {
+      "path": "detection/sigma/akuzativ_hidden_random_dir.yml",
+      "size_bytes": 1019,
+      "sha256": "08af7bce2c527570ff036b314c8ed81550ec9148c5a05eec90121ef6d1955a7d"
+    },
+    {
       "path": "detection/sigma/postevak_runtimebroker_temp_execution.yml",
       "size_bytes": 837,
       "sha256": "248e42f9780b74adedfe18b0dab3965327d7d5dd1bb93807811723151a5a5900"
+    },
+    {
+      "path": "detection/sigma/prysmax_cookie_theft_artifacts.yml",
+      "size_bytes": 827,
+      "sha256": "2e6ca472b6b2e369e72a39d341036ea810191b1c82400a6f9dfbe9035593e1b5"
     },
     {
       "path": "detection/sigma/pulsar_patchupdate411_flag.yml",
@@ -219,6 +234,11 @@
       "sha256": "8e815cf1f55ebfae3b4cf367744dceab0a60fb2df223a6025848e29b63c813dd"
     },
     {
+      "path": "detection/yara/akuzativ_bootstrapper.yar",
+      "size_bytes": 940,
+      "sha256": "22450c7e66ac100869269c96c8a7d9666c7b1578284cf9605baef2d65809243c"
+    },
+    {
       "path": "detection/yara/clipper_multichain_wallets.yar",
       "size_bytes": 2186,
       "sha256": "8b8749efd8aae72e5fd62efb0e08c6b323f1cbd8fdf84e6aef241ed57ca77fcf"
@@ -227,6 +247,11 @@
       "path": "detection/yara/gminst4ll_stealer.yar",
       "size_bytes": 1558,
       "sha256": "dee50b967aeb239cf21d988f01f80a8d70c290be5281e5de437383d1b5a04d88"
+    },
+    {
+      "path": "detection/yara/polyglot_bat_junkvars.yar",
+      "size_bytes": 698,
+      "sha256": "42e7dced32a54c8baed791b052a42e650a1629954acf17ff9ece70a3b2e04afe"
     },
     {
       "path": "detection/yara/pulsar_aes_gcm_config.yar",
@@ -265,13 +290,13 @@
     },
     {
       "path": "release/CHANGELOG-v2.md",
-      "size_bytes": 6188,
-      "sha256": "53f3d10b21e561d4f7b6d90035aade1c9efa1476c2bfbd3f936585d58e5aa567"
+      "size_bytes": 9212,
+      "sha256": "14ef698b300661e73f949c36372eb2277f0be3e08a1386f7d9f0b46d2dc1ca29"
     },
     {
       "path": "release/RELEASE-NOTES-v2.md",
-      "size_bytes": 5323,
-      "sha256": "36390114d7de443c4b5281c4eb5fd07a01a5c6ef5f95cede2b310405d2f2d356"
+      "size_bytes": 5781,
+      "sha256": "252a6a993d3c775e8fd0d745ce408260476027ff4a02f81dac6686a34991309b"
     },
     {
       "path": "release/security/PUBLIC-EXACT-VALIDATION-F22.json",
@@ -319,6 +344,11 @@
       "sha256": "f97b46449a2ed2c13c0b2198a27dfe321cbd50a29bfc0da7cf8890ba84ba2d03"
     },
     {
+      "path": "reports/analysis/APPY-V1-RUST-EARLIEST-20261221.md",
+      "size_bytes": 5159,
+      "sha256": "2595a230da89547a0c49c17404e3283fcef4255fa7ac8d6dd6d6db3701dcf628"
+    },
+    {
       "path": "reports/analysis/APPY-V2026-WINDATE32-DIFF-20261220.md",
       "size_bytes": 5402,
       "sha256": "fe56efc5e04258d72d667df16f4970a7d00f1f64920861423f6fab28b939f357"
@@ -332,6 +362,11 @@
       "path": "reports/analysis/ATTRIBUTION-SURICATA-SYSMON.md",
       "size_bytes": 1687,
       "sha256": "1939cce0258dbb79af3f7e8888757d93650d7cd4ff2936b81f969f02433a39a7"
+    },
+    {
+      "path": "reports/analysis/CAPSTONE-PULSAR-TASKING-DEPLOY-20261221.md",
+      "size_bytes": 6609,
+      "sha256": "26fee7b4538343749d4ee508c55d601549783cca155ebd51a6a797c8e387d797"
     },
     {
       "path": "reports/analysis/DECISION-DINAMICO.md",
@@ -434,9 +469,24 @@
       "sha256": "8fcbe406a971abca8e99e859e67bf08b2751481510659f651f758d4945a62004"
     },
     {
+      "path": "reports/analysis/OSINT-ATTRIBUTION-EARLIEST-20261221.md",
+      "size_bytes": 3655,
+      "sha256": "9339839f86bad79306512a49d76b377bd9af889e95201958e96df959b685fe9a"
+    },
+    {
       "path": "reports/analysis/OSINT-REFRESH-20261220.md",
       "size_bytes": 5725,
       "sha256": "b82ceb0a2d0d0acde8436f7a176f58e07c94f8815e143554df466915e3da2a04"
+    },
+    {
+      "path": "reports/analysis/OSINT-REFRESH-20261221.md",
+      "size_bytes": 3145,
+      "sha256": "8ee9deefb1fa35a18006afb9b159034c9613bafd32c07c2f1e146abb79fc2578"
+    },
+    {
+      "path": "reports/analysis/OSINT-REFRESH2-CHAINS-20261221.md",
+      "size_bytes": 2970,
+      "sha256": "ad368714851769361083c1105bdf5d07206c75929b1f87e5c3b5d287fc2b2546"
     },
     {
       "path": "reports/analysis/PDF-Y-PERFIL.md",
@@ -447,6 +497,11 @@
       "path": "reports/analysis/PULSAR-NET.md",
       "size_bytes": 5819,
       "sha256": "beb27aabf91f369701acd9dad5c39ced0cd523347f24547b34681bc5a529f4e3"
+    },
+    {
+      "path": "reports/analysis/PULSAR-ORIGINAL-RECOVERY-20261221.md",
+      "size_bytes": 4338,
+      "sha256": "22f4bf69348c37d7a6b8803828b2ffb94c889d7b08aa94b5ca6e9a86837e7eee"
     },
     {
       "path": "reports/analysis/PULSAR-PROTOBUF-MATRIX.md",
@@ -547,6 +602,11 @@
       "path": "reports/analysis/ZACHAR2-HUDSIGHT-DYNAMIC-20261221.md",
       "size_bytes": 3629,
       "sha256": "69c98dbdfec65966ad5469f1cebccf56067ded91b2f6fa7d3b209fd8247d605d"
+    },
+    {
+      "path": "reports/analysis/ZACHAR2-INNO-SCRIPT-ANALYSIS-20261221.md",
+      "size_bytes": 4937,
+      "sha256": "fdbbbbba12995eff825a9f8c613a1e771cbafecf602595cbef3014b66df7f2a5"
     },
     {
       "path": "reports/analysis/attribution-suricata-sysmon.json",
@@ -680,7 +740,7 @@
     }
   ],
   "counts": {
-    "files": 135,
+    "files": 147,
     "learned_token_values": 2,
     "learned_chat_ids": 1,
     "learned_bot_ids": 2,

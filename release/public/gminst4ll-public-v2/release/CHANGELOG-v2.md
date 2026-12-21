@@ -2,6 +2,48 @@
 
 **Estado:** preparado para release candidate; completar fecha/commit/tag tras `P3-017`.
 
+## 2026-12-21 — evolución completa de la operación y capstone endgame
+
+### Nueva evidencia y análisis
+
+- Recuperado e identificado el historial git completo del actor (`GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md`):
+  casi dos años de evolución del arsenal (2024-12-30 → 2026-11-05): bathman, PAROHY, usb_file_downloader,
+  maximusz.bat, zachar/zachar2, Fixer, akuzativ, max.lua (test executor Roblox), postevak, appy v1,
+  PROMOTIO.BAT, WCA y WCA v2026.
+- Caracterizado `akuzativ` (Service Runtime Observer.exe): bootstrapper Python de extracción recursiva
+  de zips anidados desde Dropbox, predecesor directo de la cadena max.py/start.zip de WCA.
+- Identificada la evolución de la cadena moderna `WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md`:
+  pivote a minería XMR + clipper multi-chain con exfiltración Telegram.
+- Documentado el endgame `F28-ENDGAME-WCA-WINDATE32-20261219.md`: RAT WinDate32 (Rust) con dead-drops
+  en pastebin/Steam/GitHub, protocolo C2 y despliegue de Pulsar.
+- **Experimento capstone ejecutado en laboratorio aislado** (`CAPSTONE-PULSAR-TASKING-DEPLOY-20261221.md`):
+  Pulsar desplegado a través del canal de tasking del propio RAT WinDate32 y connect-back verificado
+  al emulador C2 con 14 frames capturados (system info, procesos, drives, keylogger path).
+- Evolución del loader Rust completada: v1 (2025-12-27, RAT embebido en plaintext) → v2 (base64) → v2026
+  (`APPY-V1-RUST-EARLIEST-20261221.md`, `APPY-V2026-WINDATE32-DIFF-20261220.md`).
+- zachar2 cerrado (`ZACHAR2-INNO-SCRIPT-ANALYSIS-20261221.md`): instalador Inno de HudSight 2 con
+  [Code] Pascal benigno (close-apps); lure legítimo sin troyanización en la muestra.
+- Blobs "cifrados" de Fixer/usb_file_downloader: cerrado con resultado negativo (falsos positivos —
+  tablas de crates hyper/h2).
+
+### OSINT e inteligencia
+
+- Perfil Steam como dead-drop y atribución temprana (`OSINT-ATTRIBUTION-EARLIEST-20261221.md`).
+- Infraestructura viva verificada (`OSINT-REFRESH-20261220.md`): repo wlt56 público y mantenido,
+  dead-drops sirviendo C2, TTP de README-cover-story, nuevos droppers PROMOTIO.BAT/maximusz.bat.
+- Cuantificación del clipper v2026 (`OSINT-REFRESH2-CHAINS-20261221.md`): **cero ingresos en todas
+  las chains** — XRP nunca activada, ADA/ZEC/BCH sin actividad; la iteración clipper no monetizó.
+- Reddit ShotPapaya2748 confirmado: alt creado el mismo día que el dead-drop dizos4523 (2026-05-12).
+- Vigilancia pasiva: repo dormido desde 2026-11-05 (46+ días), dead-drop sin rotación.
+
+### Nuevas detecciones
+
+- Sigma endgame/v2026: `windate32_*` (3), `wcav2026_*` (7), `pulsar_*` (2), `trez_*` (2), `postevak_*`.
+- Sigma históricos: `akuzativ_dropbox_zip_bootstrap`, `akuzativ_hidden_random_dir`,
+  `prysmax_cookie_theft_artifacts`.
+- YARA: `clipper_multichain_wallets` (wallets + regex + token Telegram), `akuzativ_bootstrapper`,
+  `polyglot_bat_junkvars`, `pulsar_aes_gcm_config`, `pulsar_deobfuscated_strings`, `trez_systemsp_artifacts`.
+
 ## 2026-12-17 — extracción avanzada F22
 
 ### Nueva evidencia dinámica
