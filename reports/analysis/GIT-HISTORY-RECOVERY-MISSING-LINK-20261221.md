@@ -66,7 +66,7 @@ continua** de la misma operación.
 | **Vector Roblox** | `max.lua` usa API `game.StarterGui:SetCore` — script de prueba de executor Roblox. La distribución encaja con ejecutores de cheats de Roblox troyanizados | alta — explica el naming GMinst4ll y la demografía de víctimas |
 | Usuario build `root` | ruta DWARF `C:\Users\root\Desktop\New folder (4)\appy` (appy v2026) | media |
 | Usuario build `XOSJOJKKSKS44` | PDB path `.cargo\registry` en usb_file_downloader.exe — aleatorio, posible VM/desechable | media |
-| Timezone commits -08:00 | todos los commits vía web UI ("Add files via upload") — offset del navegador: incongruente con Europa Central; posible VPN o configuración deliberada | baja — fácilmente falsificable |
+| **Timezone commits: CET con DST exacto** | los commits de 2024-12/2025-01 van a -08:00 (posible VPN inicial), pero desde 2025-02 todos alternan +01:00/+02:00 **siguiendo el horario de verano europeo al día** (+02 abril-octubre, +01 noviembre-febrero, en 2025 y 2026) — nadie falsifica esa alternancia: es una máquina real en **Europa Central** | **alta** — corrobora la evidencia lingüística eslovaca/checa |
 | rustc 1.97.1 vía chocolatey | appy v2026 | técnica |
 | Python 3.13→3.14 | actualización de toolchain en v2026 | técnica |
 | Timestamps PE reales | build→deploy mismo día (max.exe 2026-09-12 = creación repo; WCA 2026-11-05 = último commit) — ciclo operativo rápido | alta — hábito operacional |
