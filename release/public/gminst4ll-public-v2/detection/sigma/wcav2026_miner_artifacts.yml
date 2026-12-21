@@ -1,0 +1,28 @@
+title: GMinst4ll WCA v2026 Cryptomining Artifacts Execution
+id: 3f8a21c4-7b5e-4d9a-8c2f-1e6b9a4d5f7c
+status: experimental
+description: Detecta la ejecucion de los artefactos de la cadena de cryptomining del WCA v2026 - wildrig.exe (miner GPU), VLCManager.exe (masquerade VLC), Process Guard Runtime System.exe y las variantes de persistencia System Host Service/Service Runtime Management Agent. Nombres de masquerade sin legitimidad conocida
+author: Cognition AI
+date: 2026-12-20
+references:
+    - reports/analysis/WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image|endswith:
+            - '\wildrig.exe'
+            - '\VLCManager.exe'
+            - '\Process Guard Runtime System.exe'
+            - '\System Host Service.exe'
+            - '\Service Runtime Management Agent.exe'
+    condition: selection
+falsepositives:
+    - Ninguno conocido; todos son nombres de masquerade especificos de esta cadena
+level: critical
+tags:
+    - attack.t1496
+    - attack.t1036.005
+    - attack.t1059

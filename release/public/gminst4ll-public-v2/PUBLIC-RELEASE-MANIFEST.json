@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-20T08:48:37+00:00",
+  "generated_utc": "2026-12-21T18:07:20+00:00",
   "policy": "maximum-safety-public",
   "source_root": "gminst4ll-forensics",
   "files": [
@@ -15,18 +15,23 @@
     },
     {
       "path": "detection/iocs/artifacts.csv",
-      "size_bytes": 1332,
-      "sha256": "06863aa98ee45c7cd5a488aa8d91e7bb5ebc6b40e2801048e37844422fdf75e0"
+      "size_bytes": 1443,
+      "sha256": "fce009bfe004b8e8f1c379e5b15a4c4d4bee3795c462df97c31efabb5ae55c75"
+    },
+    {
+      "path": "detection/iocs/crypto_wallets.csv",
+      "size_bytes": 2120,
+      "sha256": "4c9d0768569d0c7a57e0f427b4bb61663c11d4996d21587515a0509570b9228b"
     },
     {
       "path": "detection/iocs/domains.csv",
-      "size_bytes": 572,
-      "sha256": "29a24701f372c432a85eac19478361d73187dba992a8588ffa4203e5a95e0d45"
+      "size_bytes": 685,
+      "sha256": "04df9a5363dff1912bf6cf081a4559c83ecd88be655ef7f8ba6e08c497aa8c1a"
     },
     {
       "path": "detection/iocs/hashes.csv",
-      "size_bytes": 1477,
-      "sha256": "0c3a33fa84355f81855578d33196bf72fe4a8aec52213f03f4396b43d9e8d749"
+      "size_bytes": 2166,
+      "sha256": "2ea77d520fc4870dde475a8e9aea400d35bc2da3f5c59799763238e456e4787e"
     },
     {
       "path": "detection/iocs/ips.csv",
@@ -40,8 +45,8 @@
     },
     {
       "path": "detection/iocs/urls.csv",
-      "size_bytes": 982,
-      "sha256": "a02fb11388a36188271dbf804e2cdb27e1b9f185a67726ebacfb25c1783c4232"
+      "size_bytes": 1160,
+      "sha256": "8363deee8e6049b9aabd36483362a5f30df7b4242ff24da0630d81f8f8d7f01a"
     },
     {
       "path": "detection/mbc/mbc-mapping.md",
@@ -144,6 +149,26 @@
       "sha256": "ceae48ca7e09eff6b90110bf8b1b59bc7338ad1eff1072f12072cda959362bf2"
     },
     {
+      "path": "detection/sigma/wcav2026_defender_exclusions.yml",
+      "size_bytes": 1167,
+      "sha256": "db025a546f659af94c2cff920bd084a07b660819efc7233bf94f137e1d1405b4"
+    },
+    {
+      "path": "detection/sigma/wcav2026_gpu_profiling_persistence.yml",
+      "size_bytes": 1774,
+      "sha256": "db019e3bdbb4135a27006a53cf1c745b468a0774e6e206d05d70236296f0b8b5"
+    },
+    {
+      "path": "detection/sigma/wcav2026_miner_artifacts.yml",
+      "size_bytes": 1124,
+      "sha256": "d79b0462ea893c69ab52e6118cb0d93c3bb63d83dcc95688361ef329d2a7e17c"
+    },
+    {
+      "path": "detection/sigma/wcav2026_powercfg_mining_persistence.yml",
+      "size_bytes": 1080,
+      "sha256": "208b9b1203658d356fb53f32d295471cc847af09c69ce1fa2e536e68e6bdd822"
+    },
+    {
       "path": "detection/sigma/windate32_artifact_creation.yml",
       "size_bytes": 738,
       "sha256": "8f6f9fd5955b23d970e9e4968c9944de329db47011e1cdf4c0f73390190e04ca"
@@ -177,6 +202,11 @@
       "path": "detection/suricata/gminst4ll_tls_dns_hunting.rules",
       "size_bytes": 4458,
       "sha256": "8e815cf1f55ebfae3b4cf367744dceab0a60fb2df223a6025848e29b63c813dd"
+    },
+    {
+      "path": "detection/yara/clipper_multichain_wallets.yar",
+      "size_bytes": 2186,
+      "sha256": "8b8749efd8aae72e5fd62efb0e08c6b323f1cbd8fdf84e6aef241ed57ca77fcf"
     },
     {
       "path": "detection/yara/gminst4ll_stealer.yar",
@@ -272,6 +302,11 @@
       "path": "reports/INFORME-FINAL-GMINST4LL.md",
       "size_bytes": 9565,
       "sha256": "f97b46449a2ed2c13c0b2198a27dfe321cbd50a29bfc0da7cf8890ba84ba2d03"
+    },
+    {
+      "path": "reports/analysis/APPY-V2026-WINDATE32-DIFF-20261220.md",
+      "size_bytes": 5402,
+      "sha256": "fe56efc5e04258d72d667df16f4970a7d00f1f64920861423f6fab28b939f357"
     },
     {
       "path": "reports/analysis/APPY-WINDATE32-STATIC-20261217.md",
@@ -374,6 +409,11 @@
       "sha256": "62f9861b84453edb6d72f5ce3bf76217ad5aea19a1eae618fac3ec28b93004f7"
     },
     {
+      "path": "reports/analysis/OSINT-REFRESH-20261220.md",
+      "size_bytes": 5725,
+      "sha256": "b82ceb0a2d0d0acde8436f7a176f58e07c94f8815e143554df466915e3da2a04"
+    },
+    {
       "path": "reports/analysis/PDF-Y-PERFIL.md",
       "size_bytes": 3470,
       "sha256": "388087f8295003a654c71cf294515bd5062bfbeaafbe8930275062e435367f6b"
@@ -457,6 +497,21 @@
       "path": "reports/analysis/UNIFIED-CAMPAIGN-20261216.md",
       "size_bytes": 12027,
       "sha256": "082bf50e5c359801cdbf483771ed5cc37650855b158f9ffd97f16731a7801548"
+    },
+    {
+      "path": "reports/analysis/WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md",
+      "size_bytes": 9153,
+      "sha256": "1e133f369d9ee3110d2b33d9a42dcdd4bd70c0231b080bfde14f19241c7c4883"
+    },
+    {
+      "path": "reports/analysis/WCAV2026-CTI-COMPLEMENTS-20261220.md",
+      "size_bytes": 5432,
+      "sha256": "71d2aee71f77c63a564570d03b63a2357c13807a9d3d187d9e905738a7792f78"
+    },
+    {
+      "path": "reports/analysis/WCAV2026-DETECTIONS-VALIDATION-20261220.md",
+      "size_bytes": 3578,
+      "sha256": "4fa29a7ced4501bef4e00c05dc723057a6127d83337dd9397e72a2e8b2ee8563"
     },
     {
       "path": "reports/analysis/attribution-suricata-sysmon.json",
@@ -590,13 +645,13 @@
     }
   ],
   "counts": {
-    "files": 117,
-    "learned_token_values": 1,
+    "files": 128,
+    "learned_token_values": 2,
     "learned_chat_ids": 1,
-    "learned_bot_ids": 1,
+    "learned_bot_ids": 2,
     "learned_handles": 2,
     "learned_emails": 23,
-    "learned_password_values": 8
+    "learned_password_values": 9
   },
   "notes": [
     "Snapshot público sin .git, malware_samples, tools, derived ni evidencia dinámica.",

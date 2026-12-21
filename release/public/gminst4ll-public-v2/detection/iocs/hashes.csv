@@ -10,3 +10,7 @@ SystemSP.rar,a50e078598a08faa5ec554c36e58cf201f167e5f272b39f5107fffc6c44369f8,ma
 appy_patched.exe,eabe4c16caa0ad6e2228e10664a5add26202d5c68ce9a8ebd30481b7daded699,from *_hashes.txt (locally absent)
 WinDate32-script.ps1-utf8,b4c483ae6812b93f59a72e78156c74ca817f73fad8817a31ca70f8d9c0ab6858,canonical UTF-8 text of PowerShell embedded in appy.exe Rust
 WinDate32-script.ps1-utf16le,c2b3088c708d8c27e20bd4ef136e67133fdaaab11956de0332e7e182c103a8d6,exact decoded UTF-16LE bytes embedded in appy.exe Rust
+WCA-v2026.exe,adf6975c2cc60e8f9b6eaa9919f3e9a3afdc59e55195e408df876db860b27b5e,evolved WCA dropper 17.6MB PyInstaller py3.14 GPU-profiler+miner+clipper chain (github boycots563/wlt56 2026-11)
+appy-v2026.exe,d06ad2daa9543f7073f95c2b7181560473bc4178d07760bb3f982df450ee9baa,evolved appy.exe 7.7MB Rust WinDate32 family (github boycots563/wlt56 2026-11)
+lulilo.rar,45ca8d6e630fd37fb20918a56d550d66aa066c989796bad26b6f616a9e0c0f4e,RAR5 encrypted password <password-redacted>; contains clipper max.exe; github dingomakido-web/lulioooo
+max-clipper-stage2.exe,072c02cdec1a1912a9d401bb84c343f9eaf0b6e991fa1ecbdfcaa66dde56e08c,crypto clipper multi-chain + Telegram exfil (PyInstaller py3.14) inside lulilo.rar

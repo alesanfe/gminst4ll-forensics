@@ -1,0 +1,37 @@
+title: GMinst4ll WCA v2026 GPU Profiling And Miner Persistence Artifacts
+id: 6d4c82a5-5e7b-4f8c-a9d1-4e8b6c3f2a7d
+status: experimental
+description: Detecta los artefactos de perfilado GPU y persistencia renovada de la cadena WCA v2026 - creacion de gpu_detect.json, WinCompUpdate.vbs, tareas WinCompUpdateTask/Runtime Management Agent, y escritura en los directorios de staging %APPDATA%\VLCManager y C:\ProgramData\SystemHostSvc. NOTA DE FAMILIA validada contra telemetria F28 - el nombre de tarea Runtime Management Agent es tradecraft compartido del actor entre versiones - la variante antigua apuntaba a WinMainTELE.vbs (cubierta tambien por windate32_runtime_management_task.yml) y la v2026 apunta a Service Runtime Management Agent.exe, que la regla anterior NO detecta; esta regla cubre el hueco en cualquier variante
+author: Cognition AI
+date: 2026-12-20
+references:
+    - reports/analysis/WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_gpu_json:
+        EventID: 11
+        TargetFilename|endswith: '\gpu_detect.json'
+    selection_vbs:
+        EventID: 11
+        TargetFilename|endswith: '\WinCompUpdate.vbs'
+    selection_dirs:
+        EventID: 11
+        TargetFilename|contains:
+            - '\VLCManager\'
+            - '\SystemHostSvc\'
+    selection_task_cmd:
+        EventID: 1
+        CommandLine|contains:
+            - 'WinCompUpdateTask'
+            - 'Runtime Management Agent'
+    condition: 1 of selection_*
+falsepositives:
+    - Muy improbable; los nombres de artefacto son especificos de esta cadena y sin legitimidad conocida
+level: high
+tags:
+    - attack.t1496
+    - attack.t1053.005
+    - attack.t1074.001
+    - attack.t1592.004

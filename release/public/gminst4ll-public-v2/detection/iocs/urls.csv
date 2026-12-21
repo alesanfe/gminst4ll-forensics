@@ -15,3 +15,5 @@ hxxps://steamcommunity.com/profiles/76561198706468067/,WinDate32 PowerShell C2 d
 <URL-SENSIBLE-REDACTADA> PowerShell C2 dead-drop; content not verified due HTTP 403
 <URL-SENSIBLE-REDACTADA> PowerShell C2 dead-drop; observed 194.59.30.238:4782
 <URL-SENSIBLE-REDACTADA> dropper (Rust) direct download by max.py; observed dynamic F28
+<URL-SENSIBLE-REDACTADA> stage2 archive (password <password-redacted>) downloaded by WCA v2026 max.py
+<URL-SENSIBLE-REDACTADA> actor repo hosting lulilo.rar (created 2026-09-12)

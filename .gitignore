@@ -38,3 +38,6 @@ derived/
 
 # Build artifacts Rust regenerables
 scripts/dynamic/e3dbg/target/
+
+# build temporal del pipeline de release (mirror canonical: release/public/gminst4ll-public-v2)
+release/public/_tmp-build/

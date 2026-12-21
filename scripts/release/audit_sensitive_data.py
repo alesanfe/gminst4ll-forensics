@@ -196,6 +196,11 @@ def scan_text(root: Path, path: Path, text: str) -> list[dict]:
                     ignored = {"redacted", "password-redacted", "stores", "store", "operativa", "actual", "temporal", "correcta", "correcto", "rar", "zip", "txt", "archivo", "contenedor", "password", "pwd"}
                     if "redacted" in value.lower() or normalized.lower() in ignored:
                         continue
+                if spec.category in {"telegram_chat_id", "telegram_bot_id"} and len(set(normalized)) == 1:
+                    # Placeholder de redacción: dígitos sustituidos por ceros de igual
+                    # longitud (decisión deliberada para no romper tablas/CSV). Ningún
+                    # identificador real de Telegram es una repetición de un solo dígito.
+                    continue
                 fp = fingerprint(value)
                 key = (spec.category, line_no, fp)
                 if key in seen:
