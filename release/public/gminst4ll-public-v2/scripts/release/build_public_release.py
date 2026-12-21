@@ -173,6 +173,13 @@ def collect_sensitive_values(root: Path) -> dict[str, set[str]]:
                 candidate = candidate.strip("`'\".,);]")
                 if plausible_password(candidate):
                     values["passwords"].add(candidate)
+    # Anti auto-envenenamiento: la copia pública sanitizada también está trackeada y
+    # contiene los placeholders de redacción (ceros repetidos de igual longitud). Un
+    # identificador numérico real de Telegram nunca es la repetición de un solo dígito;
+    # sin este filtro el learner re-aprende el placeholder y el validador/auditor lo
+    # marcan como fuga en todos los documentos que lo llevan redactado.
+    for key in ("chat_ids", "bot_ids"):
+        values[key] = {v for v in values[key] if not (v and len(set(v)) == 1)}
     return values
 
 

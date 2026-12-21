@@ -17,3 +17,5 @@ BCH,bitcoincash:qrgmruwmqm54ax808f26kl9lvenspdfx0yu26x4x8y,max.exe clipper stage
 DASH,XeH8rnFaHfAFaZDTFoF7kLB4R87TBhwqQR,max.exe clipper stage2 (lulilo.rar) WCA v2026 chain 2026-12-20
 TRX,TU7MHuDei1oFcyfHp4sehphagBU2WKAoeo,max.exe clipper stage2 (lulilo.rar) WCA v2026 chain 2026-12-20
 XRP,rQ9ZapLeGnCCJ8UHjB8TtXFTRvKQGzrdve,max.exe clipper stage2 (lulilo.rar) WCA v2026 chain 2026-12-20
+XLM,GCRQSLWUBVMLSXXINFQFQT2VZTC5KCZNA65NTVZD66H7TUD4JCVYBMMN,clipper v2026 stage2,regex ^G[A-Z2-7]{55} stellar,2026-12-21
+SUI,0xfd82a45a163b328a0c36c8ad3bfab02503fe574cab1edca0d619b8d18515768c,clipper v2026 stage2,regex ^0x[a-f0-9]{64} sui,2026-12-21

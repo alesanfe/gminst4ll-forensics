@@ -13,3 +13,4 @@ Service Runtime Management Agent.exe,Pulsar installed filename,Pulsar encrypted 
 Process Guard Runtime Observer.exe,payload inside start.zip (AES zip password <password-redacted>); launched by max.py,max.py disassembly F28
 C:\<[a-zA-Z0-9]{10}> hidden directory,max.py staging directory pattern with Hidden attribute,max.py disassembly F28; observed C:\c6Ve8iQRqm
 %ProgramData%\flag1_errorlog.txt,archivo,flag post-elevacion de maximusz.bat (dropper v2026),v2026-2026-12-20
+Prysmax_Cookies_.txt,archivo,output robo cookies Prysmax en TEMP,zachar-<password-redacted>

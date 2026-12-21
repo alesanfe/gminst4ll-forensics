@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T18:07:20+00:00",
+  "generated_utc": "2026-12-21T19:42:51+00:00",
   "policy": "maximum-safety-public",
   "source_root": "gminst4ll-forensics",
   "files": [
@@ -15,18 +15,18 @@
     },
     {
       "path": "detection/iocs/artifacts.csv",
-      "size_bytes": 1443,
-      "sha256": "fce009bfe004b8e8f1c379e5b15a4c4d4bee3795c462df97c31efabb5ae55c75"
+      "size_bytes": 1535,
+      "sha256": "c7451c6b66e671f607db3f908c67a73b82b2717ff88c4010f705ab77b7983eb1"
     },
     {
       "path": "detection/iocs/crypto_wallets.csv",
-      "size_bytes": 2120,
-      "sha256": "4c9d0768569d0c7a57e0f427b4bb61663c11d4996d21587515a0509570b9228b"
+      "size_bytes": 2371,
+      "sha256": "72a8bf246148cc74031eae1a4ea8b2f712d165f2896765c03e5cd1c9cd97c341"
     },
     {
       "path": "detection/iocs/domains.csv",
-      "size_bytes": 685,
-      "sha256": "04df9a5363dff1912bf6cf081a4559c83ecd88be655ef7f8ba6e08c497aa8c1a"
+      "size_bytes": 759,
+      "sha256": "b993b8f10f12bc2f9266ec520d9f78e4c268975a93452ef6f5159fc1c3a2a9ca"
     },
     {
       "path": "detection/iocs/hashes.csv",
@@ -45,8 +45,8 @@
     },
     {
       "path": "detection/iocs/urls.csv",
-      "size_bytes": 1160,
-      "sha256": "8363deee8e6049b9aabd36483362a5f30df7b4242ff24da0630d81f8f8d7f01a"
+      "size_bytes": 1261,
+      "sha256": "fa877f061ca58dd13f3f34606f101ac37efea11c77357d372ab9c1a9e7035218"
     },
     {
       "path": "detection/mbc/mbc-mapping.md",
@@ -149,9 +149,19 @@
       "sha256": "ceae48ca7e09eff6b90110bf8b1b59bc7338ad1eff1072f12072cda959362bf2"
     },
     {
+      "path": "detection/sigma/wcav2026_antiforensics_cleanup.yml",
+      "size_bytes": 1114,
+      "sha256": "bb84293325d68996738ca6468b8a7180a83a1672997414a5958f9dfa857b7727"
+    },
+    {
       "path": "detection/sigma/wcav2026_defender_exclusions.yml",
       "size_bytes": 1167,
       "sha256": "db025a546f659af94c2cff920bd084a07b660819efc7233bf94f137e1d1405b4"
+    },
+    {
+      "path": "detection/sigma/wcav2026_dns_hijack_google.yml",
+      "size_bytes": 1011,
+      "sha256": "21dea01a08cc4429a6912ec20d562cc802f442cf0ac2e28d7fc7d8a8bae32292"
     },
     {
       "path": "detection/sigma/wcav2026_gpu_profiling_persistence.yml",
@@ -167,6 +177,11 @@
       "path": "detection/sigma/wcav2026_powercfg_mining_persistence.yml",
       "size_bytes": 1080,
       "sha256": "208b9b1203658d356fb53f32d295471cc847af09c69ce1fa2e536e68e6bdd822"
+    },
+    {
+      "path": "detection/sigma/wcav2026_unrar_password_lotl.yml",
+      "size_bytes": 1085,
+      "sha256": "39d25b98bd3d50afb4ba292bee173c970ebf5b4b3aa0517191e899db4e359857"
     },
     {
       "path": "detection/sigma/windate32_artifact_creation.yml",
@@ -324,6 +339,11 @@
       "sha256": "f397368131d7f6ba3ad223ebb29d6ec83e9da298ba221339d3f4d9aa8a6fce20"
     },
     {
+      "path": "reports/analysis/DECOMPILATION-ROUND-XDIS-20261221.md",
+      "size_bytes": 5923,
+      "sha256": "f82c6abec191f5f0b9514714a1440800ebfea8227e2d816bbb5f4b6bb3a238a0"
+    },
+    {
       "path": "reports/analysis/DETECCIONES-Y-FRAMEWORK.md",
       "size_bytes": 9182,
       "sha256": "116fd746eaa4cd37f79d4f3546a2f6af162788889ecf1a16e98d591a694ac535"
@@ -409,6 +429,11 @@
       "sha256": "62f9861b84453edb6d72f5ce3bf76217ad5aea19a1eae618fac3ec28b93004f7"
     },
     {
+      "path": "reports/analysis/GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md",
+      "size_bytes": 6428,
+      "sha256": "8fcbe406a971abca8e99e859e67bf08b2751481510659f651f758d4945a62004"
+    },
+    {
       "path": "reports/analysis/OSINT-REFRESH-20261220.md",
       "size_bytes": 5725,
       "sha256": "b82ceb0a2d0d0acde8436f7a176f58e07c94f8815e143554df466915e3da2a04"
@@ -432,6 +457,11 @@
       "path": "reports/analysis/PYINSTALLER-PAYLOADS.md",
       "size_bytes": 12188,
       "sha256": "85e418a62e3c1cf3038bc5ddf5a58cf8f25460fd9df43c338415ce52e21124d1"
+    },
+    {
+      "path": "reports/analysis/RUST-ARTIFACTS-PRYSMAX-20261221.md",
+      "size_bytes": 6297,
+      "sha256": "4c71b3f20f7c491f73e759278be6010b65e54726591711c34e9c2be6e0a842fb"
     },
     {
       "path": "reports/analysis/SIGMA-SYSMON-VALIDATION-ANALISIS.md",
@@ -512,6 +542,11 @@
       "path": "reports/analysis/WCAV2026-DETECTIONS-VALIDATION-20261220.md",
       "size_bytes": 3578,
       "sha256": "4fa29a7ced4501bef4e00c05dc723057a6127d83337dd9397e72a2e8b2ee8563"
+    },
+    {
+      "path": "reports/analysis/ZACHAR2-HUDSIGHT-DYNAMIC-20261221.md",
+      "size_bytes": 3629,
+      "sha256": "69c98dbdfec65966ad5469f1cebccf56067ded91b2f6fa7d3b209fd8247d605d"
     },
     {
       "path": "reports/analysis/attribution-suricata-sysmon.json",
@@ -620,13 +655,13 @@
     },
     {
       "path": "scripts/release/audit_sensitive_data.py",
-      "size_bytes": 15868,
-      "sha256": "c1899c1fe972c8651f3156b02e1917d25896f48c5176e7bafadc45b4f022871d"
+      "size_bytes": 16279,
+      "sha256": "c35d6b9adc2a6a8a305deb558d462d5085532e786d221b6999c97aaeeefb33c8"
     },
     {
       "path": "scripts/release/build_public_release.py",
-      "size_bytes": 17276,
-      "sha256": "61fc33d23ff69ee9121c5d4f87cfe84b0ecf48450a9d1d16cb808c0dfa0be568"
+      "size_bytes": 17824,
+      "sha256": "8326ad218c2cb7821e798dd5b1b9cb3e4f42b3e781a76eaa97997520282c5421"
     },
     {
       "path": "scripts/release/build_restricted_manifest.py",
@@ -645,7 +680,7 @@
     }
   ],
   "counts": {
-    "files": 128,
+    "files": 135,
     "learned_token_values": 2,
     "learned_chat_ids": 1,
     "learned_bot_ids": 2,
