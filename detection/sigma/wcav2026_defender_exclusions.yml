@@ -1,0 +1,29 @@
+title: GMinst4ll WCA v2026 Defender Exclusions For Miner Paths
+id: 5c7d93e2-8a4f-4b6c-9d1e-2f7a5c8e3b6d
+status: experimental
+description: Detecta la adicion de exclusiones de Windows Defender para las rutas y procesos del miner/clipper de la cadena WCA v2026 (VLCManager, wildrig, SystemHostSvc, Process Guard Runtime System). El max.py v2026 usa Add-MpPreference quirurgico en vez de excluir C:\ completo como la version anterior
+author: Cognition AI
+date: 2026-12-20
+references:
+    - reports/analysis/WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_cmd:
+        EventID: 1
+        CommandLine|contains: 'Add-MpPreference'
+    selection_paths:
+        CommandLine|contains:
+            - 'VLCManager'
+            - 'wildrig'
+            - 'SystemHostSvc'
+            - 'Process Guard Runtime System'
+    condition: all of selection_*
+falsepositives:
+    - Software legítimo no se autoexcluye de Defender; el contexto Add-MpPreference + estos nombres es especifico de la cadena
+level: critical
+tags:
+    - attack.t1562.001
+    - attack.t1496
+    - attack.t1036

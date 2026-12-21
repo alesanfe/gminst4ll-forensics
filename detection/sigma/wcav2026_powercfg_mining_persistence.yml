@@ -1,0 +1,25 @@
+title: GMinst4ll WCA v2026 Powercfg Anti-Sleep For Mining
+id: 8e2b47f1-9c3d-4a5e-8f6b-3d9c2e7a5f1b
+status: experimental
+description: Detecta la desactivacion del timeout de suspension de video via powercfg VIDEOIDLE 0 en AC/DC ejecutada por la cadena WCA v2026 para mantener la maquina despierta durante el mining. La combinacion exacta SUB_VIDEO VIDEOIDLE 0 con proceso padre no interactivo es indicador fuerte
+author: Cognition AI
+date: 2026-12-20
+references:
+    - reports/analysis/WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\powercfg.exe'
+        CommandLine|contains:
+            - 'SUB_VIDEO VIDEOIDLE 0'
+            - 'sub_video videoidle 0'
+    condition: selection
+falsepositives:
+    - Scripts corporativos de energia pueden desactivar suspension; revisar proceso padre. En la cadena el padre es cmd.exe hijo de un proceso en directorio aleatorio o de ProgramData
+level: high
+tags:
+    - attack.t1496
+    - attack.t1564
