@@ -54,11 +54,12 @@ Nuevas reglas (validadas sintácticamente):
 
 ## Restante para próxima sesión (nuevo backlog corto)
 
-1. `nanana.zip` Dropbox — extraer con navegador automatizado (contenido del zip = telemetría de payloads 2025)
-2. Chains XRP/ADA/ZEC/BCH/NEAR — cuantificación de víctimas (APIs con key/rate-limit)
-3. Reddit ShotPapaya2748 — requiere sesión real
-4. Release público acumulado post-v2.2.0
-5. Vigilancia pasiva wlt56/dead-drops (tarea periódica)
+1. ~~nanana.zip Dropbox~~ — CERRADO 2026-12-21: abuse-wall de Dropbox, no recuperable sin cuenta autenticada
+2. ~~Chains XRP/ADA/ZEC/BCH/NEAR~~ — CERRADO 2026-12-21: **cero ingresos en todas las chains** (OSINT-REFRESH2)
+3. ~~Reddit ShotPapaya2748~~ — CERRADO 2026-12-21: perfil confirmado, alt creado mismo día que dizos4523 (2026-05-12)
+4. Release público acumulado post-v2.2.0 — único ítem grande pendiente (pipeline sanitizado completo)
+5. Vigilancia pasiva wlt56/dead-drops — tarea periódica semanal (ejecutada hoy: sin cambios)
+
 
 ## Notas operativas aprendidas
 
@@ -67,4 +68,6 @@ Nuevas reglas (validadas sintácticamente):
 - Defender host: firma Pulsar conocida (purga cualquier extensión); loaders Rust del actor NO detectados — dato operativo sobre por qué la cadena necesita exclusiones Defender
 - pyzipper no instalado; para cuarentena usar RAR.exe con `-pinfected`
 - Inno Setup: **innoextract 1.9 Windows** en `derived/osint-git-20261221/innoextract-bin/` — extrae instaladores Inno 6.x directamente; el log `/LOG=` de la instalación delata imports de DLL del [Code] (sección `-- DLL function import --`)
-- Dropbox scl/fi: `?dl=1&raw=1` devuelve 200 con HTML intersticial, NO el binario; dl.dropboxusercontent directo da 403 sin sesión
+- Dropbox scl/fi: contenido tras abuse-wall incluso con browser headless real — no extraíble automatizado
+- Reddit/Playwright: `python -m playwright install chromium-headless-shell` + headless chromium sortea el 403 de reddit — técnica de vigilancia reusable
+- Chains gratis sin key: XRP xrplcluster.com JSON-RPC, ADA api.koios.rest, ZEC/BCH api.blockchair.com
