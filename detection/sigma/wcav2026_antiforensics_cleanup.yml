@@ -1,0 +1,36 @@
+title: WCA v2026 Anti-Forensic Cleanup - Prefetch and TEMP Wipe
+id: 8f3a2c41-9b7e-4d2a-a1c5-7e8f9a0b1c2d
+status: experimental
+description: |
+  Detecta la limpieza anti-forense de la etapa Windows Compatibility Agent Host
+  (campana GMinst4ll/WCA v2026): borrado en rafaga de C:\Windows\Prefetch\* y
+  %TEMP%/%TMP%/C:\Windows\Temp. La destruccion de Prefetch elimina evidencia
+  primaria de ejecucion y es altamente anomala en actividad legitima.
+references:
+  - https://github.com/alesanfe/gminst4ll-forensics
+author: gminst4ll-forensics
+date: 2026-12-21
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_prefetch:
+    CommandLine|contains:
+      - 'C:\Windows\Prefetch'
+      - '\Prefetch\*'
+  selection_del:
+    CommandLine|contains:
+      - 'del /f /s /q'
+      - 'rmdir /s /q'
+  condition: selection_img and selection_prefetch and selection_del
+falsepositives:
+  - Scripts de limpieza de sistema legimitos (raro que toquen Prefetch)
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1070.004

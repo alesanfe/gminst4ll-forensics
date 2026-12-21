@@ -1,0 +1,31 @@
+title: WCA v2026 DNS Override to Google DNS on All Interfaces
+id: 2b4d6e80-1a3c-4f5b-9d7e-6c8a0b2d4f6a
+status: experimental
+description: |
+  Detecta el secuestro de DNS de la etapa WCA Host (campana GMinst4ll/WCA v2026):
+  netsh fija 8.8.8.8 como DNS estatico en todas las interfaces conectadas, seguido
+  de flushdns/winsock reset, para bypassear filtrado DNS del entorno y asegurar
+  la resolucion de dead-drops.
+references:
+  - https://github.com/alesanfe/gminst4ll-forensics
+author: gminst4ll-forensics
+date: 2026-12-21
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\netsh.exe'
+  selection_dns:
+    CommandLine|contains:
+      - 'interface ip set dns'
+      - 'interface ip add dns'
+  selection_google:
+    CommandLine|contains: '8.8.8.8'
+  condition: selection_img and selection_dns and selection_google
+falsepositives:
+  - Administradores fijando DNS manualmente (poco habitual en masa via script)
+level: medium
+tags:
+  - attack.command_and_control
+  - attack.t1071
