@@ -4,6 +4,8 @@
 
 ## 2026-12-21 — evolución completa de la operación y capstone endgame
 
+**Tag:** `v2.3.0` — aprobado 2026-12-21 23:55 UTC por instrucción explícita del propietario; P3-017 cerrado 2026-12-19.
+
 ### Nueva evidencia y análisis
 
 - Recuperado e identificado el historial git completo del actor (`GIT-HISTORY-RECOVERY-MISSING-LINK-20261221.md`):

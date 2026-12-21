@@ -1,7 +1,7 @@
 # Release v2 — gminst4ll-forensics
 
 **Fecha de preparación:** 2026-12-16  
-**Estado:** release candidate editorial, pendiente de revisión humana independiente `P3-017` y tag formal `P3-018`  
+**Estado:** publicado — `P3-017` cerrado 2026-12-19; tag `v2.3.0` 2026-12-21 (release acumulado post-v2.2.0)  
 **Clasificación:** análisis defensivo; contiene IoCs y descripciones de malware. No incluye instrucciones operativas para dañar sistemas.
 
 ## Contenido principal vigente
