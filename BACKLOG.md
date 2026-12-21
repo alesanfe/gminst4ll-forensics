@@ -52,12 +52,14 @@ Nuevas reglas (validadas sintácticamente):
 - Pendiente para el siguiente release público: re-sanitizar y regenerar release/ con todo lo
   acumulado post-v2.2.0 (pipeline en AGENTS.md)
 
-## Restante para próxima sesión (nuevo backlog corto)
+## Restante para próxima sesión
+
+BACKLOG ORIGINAL COMPLETO. Solo quedan tareas de mantenimiento:
 
 1. ~~nanana.zip Dropbox~~ — CERRADO 2026-12-21: abuse-wall de Dropbox, no recuperable sin cuenta autenticada
 2. ~~Chains XRP/ADA/ZEC/BCH/NEAR~~ — CERRADO 2026-12-21: **cero ingresos en todas las chains** (OSINT-REFRESH2)
 3. ~~Reddit ShotPapaya2748~~ — CERRADO 2026-12-21: perfil confirmado, alt creado mismo día que dizos4523 (2026-05-12)
-4. Release público acumulado post-v2.2.0 — único ítem grande pendiente (pipeline sanitizado completo)
+4. ~~Release público acumulado post-v2.2.0~~ — COMPLETADO 2026-12-21: snapshot regenerado (147 archivos), validaciones 0/0/0/0, commit 476ec1c. Tag formal v2.x pendiente de decisión humana (P3-017/P3-018)
 5. Vigilancia pasiva wlt56/dead-drops — tarea periódica semanal (ejecutada hoy: sin cambios)
 
 
