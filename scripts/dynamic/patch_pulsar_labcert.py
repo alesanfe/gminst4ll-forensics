@@ -133,8 +133,7 @@ def replace_user_string(src: bytes, original_cipher: str, new_cipher: str, label
     return src[:positions[0]] + new_u16 + src[positions[0] + len(old_u16):], positions[0]
 
 
-def patch_pulsar(input_path: Path, outdir: Path):
-    src = input_path.read_bytes()
+def build_patched_pulsar(src: bytes):
     decomp = Path("derived/dotnet/decomp/appy.decompiled.cs").read_text(errors="replace")
     original_cert_cipher = CERT_RE.search(decomp).group(1)
     original_sig_cipher = SIG_RE.search(decomp).group(1)
@@ -168,12 +167,7 @@ def patch_pulsar(input_path: Path, outdir: Path):
     if len(patched) != len(src):
         raise RuntimeError("patch changed binary size")
 
-    outdir.mkdir(parents=True, exist_ok=True)
-    patched_path = outdir / "pulsar_appy_labcert.exe"
-    patched_path.write_bytes(patched)
     key_pem, cert_pem = pem_bytes(key, cert)
-    (outdir / "pulsar_labc2.key").write_bytes(key_pem)
-    (outdir / "pulsar_labc2.crt").write_bytes(cert_pem)
     meta = {
         "input_sha256": hashlib.sha256(src).hexdigest(),
         "output_sha256": hashlib.sha256(patched).hexdigest(),
@@ -193,6 +187,15 @@ def patch_pulsar(input_path: Path, outdir: Path):
         "cert_sha256": hashlib.sha256(der).hexdigest(),
         "signature_sha256": hashlib.sha256(signature).hexdigest(),
     }
+    return patched, key_pem, cert_pem, meta
+
+
+def patch_pulsar(input_path: Path, outdir: Path):
+    patched, key_pem, cert_pem, meta = build_patched_pulsar(input_path.read_bytes())
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "pulsar_appy_labcert.exe").write_bytes(patched)
+    (outdir / "pulsar_labc2.key").write_bytes(key_pem)
+    (outdir / "pulsar_labc2.crt").write_bytes(cert_pem)
     (outdir / "pulsar_labcert_patch.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta, indent=2))
 

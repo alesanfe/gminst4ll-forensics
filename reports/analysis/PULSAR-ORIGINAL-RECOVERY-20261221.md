@@ -29,7 +29,7 @@ explica la confusión histórica de nombres documentada en PULSAR-NET.md: **el a
 el nombre appy.exe para dos artefactos distintos de la cadena** — el loader Rust que se
 distribuye suelto y el payload Pulsar dentro de beket.rar.
 
-## 3. Estado del experimento capstone (tasking → Pulsar) — preparado, no ejecutado
+## 3. Estado del experimento capstone (tasking → Pulsar) — EJECUTADO (ver CAPSTONE-PULSAR-TASKING-DEPLOY-20261221.md)
 
 Verificado en esta sesión:
 - VM `gminst4ll-analysis` reanudada desde savestate: **el RAT WinDate32 sigue vivo con los

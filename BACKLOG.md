@@ -1,19 +1,16 @@
 # Backlog — próxima sesión (generado 2026-12-21)
 
-## P0 — Experimento capstone: despliegue Pulsar vía tasking WinDate32 (~30-45 min)
+## P0 — Experimento capstone: despliegue Pulsar vía tasking WinDate32 — ✅ COMPLETADO 2026-12-21
 
-Todo preparado y verificado. Receta completa en `reports/analysis/PULSAR-ORIGINAL-RECOVERY-20261221.md` §3.
+Ejecutado con éxito: tasking servido desde `C:\infra\data\tasking.ps1` (handler
+ahora file-driven), deploy → `pulsar_appy.exe` pid 2972 (padre: RAT pid 1960) →
+connect-back TLS a 127.0.0.1:4444 con cert de laboratorio → ClientIdentification
++ respuestas a GetSystemInfo/GetKeyloggerLogsDirectory/GetProcesses/GetDrives.
+Informe: `reports/analysis/CAPSTONE-PULSAR-TASKING-DEPLOY-20261221.md`.
+Evidencia: `derived/lab/dyn/capstone-20261221/`.
 
-1. Reanudar VM: `VBoxManage startvm gminst4ll-analysis --type headless` (está en savestate con el RAT WinDate32 vivo, pid 1960)
-2. Extraer Pulsar del rar cuarentena: `derived/osint-git-20261221/recovered/pulsar/pulsar-quarantine.rar` (pass `infected`, doble nivel: contiene beket-rar.bin que contiene appy.exe). OJO: Defender del host purga el PE extraído en <1 min — trabajar vía pipes o en el guest
-3. Ejecutar `scripts/dynamic/patch_pulsar_labcert.py` → `pulsar_appy.exe` parcheado con cert de laboratorio (certs en `derived/lab/pulsar-c2/`)
-4. Copiar al guest como `C:\infra\data\pulsar_appy.exe`; verificar/relanzar infra (`derived/lab/dyn/f28-systemsp/relaunch_infra.py` — la infra corre DENTRO del guest como tarea F28Infra)
-5. Rebuild `gminst-infra-server.exe` desde `derived/lab/infra-build/gminst_infra_server.py` con el canary del handler `/api/client/` sustituido por el script de despliegue (descargar appy.exe de la infra + ejecutar). Alternativa barata: modificar el handler para leer el tasking de un archivo en DATA_DIR
-6. Esperar ciclo de polling (~15 s) → observar descarga+ejecución en Sysmon
-7. Verificar connect-back Pulsar al emulador C2 (127.0.0.1:4444; frames previos en `derived/lab/dyn/pulsar-c2-run/`)
-8. Colectar evidencia, comparar con ejecución directa del 2026-12-15, informe, commit, savestate
-
-Guest control: `cd derived/lab/dyn/f27-systemsp && python gps.py` lee powershell por stdin (evita quoting MSYS). Creds: analyst/Malware2026!. VBoxManage segfaultea a veces en MSYS — reintentar. Host AV: usar extensión .bin, nunca .exe.
+Nueva técnica reusable: transporte del PE cifrado AES-CBC (`pulsar_appy_labcert.aes`
++ decryptor PS in-guest) — evita la purga de Defender del host sin tocar exclusiones.
 
 ## P1 — Análisis pendientes de artefactos
 
