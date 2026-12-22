@@ -55,6 +55,7 @@ def build_graph(repo: Path = REPO, registry_path: Path = REGISTRY) -> dict:
     nodes = {}
     edges: list[dict] = []
     seen_edges = set()
+    seen_pairs = set()
 
     def add_node(art: dict) -> None:
         nodes[art["sha256"]] = {
@@ -69,6 +70,7 @@ def build_graph(repo: Path = REPO, registry_path: Path = REGISTRY) -> dict:
         if key in seen_edges:
             return
         seen_edges.add(key)
+        seen_pairs.add(tuple(sorted([source["sha256"], target["sha256"]])))
         ev_path, ev_ok = evidence_target(evidence, repo)
         edges.append({
             "source": source["sha256"], "target": target["sha256"],
@@ -122,6 +124,8 @@ def build_graph(repo: Path = REPO, registry_path: Path = REGISTRY) -> dict:
         for (sa, sb), hits in shared.items():
             if len(hits) < 2:
                 continue
+            if tuple(sorted((sa, sb))) in seen_pairs:
+                continue  # ya existe una arista curada/estructural más informativa
             top = hits[0]
             add_edge(by_sha[sa], by_sha[sb], "misma-infraestructura", "indicio",
                      top[1]["first_report"],

@@ -69,11 +69,13 @@ def test_grafo_route_renders_svg_and_filters():
 def test_infra_edges_are_specific_and_evidenced():
     graph = cg.build_graph()
     infra = [e for e in graph["edges"] if e["type"] == "misma-infraestructura"]
-    # control anti-ruido: aristas específicas, todas indicio y con evidencia abrible
+    # control anti-ruido: aristas específicas y con evidencia abrible; las inferidas
+    # por IOC siguen siendo indicio, pero una arista curada puede ser hecho.
     assert 0 < len(infra) < 30
-    assert all(e["confidence"] == "indicio" for e in infra)
+    assert all(e["confidence"] in {"hecho", "indicio"} for e in infra)
     assert all(e["evidence_ok"] for e in infra)
-    assert all("IOC" in e["note"] or "ecosistema" in e["note"] for e in infra)
+    inferred = [e for e in infra if "IOC" in e["note"]]
+    assert all(e["confidence"] == "indicio" for e in inferred)
 
 
 def test_ioc_inventory_and_exports():
@@ -82,6 +84,8 @@ def test_ioc_inventory_and_exports():
     inv = iocinv.extract_iocs()
     assert len(inv) > 30
     assert any("discord" in k for k in inv)  # webhook UBSER
+    assert not any(k.endswith("`") for k in inv)
+    assert inv["api.ipify.org"]["artifacts"] == ["x3imvjlb.exe"]
     types = {e["type"] for e in inv.values()}
     assert {"url", "dominio", "ip", "wallet"} & types
     client = console.app.test_client()

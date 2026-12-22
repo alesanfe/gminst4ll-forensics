@@ -70,6 +70,21 @@ CURATED_EDGES = [
         "note": "Mismo árbol fuente src/modules/{credentials,cookies,discord} — builds distintas del mismo stealer Rust.",
     },
     {
+        "source": "x3imvjlb.exe", "target": "postevak.exe", "type": "misma-familia-empaquetado",
+        "confidence": "hecho", "evidence": "reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md",
+        "note": "Mismo crypter de cuatro primitivos (byte-map XOR, b64+zlib+marshal, chunks fire/water/earth/wind, falsas IPv4) con parámetros distintos.",
+    },
+    {
+        "source": "x3imvjlb.exe", "target": "zachar.exe", "type": "misma-familia",
+        "confidence": "hecho", "evidence": "reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md",
+        "note": "x3imvjlb contiene Prysmax Python y zachar es Prysmax Rust v1.0.3: misma familia commodity en implementaciones distintas.",
+    },
+    {
+        "source": "x3imvjlb.exe", "target": "Windows_Compatibility_Agent.exe", "type": "misma-infraestructura",
+        "confidence": "hecho", "evidence": "reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md",
+        "note": "Ambos exfiltran hacia el chat_id Telegram 6820575341 documentado en la operación.",
+    },
+    {
         "source": "zzzzz.exe", "target": "Photos_2024.exe", "type": "descarga-a",
         "confidence": "hecho", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
         "note": "UBSER descarga Photos_2024.exe desde github.com/boycots563/wlt56 (extracción pasiva marshal).",
@@ -300,16 +315,22 @@ def match_reports(art: dict[str, Any], repo: Path = REPO) -> list[dict[str, Any]
         searchable = "\n".join([title, path.stem] + [item["text"] for item in excerpts])
         categories = categories_for(searchable)
         rel = path.relative_to(repo).as_posix() if path.is_relative_to(repo) else path.as_posix()
+        artifact_stem = Path(str(art.get("name", ""))).stem.lower()
+        title_haystack = f"{title} {path.stem}".lower()
+        artifact_in_title = len(artifact_stem) >= 4 and artifact_stem in title_haystack
         matches.append({
             "path": rel,
             "title": title,
             "terms": matched_terms,
             "document_level": document_level,
+            "artifact_in_title": artifact_in_title,
             "categories": categories,
             "excerpts": excerpts,
             "date": extract_date(path.name) or "sin-fecha",
         })
-    matches.sort(key=lambda item: (item["date"] != "sin-fecha", item["date"], item["path"]), reverse=True)
+    matches.sort(key=lambda item: (
+        item["artifact_in_title"], item["date"] != "sin-fecha", item["date"], item["path"],
+    ), reverse=True)
     return matches
 
 

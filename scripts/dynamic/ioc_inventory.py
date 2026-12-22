@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 REPO = Path(__file__).resolve().parents[2]
 REPORTS = REPO / "reports"
 
-URL_RE = re.compile(r"https?://[^\s\)\]\"'<>]+")
+URL_RE = re.compile(r"https?://[^\s\)\]\"'<>`]+")
 IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 WALLET_RE = re.compile(r"\b(?:bc1[a-z0-9]{25,60}|0x[a-fA-F0-9]{40}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|4[0-9AB][a-zA-Z0-9]{93})\b")
 EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.]+\b")
@@ -36,7 +36,7 @@ def extract_iocs(repo: Path = REPO) -> dict:
     iocs: dict[str, dict] = {}
 
     def add(kind: str, value: str, report: str, artifacts: list[str]) -> None:
-        value = value.strip().rstrip(".,;)")
+        value = value.strip().rstrip(".,;)`")
         low = value.lower()
         if any(n in low for n in NOISE) or len(value) < 5:
             return
@@ -45,7 +45,7 @@ def extract_iocs(repo: Path = REPO) -> dict:
         entry = iocs.setdefault(value, {"type": kind, "reports": set(), "artifacts": set(), "confidence": "indicio"})
         entry["reports"].add(report)
         entry["artifacts"].update(artifacts)
-        if "ZZZZZ-UBSER" in report or "CAPSTONE" in report or "RECOVERY" in report:
+        if "ZZZZZ-UBSER" in report or "CAPSTONE" in report or "RECOVERY" in report or "X3IMVJLB" in report:
             entry["confidence"] = "hecho"  # extraído de código/documentación primaria
 
     for md in sorted((repo / "reports").rglob("*.md")):

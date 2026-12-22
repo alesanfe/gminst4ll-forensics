@@ -1646,9 +1646,13 @@ def old_pyi_entry(sha256: str, entry_name: str):
         "size": len(blob), "evidence": "extracción pasiva zlib+marshal en memoria (PYI)",
     })
     analysis = oldws.analyze_marshalled(blob) if entry["type"] in {"s", "m", "M"} else {"strings": [], "names": [], "marshal_ok": False, "note": "tipo binario — solo hex"}
-    interesting = [st for st in analysis.get("strings", []) if re.search(
-        r"(?i)(https?://|webhook|schtasks|powershell|\.exe|/create|startup|remov|usb|wallet|discord|github)", st)]
-    other = [st for st in analysis.get("strings", []) if st not in interesting]
+    string_pool = list(analysis.get("strings", []))
+    final_profile = analysis.get("nested", {}).get("final_profile", {})
+    string_pool.extend(final_profile.get("interesting_strings", []))
+    string_pool = list(dict.fromkeys(string_pool))
+    interesting = [st for st in string_pool if re.search(
+        r"(?i)(https?://|webhook|schtasks|powershell|\.exe|/create|startup|remov|usb|wallet|discord|github|telegram|cookie|password|metamask|remote-debugging|taskkill|ipify|senddocument)", st)]
+    other = [st for st in string_pool if st not in interesting]
     hex_lines = []
     for off in range(0, min(len(blob), 512), 16):
         chunk = blob[off:off + 16]

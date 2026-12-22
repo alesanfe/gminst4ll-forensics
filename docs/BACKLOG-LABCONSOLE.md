@@ -311,6 +311,23 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   fx_processor.dll por co-ocurrencia de palabras genericas — endurecida con ventana de
   proximidad y marcada como baja confianza aislada. Falsos positivos eliminados.
 
+## Estado — 2026-12-22 (incremento X3IMVJLB v0.7g)
+
+- `old_workspace.unwrap_python_loader` desenvuelve en memoria los cuatro primitivos de
+  la familia postevak/x3imvjlb: b64+zlib+marshal, byte-map XOR con centinelas leídos por
+  `dis` (sin exec), chunks `fire/water/earth/wind` y falsas IPv4. `profile_python_source`
+  extrae imports/funciones/capacidades/IOCs por AST con tokens redactados.
+- x3imvjlb queda RESUELTO: payload final **Prysmax Python stealer** de 10.568 bytes,
+  SHA256 `eff4ff8bd116eb7afa77e5f49bd599d735e23c7173d471856939b70d1a28b5f8`. Clave XOR
+  94, centinelas 2192/3271. Robo CDP de cookies, credenciales Chromium/Firefox, wallets
+  locales, extensiones MetaMask/OKX y exfiltración ZIP a Telegram.
+- Relaciones nuevas documentadas: mismo builder/crypter que postevak (validado hasta el
+  hash final esperado), misma familia commodity que zachar/maximusz y mismo chat_id
+  Telegram `6820575341` que TREZ/WCA. Token del bot redactado; bot ID nuevo `7567673437`.
+- Consola `/old/pyi/<sha>/entry/x3imvjlb` muestra la cadena completa y las strings del
+  payload final. Grafo curado actualizado con tres aristas respaldadas por el informe
+  `X3IMVJLB-LOADER-ANALYSIS-20261222.md`.
+
 ## Estado — 2026-12-22 (incremento PYZ v0.7d)
 
 - Parseo pasivo del ZlibArchive interno (typecode z): cabecera PYZ+pymagic+toc(4B BE @8),

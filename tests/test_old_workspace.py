@@ -153,10 +153,65 @@ def test_loader_unwrap_nested():
     entry = next(x for x in info["entries"] if x["type"] == "s" and not x["name"].startswith("pyi"))
     blob = ow.extract_entry(data, info, entry)
     analysis = ow.analyze_marshalled(blob)
-    # loader de capas: el desenvuelto pasivo automatico debe revelar la capa 2
+    # loader de capas: el desenvuelto pasivo automatico debe revelar la cadena completa
     assert analysis.get("nested") is not None
-    assert analysis["nested"]["layers_unwrapped"] == 1
+    assert analysis["nested"]["layers_unwrapped"] == 4
     assert "encrypted" in analysis["nested"]["inner_names"] or "exec" in analysis["nested"]["inner_names"]
+
+
+def test_loader_unwrap_x3imvjlb_full_chain():
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "x3imvjlb.exe"), None)
+    if art is None:
+        return
+    data = (ROOT / art["path"]).read_bytes()
+    info = ow.pyinstaller_info(data=data)
+    entry = next(x for x in info["entries"] if x["type"] == "s" and x["name"] == "x3imvjlb")
+    blob = ow.extract_entry(data, info, entry)
+    unwrapped = ow.unwrap_python_loader(blob)
+    assert [layer["transform"] for layer in unwrapped["layers"]] == [
+        "marshal-b64-zlib", "xor-bytemap-zlib", "python-chunked-b64-zlib", "python-ip-table-b64-zlib",
+    ]
+    bytemap = unwrapped["layers"][1]
+    assert bytemap["xor_key"] == 94
+    assert bytemap["sentinel_positions"] == [2192, 3271]
+    assert unwrapped["final_sha256"] == "eff4ff8bd116eb7afa77e5f49bd599d735e23c7173d471856939b70d1a28b5f8"
+    assert unwrapped["final_kind"] == "python-source"
+    profile = unwrapped["final_profile"]
+    capabilities = {cap["id"] for cap in profile["capabilities"]}
+    assert {"cdp-cookie-theft", "chromium-password-theft", "telegram-exfiltration"} <= capabilities
+    assert "6820575341" in profile["iocs"]["telegram_chat_ids"]
+    assert "7567673437" in profile["iocs"]["telegram_bot_ids"]
+    assert "nkbihfbeogaeaoehlefnkodbefgpgknn" in profile["iocs"]["extension_ids"]
+    assert all("<redactado>" in fp["redacted"] for fp in profile["telegram_token_fingerprints"])
+
+    analysis = ow.analyze_marshalled(blob)
+    nested = analysis["nested"]
+    assert nested["layers_unwrapped"] == 4
+    assert nested["final_sha256"] == unwrapped["final_sha256"]
+    assert nested["final_profile"]["ast_ok"] is True
+    import json as _json
+    _json.dumps(nested)  # la vista necesita metadatos serializables, sin bytes internos
+
+    response = console.app.test_client().get(f"/old/pyi/{art['sha256']}/entry/x3imvjlb")
+    assert response.status_code == 200
+    assert b"eff4ff8bd116" in response.data
+    assert b"cdp-cookie-theft" in response.data
+    import re as _re
+    assert not _re.search(rb"7567673437:[A-Za-z0-9_-]{20,}", response.data)
+
+
+def test_loader_unwrap_postevak_generic_family():
+    matches = list((ROOT / "derived" / "pyinstaller" / "postevak").rglob("osy9i65b.pyc"))
+    if not matches:
+        return
+    unwrapped = ow.unwrap_python_loader(matches[0].read_bytes())
+    assert [layer["transform"] for layer in unwrapped["layers"]] == [
+        "xor-bytemap-zlib", "python-b64-zlib", "marshal-chunked-b64-zlib", "python-ip-table-b64-zlib",
+    ]
+    assert unwrapped["layers"][0]["xor_key"] == 72
+    assert unwrapped["layers"][0]["sentinel_positions"] == [24027, 27165]
+    assert unwrapped["final_sha256"] == "1aa4a1760dcc0ece91061475a3f1f86c14cea181b6194f3bd6386e78efbc6c93"
 
 
 def test_yara_layered_loader_rule():
