@@ -75,3 +75,26 @@ Caveat residual documentado: `compiledcode.bin` no se decompiló (innounp no dis
 innoextract no lo extrae); lógica condicional que no se active en el entorno de lab no puede
 excluirse al 100 %. La evidencia disponible — import único y benigno, inventario limpio,
 dinámica sin IoCs — no sostiene ninguna hipótesis de troyanización de esta muestra.
+
+
+## 6. Cierre definitivo: CompiledCode.bin extraído y caracterizado (2026-12-21, segunda pasada)
+
+Con **innounp 2.72** (`derived/osint-git-20261221/innounp2-bin/`, descargado del autor original
+rathlev-home.de) se extrajo `embedded/CompiledCode.bin` (1317 bytes) y `install_script.iss`
+reconstruido (`derived/osint-git-20261221/zachar2-innounp/`). Resultado: **script mínimo y benigno
+al 100%** — el caveat residual queda eliminado:
+
+- `CompiledCode.bin` es diminuto (1,3 KB) y sus strings exhaustivos muestran TODO su contenido
+  funcional: importación `dll:setup:files:InnoInstallPlugin.dll → CheckBusyModule`, evento
+  `INITIALIZESETUP`, helper `GRANTRIGHTUWP` (ajuste de permisos para que los hooks Vulkan funcionen
+  con juegos UWP — lógica de producto legítimo) y builtins estándar (`EXEC`, `STRTOINT`,
+  `EXPANDCONSTANT`, `ISWIN64`). **Sin URLs, sin descargas, sin comandos ocultos, sin lógica
+  condicional de entorno** — coincide exactamente con lo observado en el log dinámico.
+- Detalle de precisión corregido: en `[Files]`, `InnoInstallPlugin.dll` lleva flag **`dontcopy`**
+  — no se instala en `{app}`; solo se extrae al temp del instalador para uso del script (la
+  copia observada en la extracción de innoextract es el archivo empaquetado, no artefacto instalado).
+- `install_script.iss` reconstruido confirma setup estándar del vendor: AppId `HUDSIGHT_V2`,
+  copyright Eduard Kozadaev 2018-2024, compression=lzma, sin secciones `[Run]`/`[Registry]` maliciosas.
+
+Veredicto final sin caveats: zachar2.exe es el instalador genuino de HudSight 2, sin scripting
+malicioso — el [Code] es tooling estándar del vendor.

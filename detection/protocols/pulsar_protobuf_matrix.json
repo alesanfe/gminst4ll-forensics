@@ -1,2848 +1,2850 @@
 {
-  "source": "derived\\dotnet\\decomp\\pulsar-common-decomp\\pulsar.common.decompiled.cs",
-  "ordering_model": "TypeRegistry reflection/metadata order; validated by observed subtype IDs",
-  "count": 126,
-  "validation": {
-    "expected_observed_ids": [
-      11,
-      14,
-      21,
-      36,
-      37,
-      59,
-      60,
-      94,
-      95,
-      123,
-      124
-    ],
-    "all_observed_ids_present_in_matrix": true,
-    "key_matches": {
-      "11": "GetSystemInfoResponse",
-      "14": "GetKeyloggerLogsDirectoryResponse",
-      "21": "SetUserClipboardStatus",
-      "36": "ClientIdentification",
-      "37": "ClientIdentificationResult",
-      "59": "DoGetAddress",
-      "60": "DoSendAddress",
-      "94": "GetProcesses",
-      "95": "GetProcessesResponse",
-      "123": "GetDrives",
-      "124": "GetDrivesResponse"
-    }
+ "source": "derived\\dotnet\\decomp\\pulsar-common-decomp\\pulsar.common.decompiled.cs",
+ "ordering_model": "TypeRegistry reflection/metadata order; validated by observed subtype IDs",
+ "count": 126,
+ "validation": {
+  "expected_observed_ids": [
+   11,
+   14,
+   21,
+   36,
+   37,
+   59,
+   60,
+   94,
+   95,
+   123,
+   124
+  ],
+  "all_observed_ids_present_in_matrix": true,
+  "key_matches": {
+   "11": "GetSystemInfoResponse",
+   "14": "GetKeyloggerLogsDirectoryResponse",
+   "21": "SetUserClipboardStatus",
+   "36": "ClientIdentification",
+   "37": "ClientIdentificationResult",
+   "59": "DoGetAddress",
+   "60": "DoSendAddress",
+   "94": "GetProcesses",
+   "95": "GetProcessesResponse",
+   "123": "GetDrives",
+   "124": "GetDrivesResponse"
+  }
+ },
+ "messages": [
+  {
+   "subtype": 1,
+   "message": "KematianZipMessage",
+   "namespace": "Pulsar.Common.Models",
+   "direction": "unknown",
+   "category": "otros/core",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
   },
-  "messages": [
-    {
-      "subtype": 1,
-      "message": "KematianZipMessage",
-      "namespace": "Pulsar.Common.Models",
-      "direction": "unknown",
-      "category": "otros/core",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 2,
-      "message": "FileTransferRequest",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Id"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "RemotePath"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 3,
-      "message": "DoCreateRegistryValue",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "RegistryValueKind",
-          "name": "Kind"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 4,
-      "message": "DoDeleteRegistryValue",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "ValueName"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 5,
-      "message": "DoRenameRegistryKey",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ParentPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "OldKeyName"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "NewKeyName"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 6,
-      "message": "GetChangeRegistryValueResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "RegValueData",
-          "name": "Value"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 7,
-      "message": "GetDeleteRegistryValueResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "ValueName"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 8,
-      "message": "GetRegistryKeysResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "RegSeekerMatch[]",
-          "name": "Matches"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "RootKey"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 9,
-      "message": "DoStartupItemAdd",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "StartupItem",
-          "name": "StartupItem"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 10,
-      "message": "DoStartupItemRemove",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "StartupItem",
-          "name": "StartupItem"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 11,
-      "message": "GetSystemInfoResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "List<Tuple<string, string>>",
-          "name": "SystemInfos"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "respuesta GetSystemInfo validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 12,
-      "message": "DoClientReconnect",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 13,
-      "message": "GetDebugLog",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Log"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 14,
-      "message": "GetKeyloggerLogsDirectoryResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "LogsDirectory"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "respuesta directorio keylogger validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 15,
-      "message": "GetPasswordsResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "List<RecoveredAccount>",
-          "name": "RecoveredAccounts"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 16,
-      "message": "GetMonitorsResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Number"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 17,
-      "message": "PingRequest",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "server_to_client",
-      "category": "core/c2",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 18,
-      "message": "PingResponse",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "core/c2",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 19,
-      "message": "SetStatus",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 20,
-      "message": "SetUserActiveWindowStatus",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "WindowTitle"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 21,
-      "message": "SetUserClipboardStatus",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ClipboardText"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "estado clipboard validado en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 22,
-      "message": "SetUserStatus",
-      "namespace": "Pulsar.Common.Messages",
-      "direction": "client_to_server",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "UserStatus",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 23,
-      "message": "DoVisitWebsite",
-      "namespace": "Pulsar.Common.Messages.UserSupport.Website",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Url"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "Hidden"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 24,
-      "message": "DoChat",
-      "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "PacketDms"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "User"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 25,
-      "message": "DoChatAction",
-      "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 26,
-      "message": "DoKillChatForm",
-      "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 27,
-      "message": "DoStartChatForm",
-      "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Title"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "WelcomeMessage"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "TopMost"
-        },
-        {
-          "member": 4,
-          "type": "bool",
-          "name": "DisableClose"
-        },
-        {
-          "member": 5,
-          "type": "bool",
-          "name": "DisableType"
-        }
-      ],
-      "field_count": 5,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 28,
-      "message": "GetChat",
-      "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 29,
-      "message": "DoShowMessageBox",
-      "namespace": "Pulsar.Common.Messages.UserSupport.MessageBox",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Caption"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Text"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "Button"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "Icon"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 30,
-      "message": "DoExecScript",
-      "namespace": "Pulsar.Common.Messages.UserSupport.MessageBox",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Language"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Script"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "Hidden"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 31,
-      "message": "DoSendQuickCommand",
-      "namespace": "Pulsar.Common.Messages.QuickCommands",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Command"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Host"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 32,
-      "message": "DoDisableTaskManager",
-      "namespace": "Pulsar.Common.Messages.QuickCommands",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 33,
-      "message": "DoEnableTaskManager",
-      "namespace": "Pulsar.Common.Messages.QuickCommands",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 34,
-      "message": "GetPreviewImage",
-      "namespace": "Pulsar.Common.Messages.Preview",
-      "direction": "server_to_client",
-      "category": "consulta/telemetría",
-      "fields": [
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "DisplayIndex"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 35,
-      "message": "GetPreviewResponse",
-      "namespace": "Pulsar.Common.Messages.Preview",
-      "direction": "client_to_server",
-      "category": "consulta/telemetría",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte[]",
-          "name": "Image"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Monitor"
-        },
-        {
-          "member": 4,
-          "type": "Resolution",
-          "name": "Resolution"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "CPU"
-        },
-        {
-          "member": 6,
-          "type": "string",
-          "name": "GPU"
-        },
-        {
-          "member": 7,
-          "type": "string",
-          "name": "RAM"
-        },
-        {
-          "member": 8,
-          "type": "string",
-          "name": "Uptime"
-        },
-        {
-          "member": 9,
-          "type": "string",
-          "name": "AV"
-        },
-        {
-          "member": 10,
-          "type": "string",
-          "name": "MainBrowser"
-        },
-        {
-          "member": 11,
-          "type": "bool",
-          "name": "HasWebcam"
-        },
-        {
-          "member": 12,
-          "type": "string",
-          "name": "AFKTime"
-        }
-      ],
-      "field_count": 12,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 36,
-      "message": "ClientIdentification",
-      "namespace": "Pulsar.Common.Messages.Other",
-      "direction": "client_to_server",
-      "category": "core/c2",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Version"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "OperatingSystem"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "AccountType"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "Country"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "CountryCode"
-        },
-        {
-          "member": 6,
-          "type": "int",
-          "name": "ImageIndex"
-        },
-        {
-          "member": 7,
-          "type": "string",
-          "name": "Id"
-        },
-        {
-          "member": 8,
-          "type": "string",
-          "name": "Username"
-        },
-        {
-          "member": 9,
-          "type": "string",
-          "name": "PcName"
-        },
-        {
-          "member": 10,
-          "type": "string",
-          "name": "Tag"
-        },
-        {
-          "member": 11,
-          "type": "string",
-          "name": "EncryptionKey"
-        },
-        {
-          "member": 12,
-          "type": "byte[]",
-          "name": "Signature"
-        }
-      ],
-      "field_count": 12,
-      "dynamic_evidence": "identificación cliente validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 37,
-      "message": "ClientIdentificationResult",
-      "namespace": "Pulsar.Common.Messages.Other",
-      "direction": "server_to_client",
-      "category": "core/c2",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "Result"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "respuesta/aceptación C2 validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 38,
-      "message": "StartProcessOnMonitor",
-      "namespace": "Pulsar.Common.Messages.Other",
-      "direction": "server_to_client",
-      "category": "otros/core",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Application"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "MonitorID"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 39,
-      "message": "GetAvailableWebcams",
-      "namespace": "Pulsar.Common.Messages.Webcam",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 40,
-      "message": "GetAvailableWebcamsResponse",
-      "namespace": "Pulsar.Common.Messages.Webcam",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string[]",
-          "name": "Webcams"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 41,
-      "message": "GetWebcam",
-      "namespace": "Pulsar.Common.Messages.Webcam",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "CreateNew"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "DisplayIndex"
-        },
-        {
-          "member": 4,
-          "type": "RemoteWebcamStatus",
-          "name": "Status"
-        },
-        {
-          "member": 5,
-          "type": "bool",
-          "name": "UseGPU"
-        },
-        {
-          "member": 6,
-          "type": "int",
-          "name": "FramesRequested"
-        },
-        {
-          "member": 7,
-          "type": "bool",
-          "name": "IsBufferedMode"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 42,
-      "message": "GetWebcamResponse",
-      "namespace": "Pulsar.Common.Messages.Webcam",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte[]",
-          "name": "Image"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Monitor"
-        },
-        {
-          "member": 4,
-          "type": "Resolution",
-          "name": "Resolution"
-        },
-        {
-          "member": 5,
-          "type": "long",
-          "name": "Timestamp"
-        },
-        {
-          "member": 6,
-          "type": "bool",
-          "name": "IsLastRequestedFrame"
-        },
-        {
-          "member": 7,
-          "type": "float",
-          "name": "FrameRate"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 43,
-      "message": "DoInstallVirtualMonitor",
-      "namespace": "Pulsar.Common.Messages.Monitoring.VirtualMonitor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 44,
-      "message": "DoUninstallVirtualMonitor",
-      "namespace": "Pulsar.Common.Messages.Monitoring.VirtualMonitor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 45,
-      "message": "DoDrawingEvent",
-      "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "X"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Y"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "PrevX"
-        },
-        {
-          "member": 4,
-          "type": "int",
-          "name": "PrevY"
-        },
-        {
-          "member": 5,
-          "type": "int",
-          "name": "StrokeWidth"
-        },
-        {
-          "member": 6,
-          "type": "int",
-          "name": "ColorArgb"
-        },
-        {
-          "member": 7,
-          "type": "bool",
-          "name": "IsEraser"
-        },
-        {
-          "member": 8,
-          "type": "bool",
-          "name": "IsClearAll"
-        },
-        {
-          "member": 9,
-          "type": "int",
-          "name": "MonitorIndex"
-        }
-      ],
-      "field_count": 9,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 46,
-      "message": "DoKeyboardEvent",
-      "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte",
-          "name": "Key"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "KeyDown"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 47,
-      "message": "DoMouseEvent",
-      "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "MouseAction",
-          "name": "Action"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "IsMouseDown"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "X"
-        },
-        {
-          "member": 4,
-          "type": "int",
-          "name": "Y"
-        },
-        {
-          "member": 5,
-          "type": "int",
-          "name": "MonitorIndex"
-        }
-      ],
-      "field_count": 5,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 48,
-      "message": "GetDesktop",
-      "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "CreateNew"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "DisplayIndex"
-        },
-        {
-          "member": 4,
-          "type": "RemoteDesktopStatus",
-          "name": "Status"
-        },
-        {
-          "member": 5,
-          "type": "bool",
-          "name": "UseGPU"
-        },
-        {
-          "member": 6,
-          "type": "int",
-          "name": "FramesRequested"
-        },
-        {
-          "member": 7,
-          "type": "bool",
-          "name": "IsBufferedMode"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 49,
-      "message": "GetDesktopResponse",
-      "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte[]",
-          "name": "Image"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Monitor"
-        },
-        {
-          "member": 4,
-          "type": "Resolution",
-          "name": "Resolution"
-        },
-        {
-          "member": 5,
-          "type": "long",
-          "name": "Timestamp"
-        },
-        {
-          "member": 6,
-          "type": "bool",
-          "name": "IsLastRequestedFrame"
-        },
-        {
-          "member": 7,
-          "type": "float",
-          "name": "FrameRate"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 50,
-      "message": "GetMonitors",
-      "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 51,
-      "message": "GetBrowsers",
-      "namespace": "Pulsar.Common.Messages.Monitoring.Query",
-      "direction": "server_to_client",
-      "category": "consulta/telemetría",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 52,
-      "message": "GetBrowsersResponse",
-      "namespace": "Pulsar.Common.Messages.Monitoring.Query.Browsers",
-      "direction": "client_to_server",
-      "category": "consulta/telemetría",
-      "fields": [
-        {
-          "member": 1,
-          "type": "List<QueryBrowsers>",
-          "name": "QueryBrowsers"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 53,
-      "message": "GetPasswords",
-      "namespace": "Pulsar.Common.Messages.Monitoring.Passwords",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 54,
-      "message": "GetKeyloggerLogsDirectory",
-      "namespace": "Pulsar.Common.Messages.Monitoring.KeyLogger",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 55,
-      "message": "DoHVNCInput",
-      "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "uint",
-          "name": "msg"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "wParam"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "lParam"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 56,
-      "message": "GetHVNCDesktop",
-      "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "CreateNew"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "DisplayIndex"
-        },
-        {
-          "member": 4,
-          "type": "RemoteDesktopStatus",
-          "name": "Status"
-        },
-        {
-          "member": 5,
-          "type": "bool",
-          "name": "UseGPU"
-        },
-        {
-          "member": 6,
-          "type": "int",
-          "name": "FramesRequested"
-        },
-        {
-          "member": 7,
-          "type": "bool",
-          "name": "IsBufferedMode"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 57,
-      "message": "GetHVNCDesktopResponse",
-      "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte[]",
-          "name": "Image"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Quality"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Monitor"
-        },
-        {
-          "member": 4,
-          "type": "Resolution",
-          "name": "Resolution"
-        },
-        {
-          "member": 5,
-          "type": "long",
-          "name": "Timestamp"
-        },
-        {
-          "member": 6,
-          "type": "bool",
-          "name": "IsLastRequestedFrame"
-        },
-        {
-          "member": 7,
-          "type": "float",
-          "name": "Fps"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 58,
-      "message": "StartHVNCProcess",
-      "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Path"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Arguments"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "DontCloneProfile"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 59,
-      "message": "DoGetAddress",
-      "namespace": "Pulsar.Common.Messages.Monitoring.Clipboard",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Type"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "solicitud clipper BTC validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 60,
-      "message": "DoSendAddress",
-      "namespace": "Pulsar.Common.Messages.Monitoring.Clipboard",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Address"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "respuesta clipper BTC validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 61,
-      "message": "SendClipboardData",
-      "namespace": "Pulsar.Common.Messages.Monitoring.Clipboard",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ClipboardText"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 62,
-      "message": "DoBSOD",
-      "namespace": "Pulsar.Common.Messages.FunStuff",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 63,
-      "message": "DoChangeWallpaper",
-      "namespace": "Pulsar.Common.Messages.FunStuff",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        },
-        {
-          "member": 2,
-          "type": "byte[]",
-          "name": "ImageData"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "ImageFormat"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 64,
-      "message": "DoHideTaskbar",
-      "namespace": "Pulsar.Common.Messages.FunStuff",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 65,
-      "message": "DoSwapMouseButtons",
-      "namespace": "Pulsar.Common.Messages.FunStuff",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 66,
-      "message": "DoIlluminati",
-      "namespace": "Pulsar.Common.Messages.FunStuff.GDI",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 67,
-      "message": "DoScreenCorrupt",
-      "namespace": "Pulsar.Common.Messages.FunStuff.GDI",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 68,
-      "message": "DoClientDisconnect",
-      "namespace": "Pulsar.Common.Messages.ClientManagement",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 69,
-      "message": "DoClientUninstall",
-      "namespace": "Pulsar.Common.Messages.ClientManagement",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 70,
-      "message": "DoElevateSystem",
-      "namespace": "Pulsar.Common.Messages.ClientManagement",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 71,
-      "message": "AddCustomFileWinRE",
-      "namespace": "Pulsar.Common.Messages.ClientManagement.WinRE",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Path"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Arguments"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 72,
-      "message": "DoAddWinREPersistence",
-      "namespace": "Pulsar.Common.Messages.ClientManagement.WinRE",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 73,
-      "message": "DoRemoveWinREPersistence",
-      "namespace": "Pulsar.Common.Messages.ClientManagement.WinRE",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 74,
-      "message": "DoAskElevate",
-      "namespace": "Pulsar.Common.Messages.ClientManagement.UAC",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 75,
-      "message": "DoDeElevate",
-      "namespace": "Pulsar.Common.Messages.ClientManagement.UAC",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 76,
-      "message": "DoUACBypass",
-      "namespace": "Pulsar.Common.Messages.ClientManagement.UAC",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 77,
-      "message": "GetMicrophone",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "CreateNew"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "DeviceIndex"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Bitrate"
-        },
-        {
-          "member": 4,
-          "type": "bool",
-          "name": "Destroy"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 78,
-      "message": "GetMicrophoneDevice",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 79,
-      "message": "GetMicrophoneDeviceResponse",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "List<Tuple<int, string>>",
-          "name": "DeviceInfos"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 80,
-      "message": "GetMicrophoneResponse",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte[]",
-          "name": "Audio"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Device"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 81,
-      "message": "GetOutput",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "CreateNew"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "DeviceIndex"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Bitrate"
-        },
-        {
-          "member": 4,
-          "type": "bool",
-          "name": "Destroy"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 82,
-      "message": "GetOutputDevice",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 83,
-      "message": "GetOutputDeviceResponse",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "List<Tuple<int, string>>",
-          "name": "DeviceInfos"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 84,
-      "message": "GetOutputResponse",
-      "namespace": "Pulsar.Common.Messages.Audio",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "byte[]",
-          "name": "Audio"
-        },
-        {
-          "member": 2,
-          "type": "int",
-          "name": "Device"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 85,
-      "message": "DoCloseConnection",
-      "namespace": "Pulsar.Common.Messages.Administration.TCPConnections",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "LocalAddress"
-        },
-        {
-          "member": 2,
-          "type": "ushort",
-          "name": "LocalPort"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "RemoteAddress"
-        },
-        {
-          "member": 4,
-          "type": "ushort",
-          "name": "RemotePort"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 86,
-      "message": "GetConnections",
-      "namespace": "Pulsar.Common.Messages.Administration.TCPConnections",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 87,
-      "message": "GetConnectionsResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.TCPConnections",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "TcpConnection[]",
-          "name": "Connections"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 88,
-      "message": "DoProcessDump",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Pid"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 89,
-      "message": "DoProcessDumpResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "bool",
-          "name": "Result"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "DumpPath"
-        },
-        {
-          "member": 3,
-          "type": "long",
-          "name": "Length"
-        },
-        {
-          "member": 4,
-          "type": "int",
-          "name": "Pid"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "ProcessName"
-        },
-        {
-          "member": 6,
-          "type": "string",
-          "name": "FailureReason"
-        },
-        {
-          "member": 7,
-          "type": "long",
-          "name": "UnixTime"
-        }
-      ],
-      "field_count": 7,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 90,
-      "message": "DoProcessEnd",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Pid"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 91,
-      "message": "DoProcessResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "ProcessAction",
-          "name": "Action"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "Result"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 92,
-      "message": "DoProcessStart",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "DownloadUrl"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "FilePath"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsUpdate"
-        },
-        {
-          "member": 4,
-          "type": "bool",
-          "name": "ExecuteInMemoryDotNet"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 93,
-      "message": "DoSuspendProcess",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Pid"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 94,
-      "message": "GetProcesses",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "consulta procesos validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 95,
-      "message": "GetProcessesResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "Pulsar.Common.Models.Process[]",
-          "name": "Processes"
-        },
-        {
-          "member": 2,
-          "type": "int?",
-          "name": "RatPid"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "respuesta procesos validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 96,
-      "message": "GetSystemInfo",
-      "namespace": "Pulsar.Common.Messages.Administration.SystemInfo",
-      "direction": "server_to_client",
-      "category": "consulta/telemetría",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 97,
-      "message": "GetStartupItems",
-      "namespace": "Pulsar.Common.Messages.Administration.StartupManager",
-      "direction": "server_to_client",
-      "category": "consulta/telemetría",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 98,
-      "message": "GetStartupItemsResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.StartupManager",
-      "direction": "client_to_server",
-      "category": "consulta/telemetría",
-      "fields": [
-        {
-          "member": 1,
-          "type": "List<StartupItem>",
-          "name": "StartupItems"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 99,
-      "message": "ReverseProxyConnect",
-      "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
-      "direction": "server_to_client",
-      "category": "proxy/c2-channel",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "ConnectionId"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Target"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "Port"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 100,
-      "message": "ReverseProxyConnectResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
-      "direction": "client_to_server",
-      "category": "proxy/c2-channel",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "ConnectionId"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "IsConnected"
-        },
-        {
-          "member": 3,
-          "type": "byte[]",
-          "name": "LocalAddress"
-        },
-        {
-          "member": 4,
-          "type": "int",
-          "name": "LocalPort"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "HostName"
-        }
-      ],
-      "field_count": 5,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 101,
-      "message": "ReverseProxyData",
-      "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
-      "direction": "bidirectional_data_transfer",
-      "category": "proxy/c2-channel",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "ConnectionId"
-        },
-        {
-          "member": 2,
-          "type": "byte[]",
-          "name": "Data"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 102,
-      "message": "ReverseProxyDisconnect",
-      "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
-      "direction": "server_to_client",
-      "category": "proxy/c2-channel",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "ConnectionId"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 103,
-      "message": "DoShellExecute",
-      "namespace": "Pulsar.Common.Messages.Administration.RemoteShell",
-      "direction": "server_to_client",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Command"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 104,
-      "message": "DoShellExecuteResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.RemoteShell",
-      "direction": "client_to_server",
-      "category": "vigilancia/control-intrusivo",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Output"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "IsError"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 105,
-      "message": "DoChangeRegistryValue",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "RegValueData",
-          "name": "Value"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 106,
-      "message": "DoCreateRegistryKey",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ParentPath"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 107,
-      "message": "DoDeleteRegistryKey",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ParentPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "KeyName"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 108,
-      "message": "DoLoadRegistryKey",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "RootKeyName"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 109,
-      "message": "DoRenameRegistryValue",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "OldValueName"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "NewValueName"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 110,
-      "message": "GetCreateRegistryKeyResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ParentPath"
-        },
-        {
-          "member": 2,
-          "type": "RegSeekerMatch",
-          "name": "Match"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 111,
-      "message": "GetCreateRegistryValueResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "RegValueData",
-          "name": "Value"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 112,
-      "message": "GetDeleteRegistryKeyResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ParentPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "KeyName"
-        },
-        {
-          "member": 3,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 4,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 4,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 113,
-      "message": "GetRenameRegistryKeyResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "ParentPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "OldKeyName"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "NewKeyName"
-        },
-        {
-          "member": 4,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 5,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 114,
-      "message": "GetRenameRegistryValueResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "KeyPath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "OldValueName"
-        },
-        {
-          "member": 3,
-          "type": "string",
-          "name": "NewValueName"
-        },
-        {
-          "member": 4,
-          "type": "bool",
-          "name": "IsError"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "ErrorMsg"
-        }
-      ],
-      "field_count": 5,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 115,
-      "message": "DoPathDelete",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Path"
-        },
-        {
-          "member": 2,
-          "type": "FileType",
-          "name": "PathType"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 116,
-      "message": "DoPathRename",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Path"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "NewPath"
-        },
-        {
-          "member": 3,
-          "type": "FileType",
-          "name": "PathType"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 117,
-      "message": "DoZipFolder",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "SourcePath"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "DestinationPath"
-        },
-        {
-          "member": 3,
-          "type": "int",
-          "name": "CompressionLevel"
-        }
-      ],
-      "field_count": 3,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 118,
-      "message": "FileTransferCancel",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Id"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "Reason"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 119,
-      "message": "FileTransferChunk",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "bidirectional_data_transfer",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Id"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "FilePath"
-        },
-        {
-          "member": 3,
-          "type": "long",
-          "name": "FileSize"
-        },
-        {
-          "member": 4,
-          "type": "FileChunk",
-          "name": "Chunk"
-        },
-        {
-          "member": 5,
-          "type": "string",
-          "name": "FileExtension"
-        }
-      ],
-      "field_count": 5,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 120,
-      "message": "FileTransferComplete",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "bidirectional_data_transfer",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "int",
-          "name": "Id"
-        },
-        {
-          "member": 2,
-          "type": "string",
-          "name": "FilePath"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 121,
-      "message": "GetDirectory",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "RemotePath"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 122,
-      "message": "GetDirectoryResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "RemotePath"
-        },
-        {
-          "member": 2,
-          "type": "FileSystemEntry[]",
-          "name": "Items"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 123,
-      "message": "GetDrives",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "server_to_client",
-      "category": "control-remoto/administración",
-      "fields": [],
-      "field_count": 0,
-      "dynamic_evidence": "consulta drives validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 124,
-      "message": "GetDrivesResponse",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "Drive[]",
-          "name": "Drives"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "respuesta drives validada en laboratorio",
-      "confidence": "observed_dynamic"
-    },
-    {
-      "subtype": 125,
-      "message": "SetStatusFileManager",
-      "namespace": "Pulsar.Common.Messages.Administration.FileManager",
-      "direction": "client_to_server",
-      "category": "control-remoto/administración",
-      "fields": [
-        {
-          "member": 1,
-          "type": "string",
-          "name": "Message"
-        },
-        {
-          "member": 2,
-          "type": "bool",
-          "name": "SetLastDirectorySeen"
-        }
-      ],
-      "field_count": 2,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
-    },
-    {
-      "subtype": 126,
-      "message": "DoShutdownAction",
-      "namespace": "Pulsar.Common.Messages.Administration.Actions",
-      "direction": "server_to_client",
-      "category": "disruptivo/persistencia/elevación",
-      "fields": [
-        {
-          "member": 1,
-          "type": "ShutdownAction",
-          "name": "Action"
-        }
-      ],
-      "field_count": 1,
-      "dynamic_evidence": "",
-      "confidence": "inferred_metadata_order"
+  {
+   "subtype": 2,
+   "message": "FileTransferRequest",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Id"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "RemotePath"
     }
-  ]
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 3,
+   "message": "DoCreateRegistryValue",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "RegistryValueKind",
+     "name": "Kind"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 4,
+   "message": "DoDeleteRegistryValue",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "ValueName"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 5,
+   "message": "DoRenameRegistryKey",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ParentPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "OldKeyName"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "NewKeyName"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 6,
+   "message": "GetChangeRegistryValueResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "RegValueData",
+     "name": "Value"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 7,
+   "message": "GetDeleteRegistryValueResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "ValueName"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 8,
+   "message": "GetRegistryKeysResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "RegSeekerMatch[]",
+     "name": "Matches"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "RootKey"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 9,
+   "message": "DoStartupItemAdd",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "StartupItem",
+     "name": "StartupItem"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 10,
+   "message": "DoStartupItemRemove",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "StartupItem",
+     "name": "StartupItem"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 11,
+   "message": "GetSystemInfoResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "List<Tuple<string, string>>",
+     "name": "SystemInfos"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "respuesta GetSystemInfo validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 12,
+   "message": "DoClientReconnect",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 13,
+   "message": "GetDebugLog",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Log"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 14,
+   "message": "GetKeyloggerLogsDirectoryResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "LogsDirectory"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "respuesta directorio keylogger validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 15,
+   "message": "GetPasswordsResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "List<RecoveredAccount>",
+     "name": "RecoveredAccounts"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 16,
+   "message": "GetMonitorsResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Number"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 17,
+   "message": "PingRequest",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "server_to_client",
+   "category": "core/c2",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 18,
+   "message": "PingResponse",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "core/c2",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 19,
+   "message": "SetStatus",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 20,
+   "message": "SetUserActiveWindowStatus",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "WindowTitle"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order",
+   "validation": "observed_dynamic",
+   "note": "ventana activa observada en capstone 2026-12-21 (frame10)"
+  },
+  {
+   "subtype": 21,
+   "message": "SetUserClipboardStatus",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ClipboardText"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "estado clipboard validado en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 22,
+   "message": "SetUserStatus",
+   "namespace": "Pulsar.Common.Messages",
+   "direction": "client_to_server",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "UserStatus",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 23,
+   "message": "DoVisitWebsite",
+   "namespace": "Pulsar.Common.Messages.UserSupport.Website",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Url"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "Hidden"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 24,
+   "message": "DoChat",
+   "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "PacketDms"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "User"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 25,
+   "message": "DoChatAction",
+   "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 26,
+   "message": "DoKillChatForm",
+   "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 27,
+   "message": "DoStartChatForm",
+   "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Title"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "WelcomeMessage"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "TopMost"
+    },
+    {
+     "member": 4,
+     "type": "bool",
+     "name": "DisableClose"
+    },
+    {
+     "member": 5,
+     "type": "bool",
+     "name": "DisableType"
+    }
+   ],
+   "field_count": 5,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 28,
+   "message": "GetChat",
+   "namespace": "Pulsar.Common.Messages.UserSupport.RemoteChat",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 29,
+   "message": "DoShowMessageBox",
+   "namespace": "Pulsar.Common.Messages.UserSupport.MessageBox",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Caption"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Text"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "Button"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "Icon"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 30,
+   "message": "DoExecScript",
+   "namespace": "Pulsar.Common.Messages.UserSupport.MessageBox",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Language"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Script"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "Hidden"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 31,
+   "message": "DoSendQuickCommand",
+   "namespace": "Pulsar.Common.Messages.QuickCommands",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Command"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Host"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 32,
+   "message": "DoDisableTaskManager",
+   "namespace": "Pulsar.Common.Messages.QuickCommands",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 33,
+   "message": "DoEnableTaskManager",
+   "namespace": "Pulsar.Common.Messages.QuickCommands",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 34,
+   "message": "GetPreviewImage",
+   "namespace": "Pulsar.Common.Messages.Preview",
+   "direction": "server_to_client",
+   "category": "consulta/telemetría",
+   "fields": [
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "DisplayIndex"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 35,
+   "message": "GetPreviewResponse",
+   "namespace": "Pulsar.Common.Messages.Preview",
+   "direction": "client_to_server",
+   "category": "consulta/telemetría",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte[]",
+     "name": "Image"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Monitor"
+    },
+    {
+     "member": 4,
+     "type": "Resolution",
+     "name": "Resolution"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "CPU"
+    },
+    {
+     "member": 6,
+     "type": "string",
+     "name": "GPU"
+    },
+    {
+     "member": 7,
+     "type": "string",
+     "name": "RAM"
+    },
+    {
+     "member": 8,
+     "type": "string",
+     "name": "Uptime"
+    },
+    {
+     "member": 9,
+     "type": "string",
+     "name": "AV"
+    },
+    {
+     "member": 10,
+     "type": "string",
+     "name": "MainBrowser"
+    },
+    {
+     "member": 11,
+     "type": "bool",
+     "name": "HasWebcam"
+    },
+    {
+     "member": 12,
+     "type": "string",
+     "name": "AFKTime"
+    }
+   ],
+   "field_count": 12,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 36,
+   "message": "ClientIdentification",
+   "namespace": "Pulsar.Common.Messages.Other",
+   "direction": "client_to_server",
+   "category": "core/c2",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Version"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "OperatingSystem"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "AccountType"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "Country"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "CountryCode"
+    },
+    {
+     "member": 6,
+     "type": "int",
+     "name": "ImageIndex"
+    },
+    {
+     "member": 7,
+     "type": "string",
+     "name": "Id"
+    },
+    {
+     "member": 8,
+     "type": "string",
+     "name": "Username"
+    },
+    {
+     "member": 9,
+     "type": "string",
+     "name": "PcName"
+    },
+    {
+     "member": 10,
+     "type": "string",
+     "name": "Tag"
+    },
+    {
+     "member": 11,
+     "type": "string",
+     "name": "EncryptionKey"
+    },
+    {
+     "member": 12,
+     "type": "byte[]",
+     "name": "Signature"
+    }
+   ],
+   "field_count": 12,
+   "dynamic_evidence": "identificación cliente validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 37,
+   "message": "ClientIdentificationResult",
+   "namespace": "Pulsar.Common.Messages.Other",
+   "direction": "server_to_client",
+   "category": "core/c2",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "Result"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "respuesta/aceptación C2 validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 38,
+   "message": "StartProcessOnMonitor",
+   "namespace": "Pulsar.Common.Messages.Other",
+   "direction": "server_to_client",
+   "category": "otros/core",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Application"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "MonitorID"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 39,
+   "message": "GetAvailableWebcams",
+   "namespace": "Pulsar.Common.Messages.Webcam",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 40,
+   "message": "GetAvailableWebcamsResponse",
+   "namespace": "Pulsar.Common.Messages.Webcam",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string[]",
+     "name": "Webcams"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 41,
+   "message": "GetWebcam",
+   "namespace": "Pulsar.Common.Messages.Webcam",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "CreateNew"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "DisplayIndex"
+    },
+    {
+     "member": 4,
+     "type": "RemoteWebcamStatus",
+     "name": "Status"
+    },
+    {
+     "member": 5,
+     "type": "bool",
+     "name": "UseGPU"
+    },
+    {
+     "member": 6,
+     "type": "int",
+     "name": "FramesRequested"
+    },
+    {
+     "member": 7,
+     "type": "bool",
+     "name": "IsBufferedMode"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 42,
+   "message": "GetWebcamResponse",
+   "namespace": "Pulsar.Common.Messages.Webcam",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte[]",
+     "name": "Image"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Monitor"
+    },
+    {
+     "member": 4,
+     "type": "Resolution",
+     "name": "Resolution"
+    },
+    {
+     "member": 5,
+     "type": "long",
+     "name": "Timestamp"
+    },
+    {
+     "member": 6,
+     "type": "bool",
+     "name": "IsLastRequestedFrame"
+    },
+    {
+     "member": 7,
+     "type": "float",
+     "name": "FrameRate"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 43,
+   "message": "DoInstallVirtualMonitor",
+   "namespace": "Pulsar.Common.Messages.Monitoring.VirtualMonitor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 44,
+   "message": "DoUninstallVirtualMonitor",
+   "namespace": "Pulsar.Common.Messages.Monitoring.VirtualMonitor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 45,
+   "message": "DoDrawingEvent",
+   "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "X"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Y"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "PrevX"
+    },
+    {
+     "member": 4,
+     "type": "int",
+     "name": "PrevY"
+    },
+    {
+     "member": 5,
+     "type": "int",
+     "name": "StrokeWidth"
+    },
+    {
+     "member": 6,
+     "type": "int",
+     "name": "ColorArgb"
+    },
+    {
+     "member": 7,
+     "type": "bool",
+     "name": "IsEraser"
+    },
+    {
+     "member": 8,
+     "type": "bool",
+     "name": "IsClearAll"
+    },
+    {
+     "member": 9,
+     "type": "int",
+     "name": "MonitorIndex"
+    }
+   ],
+   "field_count": 9,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 46,
+   "message": "DoKeyboardEvent",
+   "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte",
+     "name": "Key"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "KeyDown"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 47,
+   "message": "DoMouseEvent",
+   "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "MouseAction",
+     "name": "Action"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "IsMouseDown"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "X"
+    },
+    {
+     "member": 4,
+     "type": "int",
+     "name": "Y"
+    },
+    {
+     "member": 5,
+     "type": "int",
+     "name": "MonitorIndex"
+    }
+   ],
+   "field_count": 5,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 48,
+   "message": "GetDesktop",
+   "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "CreateNew"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "DisplayIndex"
+    },
+    {
+     "member": 4,
+     "type": "RemoteDesktopStatus",
+     "name": "Status"
+    },
+    {
+     "member": 5,
+     "type": "bool",
+     "name": "UseGPU"
+    },
+    {
+     "member": 6,
+     "type": "int",
+     "name": "FramesRequested"
+    },
+    {
+     "member": 7,
+     "type": "bool",
+     "name": "IsBufferedMode"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 49,
+   "message": "GetDesktopResponse",
+   "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte[]",
+     "name": "Image"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Monitor"
+    },
+    {
+     "member": 4,
+     "type": "Resolution",
+     "name": "Resolution"
+    },
+    {
+     "member": 5,
+     "type": "long",
+     "name": "Timestamp"
+    },
+    {
+     "member": 6,
+     "type": "bool",
+     "name": "IsLastRequestedFrame"
+    },
+    {
+     "member": 7,
+     "type": "float",
+     "name": "FrameRate"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 50,
+   "message": "GetMonitors",
+   "namespace": "Pulsar.Common.Messages.Monitoring.RemoteDesktop",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 51,
+   "message": "GetBrowsers",
+   "namespace": "Pulsar.Common.Messages.Monitoring.Query",
+   "direction": "server_to_client",
+   "category": "consulta/telemetría",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 52,
+   "message": "GetBrowsersResponse",
+   "namespace": "Pulsar.Common.Messages.Monitoring.Query.Browsers",
+   "direction": "client_to_server",
+   "category": "consulta/telemetría",
+   "fields": [
+    {
+     "member": 1,
+     "type": "List<QueryBrowsers>",
+     "name": "QueryBrowsers"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 53,
+   "message": "GetPasswords",
+   "namespace": "Pulsar.Common.Messages.Monitoring.Passwords",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 54,
+   "message": "GetKeyloggerLogsDirectory",
+   "namespace": "Pulsar.Common.Messages.Monitoring.KeyLogger",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 55,
+   "message": "DoHVNCInput",
+   "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "uint",
+     "name": "msg"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "wParam"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "lParam"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 56,
+   "message": "GetHVNCDesktop",
+   "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "CreateNew"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "DisplayIndex"
+    },
+    {
+     "member": 4,
+     "type": "RemoteDesktopStatus",
+     "name": "Status"
+    },
+    {
+     "member": 5,
+     "type": "bool",
+     "name": "UseGPU"
+    },
+    {
+     "member": 6,
+     "type": "int",
+     "name": "FramesRequested"
+    },
+    {
+     "member": 7,
+     "type": "bool",
+     "name": "IsBufferedMode"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 57,
+   "message": "GetHVNCDesktopResponse",
+   "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte[]",
+     "name": "Image"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Quality"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Monitor"
+    },
+    {
+     "member": 4,
+     "type": "Resolution",
+     "name": "Resolution"
+    },
+    {
+     "member": 5,
+     "type": "long",
+     "name": "Timestamp"
+    },
+    {
+     "member": 6,
+     "type": "bool",
+     "name": "IsLastRequestedFrame"
+    },
+    {
+     "member": 7,
+     "type": "float",
+     "name": "Fps"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 58,
+   "message": "StartHVNCProcess",
+   "namespace": "Pulsar.Common.Messages.Monitoring.HVNC",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Path"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Arguments"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "DontCloneProfile"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 59,
+   "message": "DoGetAddress",
+   "namespace": "Pulsar.Common.Messages.Monitoring.Clipboard",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Type"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "solicitud clipper BTC validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 60,
+   "message": "DoSendAddress",
+   "namespace": "Pulsar.Common.Messages.Monitoring.Clipboard",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Address"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "respuesta clipper BTC validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 61,
+   "message": "SendClipboardData",
+   "namespace": "Pulsar.Common.Messages.Monitoring.Clipboard",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ClipboardText"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 62,
+   "message": "DoBSOD",
+   "namespace": "Pulsar.Common.Messages.FunStuff",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 63,
+   "message": "DoChangeWallpaper",
+   "namespace": "Pulsar.Common.Messages.FunStuff",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    },
+    {
+     "member": 2,
+     "type": "byte[]",
+     "name": "ImageData"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "ImageFormat"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 64,
+   "message": "DoHideTaskbar",
+   "namespace": "Pulsar.Common.Messages.FunStuff",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 65,
+   "message": "DoSwapMouseButtons",
+   "namespace": "Pulsar.Common.Messages.FunStuff",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 66,
+   "message": "DoIlluminati",
+   "namespace": "Pulsar.Common.Messages.FunStuff.GDI",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 67,
+   "message": "DoScreenCorrupt",
+   "namespace": "Pulsar.Common.Messages.FunStuff.GDI",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 68,
+   "message": "DoClientDisconnect",
+   "namespace": "Pulsar.Common.Messages.ClientManagement",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 69,
+   "message": "DoClientUninstall",
+   "namespace": "Pulsar.Common.Messages.ClientManagement",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 70,
+   "message": "DoElevateSystem",
+   "namespace": "Pulsar.Common.Messages.ClientManagement",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 71,
+   "message": "AddCustomFileWinRE",
+   "namespace": "Pulsar.Common.Messages.ClientManagement.WinRE",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Path"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Arguments"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 72,
+   "message": "DoAddWinREPersistence",
+   "namespace": "Pulsar.Common.Messages.ClientManagement.WinRE",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 73,
+   "message": "DoRemoveWinREPersistence",
+   "namespace": "Pulsar.Common.Messages.ClientManagement.WinRE",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 74,
+   "message": "DoAskElevate",
+   "namespace": "Pulsar.Common.Messages.ClientManagement.UAC",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 75,
+   "message": "DoDeElevate",
+   "namespace": "Pulsar.Common.Messages.ClientManagement.UAC",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 76,
+   "message": "DoUACBypass",
+   "namespace": "Pulsar.Common.Messages.ClientManagement.UAC",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 77,
+   "message": "GetMicrophone",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "CreateNew"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "DeviceIndex"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Bitrate"
+    },
+    {
+     "member": 4,
+     "type": "bool",
+     "name": "Destroy"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 78,
+   "message": "GetMicrophoneDevice",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 79,
+   "message": "GetMicrophoneDeviceResponse",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "List<Tuple<int, string>>",
+     "name": "DeviceInfos"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 80,
+   "message": "GetMicrophoneResponse",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte[]",
+     "name": "Audio"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Device"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 81,
+   "message": "GetOutput",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "CreateNew"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "DeviceIndex"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Bitrate"
+    },
+    {
+     "member": 4,
+     "type": "bool",
+     "name": "Destroy"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 82,
+   "message": "GetOutputDevice",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 83,
+   "message": "GetOutputDeviceResponse",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "List<Tuple<int, string>>",
+     "name": "DeviceInfos"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 84,
+   "message": "GetOutputResponse",
+   "namespace": "Pulsar.Common.Messages.Audio",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "byte[]",
+     "name": "Audio"
+    },
+    {
+     "member": 2,
+     "type": "int",
+     "name": "Device"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 85,
+   "message": "DoCloseConnection",
+   "namespace": "Pulsar.Common.Messages.Administration.TCPConnections",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "LocalAddress"
+    },
+    {
+     "member": 2,
+     "type": "ushort",
+     "name": "LocalPort"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "RemoteAddress"
+    },
+    {
+     "member": 4,
+     "type": "ushort",
+     "name": "RemotePort"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 86,
+   "message": "GetConnections",
+   "namespace": "Pulsar.Common.Messages.Administration.TCPConnections",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 87,
+   "message": "GetConnectionsResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.TCPConnections",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "TcpConnection[]",
+     "name": "Connections"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 88,
+   "message": "DoProcessDump",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Pid"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 89,
+   "message": "DoProcessDumpResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "bool",
+     "name": "Result"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "DumpPath"
+    },
+    {
+     "member": 3,
+     "type": "long",
+     "name": "Length"
+    },
+    {
+     "member": 4,
+     "type": "int",
+     "name": "Pid"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "ProcessName"
+    },
+    {
+     "member": 6,
+     "type": "string",
+     "name": "FailureReason"
+    },
+    {
+     "member": 7,
+     "type": "long",
+     "name": "UnixTime"
+    }
+   ],
+   "field_count": 7,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 90,
+   "message": "DoProcessEnd",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Pid"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 91,
+   "message": "DoProcessResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "ProcessAction",
+     "name": "Action"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "Result"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 92,
+   "message": "DoProcessStart",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "DownloadUrl"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "FilePath"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsUpdate"
+    },
+    {
+     "member": 4,
+     "type": "bool",
+     "name": "ExecuteInMemoryDotNet"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 93,
+   "message": "DoSuspendProcess",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Pid"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 94,
+   "message": "GetProcesses",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "consulta procesos validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 95,
+   "message": "GetProcessesResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.TaskManager",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "Pulsar.Common.Models.Process[]",
+     "name": "Processes"
+    },
+    {
+     "member": 2,
+     "type": "int?",
+     "name": "RatPid"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "respuesta procesos validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 96,
+   "message": "GetSystemInfo",
+   "namespace": "Pulsar.Common.Messages.Administration.SystemInfo",
+   "direction": "server_to_client",
+   "category": "consulta/telemetría",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 97,
+   "message": "GetStartupItems",
+   "namespace": "Pulsar.Common.Messages.Administration.StartupManager",
+   "direction": "server_to_client",
+   "category": "consulta/telemetría",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 98,
+   "message": "GetStartupItemsResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.StartupManager",
+   "direction": "client_to_server",
+   "category": "consulta/telemetría",
+   "fields": [
+    {
+     "member": 1,
+     "type": "List<StartupItem>",
+     "name": "StartupItems"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 99,
+   "message": "ReverseProxyConnect",
+   "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
+   "direction": "server_to_client",
+   "category": "proxy/c2-channel",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "ConnectionId"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Target"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "Port"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 100,
+   "message": "ReverseProxyConnectResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
+   "direction": "client_to_server",
+   "category": "proxy/c2-channel",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "ConnectionId"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "IsConnected"
+    },
+    {
+     "member": 3,
+     "type": "byte[]",
+     "name": "LocalAddress"
+    },
+    {
+     "member": 4,
+     "type": "int",
+     "name": "LocalPort"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "HostName"
+    }
+   ],
+   "field_count": 5,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 101,
+   "message": "ReverseProxyData",
+   "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
+   "direction": "bidirectional_data_transfer",
+   "category": "proxy/c2-channel",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "ConnectionId"
+    },
+    {
+     "member": 2,
+     "type": "byte[]",
+     "name": "Data"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 102,
+   "message": "ReverseProxyDisconnect",
+   "namespace": "Pulsar.Common.Messages.Administration.ReverseProxy",
+   "direction": "server_to_client",
+   "category": "proxy/c2-channel",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "ConnectionId"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 103,
+   "message": "DoShellExecute",
+   "namespace": "Pulsar.Common.Messages.Administration.RemoteShell",
+   "direction": "server_to_client",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Command"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 104,
+   "message": "DoShellExecuteResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.RemoteShell",
+   "direction": "client_to_server",
+   "category": "vigilancia/control-intrusivo",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Output"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "IsError"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 105,
+   "message": "DoChangeRegistryValue",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "RegValueData",
+     "name": "Value"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 106,
+   "message": "DoCreateRegistryKey",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ParentPath"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 107,
+   "message": "DoDeleteRegistryKey",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ParentPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "KeyName"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 108,
+   "message": "DoLoadRegistryKey",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "RootKeyName"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 109,
+   "message": "DoRenameRegistryValue",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "OldValueName"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "NewValueName"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 110,
+   "message": "GetCreateRegistryKeyResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ParentPath"
+    },
+    {
+     "member": 2,
+     "type": "RegSeekerMatch",
+     "name": "Match"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 111,
+   "message": "GetCreateRegistryValueResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "RegValueData",
+     "name": "Value"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 112,
+   "message": "GetDeleteRegistryKeyResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ParentPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "KeyName"
+    },
+    {
+     "member": 3,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 4,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 4,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 113,
+   "message": "GetRenameRegistryKeyResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "ParentPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "OldKeyName"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "NewKeyName"
+    },
+    {
+     "member": 4,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 5,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 114,
+   "message": "GetRenameRegistryValueResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.RegistryEditor",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "KeyPath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "OldValueName"
+    },
+    {
+     "member": 3,
+     "type": "string",
+     "name": "NewValueName"
+    },
+    {
+     "member": 4,
+     "type": "bool",
+     "name": "IsError"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "ErrorMsg"
+    }
+   ],
+   "field_count": 5,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 115,
+   "message": "DoPathDelete",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Path"
+    },
+    {
+     "member": 2,
+     "type": "FileType",
+     "name": "PathType"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 116,
+   "message": "DoPathRename",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Path"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "NewPath"
+    },
+    {
+     "member": 3,
+     "type": "FileType",
+     "name": "PathType"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 117,
+   "message": "DoZipFolder",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "SourcePath"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "DestinationPath"
+    },
+    {
+     "member": 3,
+     "type": "int",
+     "name": "CompressionLevel"
+    }
+   ],
+   "field_count": 3,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 118,
+   "message": "FileTransferCancel",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Id"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "Reason"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 119,
+   "message": "FileTransferChunk",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "bidirectional_data_transfer",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Id"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "FilePath"
+    },
+    {
+     "member": 3,
+     "type": "long",
+     "name": "FileSize"
+    },
+    {
+     "member": 4,
+     "type": "FileChunk",
+     "name": "Chunk"
+    },
+    {
+     "member": 5,
+     "type": "string",
+     "name": "FileExtension"
+    }
+   ],
+   "field_count": 5,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 120,
+   "message": "FileTransferComplete",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "bidirectional_data_transfer",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "int",
+     "name": "Id"
+    },
+    {
+     "member": 2,
+     "type": "string",
+     "name": "FilePath"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 121,
+   "message": "GetDirectory",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "RemotePath"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 122,
+   "message": "GetDirectoryResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "RemotePath"
+    },
+    {
+     "member": 2,
+     "type": "FileSystemEntry[]",
+     "name": "Items"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 123,
+   "message": "GetDrives",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "server_to_client",
+   "category": "control-remoto/administración",
+   "fields": [],
+   "field_count": 0,
+   "dynamic_evidence": "consulta drives validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 124,
+   "message": "GetDrivesResponse",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "Drive[]",
+     "name": "Drives"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "respuesta drives validada en laboratorio",
+   "confidence": "observed_dynamic"
+  },
+  {
+   "subtype": 125,
+   "message": "SetStatusFileManager",
+   "namespace": "Pulsar.Common.Messages.Administration.FileManager",
+   "direction": "client_to_server",
+   "category": "control-remoto/administración",
+   "fields": [
+    {
+     "member": 1,
+     "type": "string",
+     "name": "Message"
+    },
+    {
+     "member": 2,
+     "type": "bool",
+     "name": "SetLastDirectorySeen"
+    }
+   ],
+   "field_count": 2,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  },
+  {
+   "subtype": 126,
+   "message": "DoShutdownAction",
+   "namespace": "Pulsar.Common.Messages.Administration.Actions",
+   "direction": "server_to_client",
+   "category": "disruptivo/persistencia/elevación",
+   "fields": [
+    {
+     "member": 1,
+     "type": "ShutdownAction",
+     "name": "Action"
+    }
+   ],
+   "field_count": 1,
+   "dynamic_evidence": "",
+   "confidence": "inferred_metadata_order"
+  }
+ ]
 }

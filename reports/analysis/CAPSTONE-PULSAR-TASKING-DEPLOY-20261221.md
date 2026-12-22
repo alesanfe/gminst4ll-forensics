@@ -88,6 +88,8 @@ Hashes clave: original `5b20cb36…`, parcheado `554b23b2e33ea094e26d4e821c51a78
   propia (HKCU Run limpio — la instalacion es un comando C2, no automatica).
 - Los servicios de geolocalizacion (`ipwho.is`, `api.ipify.org`) no estan cubiertos
   por el DNS fake; Pulsar reporta el error y continua — no bloquea el endgame.
-- El subtype 20 devolvio la ruta del propio `gminst-infra-server.exe`; mapeo de
-  subtypes pendiente en PULSAR-PROTOBUF-MATRIX (subtype 20 ≈ respuesta tipo
-  "handle/foreground"?).
+- El subtype 20 quedo identificado tras consultar PULSAR-PROTOBUF-MATRIX: es
+  `SetUserActiveWindowStatus` (cliente→servidor, telemetria del titulo de ventana activa).
+  El contenido observado — la ruta de `gminst-infra-server.exe` — era el titulo de la ventana
+  consola de la propia infra de laboratorio en primer plano en el guest. Comportamiento correcto
+  y esperado del RAT; la matriz queda validada por un 12º subtype observado en dinamica.

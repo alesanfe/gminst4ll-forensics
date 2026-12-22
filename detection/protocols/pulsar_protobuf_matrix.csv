@@ -18,7 +18,7 @@ subtype,message,namespace,direction,category,field_count,fields,dynamic_evidence
 17,PingRequest,Pulsar.Common.Messages,server_to_client,core/c2,0,,,inferred_metadata_order
 18,PingResponse,Pulsar.Common.Messages,client_to_server,core/c2,0,,,inferred_metadata_order
 19,SetStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string Message,,inferred_metadata_order
-20,SetUserActiveWindowStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string WindowTitle,,inferred_metadata_order
+20,SetUserActiveWindowStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string WindowTitle,ventana activa observada en capstone 2026-12-21 (frame10),observed_dynamic
 21,SetUserClipboardStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:string ClipboardText,estado clipboard validado en laboratorio,observed_dynamic
 22,SetUserStatus,Pulsar.Common.Messages,client_to_server,otros/core,1,1:UserStatus Message,,inferred_metadata_order
 23,DoVisitWebsite,Pulsar.Common.Messages.UserSupport.Website,server_to_client,control-remoto/administración,2,1:string Url; 2:bool Hidden,,inferred_metadata_order
