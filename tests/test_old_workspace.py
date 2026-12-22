@@ -217,6 +217,44 @@ def test_loader_unwrap_postevak_generic_family():
     assert unwrapped["final_sha256"] == "1aa4a1760dcc0ece91061475a3f1f86c14cea181b6194f3bd6386e78efbc6c93"
 
 
+def test_pyinstaller_batch_scan_finds_prysmax_variants_safely():
+    scan = ow.scan_pyinstaller_batch()
+    assert scan["entry_count"] >= 9
+    assert scan["unwrapped_count"] >= 4
+    rows = {(row["artifact"], row["entry"]): row for row in scan["rows"]}
+
+    x3 = rows[("x3imvjlb.exe", "x3imvjlb")]
+    assert x3["final_sha256"] == "eff4ff8bd116eb7afa77e5f49bd599d735e23c7173d471856939b70d1a28b5f8"
+    assert "telegram-exfiltration" in x3["capabilities"]
+
+    os6 = rows[("os6a5v5a.exe", "ase2hq2a")]
+    assert os6["transforms"] == [
+        "marshal-chunked-b64-zlib", "xor-bytemap-zlib", "python-b64-zlib", "python-ip-table-b64-zlib",
+    ]
+    assert os6["final_sha256"] == "8efd26727ae6d6bd3e46d10eaf1559232940cbc3f7b03cc1553b23096761b8be"
+    assert os6["iocs"]["telegram_chat_ids"] == ["6820575341"]
+
+    maxi = rows[("maxi.exe", "ozklkli2")]
+    assert maxi["final_kind"] == "marshal-code"
+    assert "gaming-platform-theft" in maxi["capabilities"]
+    assert maxi["iocs"]["telegram_chat_ids"] == ["6820575341"]
+    assert maxi["telegram_token_fingerprints"][0]["redacted"].endswith(":<redactado>")
+
+    kamzat = rows[("kamzat.exe", "max")]
+    wca = rows[("Windows_Compatibility_Agent.exe", "max")]
+    assert kamzat["final_sha256"] == wca["final_sha256"]
+
+    import re as _re
+    serialized = json.dumps(scan)
+    assert not _re.search(r"\d{8,12}:[A-Za-z0-9_-]{20,}", serialized)
+
+    response = console.app.test_client().get("/old/pyi-batch")
+    assert response.status_code == 200
+    assert b"os6a5v5a.exe" in response.data
+    assert b"gaming-platform-theft" in response.data
+    assert not _re.search(rb"\d{8,12}:[A-Za-z0-9_-]{20,}", response.data)
+
+
 def test_yara_layered_loader_rule():
     import yara
     rules = yara.compile(filepath=str(ROOT / "detection/yara/python_layered_loader.yar"))

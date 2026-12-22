@@ -85,6 +85,21 @@ CURATED_EDGES = [
         "note": "Ambos exfiltran hacia el chat_id Telegram 6820575341 documentado en la operación.",
     },
     {
+        "source": "os6a5v5a.exe", "target": "x3imvjlb.exe", "type": "misma-familia",
+        "confidence": "hecho", "evidence": "reports/analysis/PYINSTALLER-BATCH-SCAN-20261222.md",
+        "note": "Variantes Prysmax Python con funciones homónimas, mismas capacidades CDP/robo y mismo bot/chat Telegram documentado.",
+    },
+    {
+        "source": "maxi.exe", "target": "x3imvjlb.exe", "type": "misma-familia",
+        "confidence": "hecho", "evidence": "reports/analysis/PYINSTALLER-BATCH-SCAN-20261222.md",
+        "note": "maxi contiene una build Prysmax marshal compilada; comparte lema, capacidades y chat Telegram con la variante fuente x3imvjlb.",
+    },
+    {
+        "source": "kamzat.exe", "target": "Windows_Compatibility_Agent.exe", "type": "misma-build",
+        "confidence": "hecho", "evidence": "reports/analysis/PYINSTALLER-BATCH-SCAN-20261222.md",
+        "note": "Sus entradas type-s max producen el mismo marshal final de 6.216 bytes byte a byte.",
+    },
+    {
         "source": "zzzzz.exe", "target": "Photos_2024.exe", "type": "descarga-a",
         "confidence": "hecho", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
         "note": "UBSER descarga Photos_2024.exe desde github.com/boycots563/wlt56 (extracción pasiva marshal).",

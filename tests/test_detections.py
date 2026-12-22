@@ -28,12 +28,12 @@ def artifact_bytes(name: str) -> bytes | None:
     return path.read_bytes() if path.exists() else None
 
 
-def x3imvjlb_final_payload() -> bytes:
-    data = artifact_bytes("x3imvjlb.exe")
+def final_payload(artifact_name: str, entry_name: str) -> bytes:
+    data = artifact_bytes(artifact_name)
     if data is None:
-        pytest.skip("x3imvjlb no disponible")
+        pytest.skip(f"{artifact_name} no disponible")
     info = ow.pyinstaller_info(data=data)
-    entry = next(x for x in info["entries"] if x["type"] == "s" and x["name"] == "x3imvjlb")
+    entry = next(x for x in info["entries"] if x["type"] == "s" and x["name"] == entry_name)
     return ow.unwrap_python_loader(ow.extract_entry(data, info, entry))["_final_bytes"]
 
 
@@ -45,10 +45,15 @@ def test_all_yara_rules_compile_together():
 
 def test_prysmax_python_rule_matches_unwrapped_payload_not_container():
     rule = yara.compile(filepath=str(ROOT / "detection" / "yara" / "prysmax_python_stealer.yar"))
-    assert any(m.rule == "PRYSMAX_Python_Stealer_Core" for m in rule.match(data=x3imvjlb_final_payload()))
-    container = artifact_bytes("x3imvjlb.exe")
-    assert container is not None
-    assert rule.match(data=container) == []  # limitación documentada: el payload va comprimido/crypter
+    variants = [
+        ("x3imvjlb.exe", "x3imvjlb"), ("os6a5v5a.exe", "ase2hq2a"), ("maxi.exe", "ozklkli2"),
+    ]
+    for artifact_name, entry_name in variants:
+        payload = final_payload(artifact_name, entry_name)
+        assert any(m.rule == "PRYSMAX_Python_Stealer_Core" for m in rule.match(data=payload))
+        container = artifact_bytes(artifact_name)
+        assert container is not None
+        assert rule.match(data=container) == []  # limitación documentada: el payload va comprimido/crypter
 
 
 def test_prysmax_rust_rule_matches_both_builds_and_rejects_stubs():

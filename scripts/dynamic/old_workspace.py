@@ -277,7 +277,10 @@ def _bytemap_unwrap(code) -> dict | None:
                 break
     if encrypted is None:
         return None
-    instructions = list(dis.get_instructions(code))
+    try:
+        instructions = list(dis.get_instructions(code))
+    except Exception:
+        return None
     sentinels = None
     for idx in range(len(instructions) - 8):
         seq = instructions[idx:idx + 9]
@@ -325,12 +328,37 @@ def _bytemap_unwrap(code) -> dict | None:
     }
 
 
+def _marshal_ip_table_unwrap(code) -> dict | None:
+    """Desenvuelve falsas IPv4 cuando el wrapper ip_table sigue compilado en marshal."""
+    import base64
+    import re
+    import zlib
+    table = None
+    for const in code.co_consts:
+        if isinstance(const, (tuple, list)) and len(const) >= 16:
+            if all(isinstance(value, str) and re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", value) for value in const):
+                table = list(const)
+                break
+    if table is None:
+        return None
+    try:
+        encoded = bytes(int(part) for value in table for part in value.split("."))
+        compressed = base64.b64decode(encoded, validate=True)
+        output = zlib.decompress(compressed)
+    except Exception:
+        return None
+    return {"data": output, "ip_table_entries": len(table), "encoded_size": len(encoded)}
+
+
 def _marshal_chunked_unwrap(code) -> dict | None:
     """Desenvuelve fire/water/earth/wind cuando el wrapper sigue compilado en marshal."""
     import base64
     import dis
     import zlib
-    instructions = list(dis.get_instructions(code))
+    try:
+        instructions = list(dis.get_instructions(code))
+    except Exception:
+        return None
     chunks: dict[str, tuple[str, int, int]] = {}
     for idx in range(len(instructions) - 4):
         seq = instructions[idx:idx + 5]
@@ -392,6 +420,42 @@ def _eval_string_expr(node, env: dict[str, str], depth: int = 0) -> str | None:
         if left is not None and right is not None:
             return left + right
     return None
+
+
+def _python_bytemap_unwrap(text: str) -> dict | None:
+    """Invierte el byte-map XOR cuando el wrapper ya es fuente Python."""
+    import ast
+    import re
+    import zlib
+    match = re.search(r"(?m)^\s*encrypted\s*=\s*(\[[0-9\s,]+\])", text)
+    if not match:
+        return None
+    try:
+        encrypted = ast.literal_eval(match.group(1))
+    except (SyntaxError, ValueError, MemoryError):
+        return None
+    if not isinstance(encrypted, list) or len(encrypted) < 512:
+        return None
+    if not all(isinstance(value, int) and 0 <= value <= 255 for value in encrypted):
+        return None
+    sentinel = re.search(r"encrypted\[(\d+)\]\s*\^\s*i\s*==\s*encrypted\[(\d+)\]", text)
+    if sentinel is None:
+        return None
+    first, second = int(sentinel.group(1)), int(sentinel.group(2))
+    if not (0 <= first < second < len(encrypted)):
+        return None
+    key = encrypted[first] ^ encrypted[second]
+    if not 1 <= key <= 99 or (encrypted[first] ^ key) != encrypted[second]:
+        return None
+    stripped = encrypted[:first] + encrypted[first + 1:second] + encrypted[second + 1:]
+    try:
+        output = zlib.decompress(bytes(value ^ key for value in stripped))
+    except Exception:
+        return None
+    return {
+        "data": output, "xor_key": key, "sentinel_positions": [first, second],
+        "encrypted_len": len(encrypted), "stripped_len": len(stripped),
+    }
 
 
 def _python_chunked_unwrap(text: str) -> dict | None:
@@ -513,6 +577,10 @@ def unwrap_python_loader(blob: bytes, max_steps: int = 10) -> dict:
             if unwrapped is not None:
                 transform = "xor-bytemap-zlib"
             if unwrapped is None:
+                unwrapped = _marshal_ip_table_unwrap(code)
+                if unwrapped is not None:
+                    transform = "python-ip-table-b64-zlib"
+            if unwrapped is None:
                 unwrapped = _marshal_chunked_unwrap(code)
                 if unwrapped is not None:
                     transform = "marshal-chunked-b64-zlib"
@@ -525,9 +593,13 @@ def unwrap_python_loader(blob: bytes, max_steps: int = 10) -> dict:
             text = _as_python_text(current)
             if text is not None:
                 input_kind = "python-source"
-                unwrapped = _python_chunked_unwrap(text)
+                unwrapped = _python_bytemap_unwrap(text)
                 if unwrapped is not None:
-                    transform = "python-chunked-b64-zlib"
+                    transform = "xor-bytemap-zlib"
+                if unwrapped is None:
+                    unwrapped = _python_chunked_unwrap(text)
+                    if unwrapped is not None:
+                        transform = "python-chunked-b64-zlib"
                 if unwrapped is None:
                     unwrapped = _python_ip_table_unwrap(text)
                     if unwrapped is not None:
@@ -555,6 +627,8 @@ def unwrap_python_loader(blob: bytes, max_steps: int = 10) -> dict:
         current = output
     final_profile = profile_python_source(current)
     final_kind = "python-source" if final_profile.get("ast_ok") else ("marshal-code" if _load_code_object(current)[0] is not None else "binary/unknown")
+    if final_kind == "marshal-code":
+        final_profile = profile_marshal_payload(current)
     return {
         "ok": bool(layers), "layers": layers, "final_size": len(current),
         "final_sha256": _sha256(current), "final_kind": final_kind,
@@ -565,6 +639,145 @@ def unwrap_python_loader(blob: bytes, max_steps: int = 10) -> dict:
 def _redact_secret(value: str) -> str:
     import re
     return re.sub(r"\b(\d{8,12}):[A-Za-z0-9_-]{20,}", r"\1:<redactado>", value)
+
+
+def profile_marshal_payload(data: bytes, max_strings: int = 120) -> dict:
+    """Perfila un payload final marshalled sin ejecutarlo, usando constantes y bytecode."""
+    import dis
+    import re
+    import types
+    result: dict = {
+        "ast_ok": False, "marshal_ok": False, "size": len(data), "sha256": _sha256(data), "lines": 0,
+        "imports": [], "functions": [], "classes": [], "interesting_strings": [],
+        "iocs": {"urls": [], "domains": [], "telegram_bot_ids": [], "telegram_chat_ids": [], "extension_ids": []},
+        "telegram_token_fingerprints": [], "capabilities": [],
+    }
+    code, _offset = _load_code_object(data)
+    if code is None:
+        return result
+    result["marshal_ok"] = True
+    raw_strings: list[str] = []
+    names: set[str] = set()
+    functions: list[dict] = []
+    chat_ids: list[str] = []
+    seen_code: set[int] = set()
+
+    def add_string(value: str) -> None:
+        if 2 < len(value) < 700 and value not in raw_strings and len(raw_strings) < 4000:
+            raw_strings.append(value)
+
+    def walk_const(obj, depth: int = 0) -> None:
+        if depth > 16:
+            return
+        if isinstance(obj, str):
+            add_string(obj)
+        elif isinstance(obj, types.CodeType):
+            walk_code(obj, depth + 1)
+        elif isinstance(obj, (tuple, list, frozenset)):
+            for item in obj:
+                walk_const(item, depth + 1)
+
+    def walk_code(obj, depth: int = 0) -> None:
+        if depth > 16 or id(obj) in seen_code:
+            return
+        seen_code.add(id(obj))
+        names.update(obj.co_names)
+        if obj.co_name not in {"<module>", "<lambda>"}:
+            functions.append({"name": obj.co_name, "line": obj.co_firstlineno, "end_line": None})
+        if depth == 0:
+            try:
+                instructions = list(dis.get_instructions(obj))
+                for idx, ins in enumerate(instructions[:-1]):
+                    nxt = instructions[idx + 1]
+                    if ins.opname == "LOAD_CONST" and isinstance(ins.argval, (int, str)) and re.fullmatch(r"\d{5,15}", str(ins.argval)):
+                        if nxt.opname in {"STORE_NAME", "STORE_GLOBAL", "STORE_FAST"} and "CHAT_ID" in str(nxt.argval).upper():
+                            if str(ins.argval) not in chat_ids:
+                                chat_ids.append(str(ins.argval))
+            except Exception:
+                pass
+        for const in obj.co_consts:
+            walk_const(const, depth + 1)
+
+    walk_code(code)
+    text = "\n".join(raw_strings + sorted(names))
+
+    def unique(values):
+        out = []
+        for value in values:
+            value = str(value).strip().rstrip(".,;)")
+            if value and value not in out:
+                out.append(value)
+        return out
+
+    urls = unique(re.findall(r"https?://[^\s\"'<>]+", text))
+    domains = unique(re.findall(r"\b(?:[a-zA-Z0-9-]+\.)+(?:com|net|org|io|gg|xyz|ru|su|info|top|me|cc|app)\b", text))
+    bot_ids = []
+    token_fingerprints = []
+    for match in re.finditer(r"\b(\d{8,12}):([A-Za-z0-9_-]{20,})\b", text):
+        bot_id, secret = match.groups()
+        if bot_id not in bot_ids:
+            bot_ids.append(bot_id)
+        token_fingerprints.append({
+            "bot_id": bot_id, "sha256": hashlib.sha256(match.group(0).encode()).hexdigest(),
+            "secret_len": len(secret), "redacted": f"{bot_id}:<redactado>",
+        })
+    extension_ids = unique(re.findall(r"\b[a-p]{32}\b", text))
+    result["iocs"] = {
+        "urls": urls[:40], "domains": domains[:40], "telegram_bot_ids": bot_ids,
+        "telegram_chat_ids": chat_ids, "extension_ids": extension_ids,
+    }
+    result["telegram_token_fingerprints"] = token_fingerprints
+    text_low = text.lower()
+
+    def capability(cap_id: str, description: str, needles: list[str], required: int) -> None:
+        evidence = [needle for needle in needles if needle.lower() in text_low]
+        if len(evidence) >= required:
+            result["capabilities"].append({"id": cap_id, "description": description, "evidence": evidence})
+
+    capability(
+        "cdp-cookie-theft",
+        "termina navegadores, los relanza con CDP remoto headless y vuelca cookies con Network.getAllCookies",
+        ["taskkill", "--remote-debugging-port=", "localhost", "network.getallcookies", "webSocketDebuggerUrl"], 4)
+    capability(
+        "chromium-password-theft",
+        "descifra contraseñas Chromium leyendo Login Data/Local State y la master key DPAPI con AES-GCM",
+        ["Login Data", "Local State", "CryptUnprotectData", "MODE_GCM"], 3)
+    capability(
+        "firefox-cookie-theft",
+        "extrae cookies/credenciales de perfiles Firefox",
+        ["cookies.sqlite", "logins.json", "moz_cookies"], 2)
+    capability(
+        "gaming-platform-theft",
+        "busca credenciales o datos de plataformas de juego como Steam/Epic/EA",
+        ["GAMING_PLATFORMS", "steam.exe", "EpicGamesLauncher", "EALauncher"], 3)
+    capability(
+        "cryptowallet-file-theft",
+        "copia carteras locales o datos asociados a wallets",
+        ["exodus.wallet", "Litecoin", "Monero", "Electrum", "wallets"], 3)
+    capability(
+        "browser-extension-wallet-theft",
+        "copia datos de extensiones MetaMask/OKX en navegadores Chromium",
+        ["nkbihfbeogaeaoehlefnkodbefgpgknn", "ejbalbakoplchlghecdalmeeeajnimhm", "mcohilncbfahbmgdjkbpemcciiolgcge", "Local Extension Settings"], 2)
+    capability(
+        "telegram-exfiltration",
+        "comprime lo robado y lo exfiltra como documento a Telegram",
+        ["api.telegram.org", "sendDocument", "TELEGRAM_TOKEN", "ZipFile"], 3)
+    capability(
+        "external-ip-discovery",
+        "consulta api.ipify.org para etiquetar la exfiltración con la IP pública de la víctima",
+        ["api.ipify.org"], 1)
+
+    strings = []
+    for value in raw_strings:
+        clean = _redact_secret(value.replace("\n", "\\n"))
+        if clean not in strings:
+            strings.append(clean)
+    keywords = re.compile(r"(?i)(https?://|telegram|ipify|cookie|password|wallet|metamask|local state|login data|remote-debugging|taskkill|sqlite|senddocument|extension|zip|aes|cryptunprotectdata|steam|epicgames|ealauncher)")
+    interesting = [item for item in strings if keywords.search(item)]
+    result["interesting_strings"] = interesting[:max_strings]
+    result["functions"] = functions[:80]
+    result["names"] = sorted(names)[:80]
+    return result
 
 
 def profile_python_source(data: bytes, max_strings: int = 120) -> dict:
@@ -772,6 +985,91 @@ def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
     # imports plausibles desde strings con pinta de ruta de módulo
     result["imports"] = sorted({st for st in clean if st.isidentifier() and st in names})[:30]
     return result
+
+
+def scan_pyinstaller_batch(registry_path: Path = REGISTRY, max_size: int = 30 * 1024 * 1024) -> dict:
+    """Inventario pasivo por lote de entradas type-'s' y módulos PYZ.
+
+    No escribe payloads ni ejecuta code objects: cada entrada se desenvuelve en
+    memoria con ``unwrap_python_loader`` y el resultado exporta solo metadatos
+    serializables (secretos redactados por los perfiles).
+    """
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    rows = []
+    skipped = []
+    for art in registry.get("artifacts", []):
+        if art.get("type") != "PE" or int(art.get("size", 0)) > max_size:
+            continue
+        data = None
+        if str(art.get("path", "")).startswith("git-blob:"):
+            data = recovered_bytes(art)
+        else:
+            artifact_path = REPO / str(art.get("path", ""))
+            if artifact_path.exists():
+                try:
+                    data = artifact_path.read_bytes()
+                except OSError:
+                    data = None
+        if data is None:
+            skipped.append({"artifact": art.get("name"), "reason": "bytes no accesibles"})
+            continue
+        info = pyinstaller_info(data=data)
+        if not info:
+            continue
+        pyz = pyz_list(data, info) or []
+        stdlib = set(getattr(sys, "stdlib_module_names", set())) | {
+            "annotationlib", "compression", "_ast_unparse", "_py_warnings",
+        }
+        third_party = sorted({
+            mod["name"].split(".", 1)[0] for mod in pyz
+            if mod["name"].split(".", 1)[0] not in stdlib and not mod["name"].startswith(("pyi", "pyimod"))
+        })
+        entries = [entry for entry in info["entries"] if entry["type"] == "s" and not entry["name"].startswith(("pyi", "pyimod"))]
+        if not entries:
+            skipped.append({"artifact": art.get("name"), "reason": "PyInstaller sin type-s propio"})
+        for entry in entries:
+            row = {
+                "artifact": art["name"], "artifact_sha256": art["sha256"],
+                "entry": entry["name"], "entry_size": entry["size"],
+                "entry_compressed_size": entry["compressed_size"],
+                "toc_entries": info["toc_entries"], "pyz_modules": len(pyz),
+                "pyz_third_party": third_party[:80], "pyz_third_party_count": len(third_party),
+            }
+            try:
+                blob = extract_entry(data, info, entry)
+                if blob is None:
+                    raise ValueError("entrada no extraíble")
+                unwrapped = unwrap_python_loader(blob)
+                profile = unwrapped.get("final_profile", {})
+                row.update({
+                    "entry_sha256": _sha256(blob),
+                    "layers_unwrapped": len(unwrapped.get("layers", [])),
+                    "transforms": [layer["transform"] for layer in unwrapped.get("layers", [])],
+                    "xor_keys": [layer.get("xor_key") for layer in unwrapped.get("layers", []) if "xor_key" in layer],
+                    "final_size": unwrapped.get("final_size"),
+                    "final_sha256": unwrapped.get("final_sha256"),
+                    "final_kind": unwrapped.get("final_kind"),
+                    "capabilities": [cap["id"] for cap in profile.get("capabilities", [])],
+                    "iocs": profile.get("iocs", {}),
+                    "telegram_token_fingerprints": profile.get("telegram_token_fingerprints", []),
+                    "function_names": [func["name"] for func in profile.get("functions", [])[:30]],
+                    "interesting_strings": profile.get("interesting_strings", [])[:20],
+                    "error": None,
+                })
+            except Exception as exc:
+                row["error"] = f"{type(exc).__name__}: {exc}"
+            rows.append(row)
+    families = {}
+    for row in rows:
+        key = row.get("final_sha256") or "sin-final"
+        families.setdefault(key, []).append(f"{row['artifact']}::{row['entry']}")
+    return {
+        "rows": rows, "skipped": skipped, "entry_count": len(rows),
+        "artifacts_with_type_s": len({row["artifact"] for row in rows}),
+        "unwrapped_count": sum(1 for row in rows if row.get("layers_unwrapped")),
+        "prysmax_count": sum(1 for row in rows if any(cap.endswith("cookie-theft") or cap.endswith("password-theft") for cap in row.get("capabilities", []))),
+        "final_families": [{"final_sha256": key, "members": values} for key, values in sorted(families.items())],
+    }
 
 
 def pyz_list(data: bytes, info: dict) -> list[dict] | None:

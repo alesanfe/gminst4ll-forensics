@@ -27,6 +27,9 @@ def test_curated_edges_resolve_to_real_artifacts():
     pairs = {(e["source_name"], e["target_name"]) for e in graph["edges"]}
     assert ("SystemSP.rar", "max.vbs") in pairs
     assert ("Photos_2024.exe", "PAROHY.bat") in pairs
+    assert ("os6a5v5a.exe", "x3imvjlb.exe") in pairs
+    assert ("maxi.exe", "x3imvjlb.exe") in pairs
+    assert ("kamzat.exe", "Windows_Compatibility_Agent.exe") in pairs
     # las aristas curadas son hechos con informe abrible
     systemsp = next(e for e in graph["edges"] if e["source_name"] == "SystemSP.rar")
     assert systemsp["confidence"] == "hecho"

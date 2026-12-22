@@ -1797,7 +1797,8 @@ Las copias recuperadas alimentan automáticamente el análisis estático, string
 <table><tr><th>artefacto</th><th>tipo</th><th>bytes</th><th>estado</th><th>panel</th><th>nota</th></tr>
 {''.join(rows)}</table></section>
 <section><h2>PYI — estructura PyInstaller parseada pasivamente</h2>
-<p style='color:#8b949e'>cookie MEI + tabla de contenidos sin ejecutar ni extraer; el detalle abre la lista de módulos embebidos.</p>
+<p style='color:#8b949e'>cookie MEI + tabla de contenidos sin ejecutar ni extraer; el detalle abre la lista de módulos embebidos.
+<a href='/old/pyi-batch'>batch-scan type-'s'</a>.</p>
 {pyi_table}</section>
 <section><h2>MIMS / RUST — estado</h2>
 <p class='warn'>mims.exe ya es analizable estáticamente tras la recuperación (ver su ficha). Su dinámico controlado
@@ -1808,6 +1809,52 @@ día-0 (MIMS-001..008) sigue pendiente y requiere sesión aislada con gate. Los 
 
 
 PYI_CACHE: dict = {}
+PYI_BATCH_CACHE: dict = {}
+
+
+@app.route("/old/pyi-batch")
+def old_pyi_batch():
+    if "scan" not in PYI_BATCH_CACHE or request.args.get("refresh") == "1":
+        PYI_BATCH_CACHE["scan"] = oldws.scan_pyinstaller_batch()
+    scan = PYI_BATCH_CACHE["scan"]
+    rows = []
+    for row in scan["rows"]:
+        caps = " ".join(f"<span class='chip st-pass'>{html.escape(cap)}</span>" for cap in row.get("capabilities", []))
+        if not caps:
+            caps = "<span style='color:#8b949e'>—</span>"
+        transforms = " → ".join(row.get("transforms", [])) or "sin desenvolver"
+        iocs = row.get("iocs", {})
+        ioc_bits = []
+        if iocs.get("telegram_bot_ids"):
+            ioc_bits.append("bots " + ",".join(iocs["telegram_bot_ids"]))
+        if iocs.get("telegram_chat_ids"):
+            ioc_bits.append("chats " + ",".join(iocs["telegram_chat_ids"]))
+        if iocs.get("extension_ids"):
+            ioc_bits.append(f"{len(iocs['extension_ids'])} ext")
+        if iocs.get("domains"):
+            ioc_bits.append(f"{len(iocs['domains'])} dominios")
+        state = f"<span class='st-fail'>{html.escape(row['error'])}</span>" if row.get("error") else caps
+        rows.append(
+            f"<tr><td><a href='/artefacto/{row['artifact_sha256']}'>{html.escape(row['artifact'])}</a><br>"
+            f"<small style='color:#8b949e'>{html.escape(row['entry'])} · {row['entry_size']:,} bytes</small></td>"
+            f"<td>{row.get('layers_unwrapped', 0)}</td><td class='fld'>{html.escape(transforms)}</td>"
+            f"<td>{html.escape(str(row.get('final_kind') or '—'))}<br><small>{str(row.get('final_sha256') or '—')[:16]}</small></td>"
+            f"<td>{state}</td><td class='fld'>{html.escape(' · '.join(ioc_bits) or '—')}</td>"
+            f"<td>{row['pyz_modules']}<br><small style='color:#8b949e'>{row['pyz_third_party_count']} raíces 3rd-party</small></td></tr>")
+    family_rows = "".join(
+        f"<tr><td><code>{html.escape(family['final_sha256'][:16])}</code></td><td>{len(family['members'])}</td>"
+        f"<td class='fld'>{html.escape(', '.join(family['members']))}</td></tr>"
+        for family in scan["final_families"] if family["final_sha256"] != "sin-final")
+    body = f"""<section><h2>PYI batch — type-'s' desenvueltos pasivamente</h2>
+<p><a href='/old'>volver a OLD</a> · <a href='/old/pyi-batch?refresh=1'>recalcular</a> ·
+<b>{scan['entry_count']}</b> entradas type-'s' en <b>{scan['artifacts_with_type_s']}</b> artefactos ·
+<b>{scan['unwrapped_count']}</b> con cadena invertida · <b>{scan['prysmax_count']}</b> perfiles stealer.
+Todo se procesa en memoria; los tokens se redactan y no se escriben payloads.</p>
+<table><tr><th>artefacto/entrada</th><th>capas</th><th>transformaciones</th><th>final</th><th>capacidades</th><th>IOCs seguros</th><th>PYZ</th></tr>
+{''.join(rows)}</table></section>
+<section><h2>Familias por hash final</h2>
+<table><tr><th>final sha256</th><th>miembros</th><th>entradas</th></tr>{family_rows}</table></section>"""
+    return page(body)
 
 
 @app.route("/old/pyi/<sha256>")

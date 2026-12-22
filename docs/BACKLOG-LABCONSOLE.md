@@ -373,7 +373,30 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   (AES en todos los modos, hashes) — fuerte indicio de stealer/clipper con cifrado propio.
 
 Pendiente dentro de PYI: decompilacion opcional de bytecode (pycdc/decompyle3 externo,
-solo lectura) y analisis por lotes de modulos propios no-stdlib.
+solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0.7j.
+
+## Estado — 2026-12-22 (incremento PYI-BATCH v0.7j)
+
+- `old_workspace.scan_pyinstaller_batch` procesa en memoria las **9 entradas type-'s'**
+  accesibles, desenvuelve las cadenas conocidas, perfila finales Python-source y
+  marshal-code, resume raices third-party del PYZ y exporta solo metadatos JSON
+  serializables con tokens redactados. Vista agregada: `/old/pyi-batch`.
+- Cuatro entradas completan desenvuelto: x3imvjlb, postevak, os6a5v5a y maxi. Se
+  confirman los hashes esperados de x3imvjlb/postevak y se documentan dos finales
+  nuevos: os6a5v5a (`8efd2672...61b8be`, Prysmax Python fuente) y maxi
+  (`a9be2a33...8dbdfec`, Prysmax marshal compilado).
+- os6a5v5a comparte bot_id `7567673437` y chat_id `6820575341` con x3imvjlb; maxi usa
+  bot_id `7675556882` y el mismo chat_id. Tokens siempre redactados. maxi añade
+  enumeracion/robo de plataformas gaming (Steam/Epic/EA/Riot/Ubisoft/Battle.net/Roblox/
+  Rockstar/Minecraft).
+- kamzat.exe y Windows_Compatibility_Agent.exe producen el mismo marshal final
+  `b6be41fc...b447eb` byte a byte. Grafo curado ampliado con os6↔x3, maxi↔x3 y
+  kamzat↔WCA; evidencia en `reports/analysis/PYINSTALLER-BATCH-SCAN-20261222.md`.
+- `PRYSMAX_Python_Stealer_Core` queda revalidada contra los tres finales desenvueltos
+  x3imvjlb/os6a5v5a/maxi; los tres contenedores crudos siguen negativos por compresion/crypter.
+- Robustez: el perfil marshal evita `dis` sobre code objects anidados porque los
+  payloads Python 3.14 pueden provocar `IndexError`/segfault bajo host Python 3.13.
+  El batch-scan ya no aborta ante WCA Python 3.14.
 
 Detalle historico (ya resuelto en este incremento): parseo interno del PYZ (typecode z) para modulos de libreria,
 decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.

@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (~78 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (~79 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,8 +29,10 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **Aplicar `unwrap_python_loader` a los type-'s' restantes** y batch-scan de módulos
-   no-stdlib del PYZ de x3imvjlb (605 módulos — revisar si alguno es propio además del stub).
+2. **Perfilado profundo de payloads marshal ya inventariados** — especialmente WCA
+   Python 3.14 (`Windows Compatibility Agent.exe` / Host) y el payload común
+   kamzat/WCA (`b6be41fc...`). Requiere parser/decompilador seguro para bytecode 3.14;
+   el batch-scan pasivo ya está resuelto.
 3. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
    ejecutivo…), export PDF, sellado del ledger. **IOC restante**: export STIX 2.1.
 4. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
@@ -38,9 +40,10 @@ aún no pusheados. Consola:
 
 Resueltos en esta sesión: **reversing completo de x3imvjlb** (ver
 `reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md`), **parseo RAR5 pasivo de
-mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contenedores)
-y **detecciones Prysmax/CDP** (`prysmax_python_stealer.yar`, `prysmax_rust_stealer.yar`,
-`prysmax_cdp_browser_relaunch.yml`).
+mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contenedores),
+**detecciones Prysmax/CDP** (`prysmax_python_stealer.yar`, `prysmax_rust_stealer.yar`,
+`prysmax_cdp_browser_relaunch.yml`) y **batch-scan pasivo PyInstaller type-'s'** de las
+9 entradas accesibles (`/old/pyi-batch`, informe `PYINSTALLER-BATCH-SCAN-20261222.md`).
 
 ## Hallazgos clave de esta sesión (para no re-descubrir)
 
@@ -48,11 +51,16 @@ y **detecciones Prysmax/CDP** (`prysmax_python_stealer.yar`, `prysmax_rust_steal
   webhook Discord, propagación USB.
 - x3imvjlb: Prysmax Python stealer completo recuperado pasivamente (4 transforms; XOR 94;
   chat_id Telegram 6820575341; cadena CDP también presente); PyCryptodome completo en PYZ.
+- os6a5v5a.exe: otra variante Prysmax Python fuente (hash final `8efd2672...`), mismo bot/chat
+  que x3imvjlb. maxi.exe: variante Prysmax marshal compilada (`a9be2a33...`), robo gaming,
+  bot_id `7675556882` y mismo chat_id; tokens siempre redactados.
+- kamzat.exe y Windows_Compatibility_Agent.exe comparten exactamente el mismo payload
+  type-'s' `max` de 6.216 bytes (`b6be41fc...`).
 - zachar.exe y maximusz.exe: **mismo stealer Rust, dos builds** (92,7% strings compartidos);
   roban tokens Discord, sesiones Instagram/Reddit/TikTok, credenciales Chromium (Local
   State, Brave/Opera/Yandex/Edge), clipboard; cadena CDP taskkill+remote-debugging-port;
   geolocalización ipify/ipwhois; persistencia delegada en la cadena, no en el stealer.
-- Grafo: 22 aristas, 0 evidencias rotas. Wallet 0x880Ef418… compartido WCA↔appy.exe.
+- Grafo: 27 aristas, 0 evidencias rotas. Wallet 0x880Ef418… compartido WCA↔appy.exe.
 - Integridad del corpus 52/52 verificada; custodia hash-chain operativa.
 
 ## Convenciones del repo
