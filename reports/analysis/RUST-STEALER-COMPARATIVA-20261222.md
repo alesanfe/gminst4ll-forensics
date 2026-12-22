@@ -32,3 +32,15 @@ categoria. Nada ejecutado. Datos crudos reproducibles desde la consola.
 
 - zachar.exe —[misma-familia]→ maximusz.exe: **hecho** (este documento) — mismo arbol fuente.
 - zachar2.exe —[version-empaquetada-de]→ zachar.exe: indicio reforzado (creds:40 compartidos).
+
+## Cuantificacion zachar vs maximusz (ampliacion)
+
+- **3.202 strings exactos compartidos** de 3.454 totales en zachar (**92,7%**) y 4.109
+  en maximusz — solapamiento abrumador, muy por encima de lo explicable por crates comunes.
+- Cadenas compartidas significativas: rutas de clientes Discord ("Discord Canary",
+  "PTB", "Development"), "Discord Tokens: ", "Token descartado (falso positivo): ",
+  `src/modules/wallets/mod.rs` — incluida la logica de filtrado de falsos positivos,
+  identica en ambas builds.
+- Layout PE casi identico (mismas 10 secciones Rust tipicas; maximusz anade .rsrc);
+  imphash distinto (306 vs 314 imports) — consistente con **dos builds del mismo
+  fuente en momentos distintos**, no con copia byte a byte.
