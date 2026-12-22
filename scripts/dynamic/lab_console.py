@@ -33,8 +33,10 @@ import sys
 import threading
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import lab_isolation as isolation
+import lab_workspace as workspace
 
 REPO = Path(__file__).resolve().parents[2]
 MATRIX_CSV = REPO / "detection" / "protocols" / "pulsar_protobuf_matrix.csv"
@@ -551,6 +553,15 @@ button.danger{background:#9e2a2b}label{display:block;margin:8px 0 2px;color:#8b9
 section{border:1px solid #30363d;border-radius:6px;padding:14px;margin:14px 0}
 h2{margin:0 0 10px;font-size:15px;color:#58a6ff}h3{font-size:13px;color:#8b949e}
 pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+.tab{border:1px solid #30363d;border-bottom:0;padding:7px 10px;border-radius:5px 5px 0 0;color:#8b949e;text-decoration:none;background:#0d1117}
+.tab.active{color:#c9d1d9;background:#161b22;border-color:#58a6ff}
+.tab.st-pass{border-top-color:#3fb950}.tab.st-warn{border-top-color:#d29922}.tab.st-fail{border-top-color:#f85149}
+.chip{display:inline-block;border:1px solid #30363d;border-radius:10px;padding:2px 7px;margin:2px;font-size:11px}
+.evidence-card{border:1px solid #30363d;border-radius:6px;padding:10px;margin:10px 0;background:#010409}
+.evidence-card h3{margin-top:0}.evidence-card ul{margin-bottom:0;padding-left:20px}
+.empty{border:1px dashed #30363d;border-radius:6px;padding:14px;color:#8b949e;background:#010409}
+.report-view span{display:block;white-space:pre-wrap}
 </style>
 <nav><b>lab console</b>
 <a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/tasking>tasking windate32</a><a href=/c2>pulsar c2</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
@@ -754,6 +765,145 @@ def load_registry() -> dict:
     return {"artifacts": [], "artifact_count": 0, "errors": []}
 
 
+# ------------------------------------------------------------- workspace WS
+def ws_state_class(state: str) -> str:
+    if state in {"disponible", "documentado"}:
+        return "st-pass"
+    if state == "pendiente":
+        return "st-fail"
+    return "st-warn"
+
+
+def ws_chip(label: str, state: str) -> str:
+    return f"<span class='chip {ws_state_class(state)}'>{html.escape(label)}: {html.escape(state)}</span>"
+
+
+def report_url(relpath: str, line: int = 0) -> str:
+    url = "/reporte/" + quote(relpath, safe="/")
+    return f"{url}#L{line}" if line else url
+
+
+def evidence_ref(ref: str) -> str:
+    if ref.startswith("reports/") or ref == "BACKLOG.md":
+        return f"<a href='{report_url(ref)}'>{html.escape(ref)}</a>"
+    return html.escape(ref)
+
+
+def render_evidence_items(matches: list[dict], empty: str, limit: int = 8) -> str:
+    if not matches:
+        return f"<div class='empty'>{html.escape(empty)}</div>"
+    cards = []
+    for match in matches[:limit]:
+        cats = " ".join(ws_chip(workspace.CATEGORY_LABELS.get(cat, cat), "documentado")
+                        for cat in match.get("categories", []))
+        excerpts = []
+        for item in match.get("excerpts", [])[:3]:
+            line = int(item.get("line", 0))
+            excerpts.append(
+                f"<li><a href='{report_url(match['path'], line)}'>L{line}</a> "
+                f"<span class='fld'>{html.escape(item.get('text', ''))}</span></li>")
+        terms = ", ".join(html.escape(term) for term in match.get("terms", [])[:4])
+        cards.append(
+            f"<div class='evidence-card'><h3><a href='{report_url(match['path'])}'>{html.escape(match['title'])}</a></h3>"
+            f"<p><small>{html.escape(match['path'])} · fecha {html.escape(match.get('date', 'sin-fecha'))} · match: {terms}</small></p>"
+            f"<p>{cats}</p><ul>{''.join(excerpts)}</ul></div>")
+    more = ""
+    if len(matches) > limit:
+        more = f"<p style='color:#8b949e'>+{len(matches) - limit} evidencias adicionales en la pestaña Evidencias.</p>"
+    return "".join(cards) + more
+
+
+def render_relationships(relations: list[dict]) -> str:
+    if not relations:
+        return "<div class='empty'>Sin relaciones documentadas todavía. Las aristas futuras CAM exigirán evidencia por relación.</div>"
+    rows = []
+    for edge in relations:
+        other = edge.get("other", {})
+        sha = str(other.get("sha256", ""))
+        label = html.escape(str(other.get("name", "?")))
+        if re.fullmatch(r"[0-9a-f]{64}", sha):
+            label = f"<a href='/artefacto/{sha}'>{label}</a>"
+        conf = html.escape(str(edge.get("confidence", "indicio")))
+        conf_cls = "st-pass" if conf == "hecho" else ("st-manual" if conf == "hipotesis" else "st-warn")
+        rows.append(
+            f"<tr><td>{label}<br><small style='color:#8b949e'>{html.escape(str(other.get('path', '')))}</small></td>"
+            f"<td>{html.escape(str(edge.get('type', '')))}</td><td class='{conf_cls}'>{conf}</td>"
+            f"<td class='fld'>{html.escape(str(edge.get('note', '')))}</td><td>{evidence_ref(str(edge.get('evidence', '')))}</td></tr>")
+    return ("<table><tr><th>artefacto relacionado</th><th>tipo arista</th><th>confianza</th><th>nota</th><th>evidencia</th></tr>"
+            + "".join(rows) + "</table>")
+
+
+def render_profile(rows: list[dict]) -> str:
+    rendered = []
+    for row in rows:
+        state = row.get("state", "pendiente")
+        if str(state).startswith("disponible"):
+            cls = "st-pass"
+        elif state == "pendiente":
+            cls = "st-fail"
+        else:
+            cls = "st-warn"
+        rendered.append(f"<tr><td>{html.escape(row.get('analysis', ''))}</td><td class='{cls}'><b>{html.escape(state)}</b></td>"
+                        f"<td class='fld'>{html.escape(row.get('note', ''))}</td></tr>")
+    return "<table><tr><th>análisis</th><th>estado/aplicabilidad</th><th>nota</th></tr>" + "".join(rendered) + "</table>"
+
+
+def artifact_repo_path(art: dict) -> Path | None:
+    raw = Path(str(art.get("path", "")))
+    if raw.is_absolute() or ".." in raw.parts:
+        return None
+    try:
+        candidate = (REPO / raw).resolve()
+        if candidate.is_relative_to(REPO.resolve()):
+            return candidate
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+def artifact_static_block(art: dict) -> str:
+    static_block = ""
+    apath = artifact_repo_path(art)
+    if apath and apath.exists() and art["size"] < 20 * 1024 * 1024:
+        try:
+            data = apath.read_bytes()
+            strs = re.findall(rb"[\x20-\x7e]{8,}", data)
+            hits = sorted({s.decode() for s in strs if re.search(
+                rb"(?i)(http|\.exe|\.bat|powershell|rustc|wallet|bc1|0x[a-f0-9]{30,})", s)} )[:25]
+            if hits:
+                static_block = ("<h3>Strings destacados (pasivo)</h3><pre>" +
+                                html.escape("\n".join(hits)) + "</pre>")
+            if art.get("type") in {"BAT", "PS1", "VBS", "Lua", "Python", "script/texto"}:
+                preview = data[:8192].decode("utf-8", "replace")
+                numbered = "\n".join(f"{idx:04d}  {line}" for idx, line in enumerate(preview.splitlines(), 1))
+                static_block += ("<h3>Contenido script/texto (pasivo, primeros 8KB)</h3><pre>" +
+                                 html.escape(numbered) + "</pre>")
+            hexv = data[:256].hex()
+            hexrows = " ".join(hexv[i:i + 32] for i in range(0, len(hexv), 32))
+            static_block += f"<h3>Cabecera (hex, 256B)</h3><pre style='letter-spacing:1px'>{hexrows}</pre>"
+        except (PermissionError, OSError):
+            static_block = "<p class='warn'>lectura bloqueada (Defender) — usar cuarentena RAR</p>"
+    elif art["source"] == "wlt56-git-blob":
+        static_block = "<p class='warn'>blob solo-git: sin copia en checkout. Recuperar con <code>git cat-file</code></p>"
+    return static_block or "<div class='empty'>Sin vista estática local disponible para esta fuente.</div>"
+
+
+def render_iocs(iocs: dict) -> str:
+    parts = []
+    labels = {"urls": "URLs", "domains": "dominios", "ips": "IPs", "wallets": "wallets"}
+    for key, label in labels.items():
+        values = iocs.get(key, [])
+        if values:
+            parts.append(f"<h3>{label}</h3><pre>{html.escape(chr(10).join(values))}</pre>")
+    return "".join(parts) or "<div class='empty'>No se han extraído IOCs de las evidencias enlazadas.</div>"
+
+
+def render_history(events: list[dict]) -> str:
+    rows = "".join(f"<tr><td>{html.escape(item.get('date', ''))}</td><td>{html.escape(item.get('event', ''))}</td>"
+                   f"<td class='fld'>{html.escape(item.get('detail', ''))}</td></tr>" for item in events)
+    return "<table><tr><th>fecha</th><th>evento</th><th>detalle</th></tr>" + rows + "</table>"
+
+
 @app.route("/artefactos")
 def artefactos():
     reg = load_registry()
@@ -789,12 +939,7 @@ fuente: {html.escape(reg.get('generated', '?'))}</p></section>"""
     return page(body)
 
 
-@app.route("/artefacto/<sha256>")
-def artefacto(sha256: str):
-    reg = load_registry()
-    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
-    if not art:
-        return page("<p class='err'>artefacto no encontrado en el registro</p>"), 404
+def artifact_meta_table(art: dict) -> str:
     meta_rows = "".join(f"<tr><td style='color:#8b949e'>{k}</td><td>{html.escape(str(v))}</td></tr>"
                         for k, v in [
         ("nombre original", art["name"]), ("sha256", art["sha256"]), ("sha1", art["sha1"]),
@@ -805,31 +950,116 @@ def artefacto(sha256: str):
         ("adquisición", art["acquired"]), ("estado análisis", art["analysis_state"]),
         ("etiquetas", ", ".join(art.get("tags", [])) or "-"),
         ("aliases", ", ".join(art.get("aliases", [])) or "-")])
-    # analisis estatico on-demand: strings destacados (pasivo, solo lectura)
-    static_block = ""
-    apath = REPO / art["path"]
-    if apath.exists() and art["size"] < 20 * 1024 * 1024:
-        try:
-            data = apath.read_bytes()
-            strs = re.findall(rb"[\x20-\x7e]{8,}", data)
-            hits = sorted({s.decode() for s in strs if re.search(
-                rb"(?i)(http|\.exe|\.bat|powershell|rustc|wallet|bc1|0x[a-f0-9]{30,})", s)} )[:25]
-            if hits:
-                static_block = ("<h3>Strings destacados (pasivo)</h3><pre>" +
-                                html.escape("\n".join(hits)) + "</pre>")
-            hexv = data[:256].hex()
-            hexrows = " ".join(hexv[i:i + 32] for i in range(0, len(hexv), 32))
-            static_block += f"<h3>Cabecera (hex, 256B)</h3><pre style='letter-spacing:1px'>{hexrows}</pre>"
-        except (PermissionError, OSError):
-            static_block = "<p class='warn'>lectura bloqueada (Defender) — usar cuarentena RAR</p>"
-    elif art["source"] == "wlt56-git-blob":
-        static_block = "<p class='warn'>blob solo-git: sin copia en checkout. Recuperar con <code>git cat-file</code></p>"
-    body = f"""<section><h2>{html.escape(art['name'])} <small style='color:#8b949e'>{art['family_label']}</small></h2>
-<table>{meta_rows}</table></section>
-<section><h2>Análisis estático</h2>{static_block}</section>
-<section><h2>Relaciones y evidencias</h2>
-<p style='color:#8b949e'>grafo de campañas (CAM) y evidencias vinculadas — pendiente v0.2+.
-Ver informes existentes en <code>reports/analysis/</code>.</p></section>"""
+    return f"<table>{meta_rows}</table>"
+
+
+def render_workspace_tab(tab: str, art: dict, ws: dict) -> str:
+    evidence_by_category = ws.get("evidence_by_category", {})
+    if tab == "metadatos":
+        return f"<section><h2>Metadatos</h2>{artifact_meta_table(art)}</section>"
+    if tab == "estatico":
+        return ("<section><h2>Estático — perfil y análisis aplicables</h2>" + render_profile(ws["profile"]) +
+                "<h3>Vista pasiva local</h3>" + artifact_static_block(art) + "</section>")
+    if tab == "comportamiento":
+        return ("<section><h2>Comportamiento</h2><p style='color:#8b949e'>Solo evidencia documentada; no se ejecuta la muestra desde esta ficha.</p>" +
+                render_evidence_items(evidence_by_category.get("comportamiento", []),
+                                      "Sin comportamiento documentado para este artefacto. Falta dinámico aislado o replay controlado.") +
+                "</section>")
+    if tab == "red":
+        return ("<section><h2>Red/C2</h2>" +
+                render_evidence_items(evidence_by_category.get("red", []),
+                                      "Sin evidencias de red/C2 enlazadas todavía.") +
+                "<h3>IOCs extraídos de evidencias</h3>" + render_iocs(ws["iocs"]) + "</section>")
+    if tab == "persistencia":
+        return ("<section><h2>Persistencia</h2>" +
+                render_evidence_items(evidence_by_category.get("persistencia", []),
+                                      "Sin persistencia documentada específicamente. Revisar dinámico/Sysmon pendiente.") +
+                "</section>")
+    if tab == "archivos":
+        family_rows = "".join(
+            f"<tr><td><a href='/artefacto/{other['sha256']}'>{html.escape(other['name'])}</a><br>"
+            f"<small style='color:#8b949e'>{html.escape(other['path'])}</small></td><td>{html.escape(other['type'])}</td>"
+            f"<td><small>{other['sha256'][:16]}…</small></td></tr>" for other in ws.get("same_family", []))
+        family_table = ("<h3>Misma familia (clasificación registry)</h3><table><tr><th>artefacto</th><th>tipo</th><th>sha256</th></tr>" +
+                        family_rows + "</table>") if family_rows else ""
+        return ("<section><h2>Archivos asociados y relaciones</h2>" + render_relationships(ws["relationships"]) +
+                family_table + "</section>")
+    if tab == "evidencias":
+        return ("<section><h2>Evidencias vinculadas</h2><p style='color:#8b949e'>Correlación pasiva por hashes y nombres. Las líneas abren el informe fuente con número de línea.</p>" +
+                render_evidence_items(ws["evidence"], "No hay informes enlazados automáticamente para este artefacto.", limit=30) +
+                "</section>")
+    if tab == "historial":
+        return "<section><h2>Historial</h2>" + render_history(ws["history"]) + "</section>"
+
+    coverage = " ".join(ws_chip(label, ws["coverage"].get(key, "pendiente")) for key, label in ws["tabs"])
+    key_matches = ws.get("evidence", [])[:3]
+    return f"""<section><h2>Resumen de cobertura</h2>
+<p>{coverage}</p>
+<p style='color:#8b949e'>Modalidades: <b>estático</b> pasivo disponible · <b>dinámico aislado</b> condicionado al gate LAB ·
+<b>simulación/replay</b> pendiente según workspace específico.</p>
+<h3>Análisis que corresponden</h3>{render_profile(ws['profile'])}
+<h3>Evidencias principales</h3>{render_evidence_items(key_matches, 'Sin evidencias principales automáticas; revisar pestañas de cobertura pendiente.', limit=3)}
+</section>"""
+
+
+@app.route("/artefacto/<sha256>")
+def artefacto(sha256: str):
+    reg = load_registry()
+    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
+    if not art:
+        return page("<p class='err'>artefacto no encontrado en el registro</p>"), 404
+    ws = workspace.build_workspace(art, reg, REPO)
+    tab = request.args.get("tab", "resumen")
+    valid_tabs = {key for key, _label in ws["tabs"]}
+    if tab not in valid_tabs:
+        tab = "resumen"
+    links = []
+    for key, label in ws["tabs"]:
+        cls = "tab active" if key == tab else "tab"
+        coverage_state = ws["coverage"].get(key, "pendiente")
+        links.append(f"<a class='{cls} {ws_state_class(coverage_state)}' href='/artefacto/{sha256}?tab={key}'>{html.escape(label)}</a>")
+    variants = [other for other in reg["artifacts"] if other["name"] == art["name"] and other["sha256"] != sha256]
+    ambiguity = ""
+    if variants:
+        ambiguity = ("<p class='warn'>Aviso de identidad: hay otro artefacto con el mismo nombre y distinto hash; "
+                     "la correlación por nombre puede mezclar variantes. Contrastar siempre SHA-256.</p>")
+    body = f"""<section><h2>{html.escape(art['name'])} <small style='color:#8b949e'>{html.escape(art['family_label'])}</small></h2>
+<p><small>{html.escape(art['path'])} · <a href='/artefactos'>volver al registro</a></small></p>{ambiguity}
+<div class='tabs'>{''.join(links)}</div></section>
+{render_workspace_tab(tab, art, ws)}"""
+    return page(body)
+
+
+def safe_report_path(relpath: str) -> Path | None:
+    if "\\" in relpath or ".." in Path(relpath).parts:
+        return None
+    candidate = (REPO / relpath).resolve()
+    try:
+        if relpath == "BACKLOG.md" and candidate == (REPO / "BACKLOG.md").resolve():
+            return candidate
+        reports_root = (REPO / "reports").resolve()
+        if relpath.startswith("reports/") and candidate.is_relative_to(reports_root) and candidate.suffix.lower() == ".md":
+            return candidate
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+@app.route("/reporte/<path:relpath>")
+def reporte(relpath: str):
+    path = safe_report_path(relpath)
+    if path is None or not path.exists():
+        return page("<p class='err'>informe no encontrado o fuera de la raíz permitida</p>"), 404
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError as exc:
+        return page(f"<p class='err'>no se pudo leer informe: {html.escape(str(exc))}</p>"), 500
+    rendered = "".join(f"<span id='L{idx}'>{idx:04d}  {html.escape(line)}</span>"
+                       for idx, line in enumerate(lines, 1))
+    title = next((line.lstrip("# ") for line in lines if line.startswith("#")), path.name)
+    body = f"""<section><h2>{html.escape(title)}</h2>
+<p><small>{html.escape(path.relative_to(REPO).as_posix())} · visor pasivo de evidencia · <a href='/artefactos'>volver a artefactos</a></small></p>
+<pre class='report-view'>{rendered}</pre></section>"""
     return page(body)
 
 

@@ -52,6 +52,29 @@ Nota de transicion: los paneles operativos WinDate32/Pulsar se mantienen por aho
 solo se les ha añadido gate/confirmacion/trazabilidad. La conversion a documentado/simulado
 sigue correspondiendo a FASE 4-5.
 
+## Estado de ejecucion — 2026-12-22 (FASE 3, incremento WS v0.2)
+
+Implementado primer corte navegable de **WS-001..016**:
+
+- `scripts/dynamic/lab_workspace.py` enriquece pasivamente cada artefacto sin ejecutarlo:
+  correlacion por hash/nombre con informes, categorias de evidencia, perfil de analisis
+  aplicable, relaciones documentadas, IOCs de evidencias y cronologia.
+- `/artefacto/<sha256>` tiene pestañas completas: resumen, metadatos, estatico,
+  comportamiento, red/C2, persistencia, archivos asociados, evidencias e historial.
+  Cada pestaña muestra cobertura (`disponible/documentado/parcial/pendiente`) para
+  hacer visible lo que falta en vez de simular completitud.
+- La pestaña estatica incluye perfil por naturaleza (PE, script, contenedor, Rust,
+  PyInstaller, packing), strings/cabecera hex y visor pasivo numerado para scripts.
+- Las evidencias abren `/reporte/<ruta>#L<n>` con visor pasivo de lineas; las aristas
+  iniciales tienen tipo, confianza (`hecho/indicio`), nota y enlace a evidencia.
+- Se distinguen variantes de mismo nombre sin fusionar hashes (importante para los dos
+  `appy.exe`); la UI avisa cuando la correlacion por nombre puede mezclar variantes.
+
+Limitaciones explicitas que quedan abiertas: la correlacion es heuristica por
+hash/nombre y no un backend de relaciones; no hay ingesta estructurada de Sysmon/PCAP
+en las fichas; CAM-001..012 seguira siendo el grafo completo con evidencia obligatoria;
+imports/secciones/firma PE y analizadores STA completos siguen pendientes.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
