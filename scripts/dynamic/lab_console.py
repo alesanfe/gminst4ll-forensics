@@ -35,6 +35,7 @@ import time
 from pathlib import Path
 from urllib.parse import quote
 
+import campaign_graph as camgraph
 import lab_isolation as isolation
 import lab_workspace as workspace
 import old_workspace as oldws
@@ -572,7 +573,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -1228,6 +1229,134 @@ dirección {html.escape(str(decoded.get('direction')))} · {len(data)} bytes</p>
 <h3>Árbol protobuf genérico</h3>{render_decoded_tree(decoded, entry)}
 <h3>Hex</h3><pre>{html.escape(hex_dump(data))}</pre></section>"""
     return page(body)
+
+
+# ------------------------------------------------------------- grafo de campaña
+GRAPH_CACHE: dict = {"ts": 0.0, "data": None}
+
+
+def get_graph(max_age: int = 120) -> dict:
+    now = time.time()
+    if GRAPH_CACHE["data"] is None or now - GRAPH_CACHE["ts"] > max_age:
+        GRAPH_CACHE["data"] = camgraph.build_graph(REPO)
+        GRAPH_CACHE["ts"] = now
+    return GRAPH_CACHE["data"]
+
+
+def render_graph_svg(nodes: list[dict], edges: list[dict], width: int = 1180, height: int = 640) -> str:
+    import math
+    cx, cy = width / 2, height / 2
+    radius = min(width, height) / 2 - 90
+    positions = {}
+    count = max(len(nodes), 1)
+    for index, node in enumerate(sorted(nodes, key=lambda n: (n["family"], n["name"]))):
+        angle = 2 * math.pi * index / count - math.pi / 2
+        positions[node["id"]] = (cx + radius * math.cos(angle), cy + radius * math.sin(angle))
+    conf_style = {
+        "hecho": ("#3fb950", "none", "1.8"),
+        "indicio": ("#d29922", "6,4", "1.4"),
+        "hipotesis": ("#8b949e", "2,5", "1.0"),
+    }
+    class_letter = {"contenedor": "C", "distribución": "D", "misma-familia": "F", "infraestructura": "I", "variante": "V", "otro": "?"}
+    parts = [f"<svg width='{width}' height='{height}' style='background:#010409;border:1px solid #30363d;border-radius:6px'>"]
+    for edge in edges:
+        if edge["source"] not in positions or edge["target"] not in positions:
+            continue
+        x1, y1 = positions[edge["source"]]
+        x2, y2 = positions[edge["target"]]
+        color, dash, sw = conf_style.get(edge["confidence"], conf_style["hipotesis"])
+        if not edge["evidence_ok"]:
+            color, dash = "#f85149", "3,3"
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        bendx, bendy = mx + (my - cy) * 0.15, my - (mx - cx) * 0.15
+        title = html.escape(f"{edge['source_name']} —[{edge['type']}]→ {edge['target_name']} ({edge['confidence']})")
+        parts.append(f"<path d='M{x1:.0f},{y1:.0f} Q{bendx:.0f},{bendy:.0f} {x2:.0f},{y2:.0f}' fill='none' "
+                     f"stroke='{color}' stroke-width='{sw}' stroke-dasharray='{dash}' opacity='0.75'>"
+                     f"<title>{title}</title></path>")
+        lx, ly = (x1 + x2) / 2 + (bendx - mx) * 0.6, (y1 + y2) / 2 + (bendy - my) * 0.6
+        parts.append(f"<text x='{lx:.0f}' y='{ly:.0f}' fill='#8b949e' font-size='9' text-anchor='middle'>"
+                     f"{class_letter.get(edge['class'], '?')}<title>{title}</title></text>")
+    for node in sorted(nodes, key=lambda n: n["name"]):
+        x, y = positions[node["id"]]
+        label = node["name"] if len(node["name"]) <= 22 else node["name"][:20] + "…"
+        parts.append(f"<a href='/artefacto/{node['id']}'>"
+                     f"<circle cx='{x:.0f}' cy='{y:.0f}' r='7' fill='#1f6feb' stroke='#58a6ff' stroke-width='1.5'>"
+                     f"<title>{html.escape(node['name'])} · {html.escape(node['family'])} · {node['type']}</title></circle>"
+                     f"<text x='{x:.0f}' y='{y + 20:.0f}' fill='#c9d1d9' font-size='10' text-anchor='middle'>{html.escape(label)}</text></a>")
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+@app.route("/grafo")
+def grafo():
+    graph = get_graph()
+    edges = graph["edges"]
+    nodes = graph["nodes"]
+    confidence = request.args.get("confianza", "")
+    edge_type = request.args.get("tipo", "")
+    family = request.args.get("familia", "").lower()
+    filtered = []
+    for edge in edges:
+        if confidence and edge["confidence"] != confidence:
+            continue
+        if edge_type and edge["class"] != edge_type:
+            continue
+        if family:
+            node_ids = {edge["source"], edge["target"]}
+            node_fams = {n["family"].lower() for n in nodes if n["id"] in node_ids}
+            if not any(family in fam for fam in node_fams):
+                continue
+        filtered.append(edge)
+    used = {e["source"] for e in filtered} | {e["target"] for e in filtered}
+    vis_nodes = [n for n in nodes if n["id"] in used]
+    stats = graph["stats"]
+    type_rows = "".join(f"<tr><td>{html.escape(t)}</td><td>{c}</td></tr>" for t, c in sorted(stats["by_type"].items()))
+    edge_rows = []
+    for edge in filtered:
+        conf_class = {"hecho": "st-pass", "indicio": "st-warn", "hipotesis": "st-manual"}.get(edge["confidence"], "")
+        if edge["evidence_ok"] and edge["evidence_path"].endswith(".md"):
+            ev_html = f"<a href='{report_url(edge['evidence_path'])}'>abrir evidencia</a>"
+        elif edge["evidence_ok"]:
+            ev_html = f"<span class='st-pass'>{html.escape(edge['evidence_path'][:60])}</span>"
+        else:
+            ev_html = f"<span class='st-fail'>sin evidencia abrible</span>"
+        edge_rows.append(
+            f"<tr><td><a href='/artefacto/{edge['source']}'>{html.escape(edge['source_name'])}</a></td>"
+            f"<td>{html.escape(edge['type'])}</td>"
+            f"<td><a href='/artefacto/{edge['target']}'>{html.escape(edge['target_name'])}</a></td>"
+            f"<td class='{conf_class}'><b>{html.escape(edge['confidence'])}</b></td>"
+            f"<td>{ev_html}</td><td class='fld'>{html.escape(edge['note'])}</td></tr>")
+    conf_opts = "".join(f"<option {'selected' if c == confidence else ''}>{c}</option>" for c in ["", "hecho", "indicio", "hipotesis"])
+    type_opts = "".join(f"<option {'selected' if t == edge_type else ''}>{t}</option>" for t in ["", "contenedor", "distribución", "misma-familia", "infraestructura", "variante", "otro"])
+    body = f"""<section><h2>Grafo de relaciones de la campaña</h2>
+<p><b>{stats['nodes']}</b> nodos conectados · <b>{stats['edges']}</b> aristas · {stats['orphans']} artefactos aún aislados ·
+evidencia rota: <b class='{'st-fail' if stats['evidence_broken'] else 'st-pass'}'>{stats['evidence_broken']}</b></p>
+<p><span class='chip st-pass'>— hecho</span><span class='chip st-warn'>- - indicio</span><span class='chip st-manual'>·· hipótesis</span>
+<span class='chip st-fail'>evidencia no abrible</span> · letras de arista: C contenedor · D distribución · F familia · I infraestructura · V variante</p>
+<p style='color:#8b949e'>Regla de aceptación: toda arista abre su evidencia — las que no, se dibujan degradadas y nunca como hechos.
+Hipótesis no se dibujan como hechos (trazo punteado tenue). <a href='/grafo/export?fmt=json'>export json</a> ·
+<a href='/grafo/export?fmt=csv'>csv</a></p>
+<form method=get style='display:flex;gap:8px;margin-bottom:8px'>
+<select name=confianza><option value=''>confianza…</option>{conf_opts}</select>
+<select name=tipo><option value=''>tipo…</option>{type_opts}</select>
+<input name=familia value='{html.escape(family)}' placeholder='familia contiene…'><button>filtrar</button></form>
+{render_graph_svg(vis_nodes, filtered)}</section>
+<section><h2>Aristas ({len(filtered)})</h2>
+<table><tr><th>origen</th><th>tipo</th><th>destino</th><th>confianza</th><th>evidencia</th><th>nota</th></tr>
+{''.join(edge_rows)}</table>
+<h3>Por tipo</h3><table><tr><th>tipo</th><th>n</th></tr>{type_rows}</table></section>"""
+    return page(body)
+
+
+@app.route("/grafo/export")
+def grafo_export():
+    fmt = request.args.get("fmt", "json")
+    graph = get_graph()
+    content = camgraph.export_edges(graph, fmt)
+    mime = "text/csv" if fmt == "csv" else "application/json"
+    from flask import Response
+    return Response(content, mimetype=mime, headers={
+        "Content-Disposition": f"attachment; filename=campaign_edges.{fmt}"})
 
 
 # ------------------------------------------------------------- workspace OLD

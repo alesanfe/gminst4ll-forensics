@@ -209,6 +209,32 @@ empezando por `UBSER`, dinamico controlado dia-0 de mims (MIMS-001..008, requier
 sesion aislada con gate), comparador de los stubs Rust de 270KB, parseo RAR para mims.rar
 y panel PyInstaller con decompilacion de pyc.
 
+## Estado de ejecucion — 2026-12-22 (FASE 10 parcial, incremento CAM v0.7)
+
+Implementado primer corte de **CAM-001..012**:
+
+- `scripts/dynamic/campaign_graph.py` construye el grafo completo: aristas curadas con
+  evidencia documentada (10 de los 11 CURATED_EDGES resueltas), aristas estructurales
+  inferidas (contenedor/extraccion, mismo-nombre-variante) y verificacion de evidencia
+  abrible por arista (`evidence_ok` contra el filesystem).
+- `/grafo` — visualizacion SVG circular interactiva: nodos enlazados a fichas, aristas
+  curvas con color/estilo por confianza (hecho solido verde, indicio discontinuo ambar,
+  hipotesis punteado tenue — **las hipotesis nunca se dibujan como hechos**), letra de
+  clase por tipo de arista, filtros por confianza/tipo/familia, tabla de aristas con
+  enlace directo a la evidencia (`/reporte/...`) y exportacion JSON/CSV.
+- Regla de aceptacion implementada: aristas cuya evidencia no resuelve se dibujan
+  degradadas en rojo discontinuo y marcadas "sin evidencia abrible" — nunca como hechos.
+  Estado inicial: **18 nodos, 12 aristas, 0 evidencias rotas** (9 hecho / 3 indicio).
+- Limitacion documentada: la inferencia "misma-infraestructura" por solape de IOCs no
+  se activo porque los excerpts de evidencia no contienen URLs/dominios (son lineas que
+  mencionan al artefacto, no lineas de infraestructura). Activarla requiere extraer IOCs
+  del texto completo de informes con ventana de contexto y confianza hipotesis — pendiente
+  para iteracion CAM/IOC (FASE 14).
+
+Pendiente dentro de CAM: layout por comunidades/familias, timeline integrado en aristas,
+aristas de infraestructura cuando exista la extraccion IOC completa, navegacion
+vecindad-por-nodo y union con la vista de relaciones de cada ficha.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
