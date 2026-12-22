@@ -291,6 +291,14 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   Resultado: 8 aristas indicio específicas, 0 ruido masivo, 0 evidencias rotas. Hallazgo:
   el wallet 0x880Ef418… aparece tanto en WCA como en appy.exe — misma monetización.
 
+## Estado — 2026-12-22 (incremento maximusz v0.7f)
+
+- Caracterizacion pasiva completa en `reports/analysis/MAXIMUSZ-RUST-STEALER-20261222.md`:
+  maximusz.exe es un **stealer Rust de tokens Discord+wallets** con strings en español,
+  modulo `src/modules/wallets/mod.rs`, exfiltracion HTTP/2 (hyper) y VirtualProtect.
+  Matiz honesto: la regla YARA-loader detecta la familia de campaña, no el formato de
+  este binario — maximusz NO es loader python, es el stealer final.
+
 ## Estado — 2026-12-22 (incremento YARA-loader v0.7e)
 
 - `detection/yara/python_layered_loader.yar`: dos reglas para la familia de loaders
