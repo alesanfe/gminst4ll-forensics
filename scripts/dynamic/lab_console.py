@@ -1664,6 +1664,7 @@ marshal: {'<b class=st-pass>compatible</b>' if analysis.get('marshal_ok') else '
 primitivos (no es pickle); los code objects se inspeccionan recursivamente sin instanciar ejecución.
 La extracción queda registrada en la <a href='/custodia/artefacto/{sha256}'>cadena de custodia</a>.</p>
 {f"<h3>Capacidades/IOCs destacados ({len(interesting)})</h3><pre style='border-color:#d29922'>" + html.escape(chr(10).join(interesting[:60])) + "</pre>" if interesting else ""}
+{f"<h3>Loader detectado — capa desenvuelta pasivamente</h3><pre style='border-color:#3fb950'>" + html.escape(json.dumps(analysis["nested"], ensure_ascii=False, indent=1)) + "</pre>" if analysis.get("nested") else ""}
 <h3>Strings extraídos ({len(other)})</h3><pre>{html.escape(chr(10).join(other[:80]))}</pre>
 <h3>Nombre/imports del code object ({len(analysis.get('names', []))})</h3><pre>{html.escape(", ".join(analysis.get("names", [])[:60])) or "—"}</pre>
 <h3>Hex (primeros 512 bytes)</h3><pre>{html.escape(chr(10).join(hex_lines))}</pre></section>"""

@@ -280,6 +280,28 @@ def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
         clean.append(item)
         if len(clean) >= max_strings:
             break
+    # desenvuelto pasivo de loaders python: patron exec(marshal.loads(zlib.decompress(
+    # b64decode(...)))) — extrae el literal b64 del blob crudo y desenvuelve UNA capa
+    # sin ejecutar nada; el analisis de la capa interna queda en result["nested"].
+    import re as _re2
+    if any(n in names for n in ("marshal", "b64decode", "decompress")) or b"b64decode" in blob:
+        cands = _re2.findall(rb"[A-Za-z0-9+/]{400,}={0,2}", blob)
+        if cands:
+            try:
+                import base64 as _b64, zlib as _z2, marshal as _m2
+                raw = _b64.b64decode(cands[0])
+                try:
+                    dec = _z2.decompress(raw)
+                except Exception:
+                    dec = raw
+                inner = _m2.loads(dec)
+                result["nested"] = {
+                    "layers_unwrapped": 1, "size": len(dec),
+                    "inner_names": sorted(set(getattr(inner, "co_names", ()) or ()))[:40],
+                    "note": "capa b64+zlib+marshal desenvuelta pasivamente; puede contener mas capas cifradas",
+                }
+            except Exception:
+                pass
     result["strings"] = clean
     # imports plausibles desde strings con pinta de ruta de módulo
     result["imports"] = sorted({st for st in clean if st.isidentifier() and st in names})[:30]

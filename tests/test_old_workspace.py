@@ -141,3 +141,19 @@ def test_pyz_routes():
     response = client.get(f"/old/pyi/{sha}/pyz/Crypto.Cipher.AES")
     assert response.status_code == 200
     assert client.get(f"/old/pyi/{sha}/pyz/no.existe").status_code == 404
+
+
+def test_loader_unwrap_nested():
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "x3imvjlb.exe"), None)
+    if art is None:
+        return
+    data = (ROOT / art["path"]).read_bytes()
+    info = ow.pyinstaller_info(data=data)
+    entry = next(x for x in info["entries"] if x["type"] == "s" and not x["name"].startswith("pyi"))
+    blob = ow.extract_entry(data, info, entry)
+    analysis = ow.analyze_marshalled(blob)
+    # loader de capas: el desenvuelto pasivo automatico debe revelar la capa 2
+    assert analysis.get("nested") is not None
+    assert analysis["nested"]["layers_unwrapped"] == 1
+    assert "encrypted" in analysis["nested"]["inner_names"] or "exec" in analysis["nested"]["inner_names"]
