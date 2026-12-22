@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (~79 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (~81 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,10 +29,11 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **Perfilado profundo de payloads marshal ya inventariados** — especialmente WCA
-   Python 3.14 (`Windows Compatibility Agent.exe` / Host) y el payload común
-   kamzat/WCA (`b6be41fc...`). Requiere parser/decompilador seguro para bytecode 3.14;
-   el batch-scan pasivo ya está resuelto.
+2. **Caracterización pasiva de Windows_Compatibility_Agent_Host.exe** — su type-'s'
+   `max` quedó como `binary/unknown` (12.400 bytes) en el batch-scan; no es el marshal
+   Python 3.14 ya resuelto de Windows Compatibility Agent. Requiere identificar formato/
+   capa adicional sin ejecutar. También queda pendiente decompilación más completa de
+   bytecode 3.14 si aparece una herramienta segura.
 3. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
    ejecutivo…), export PDF, sellado del ledger. **IOC restante**: export STIX 2.1.
 4. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
@@ -42,8 +43,10 @@ Resueltos en esta sesión: **reversing completo de x3imvjlb** (ver
 `reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md`), **parseo RAR5 pasivo de
 mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contenedores),
 **detecciones Prysmax/CDP** (`prysmax_python_stealer.yar`, `prysmax_rust_stealer.yar`,
-`prysmax_cdp_browser_relaunch.yml`) y **batch-scan pasivo PyInstaller type-'s'** de las
-9 entradas accesibles (`/old/pyi-batch`, informe `PYINSTALLER-BATCH-SCAN-20261222.md`).
+`prysmax_cdp_browser_relaunch.yml`), **batch-scan pasivo PyInstaller type-'s'** de las
+9 entradas accesibles (`/old/pyi-batch`, informe `PYINSTALLER-BATCH-SCAN-20261222.md`) y
+**perfilado marshal WCA/kamzat** con reconstrucción `xdis` de Python 3.14 más reglas YARA
+(`WCA-MARSHAL-PROFILE-20261222.md`, `wca_python_loader.yar`).
 
 ## Hallazgos clave de esta sesión (para no re-descubrir)
 
@@ -55,12 +58,17 @@ mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contene
   que x3imvjlb. maxi.exe: variante Prysmax marshal compilada (`a9be2a33...`), robo gaming,
   bot_id `7675556882` y mismo chat_id; tokens siempre redactados.
 - kamzat.exe y Windows_Compatibility_Agent.exe comparten exactamente el mismo payload
-  type-'s' `max` de 6.216 bytes (`b6be41fc...`).
+  type-'s' `max` de 6.216 bytes (`b6be41fc...`): flag `patchupdate411.flag`, Dropbox
+  `start.zip`/`zoro`, ejecución de Process Guard Observer y descarga de `appy.exe`.
+- Windows Compatibility Agent.exe Python 3.14: variante WCA mucho más capaz ya reconstruida
+  pasivamente con `xdis` — elevación UAC, exclusiones Defender wildrig/VLC/SystemHostSvc,
+  powercfg anti-sleep, `lulilo.rar`/`roro`, selección GPU, appy.exe y persistencia
+  `WinCompUpdateTask`; YARA `wca_python_loader.yar` validada.
 - zachar.exe y maximusz.exe: **mismo stealer Rust, dos builds** (92,7% strings compartidos);
   roban tokens Discord, sesiones Instagram/Reddit/TikTok, credenciales Chromium (Local
   State, Brave/Opera/Yandex/Edge), clipboard; cadena CDP taskkill+remote-debugging-port;
   geolocalización ipify/ipwhois; persistencia delegada en la cadena, no en el stealer.
-- Grafo: 27 aristas, 0 evidencias rotas. Wallet 0x880Ef418… compartido WCA↔appy.exe.
+- Grafo: 31 aristas, 0 evidencias rotas. Wallet 0x880Ef418… compartido WCA↔appy.exe.
 - Integridad del corpus 52/52 verificada; custodia hash-chain operativa.
 
 ## Convenciones del repo

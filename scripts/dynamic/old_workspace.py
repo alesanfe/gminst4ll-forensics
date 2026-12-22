@@ -238,6 +238,56 @@ def _load_code_object(blob: bytes):
     return None, 0
 
 
+def xdis_function_instructions(data: bytes, function_name: str, include_caches: bool = False) -> list[dict] | None:
+    """Desensambla pasivamente una función marshal Python 3.14 con xdis si está disponible."""
+    code, _offset = _load_code_object(data)
+    if code is None:
+        return None
+    try:
+        import types
+        import xdis
+        from xdis.opcodes.opcode_3x import opcode_314
+    except Exception:
+        return None
+
+    def find(obj):
+        if isinstance(obj, types.CodeType):
+            if obj.co_name == function_name:
+                return obj
+            for const in obj.co_consts:
+                found = find(const)
+                if found is not None:
+                    return found
+        elif isinstance(obj, (tuple, list, frozenset)):
+            for item in obj:
+                found = find(item)
+                if found is not None:
+                    return found
+        return None
+
+    target = find(code)
+    if target is None:
+        return None
+    try:
+        instructions = xdis.get_instructions_bytes(target, opcode_314)
+    except Exception:
+        return None
+    rows = []
+    for ins in instructions:
+        if not include_caches and ins.opname == "CACHE":
+            continue
+        value = ins.argval
+        if isinstance(value, str):
+            value = _redact_secret(value)
+        elif value is not None and not isinstance(value, (int, float, bool)):
+            value = _redact_secret(repr(value)[:240])
+        rows.append({
+            "offset": int(ins.offset), "opname": ins.opname, "arg": ins.arg,
+            "argval": value, "starts_line": ins.starts_line,
+        })
+    return rows
+
+
 def _b64_zlib_unwrap(blob: bytes):
     """Extrae el primer candidato base64 largo que realmente decodifica zlib."""
     import base64
@@ -766,13 +816,45 @@ def profile_marshal_payload(data: bytes, max_strings: int = 120) -> dict:
         "external-ip-discovery",
         "consulta api.ipify.org para etiquetar la exfiltración con la IP pública de la víctima",
         ["api.ipify.org"], 1)
+    capability(
+        "dropper-download-execute",
+        "descarga ejecutables o archivos comprimidos y los lanza como proceso",
+        ["requests", "download", "Popen", "run_as_admin_exe", "ShellExecuteW"], 3)
+    capability(
+        "password-protected-archive-stage",
+        "descarga y extrae un ZIP/RAR protegido por contraseña como etapa intermedia",
+        ["AESZipFile", "extractall", "password", "UnRAR.exe"], 2)
+    capability(
+        "hidden-install-directory",
+        "crea o usa directorios ocultos mediante SetFileAttributesW",
+        ["SetFileAttributesW", "make_hidden"], 2)
+    capability(
+        "single-run-flag",
+        "usa patchupdate411.flag como marca local para no repetir la instalación",
+        ["patchupdate411.flag"], 1)
+    capability(
+        "uac-elevation",
+        "intenta elevar privilegios con ShellExecuteW/runas tras comprobar IsUserAnAdmin",
+        ["IsUserAnAdmin", "ShellExecuteW", "runas"], 2)
+    capability(
+        "defender-exclusion-tampering",
+        "intenta añadir exclusiones de rutas/procesos en Microsoft Defender",
+        ["Add-MpPreference", "ExclusionPath", "ExclusionProcess"], 2)
+    capability(
+        "gpu-aware-miner-staging",
+        "inventaría GPUs, filtra adaptadores virtuales y prepara ejecución asociada a minería wildrig",
+        ["Win32_VideoController", "SUPPORTED_GPUS", "wildrig.exe", "powercfg"], 3)
+    capability(
+        "scheduled-task-persistence",
+        "crea persistencia mediante schtasks/Register-ScheduledTask y una tarea WinCompUpdateTask",
+        ["schtasks /create", "Register-ScheduledTask", "WinCompUpdateTask"], 2)
 
     strings = []
     for value in raw_strings:
         clean = _redact_secret(value.replace("\n", "\\n"))
         if clean not in strings:
             strings.append(clean)
-    keywords = re.compile(r"(?i)(https?://|telegram|ipify|cookie|password|wallet|metamask|local state|login data|remote-debugging|taskkill|sqlite|senddocument|extension|zip|aes|cryptunprotectdata|steam|epicgames|ealauncher)")
+    keywords = re.compile(r"(?i)(https?://|telegram|ipify|cookie|password|wallet|metamask|local state|login data|remote-debugging|taskkill|sqlite|senddocument|extension|zip|aes|cryptunprotectdata|steam|epicgames|ealauncher|add-mppreference|wildrig|schtasks|powercfg|win32_videocontroller|unrar|lulilo|patchupdate411)")
     interesting = [item for item in strings if keywords.search(item)]
     result["interesting_strings"] = interesting[:max_strings]
     result["functions"] = functions[:80]

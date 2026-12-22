@@ -100,6 +100,26 @@ CURATED_EDGES = [
         "note": "Sus entradas type-s max producen el mismo marshal final de 6.216 bytes byte a byte.",
     },
     {
+        "source": "kamzat.exe", "target": "appy.exe", "type": "descarga-a",
+        "confidence": "hecho", "evidence": "reports/analysis/WCA-MARSHAL-PROFILE-20261222.md",
+        "note": "El payload común max descarga appy.exe desde github.com/boycots563/wlt56 tras la etapa start.zip/zoro.",
+    },
+    {
+        "source": "Windows_Compatibility_Agent.exe", "target": "appy.exe", "type": "descarga-a",
+        "confidence": "hecho", "evidence": "reports/analysis/WCA-MARSHAL-PROFILE-20261222.md",
+        "note": "Mismo payload byte a byte que kamzat: descarga y ejecuta appy.exe como etapa posterior.",
+    },
+    {
+        "source": "Windows Compatibility Agent.exe", "target": "appy.exe", "type": "descarga-a",
+        "confidence": "hecho", "evidence": "reports/analysis/WCA-MARSHAL-PROFILE-20261222.md",
+        "note": "La variante Python 3.14 también descarga y ejecuta appy.exe tras las etapas lulilo.rar/start.zip.",
+    },
+    {
+        "source": "Windows Compatibility Agent.exe", "target": "Windows_Compatibility_Agent.exe", "type": "misma-familia",
+        "confidence": "hecho", "evidence": "reports/analysis/WCA-MARSHAL-PROFILE-20261222.md",
+        "note": "Comparten patchupdate411.flag, start.zip/zoro, descarga de appy.exe y tradecraft WCA; la variante 3.14 añade minería GPU, tampering Defender y persistencia.",
+    },
+    {
         "source": "zzzzz.exe", "target": "Photos_2024.exe", "type": "descarga-a",
         "confidence": "hecho", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
         "note": "UBSER descarga Photos_2024.exe desde github.com/boycots563/wlt56 (extracción pasiva marshal).",

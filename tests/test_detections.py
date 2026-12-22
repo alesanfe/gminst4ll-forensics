@@ -56,6 +56,21 @@ def test_prysmax_python_rule_matches_unwrapped_payload_not_container():
         assert rule.match(data=container) == []  # limitación documentada: el payload va comprimido/crypter
 
 
+def test_wca_python_loader_rules_match_unwrapped_variants_not_containers():
+    rule = yara.compile(filepath=str(ROOT / "detection" / "yara" / "wca_python_loader.yar"))
+    for artifact_name in ("kamzat.exe", "Windows_Compatibility_Agent.exe"):
+        matches = {m.rule for m in rule.match(data=final_payload(artifact_name, "max"))}
+        assert matches == {"WCA_Python_Dropper_Common"}
+    wca314 = {m.rule for m in rule.match(data=final_payload("Windows Compatibility Agent.exe", "max"))}
+    assert wca314 == {"WCA_Python_Dropper_Common", "WCA_Python_Loader_GPU_Persistence"}
+    for artifact_name in ("kamzat.exe", "Windows_Compatibility_Agent.exe", "Windows Compatibility Agent.exe"):
+        container = artifact_bytes(artifact_name)
+        assert container is not None
+        assert rule.match(data=container) == []
+    for artifact_name, entry_name in (("zzzzz.exe", "UBSER"), ("maxi.exe", "ozklkli2")):
+        assert rule.match(data=final_payload(artifact_name, entry_name)) == []
+
+
 def test_prysmax_rust_rule_matches_both_builds_and_rejects_stubs():
     rule = yara.compile(filepath=str(ROOT / "detection" / "yara" / "prysmax_rust_stealer.yar"))
     for name in ("zachar.exe", "maximusz.exe"):

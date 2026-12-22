@@ -398,6 +398,33 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   payloads Python 3.14 pueden provocar `IndexError`/segfault bajo host Python 3.13.
   El batch-scan ya no aborta ante WCA Python 3.14.
 
+## Estado — 2026-12-22 (incremento WCA-MARSHAL v0.7k)
+
+- El payload comun kamzat/Windows_Compatibility_Agent queda reconstruido con `dis`:
+  flag `%TEMP%/patchupdate411.flag`, directorio aleatorio oculto en `C:\`, Dropbox
+  `start.zip` con password `zoro`, ejecucion de `Process Guard Runtime Observer.exe`
+  y descarga/ejecucion posterior de `appy.exe` desde wlt56.
+- `Windows Compatibility Agent.exe` Python 3.14 queda perfilado sin ejecutar: elevacion
+  UAC, exclusiones quirurgicas Defender para VLCManager/wildrig/SystemHostSvc, powercfg
+  anti-sleep, `%PROGRAMDATA%/SystemHostSvc`, `lulilo.rar` con password `roro`, seleccion
+  GPU con filtrado de adaptadores virtuales, ejecucion de Process Guard System/Observer,
+  descarga de appy y persistencia `WinCompUpdate.vbs`/`WinCompUpdateTask`.
+- `old_workspace.xdis_function_instructions` usa `xdis`/`opcode_314` opcional para
+  devolver instrucciones JSON serializables de funciones marshal Python 3.14. La regresion
+  valida orden inicial `run_as_admin → set_low_priority → add_defender_exclusions`,
+  espera de 45 segundos, comandos powercfg, contraseñas y artefactos de persistencia.
+- `profile_marshal_payload` clasifica ahora capacidades de droppers/loaders:
+  download-execute, archivo protegido por password, directorio oculto, flag de ejecucion
+  unica, elevacion UAC, tampering Defender, staging mineria GPU y persistencia por tarea.
+- `detection/yara/wca_python_loader.yar` añade dos reglas memoria/extraccion:
+  `WCA_Python_Dropper_Common` y `WCA_Python_Loader_GPU_Persistence`. Positivos exactos
+  en kamzat/WCA/WCA-3.14 desenvueltos; contenedores crudos y UBSER/Prysmax negativos.
+  Las reglas Sigma v2026 ya existentes cubren Defender/powercfg/UnRAR/persistencia.
+- Grafo ampliado con descargas directas a appy y relacion de variante WCA. Evidencia
+  consolidada en `reports/analysis/WCA-MARSHAL-PROFILE-20261222.md`, que referencia el
+  analisis manual previo `WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md` en vez de
+  redescubrirlo.
+
 Detalle historico (ya resuelto en este incremento): parseo interno del PYZ (typecode z) para modulos de libreria,
 decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.
 

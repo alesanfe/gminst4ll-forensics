@@ -243,6 +243,15 @@ def test_pyinstaller_batch_scan_finds_prysmax_variants_safely():
     kamzat = rows[("kamzat.exe", "max")]
     wca = rows[("Windows_Compatibility_Agent.exe", "max")]
     assert kamzat["final_sha256"] == wca["final_sha256"]
+    assert "dropper-download-execute" in kamzat["capabilities"]
+    assert "password-protected-archive-stage" in kamzat["capabilities"]
+    assert "single-run-flag" in kamzat["capabilities"]
+
+    wca314 = rows[("Windows Compatibility Agent.exe", "max")]
+    assert "defender-exclusion-tampering" in wca314["capabilities"]
+    assert "gpu-aware-miner-staging" in wca314["capabilities"]
+    assert "scheduled-task-persistence" in wca314["capabilities"]
+    assert "uac-elevation" in wca314["capabilities"]
 
     import re as _re
     serialized = json.dumps(scan)
@@ -253,6 +262,31 @@ def test_pyinstaller_batch_scan_finds_prysmax_variants_safely():
     assert b"os6a5v5a.exe" in response.data
     assert b"gaming-platform-theft" in response.data
     assert not _re.search(rb"\d{8,12}:[A-Za-z0-9_-]{20,}", response.data)
+
+
+def test_xdis_python314_reconstructs_wca_main_control_flow():
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "Windows Compatibility Agent.exe"), None)
+    if art is None:
+        return
+    data = (ROOT / art["path"]).read_bytes()
+    info = ow.pyinstaller_info(data=data)
+    entry = next(x for x in info["entries"] if x["type"] == "s" and x["name"] == "max")
+    blob = ow.unwrap_python_loader(ow.extract_entry(data, info, entry))["_final_bytes"]
+    rows = ow.xdis_function_instructions(blob, "main")
+    if rows is None:
+        import pytest
+        pytest.skip("xdis/opcode_314 no disponible en este entorno")
+    json.dumps(rows)
+    first_globals = [row["argval"] for row in rows if row["opname"] == "LOAD_GLOBAL"][:3]
+    assert first_globals == ["run_as_admin", "set_low_priority", "add_defender_exclusions"]
+    assert any(row["opname"] == "LOAD_SMALL_INT" and row["argval"] == 45 for row in rows)
+    constants = [row["argval"] for row in rows if row["opname"] == "LOAD_CONST" and isinstance(row["argval"], str)]
+    assert any("powercfg -setacvalueindex" in value for value in constants)
+    assert "lulilo.rar" in constants
+    assert any("start.zip?rlkey=" in value for value in constants)
+    assert "WinCompUpdateTask" in constants
+    assert "zoro" in constants and "roro" in constants
 
 
 def test_yara_layered_loader_rule():
