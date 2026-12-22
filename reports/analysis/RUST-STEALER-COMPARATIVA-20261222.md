@@ -95,8 +95,9 @@ Accion defensiva directa: bloqueo/alerta de los endpoints sociales listados y de
 - **Cadena CDP completa documentada**: zachar/maximusz enumeran procesos con `tasklist`,
   terminan navegadores con `taskkill` y los relanzan con `--remote-debugging-port=` (y
   `--headless` en ocasiones) para volcarse las sesiones/cookies via `localhost/json` —
-  por eso el endpoint CDP aparecia en las cadenas. Deteccion directa: alertar sobre
-  navegadores iniciados con `--remote-debugging-port` por procesos no padre.
+  por eso el endpoint CDP aparecia en las cadenas. Deteccion directa implementada en
+  `detection/sigma/prysmax_cdp_browser_relaunch.yml` (navegador + `--remote-debugging-port=`
+  + `--user-data-dir=`) y cobertura estática en `detection/yara/prysmax_rust_stealer.yar`.
 - **Fixer.exe** implementa `IsDebuggerPresent` — anti-depuracion clasica.
 - Matiz honesto: los strings Debugger*Attribute de zuwax.exe son metadatos estandar de
   .NET (zuwax seria binario .NET, no Rust) — NO evidencia de anti-analisis; se descartan.

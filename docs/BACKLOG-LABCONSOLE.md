@@ -328,6 +328,24 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   payload final. Grafo curado actualizado con tres aristas respaldadas por el informe
   `X3IMVJLB-LOADER-ANALYSIS-20261222.md`.
 
+## Estado — 2026-12-22 (incremento DET-Prysmax v0.7i)
+
+- `detection/yara/prysmax_python_stealer.yar`: detecta el núcleo Prysmax Python por
+  lema + CDP o por combinación de `Network.getAllCookies`, flags CDP, `Login Data`/
+  `Local State`/DPAPI/`moz_cookies`, extension IDs MetaMask/OKX y exfiltración. Control
+  positivo contra el payload desenvuelto de x3imvjlb en memoria; control negativo sobre
+  el contenedor crudo (limitación documentada: va comprimido/crypter).
+- `detection/yara/prysmax_rust_stealer.yar`: detecta zachar y maximusz por rutas fuente
+  `src/modules/*`, marca Prysmax, strings español de Local State/wallets y cadena CDP.
+  Validado positivamente contra ambas builds y negativamente contra bathman/mims; scan
+  del corpus accesible solo produce esos dos hits esperados.
+- `detection/sigma/prysmax_cdp_browser_relaunch.yml`: alta señal Sysmon para navegador
+  Chromium relanzado con `--remote-debugging-port=` y `--user-data-dir=` — la primitiva
+  común Python/Rust que habilita `/json` + `Network.getAllCookies` sobre el perfil real.
+  Falsos positivos documentados: automatización legítima tipo Selenium/Playwright.
+- `tests/test_detections.py` valida compilación conjunta YARA, positivos/negativos,
+  estructura YAML/IDs únicos de las 28 reglas Sigma y la lógica mínima de la regla CDP.
+
 ## Estado — 2026-12-22 (incremento RAR5/MIMS v0.7h)
 
 - `static_analysis.analyze_rar` implementa parser **RAR5 pasivo puro** (sin `rarfile`

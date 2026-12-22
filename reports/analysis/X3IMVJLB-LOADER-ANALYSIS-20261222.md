@@ -178,6 +178,8 @@ comparar variantes sin exponer la credencial en informes.
   valor y baja legitimidad en estaciones de usuario.
 - Las rutas `Login Data`, `Local State`, `cookies.sqlite`, extension IDs MetaMask/OKX y
   escritura masiva en `%TEMP%` seguida de `sendDocument` componen analytics específicos.
+  Detecciones implementadas: `detection/yara/prysmax_python_stealer.yar` (payload
+  desenvuelto/memoria) y `detection/sigma/prysmax_cdp_browser_relaunch.yml` (Sysmon).
 - La técnica de falsas IPv4 explica por qué un escaneo IOC ingenuo inflaría la telemetría:
   hay que decodificar contenedores antes de exportar indicadores.
 

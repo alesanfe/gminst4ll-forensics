@@ -1,0 +1,41 @@
+title: GMinst4ll Prysmax - Browser Relaunched With CDP And Real Profile
+id: c7b2f0d4-4a70-4a34-a2f1-9e1b0cf2e3aa
+status: experimental
+description: |
+    Detecta navegadores Chromium relanzados con depuracion remota CDP y un
+    user-data-dir explicito. Es la senal central de la cadena de robo de cookies
+    confirmada tanto en el Prysmax Python de x3imvjlb como en las builds Rust:
+    taskkill del navegador, relanzamiento con --remote-debugging-port y acceso
+    posterior a /json + Network.getAllCookies.
+author: gminst4ll-forensics
+date: 2026-12-22
+references:
+    - reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md
+    - reports/analysis/RUST-STEALER-COMPARATIVA-20261222.md
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_browser:
+        EventID: 1
+        Image|endswith:
+            - '\chrome.exe'
+            - '\msedge.exe'
+            - '\brave.exe'
+            - '\opera.exe'
+            - '\opera_gx.exe'
+            - '\vivaldi.exe'
+            - '\yandex.exe'
+            - '\chromium.exe'
+    selection_debug_port:
+        CommandLine|contains: '--remote-debugging-port='
+    selection_profile:
+        CommandLine|contains: '--user-data-dir='
+    condition: selection_browser and selection_debug_port and selection_profile
+falsepositives:
+    - Automatizacion legítima de navegador (Selenium/Playwright/depuracion corporativa) puede usar ambos flags; investigar especialmente si el padre no es una herramienta de desarrollo conocida o si el user-data-dir apunta al perfil real del usuario
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1539
+    - attack.t1555.003

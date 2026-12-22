@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py -q` (~66 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (~78 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,21 +29,18 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **YARA/Sigma desde hallazgos nuevos** (alto valor/esfuerzo): regla para la cadena CDP
-   (`taskkill` + `--remote-debugging-port=` + `localhost/json` + `Network.getAllCookies`),
-   Sigma para navegadores relanzados con debugging por proceso no padre, YARA para el
-   stealer Rust (`src/modules/credentials/` + strings español "Wallets Found: "/Local State)
-   y regla específica para el Prysmax Python recuperado de x3imvjlb.
-3. **Aplicar `unwrap_python_loader` a los type-'s' restantes** y batch-scan de módulos
+2. **Aplicar `unwrap_python_loader` a los type-'s' restantes** y batch-scan de módulos
    no-stdlib del PYZ de x3imvjlb (605 módulos — revisar si alguno es propio además del stub).
-4. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
+3. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
    ejecutivo…), export PDF, sellado del ledger. **IOC restante**: export STIX 2.1.
-5. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
+4. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
    INF/LOG, CMP (comparador — ya hay base en la comparativa Rust), UX.
 
 Resueltos en esta sesión: **reversing completo de x3imvjlb** (ver
-`reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md`) y **parseo RAR5 pasivo de
-mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contenedores).
+`reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md`), **parseo RAR5 pasivo de
+mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contenedores)
+y **detecciones Prysmax/CDP** (`prysmax_python_stealer.yar`, `prysmax_rust_stealer.yar`,
+`prysmax_cdp_browser_relaunch.yml`).
 
 ## Hallazgos clave de esta sesión (para no re-descubrir)
 
