@@ -110,3 +110,34 @@ def test_extract_route_and_custody():
     assert client.get(f"/old/pyi/{art['sha256']}/entry/INEXISTENTE").status_code == 404
     import evidence_chain as ev
     assert any(e["event"] == "extraccion" for e in ev.events_for_artifact(art["sha256"]))
+
+
+def test_pyz_listing_and_extraction():
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "zzzzz.exe"), None)
+    if art is None:
+        return
+    data = (ROOT / art["path"]).read_bytes()
+    info = ow.pyinstaller_info(data=data)
+    mods = ow.pyz_list(data, info)
+    assert mods is not None and len(mods) > 150
+    names = {m["name"] for m in mods}
+    assert "psutil" in names  # dependencia que explica la enumeracion de procesos
+    blob = ow.pyz_extract(data, info, "psutil")
+    assert blob is not None and len(blob) > 100
+    analysis = ow.analyze_marshalled(blob)
+    assert analysis["marshal_ok"] is True
+    assert ow.pyz_extract(data, info, "modulo_inexistente") is None
+
+
+def test_pyz_routes():
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "x3imvjlb.exe"), None)
+    if art is None:
+        return
+    client = console.app.test_client()
+    sha = art["sha256"]
+    assert client.get(f"/old/pyi/{sha}/pyz").status_code == 200
+    response = client.get(f"/old/pyi/{sha}/pyz/Crypto.Cipher.AES")
+    assert response.status_code == 200
+    assert client.get(f"/old/pyi/{sha}/pyz/no.existe").status_code == 404

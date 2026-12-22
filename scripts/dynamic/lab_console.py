@@ -1670,6 +1670,57 @@ La extracción queda registrada en la <a href='/custodia/artefacto/{sha256}'>cad
     return page(body)
 
 
+# ------------------------------------------------------------- PYZ browsing
+@app.route("/old/pyi/<sha256>/pyz")
+def old_pyz_listing(sha256: str):
+    art, data, info = pyi_data_for(sha256)
+    if not art or not info:
+        return page("<p class='err'>artefacto o PyInstaller no encontrado</p>"), 404
+    mods = oldws.pyz_list(data, info)
+    if mods is None:
+        return page("<p class='err'>sin archivo PYZ interno parseable</p>"), 404
+    q = request.args.get("q", "").lower()
+    shown = [m for m in mods if q in m["name"].lower()] if q else mods
+    rows = "".join(
+        f"<tr><td><a href='/old/pyi/{sha256}/pyz/{html.escape(m['name'])}'>{html.escape(m['name'])}</a></td>"
+        f"<td>{m['length']:,}</td></tr>" for m in shown[:500])
+    body = f"""<section><h2>PYZ interno — {html.escape(art['name'])}</h2>
+<p><a href='/old/pyi/{sha256}'>TOC PyInstaller</a> · <a href='/artefacto/{sha256}'>ficha</a> ·
+<b>{len(mods)}</b> módulos empaquetados en el ZlibArchive. Las dependencias revelan capacidades:
+librerías de red, cripto, o enumeración de procesos son fingerprint pasivo.</p>
+<form method=get style='display:flex;gap:8px;margin-bottom:8px'>
+<input name=q value='{html.escape(q)}' placeholder='filtrar módulo' style='flex:2'><button>filtrar</button></form>
+<table><tr><th>módulo (pulsa para extraer pasivamente)</th><th>bytes zlib</th></tr>
+{rows or "<tr><td colspan=2 class=empty>sin resultados</td></tr>"}</table></section>"""
+    return page(body)
+
+
+@app.route("/old/pyi/<sha256>/pyz/<path:modname>")
+def old_pyz_module(sha256: str, modname: str):
+    art, data, info = pyi_data_for(sha256)
+    if not art or not info:
+        return page("<p class='err'>artefacto o PyInstaller no encontrado</p>"), 404
+    blob = oldws.pyz_extract(data, info, modname)
+    if blob is None:
+        return page(f"<p class='err'>módulo {html.escape(modname)} no extraíble del PYZ</p>"), 404
+    evidence.append_event("extraccion", sha256, {
+        "name": art["name"], "entrada": f"PYZ::{modname}", "tipo": "pyz-module",
+        "size": len(blob), "evidence": "extracción pasiva PYZ zlib+marshal en memoria",
+    })
+    analysis = oldws.analyze_marshalled(blob)
+    interesting = [st for st in analysis.get("strings", []) if re.search(
+        r"(?i)(https?://|webhook|schtasks|powershell|\.exe|startup|remov|usb|wallet|discord|github|aes|encrypt|decrypt|password|cookie|token)", st)]
+    other = [st for st in analysis.get("strings", []) if st not in interesting]
+    body = f"""<section><h2>PYZ::{html.escape(modname)} — {html.escape(art['name'])}</h2>
+<p><a href='/old/pyi/{sha256}/pyz'>listado PYZ</a> · {len(blob):,} bytes descomprimidos ·
+marshal: {'<b class=st-pass>compatible</b>' if analysis.get('marshal_ok') else '<span class=st-warn>strings crudos</span>'} ·
+extracción registrada en <a href='/custodia/artefacto/{sha256}'>custodia</a></p>
+{f"<h3>IOCs/capacidades ({len(interesting)})</h3><pre style='border-color:#d29922'>" + html.escape(chr(10).join(interesting[:50])) + "</pre>" if interesting else ""}
+<h3>Strings ({len(other)})</h3><pre>{html.escape(chr(10).join(other[:60]))}</pre>
+<h3>Nombres ({len(analysis.get('names', []))})</h3><pre>{html.escape(", ".join(analysis.get("names", [])[:50])) or "—"}</pre></section>"""
+    return page(body)
+
+
 # ------------------------------------------------------------- workspace OLD
 @app.route("/old")
 def old_panel():
@@ -1767,7 +1818,7 @@ def old_pyi_detail(sha256: str):
     body = f"""<section><h2>PyInstaller TOC — {html.escape(art['name'])}</h2>
 <p><a href='/old'>panel OLD</a> · <a href='/artefacto/{sha256}'>ficha</a> ·
 python <b>{html.escape(info['python_version'])}</b> ({html.escape(info.get('python_lib') or '?')}) ·
-{info['toc_entries']} entradas · paquete {info['package_len']:,} bytes · parseo pasivo, nada ejecutado ni extraído.</p>
+{info['toc_entries']} entradas · paquete {info['package_len']:,} bytes · parseo pasivo, nada ejecutado ni extraído · <a href='/old/pyi/{sha256}/pyz'><b>explorar PYZ interno</b></a>.</p>
 <p style='color:#8b949e'>entradas tipo <i>s/m/M</i> son <b>extraíbles pasivamente</b> — pulsa el nombre para zlib+marshal en memoria, con registro en custodia.</p>
 <table><tr><th>nombre</th><th>tipo</th><th>bytes</th><th>comprimido</th><th>zlib</th></tr>
 {''.join(rows)}</table></section>"""

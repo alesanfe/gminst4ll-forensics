@@ -286,6 +286,57 @@ def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
     return result
 
 
+def pyz_list(data: bytes, info: dict) -> list[dict] | None:
+    """Parsea el ZlibArchive interno (entrada typecode z): cabecera
+    PYZ\x00+pymagic+toc_pos(4B BE @8) y TOC marshalled de tuplas
+    (nombre, (tipo, offset, longitud)). Pasivo, en memoria."""
+    import marshal as _m
+    import struct as _st
+    entry = next((e for e in info["entries"] if e["type"] == "z"), None)
+    if entry is None:
+        return None
+    blob = extract_entry(data, info, entry)
+    if not blob or blob[:4] != b"PYZ\x00":
+        return None
+    try:
+        toc_pos = _st.unpack_from("!I", blob, 8)[0]
+        toc = _m.loads(blob[toc_pos:])
+    except Exception:
+        return None
+    if not isinstance(toc, (list, tuple)):
+        return None
+    out = []
+    for item in toc:
+        try:
+            name, (typ, off, length) = item
+            out.append({"name": str(name), "typecode": int(typ), "offset": int(off), "length": int(length)})
+        except (TypeError, ValueError):
+            continue
+    out.sort(key=lambda m: m["name"])
+    return out
+
+
+def pyz_extract(data: bytes, info: dict, module_name: str) -> bytes | None:
+    """Extrae un modulo del PYZ: zlib-decompress en memoria del blob en su
+    offset. Devuelve el code object marshalled listo para analyze_marshalled."""
+    import zlib as _z
+    mods = pyz_list(data, info)
+    if not mods:
+        return None
+    mod = next((m for m in mods if m["name"] == module_name), None)
+    if mod is None:
+        return None
+    entry = next((e for e in info["entries"] if e["type"] == "z"), None)
+    blob = extract_entry(data, info, entry)
+    if not blob:
+        return None
+    try:
+        start = mod["offset"]
+        return _z.decompress(blob[start:start + mod["length"]])
+    except Exception:
+        return None
+
+
 PYI_TYPES = {
     "s": "módulo python (source)", "m": "módulo", "M": "paquete", "b": "binario/dll",
     "z": "PYZ archive", "x": "datos", "d": "datos", "o": "opción runtime", "a": "rt-option",

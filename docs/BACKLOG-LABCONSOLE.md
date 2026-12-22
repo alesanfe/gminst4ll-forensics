@@ -291,7 +291,20 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   Resultado: 8 aristas indicio específicas, 0 ruido masivo, 0 evidencias rotas. Hallazgo:
   el wallet 0x880Ef418… aparece tanto en WCA como en appy.exe — misma monetización.
 
-Pendiente dentro de PYI: parseo interno del PYZ (typecode z) para modulos de libreria,
+## Estado — 2026-12-22 (incremento PYZ v0.7d)
+
+- Parseo pasivo del ZlibArchive interno (typecode z): cabecera PYZ+pymagic+toc(4B BE @8),
+  TOC marshalled, extraccion zlib por modulo en memoria. zzzzz: 212 modulos; x3imvjlb: 605.
+- `/old/pyi/<sha>/pyz` listado filtrable enlazado desde el TOC; `/old/pyi/<sha>/pyz/<mod>`
+  extrae y analiza con registro en custodia.
+- Fingerprints pasivos confirmados: zzzzz depende de psutil+requests (enumeracion de
+  procesos y red — consistente con UBSER); x3imvjlb empaqueta PyCryptodome completo
+  (AES en todos los modos, hashes) — fuerte indicio de stealer/clipper con cifrado propio.
+
+Pendiente dentro de PYI: decompilacion opcional de bytecode (pycdc/decompyle3 externo,
+solo lectura) y analisis por lotes de modulos propios no-stdlib.
+
+Detalle historico (ya resuelto en este incremento): parseo interno del PYZ (typecode z) para modulos de libreria,
 decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.
 
 Pendiente dentro de EVD: los 10 tipos de informe restantes (familia/campana, IOC,
