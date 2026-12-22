@@ -89,3 +89,17 @@ Accion defensiva directa: bloqueo/alerta de los endpoints sociales listados y de
   no solo sustitucion clipper.
 - **zuwax.exe registra AddClipboardFormatListener** — monitorizacion activa del
   portapapeles coherente con comportamiento clipper en el loader empaquetado.
+
+## Cadena de ataque CDP y anti-analisis (ampliacion 5)
+
+- **Cadena CDP completa documentada**: zachar/maximusz enumeran procesos con `tasklist`,
+  terminan navegadores con `taskkill` y los relanzan con `--remote-debugging-port=` (y
+  `--headless` en ocasiones) para volcarse las sesiones/cookies via `localhost/json` —
+  por eso el endpoint CDP aparecia en las cadenas. Deteccion directa: alertar sobre
+  navegadores iniciados con `--remote-debugging-port` por procesos no padre.
+- **Fixer.exe** implementa `IsDebuggerPresent` — anti-depuracion clasica.
+- Matiz honesto: los strings Debugger*Attribute de zuwax.exe son metadatos estandar de
+  .NET (zuwax seria binario .NET, no Rust) — NO evidencia de anti-analisis; se descartan.
+- **Resultado negativo**: sin persistencia visible en los propios stealers Rust — la
+  persistencia la aporta la cadena (UBSER schtasks, SystemSP startup) no el stealer
+  final, coherente con la division de fases documentada.
