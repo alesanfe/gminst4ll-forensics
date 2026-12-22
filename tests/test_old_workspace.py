@@ -157,3 +157,16 @@ def test_loader_unwrap_nested():
     assert analysis.get("nested") is not None
     assert analysis["nested"]["layers_unwrapped"] == 1
     assert "encrypted" in analysis["nested"]["inner_names"] or "exec" in analysis["nested"]["inner_names"]
+
+
+def test_yara_layered_loader_rule():
+    import yara
+    rules = yara.compile(filepath=str(ROOT / "detection/yara/python_layered_loader.yar"))
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "maximusz.exe"), None)
+    if art is None:
+        return
+    data = ow.recovered_bytes(art)
+    assert data is not None
+    matches = rules.match(data=data)
+    assert any(m.rule == "PYLOADER_MarshalB64Zlib_Loader" for m in matches)

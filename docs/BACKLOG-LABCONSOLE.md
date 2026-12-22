@@ -291,6 +291,18 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   Resultado: 8 aristas indicio específicas, 0 ruido masivo, 0 evidencias rotas. Hallazgo:
   el wallet 0x880Ef418… aparece tanto en WCA como en appy.exe — misma monetización.
 
+## Estado — 2026-12-22 (incremento YARA-loader v0.7e)
+
+- `detection/yara/python_layered_loader.yar`: dos reglas para la familia de loaders
+  b64+zlib+marshal. Escaneo del corpus completo (52 artefactos, memoria+cuarentena):
+  **maximusz.exe confirmado como segundo loader de la familia** — corrobora la arista
+  zzzzz↔maximusz del grafo con evidencia de tecnica compartida.
+- Limitaciones documentadas honestamente: (1) la regla NO matchea x3imvjlb en crudo
+  porque su stub esta zlib-comprimido dentro del CArchive — es efectiva sobre contenido
+  extraido/debilemente empaquetado; (2) la regla Stage2 genero un falso positivo en
+  fx_processor.dll por co-ocurrencia de palabras genericas — endurecida con ventana de
+  proximidad y marcada como baja confianza aislada. Falsos positivos eliminados.
+
 ## Estado — 2026-12-22 (incremento PYZ v0.7d)
 
 - Parseo pasivo del ZlibArchive interno (typecode z): cabecera PYZ+pymagic+toc(4B BE @8),
