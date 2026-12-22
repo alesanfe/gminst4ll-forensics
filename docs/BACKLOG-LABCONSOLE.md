@@ -1,0 +1,141 @@
+# BACKLOG MAESTRO — Consola unificada de análisis y operación segura de malware
+
+> Especificación completa proporcionada por el propietario del proyecto (2026-12-22).
+> Documento canonico de diseño para la evolución de `lab_console.py` hacia una
+> plataforma forense universal. Texto condensado del original; conserva todas las
+> fases, IDs de tarea y criterios de aceptación.
+
+## Principio rector de seguridad
+
+La consola **NO es un operador funcional** de capacidades ofensivas. No despliega
+comandos arbitrarios como SYSTEM, no obtiene credenciales, no activa camara/micro,
+no keyloggers, no pivoting. Esas capacidades se **identifican, documentan, detectan
+y simulan** con evidencias controladas. Cada capacidad tiene un estado:
+**Disponible** (analisis pasivo) / **Aislado** (observacion instrumentada) /
+**Simulado** (replay con datos ficticios) / **Bloqueado** (ofensiva, no activable).
+
+Tres modalidades por artefacto: **Estatico** (sin ejecutar), **Dinamico aislado**
+(VM desechable sin conectividad), **Simulacion/replay** (evidencias capturadas).
+
+## Fases y alcance
+
+- **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
+  de control, separacion host/guest, almacenamiento inmutable, snapshots de referencia,
+  restauracion automatica, aislamiento de red, infra simulada, control de shares/
+  clipboard/dispositivos, limites de recursos, timeouts, registro de operaciones,
+  proteccion de endpoints, confirmaciones, modo emergencia, verificacion pre-detonacion,
+  auditoria periodica. **Aceptacion: sin verificacion de aislamiento no hay dinamico;
+  toda sesion tiene id+estado+trazabilidad.**
+- **FASE 1 — Registro universal de artefactos (P0)**: ART-001..030 — registro central,
+  id estable, nombre original+normalizado, tipo, tamaño, SHA-256/1/MD5, fechas
+  adquisicion/compilacion, firma digital, entropia global/secciones, packing, arch,
+  plataforma, procedencia, etiquetas, estado de analisis, historial, dedup por hash.
+  Explorador: tabla/tarjetas, filtros, ordenacion, busqueda, preview texto, hex,
+  metadatos PE, navegacion de contenedores, padre-hijo, comparacion, exportacion.
+  Importacion: individual/multiple/directorio/comprimidos/anidados, dedup, preanalisis
+  automatico, integridad, cuarentena logica.
+- **FASE 2 — Dashboard (P0)**: UI-001..015 — salud lab, VM, guestcontrol, hipervisor,
+  servicios/puertos, procesos, contadores (muestras, pendientes, sesiones), alertas,
+  recursos, almacenamiento, estado de aislamiento, ultima actividad, auto-refresh.
+  Navegacion global: Inicio/Artefactos/Analisis/Comportamiento/Protocolos/Campañas/
+  Evidencias/Laboratorio.
+- **FASE 3 — Ficha universal por malware (P0)**: WS-001..016 — ficha comun con
+  pestañas: resumen, metadatos, estatico, comportamiento, red/C2, persistencia,
+  archivos asociados, evidencias, historial. Herramientas adaptadas por naturaleza.
+- **FASE 4 — WinDate32 workspace (P0)**: WIN-001..030 — identificacion implant,
+  historial polling, PCINFO, UUID protegido, intervalo, infra requests, procesos,
+  persistencia, dead-drops, historial scripts+hashes, estado tasking. **Sustituir
+  editor PS arbitrario por panel de analisis** (historial, visor, comparador,
+  clasificador, replay, fixtures, flags, timeline, anomalias). Persistencia/RMA,
+  dead-drops, IOC export.
+- **FASE 5 — Pulsar cobertura completa (P0)**: PUL-001..054 — catalogo 94 comandos
+  con ficha individual (id, nombre, categoria, descripcion, campos, evidencias,
+  respuesta, estado, modo, notas), matriz de cobertura visual, fixtures sinteticos,
+  tests de decodificacion. Matriz de categorias con tratamiento: recon (visor
+  evidencias), ejecucion (doc+simulacion, remoto deshabilitado), escalada (deteccion),
+  espionaje (fixtures sinteticos, PUL-025..033 sensibles), manipulacion (simulacion),
+  red (sin pivoting), archivos (snapshots), clipper (subpanel PUL-034..041 con datos
+  ficticios), desinstalacion (registro). Inspector de protocolo PUL-042..054:
+  frames TX/RX, decodificacion, hex, arbol, busqueda, comparador, correlacion
+  req/resp, timeline, anomalias, fixtures raw, **modo raw solo inspeccion, sin TX**.
+- **FASE 6 — Fixer/lulilo (P1)**: FIX-001..025 — perfiles separados, comparacion,
+  monedas/wallets, patrones, persistencia, timeline, simulacion, XMRig (config, GPU
+  profiling, dependencias, monetizacion evidencia vs ausencia-de-evidencia),
+  anti-analisis (Prefetch/TEMP/SafeBoot, pre/post).
+- **FASE 7 — Akuzativ/Prysmax/WCA (P1)**: AKU-001..010 (bootstrapper, Dropbox,
+  zip anidados, arbol padre-hijo), PRY-001..010 (stealer: capacidades, navegadores,
+  cookies, credenciales sin exponer datos reales, Telegram, exfiltracion estatica),
+  WCA-001..010 (dropper PyInstaller, cadena, correlacion Prysmax/akuzativ).
+- **FASE 8 — TREZ/systemsp (P1)**: TREZ-001..014 — RAR structure, UnRAR LOLBin,
+  arbol contenedores, Defender exclusiones, GPU profiling, mineria, persistencia,
+  powercfg, snapshots, timeline, relaciones.
+- **FASE 9 — Artefactos olvidados + zuwax (P0)**: OLD-001..009 — mims (dinamico
+  controlado), bazuken/baguvix/x3imvjlb/Photos_2024/zzzzz/buxs/max.bat/zuwax.
+  MIMS-001..008 panel dia-0 (packing, antiforense, firma Defender, sesion aislada,
+  pre/post, informe origen). PYI-001..010 panel PyInstaller. RUST-001..009 panel
+  stubs Rust.
+- **FASE 10 — Grafo de relaciones (P0)**: CAM-001..012 — tipos de arista (descargado-
+  por, contenido-en, extraido-de, distribuido-por, comunica-con, misma-familia/wallet/
+  infraestructura/tecnica, posible-evolucion), evidencia obligatoria por arista,
+  niveles de confianza (hecho/indicio/hipotesis), filtros, timeline, navegacion,
+  exportacion. **Aceptacion: toda arista abre su evidencia; hipotesis no se dibujan
+  como hechos.**
+- **FASE 11 — Analisis estatico universal (P1)**: STA-001..020 + perfiles por tipo
+  (PE/DLL, BAT/CMD, PS1, Python, ZIP/RAR, PyInstaller, desconocidos).
+- **FASE 12 — Dinamico y telemetria (P1)**: DYN-001..020 — sesiones, perfil VM,
+  snapshots pre/post, captura, finalizacion, comparacion, restauracion, replay.
+  Fuentes: procesos/arbol, archivos, registro, tareas, servicios, eventos, red, DNS,
+  HTTP/S en puntos de captura, recursos, configs.
+- **FASE 13 — Infraestructura/logs (P1)**: INF-001..010, LOG-001..024 — inventario
+  servicios/puertos, salud, logs centralizados con procedencia+timestamps+TZ
+  normalizada, busqueda global, correlacion req/resp, errores repetidos.
+- **FASE 14 — IOC e inteligencia (P1)**: IOC-001..020 — inventario global
+  (hashes/dominios/IP/URLs/rutas/wallets/certs/mutex/infra), contexto+confianza,
+  STIX/JSON/CSV, YARA/Sigma, informes por familia/campaña.
+- **FASE 15 — Informes y custodia (P1)**: EVD-001..022 — cadena de custodia
+  (adquisicion, hashes, integridad, accesos, extracciones, operaciones, exportaciones,
+  evidencia-por-conclusion), 12 tipos de informe, PDF/MD/JSON.
+- **FASE 16 — Comparador (P2)**: CMP-001..014.
+- **FASE 17 — UX (P2)**: UX-001..027 — navegacion contextual, breadcrumbs, busqueda
+  global, favoritos, recientes, comparacion rapida, notificaciones, oscuro, atajos,
+  estados vacios/error/carga, accesibilidad.
+- **FASE 18 — Backend/arquitectura (P2)**: BE-001..020 — registry, sessions, APIs
+  (metadatos/evidencias/IOC/relaciones/telemetria/protocolos/informes), motor de
+  analisis, plugins (pe/rust/pyinstaller/python/archive/ps1/batch/pulsar/windate32/
+  clipper/miner/ioc/campaign), colas, persistencia, migraciones, tests.
+- **FASE 19 — Tests (P0)**: TEST-001..020 — importacion, hashes, dedup, contenedores,
+  PyInstaller, PE, scripts sin ejecucion, protocolo, cobertura 94, correlacion, logs,
+  timeline, grafo-con-evidencia, sesiones persistentes, aislamiento gate, restauracion,
+  integridad original, informes, UI sin errores, rendimiento.
+
+## Matriz maestra de cobertura (objetivo, no estado)
+
+20 artefactos: WinDate32, Pulsar, Fixer, lulilo max, akuzativ, Prysmax, WCA v2026,
+TREZ, systemsp, mims, bazuken, baguvix, x3imvjlb, Photos_2024, zzzzz, buxs, max.bat,
+zuwax, PAROHY.bat, PAROHY1.bat — cada uno con estatico + dinamico aislado +
+comportamiento + correlacion (max.bat y zuwax pendientes de recuperacion).
+
+## Roadmap
+
+v0.1 base universal (inventario+hashes+ficha universal+dashboard) → v0.2 WinDate32+
+Pulsar (catalogo 94, frames, simulaciones) → v0.3 todas las muestras historicas →
+v0.4 analizadores automaticos → v0.5 laboratorio dinamico → v0.6 campañas/grafo →
+v0.7 informes forenses → v1.0 completo.
+
+## Definition of Done v1.0
+
+100% artefactos registrados con hash+procedencia; todas las fichas; analizador por
+formato; dinamico con resultados persistentes; catalogo 94 con tests; frames
+consultables; logs integrados; relaciones padre-hijo demostradas; IOC con
+procedencia+confianza; grafo navegable; informes exportables; aislamiento verificado;
+tests automaticos.
+
+## Orden de ejecucion acordado
+
+1. ART-001..030 inventario central → 2. WS-001..016 ficha universal →
+3. LAB-001..018 aislamiento → 4. PUL → 5. WIN → 6. STA → 7. OLD+zuwax →
+8. CAM grafo → 9. EVD custodia+informes.
+
+Funcionalidad de mayor valor: abrir cualquier archivo y que la consola sepa
+automaticamente que tipo es, que analisis le corresponden, que falta, que archivos
+relacionados existen y que evidencias hay.

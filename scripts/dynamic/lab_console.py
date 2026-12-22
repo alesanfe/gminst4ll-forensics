@@ -338,7 +338,7 @@ h2{margin:0 0 10px;font-size:15px;color:#58a6ff}h3{font-size:13px;color:#8b949e}
 pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/tasking>tasking windate32</a><a href=/c2>pulsar c2</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/artefactos>artefactos</a><a href=/tasking>tasking windate32</a><a href=/c2>pulsar c2</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -451,6 +451,95 @@ def frames():
 @app.route("/logs")
 def logs():
     return page("<section><h2>Logs del lab</h2>" + logs_block() + "</section>")
+
+
+# ------------------------------------------------------------- artefactos
+REGISTRY_JSON = LOCAL_STATE / "registry.json"
+
+
+def load_registry() -> dict:
+    if REGISTRY_JSON.exists():
+        return json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
+    return {"artifacts": [], "artifact_count": 0, "errors": []}
+
+
+@app.route("/artefactos")
+def artefactos():
+    reg = load_registry()
+    fam = request.args.get("familia", "")
+    q = request.args.get("q", "").lower()
+    tipo = request.args.get("tipo", "")
+    rows = []
+    fams = sorted({a["family"] for a in reg["artifacts"]})
+    for a in reg["artifacts"]:
+        if fam and a["family"] != fam:
+            continue
+        if tipo and a["type"] != tipo:
+            continue
+        if q and q not in (a["name"] + a["sha256"] + a["path"]).lower():
+            continue
+        tags = " ".join(f"<span style='color:#d29922'>{t}</span>" for t in a.get("tags", []))
+        rows.append(
+            f"<tr><td><a href='/artefacto/{a['sha256']}'>{html.escape(a['name'])}</a><br>"
+            f"<small style='color:#8b949e'>{html.escape(a['path'])}</small></td>"
+            f"<td>{a['type']}</td><td>{a['size']:,}</td><td>{a['entropy']}</td>"
+            f"<td><small>{a['sha256'][:16]}…</small></td><td>{a['family_label']}</td>"
+            f"<td>{tags}</td></tr>")
+    famsel = "".join(f"<option {'selected' if f == fam else ''}>{f}</option>" for f in [""] + fams)
+    body = f"""<section><h2>Registro universal de artefactos — {len(rows)} / {reg['artifact_count']}</h2>
+<form method=get style='display:flex;gap:8px;margin-bottom:10px'>
+<input name=q placeholder='buscar nombre/hash/ruta' value='{html.escape(q)}' style='flex:2'>
+<select name=familia style='flex:1'><option value=''>familia…</option>{famsel}</select>
+<button>filtrar</button></form>
+<table><tr><th>artefacto</th><th>tipo</th><th>bytes</th><th>entropía</th><th>sha256</th><th>familia</th><th>tags</th></tr>
+{''.join(rows)}</table>
+<p style='color:#8b949e'>regenerar: <code>python scripts/dynamic/lab_registry.py</code> ·
+fuente: {html.escape(reg.get('generated', '?'))}</p></section>"""
+    return page(body)
+
+
+@app.route("/artefacto/<sha256>")
+def artefacto(sha256: str):
+    reg = load_registry()
+    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
+    if not art:
+        return page("<p class='err'>artefacto no encontrado en el registro</p>"), 404
+    meta_rows = "".join(f"<tr><td style='color:#8b949e'>{k}</td><td>{html.escape(str(v))}</td></tr>"
+                        for k, v in [
+        ("nombre original", art["name"]), ("sha256", art["sha256"]), ("sha1", art["sha1"]),
+        ("md5", art["md5"]), ("tamaño", f"{art['size']:,} bytes"), ("tipo", art["type"]),
+        ("arquitectura", art.get("arch", "-")), ("entropía (primeros 256KB)", art["entropy"]),
+        ("compilación PE", art.get("pe_timestamp", "-")), ("familia", art["family_label"]),
+        ("procedencia", art["provenance"]), ("ruta", art["path"]),
+        ("adquisición", art["acquired"]), ("estado análisis", art["analysis_state"]),
+        ("etiquetas", ", ".join(art.get("tags", [])) or "-"),
+        ("aliases", ", ".join(art.get("aliases", [])) or "-")])
+    # analisis estatico on-demand: strings destacados (pasivo, solo lectura)
+    static_block = ""
+    apath = REPO / art["path"]
+    if apath.exists() and art["size"] < 20 * 1024 * 1024:
+        try:
+            data = apath.read_bytes()
+            strs = re.findall(rb"[\x20-\x7e]{8,}", data)
+            hits = sorted({s.decode() for s in strs if re.search(
+                rb"(?i)(http|\.exe|\.bat|powershell|rustc|wallet|bc1|0x[a-f0-9]{30,})", s)} )[:25]
+            if hits:
+                static_block = ("<h3>Strings destacados (pasivo)</h3><pre>" +
+                                html.escape("\n".join(hits)) + "</pre>")
+            hexv = data[:256].hex()
+            hexrows = " ".join(hexv[i:i + 32] for i in range(0, len(hexv), 32))
+            static_block += f"<h3>Cabecera (hex, 256B)</h3><pre style='letter-spacing:1px'>{hexrows}</pre>"
+        except (PermissionError, OSError):
+            static_block = "<p class='warn'>lectura bloqueada (Defender) — usar cuarentena RAR</p>"
+    elif art["source"] == "wlt56-git-blob":
+        static_block = "<p class='warn'>blob solo-git: sin copia en checkout. Recuperar con <code>git cat-file</code></p>"
+    body = f"""<section><h2>{html.escape(art['name'])} <small style='color:#8b949e'>{art['family_label']}</small></h2>
+<table>{meta_rows}</table></section>
+<section><h2>Análisis estático</h2>{static_block}</section>
+<section><h2>Relaciones y evidencias</h2>
+<p style='color:#8b949e'>grafo de campañas (CAM) y evidencias vinculadas — pendiente v0.2+.
+Ver informes existentes en <code>reports/analysis/</code>.</p></section>"""
+    return page(body)
 
 
 def main() -> int:
