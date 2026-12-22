@@ -44,3 +44,21 @@ categoria. Nada ejecutado. Datos crudos reproducibles desde la consola.
 - Layout PE casi identico (mismas 10 secciones Rust tipicas; maximusz anade .rsrc);
   imphash distinto (306 vs 314 imports) — consistente con **dos builds del mismo
   fuente en momentos distintos**, no con copia byte a byte.
+
+## Endpoints y objetivos de exfiltracion (ampliacion 2)
+
+Extraidos pasivamente de strings. IOCs operativos:
+
+- **maximusz.exe roba sesiones sociales** ademas de tokens Discord: endpoints marcados
+  `[SOCIAL]` en el binario para `discord.com/api/v9/users/@me`, **Instagram**
+  (`i.instagram.com/api/v1/accounts/current_user`, `/users//info`), **Reddit OAuth**
+  (`accounts.reddit.com/api/access_token`, `oauth.reddit.com/api/v1/me`) y **TikTok**
+  (`api.tiktok.com/aweme/v1/...`) — modulo de robo de sesiones multi-plataforma.
+- **zachar.exe y maximusz.exe** geolocalizan victimas via `api.ipify.org` + `ipwhois`.
+- `http://localhost:/json` en ambos — patron de acceso al endpoint de depuracion de
+  Chromium (CDP) para extraccion de cookies/sesiones del navegador en ejecucion.
+- **Fixer.exe** referencia `raw.githubusercontent.com/Mod...` — descarga de segunda
+  etapa desde GitHub, consistente con su rol de loader temprano ya documentado.
+
+Accion defensiva directa: bloqueo/alerta de los endpoints sociales listados y de
+`localhost/json` (CDP) en EDR; busqueda de `access_token` OAuth de Reddit en logs.
