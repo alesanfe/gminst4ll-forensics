@@ -37,6 +37,7 @@ from urllib.parse import quote
 
 import lab_isolation as isolation
 import lab_workspace as workspace
+import pulsar_catalog as pulsar
 
 REPO = Path(__file__).resolve().parents[2]
 MATRIX_CSV = REPO / "detection" / "protocols" / "pulsar_protobuf_matrix.csv"
@@ -414,7 +415,7 @@ def supported_commands() -> list[dict]:
     """Comandos server->client serializables con tipos simples (+ vacios)."""
     cmds = []
     for s, r in sorted(MATRIX.items()):
-        if "server" not in r["direction"]:
+        if r["direction"] not in {"server_to_client", "bidirectional_data_transfer"}:
             continue
         fields = parse_field_spec(r["fields"])
         ok = True
@@ -511,7 +512,7 @@ def frames_block() -> str:
     rows = []
     for path in sorted(FRAMES_DIR.glob("*.bin"))[-40:]:
         d = decode_frame(path.read_bytes())
-        cls = "tx" if "server" in d["direction"] else "rx"
+        cls = "tx" if d["direction"] in {"server_to_client", "bidirectional_data_transfer"} else "rx"
         rows.append(f"<tr class='{cls}'><td>{path.name[-30:]}</td><td>{d['subtype']}</td>"
                     f"<td>{html.escape(d['name'])}</td><td class='fld'>{html.escape('; '.join(d['fields']))}</td></tr>")
     note = f"<p>{len(new)} frames nuevos · {len(list(FRAMES_DIR.glob('*.bin')))} en caché local</p>"
@@ -562,9 +563,13 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .evidence-card h3{margin-top:0}.evidence-card ul{margin-bottom:0;padding-left:20px}
 .empty{border:1px dashed #30363d;border-radius:6px;padding:14px;color:#8b949e;background:#010409}
 .report-view span{display:block;white-space:pre-wrap}
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}
+.matrix-cell{display:block;border:1px solid #30363d;border-radius:4px;padding:5px 3px;text-align:center;text-decoration:none;color:#c9d1d9;background:#010409;font-size:12px}
+.matrix-cell small{display:block;font-size:9px;color:#8b949e;min-height:10px}
+.matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/tasking>tasking windate32</a><a href=/c2>pulsar c2</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/tasking>tasking windate32</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -716,6 +721,9 @@ def c2():
     sel = "".join(o for _c, o in opts)
     meta_js = json.dumps({c["subtype"]: {"name": c["name"], "fields": c["fields"], "danger": c["danger"]} for c, _o in opts})
     body = f"""<section><h2>Pulsar C2 — comando al cliente</h2>{msg}
+<p class='warn'>Panel legacy protegido. Solo muestra mensajes realmente salientes (`server_to_client`/bidireccionales)
+serializables de forma simple; las respuestas `client_to_server` ya no se cuentan como comandos activables.
+Catálogo documental completo: <a href='/pulsar'>/pulsar</a>.</p>
 <form method=post>{csrf_input()}
 <label>Comando (server→client, serializable)</label>
 <select name=subtype id=csel onchange=render()>{sel}</select>
@@ -753,6 +761,305 @@ def frames():
 @app.route("/logs")
 def logs():
     return page("<section><h2>Logs del lab</h2>" + logs_block() + "</section>")
+
+
+# ------------------------------------------------------------- catálogo Pulsar
+PULSAR_CACHE = {"ts": 0.0, "data": None}
+
+
+def get_pulsar_catalog(max_age: int = 60) -> dict:
+    now = time.time()
+    if PULSAR_CACHE["data"] is None or now - PULSAR_CACHE["ts"] > max_age:
+        PULSAR_CACHE["data"] = pulsar.build_catalog(REPO)
+        PULSAR_CACHE["ts"] = now
+    return PULSAR_CACHE["data"]
+
+
+def pulsar_mode_class(mode: str) -> str:
+    return {
+        "documentado": "st-pass",
+        "aislado": "st-pass",
+        "simulado": "st-warn",
+        "bloqueado": "st-fail",
+    }.get(mode, "st-manual")
+
+
+def pulsar_entry_url(subtype: int) -> str:
+    return f"/pulsar/comando/{subtype}"
+
+
+def pulsar_field_rows(entry: dict) -> str:
+    rows = []
+    for num, ftype, name in entry.get("parsed_fields", []):
+        rows.append(f"<tr><td>{num}</td><td>{html.escape(name)}</td><td>{html.escape(ftype)}</td>"
+                    f"<td>{'simple' if pulsar.encodable_field_type(ftype) else 'complejo/anidado'}</td></tr>")
+    if not rows:
+        return "<div class='empty'>Mensaje vacío (sin ProtoMembers en la matriz).</div>"
+    return "<table><tr><th>#</th><th>campo</th><th>tipo protobuf-net</th><th>serialización fixture</th></tr>" + "".join(rows) + "</table>"
+
+
+def render_decoded_tree(decoded: dict, entry: dict | None = None) -> str:
+    expected = {}
+    if entry:
+        expected = {num: (ftype, name) for num, ftype, name in entry.get("parsed_fields", [])}
+    rows = []
+    for item in decoded.get("fields", []):
+        field = item.get("field")
+        fname, ftype = "-", "-"
+        if field in expected:
+            ftype, fname = expected[field]
+        value = ""
+        if "error" in item:
+            value = "ERROR: " + item["error"]
+        elif item.get("type") == "varint":
+            value = str(item.get("value"))
+        elif item.get("type") == "bytes":
+            value = f"len={item.get('length')} hex={item.get('hex', '')}{'…' if item.get('truncated') else ''}"
+            if item.get("text"):
+                value += " text=" + repr(item["text"])
+        else:
+            value = f"{item.get('type', '?')} {item.get('hex', '')}"
+        rows.append(f"<tr><td>{html.escape(str(field))}</td><td>{html.escape(fname)}</td><td>{html.escape(ftype)}</td>"
+                    f"<td>{html.escape(str(item.get('wire', '')))}</td><td class='fld'>{html.escape(value)}</td></tr>")
+    if not rows:
+        return "<div class='empty'>Sin campos decodificados.</div>"
+    return "<table><tr><th>campo</th><th>nombre esperado</th><th>tipo esperado</th><th>wire</th><th>valor decodificado</th></tr>" + "".join(rows) + "</table>"
+
+
+def hex_dump(data: bytes, width: int = 16, limit: int = 4096) -> str:
+    rows = []
+    clipped = data[:limit]
+    for offset in range(0, len(clipped), width):
+        chunk = clipped[offset:offset + width]
+        hexpart = " ".join(f"{byte:02x}" for byte in chunk)
+        ascii_part = "".join(chr(byte) if 32 <= byte < 127 else "." for byte in chunk)
+        rows.append(f"{offset:04x}  {hexpart:<{width * 3}} {ascii_part}")
+    if len(data) > limit:
+        rows.append(f"… truncado en {limit} bytes de {len(data)}")
+    return "\n".join(rows)
+
+
+def render_fixture(fixture: dict | None) -> str:
+    if not fixture:
+        return "<div class='empty'>Sin fixture automático: campos complejos/anidados o no serializables de forma segura.</div>"
+    values = "".join(
+        f"<tr><td>{html.escape(num)}</td><td>{html.escape(item['name'])}</td><td>{html.escape(item['type'])}</td>"
+        f"<td class='fld'>{html.escape(item['value'])}</td></tr>"
+        for num, item in fixture.get("values", {}).items())
+    values_table = ("<table><tr><th>#</th><th>campo</th><th>tipo</th><th>valor ficticio</th></tr>" + values + "</table>") if values else "<p>(mensaje vacío)</p>"
+    return (f"<p class='warn'>{html.escape(fixture['note'])}</p>{values_table}"
+            f"<h3>Frame fixture ({fixture['bytes']} bytes)</h3><pre>{html.escape(fixture['hex'])}</pre>")
+
+
+def render_frame_refs(frames: list[dict], limit: int = 8) -> str:
+    if not frames:
+        return "<div class='empty'>Sin frames capturados de este subtype en las evidencias indexadas.</div>"
+    rows = []
+    for frame in frames[:limit]:
+        src = quote(frame["path"], safe="")
+        rows.append(f"<tr><td>{html.escape(frame['ts'])}</td><td><a href='/pulsar/frame?src={src}'>{html.escape(frame['name'])}</a></td>"
+                    f"<td>{frame['size']}</td><td class='fld'>{html.escape(frame['source'])}</td></tr>")
+    more = f"<p style='color:#8b949e'>+{len(frames) - limit} frames más en el inspector.</p>" if len(frames) > limit else ""
+    return "<table><tr><th>timestamp</th><th>frame</th><th>bytes</th><th>fuente</th></tr>" + "".join(rows) + "</table>" + more
+
+
+def safe_frame_path(relpath: str) -> Path | None:
+    if "\\" in relpath or ".." in Path(relpath).parts:
+        return None
+    candidate = (REPO / relpath).resolve()
+    try:
+        if not candidate.is_relative_to(REPO.resolve()) or candidate.suffix.lower() != ".bin":
+            return None
+        for allowed in pulsar.FRAME_DIRS:
+            if candidate.is_relative_to((REPO / allowed).resolve()):
+                return candidate
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+@app.route("/pulsar")
+def pulsar_index():
+    catalog = get_pulsar_catalog()
+    entries = catalog["entries"]
+    q = request.args.get("q", "").lower()
+    category = request.args.get("categoria", "")
+    mode = request.args.get("modo", "")
+    direction = request.args.get("direccion", "")
+    filtered = []
+    for entry in entries:
+        if q and q not in (entry["message"] + entry["namespace"] + str(entry["subtype"])).lower():
+            continue
+        if category and entry["category"] != category:
+            continue
+        if mode and entry["mode"] != mode:
+            continue
+        if direction and entry["direction"] != direction:
+            continue
+        filtered.append(entry)
+    summary = catalog["summary"]
+    cells = []
+    for entry in entries:
+        marks = []
+        if entry["confidence"] == "observed_dynamic":
+            marks.append("obs")
+        if entry.get("frame_count"):
+            marks.append(f"{entry['frame_count']}f")
+        label = f"{entry['subtype']}:{entry['message']} · {entry['mode']} · {entry['category_title']}"
+        cells.append(f"<a class='matrix-cell {pulsar_mode_class(entry['mode'])}' title='{html.escape(label)}' "
+                     f"href='{pulsar_entry_url(entry['subtype'])}'>{entry['subtype']}<small>{' '.join(marks)}</small></a>")
+    cat_rows = []
+    for cat_key, cat in sorted(summary["categories"].items()):
+        modes = ", ".join(f"{k}={v}" for k, v in sorted(cat["modes"].items()))
+        cat_rows.append(f"<tr><td>{html.escape(cat['title'])}</td><td>{cat['total']}</td><td>{cat['observed']}</td>"
+                        f"<td>{cat['frames']}</td><td>{cat['fixtures']}</td><td class='fld'>{html.escape(modes)}</td></tr>")
+    rows = []
+    for entry in filtered:
+        evidence = entry.get("dynamic_evidence") or entry.get("coverage_note", "")
+        rows.append(
+            f"<tr><td><a href='{pulsar_entry_url(entry['subtype'])}'>{entry['subtype']}</a></td>"
+            f"<td>{html.escape(entry['message'])}<br><small style='color:#8b949e'>{html.escape(entry['namespace'])}</small></td>"
+            f"<td>{html.escape(entry['direction'])}</td><td>{html.escape(entry['category_title'])}</td>"
+            f"<td class='{pulsar_mode_class(entry['mode'])}'><b>{html.escape(entry['mode'])}</b></td>"
+            f"<td>{'✓' if entry['confidence'] == 'observed_dynamic' else '—'}</td><td>{entry.get('frame_count', 0)}</td>"
+            f"<td>{'✓' if entry['fixture_available'] else '—'}</td><td class='fld'>{html.escape(evidence)}</td></tr>")
+    categories = sorted({entry["category"] for entry in entries})
+    cat_options = "".join(f"<option value='{html.escape(cat)}' {'selected' if cat == category else ''}>{html.escape(pulsar.CATEGORY_TITLES.get(cat, cat))}</option>" for cat in categories)
+    mode_options = "".join(f"<option {'selected' if item == mode else ''}>{item}</option>" for item in ["", "documentado", "aislado", "simulado", "bloqueado"])
+    direction_options = "".join(f"<option {'selected' if item == direction else ''}>{item}</option>" for item in ["", "server_to_client", "client_to_server", "bidirectional_data_transfer", "unknown"])
+    validation = "✓" if summary.get("all_observed_ids_present_in_matrix") else "?"
+    body = f"""<section><h2>Pulsar — catálogo documentado del protocolo</h2>
+<p><b>{summary['total']}</b> mensajes · server→client {summary['server_to_client']} · client→server {summary['client_to_server']} ·
+bidireccionales {summary['bidirectional']} · desconocidos {summary['unknown']} · validación observados {validation}
+(<a href='{report_url(catalog['matrix_report'])}'>matriz y método</a>)</p>
+<p>observados dinámicamente {summary['observed']} · subtypes con frames {summary['with_frames']} · frames indexados {summary['frames_total']} ·
+fixtures sintéticos {summary['fixtures']} · modos: {html.escape(', '.join(f'{k}={v}' for k, v in sorted(summary['modes'].items())))}</p>
+<p class='warn'>Corrección de cobertura: el antiguo panel operativo inflaba el recuento a 94 al tratar <code>client_to_server</code>
+como si contuviera la subcadena “server”. El catálogo separa direcciones exactas; los mensajes de respuesta no son comandos activables.</p>
+<p><a href='/pulsar/frames'>inspector de frames/timeline</a> · <a href='/c2'>panel operativo legacy protegido por gate</a></p>
+</section>
+<section><h2>Matriz visual de cobertura</h2>
+<p><span class='chip st-pass'>documentado/aislado</span><span class='chip st-warn'>simulado</span><span class='chip st-fail'>bloqueado</span>
+<span class='chip st-manual'>obs = observado · Nf = frames capturados</span></p>
+<div class='matrix'>{''.join(cells)}</div></section>
+<section><h2>Cobertura por categoría</h2>
+<table><tr><th>categoría</th><th>total</th><th>observados</th><th>con frames</th><th>fixtures</th><th>modos</th></tr>{''.join(cat_rows)}</table></section>
+<section><h2>Comandos y mensajes ({len(filtered)})</h2>
+<form method=get style='display:flex;gap:8px;margin-bottom:10px'>
+<input name=q value='{html.escape(q)}' placeholder='buscar subtype/mensaje/namespace' style='flex:2'>
+<select name=categoria><option value=''>categoría…</option>{cat_options}</select>
+<select name=modo><option value=''>modo…</option>{mode_options}</select>
+<select name=direccion><option value=''>dirección…</option>{direction_options}</select><button>filtrar</button></form>
+<table><tr><th>sub</th><th>mensaje</th><th>dirección</th><th>categoría</th><th>modo</th><th>obs</th><th>frames</th><th>fixture</th><th>evidencia/nota</th></tr>
+{''.join(rows)}</table></section>"""
+    return page(body)
+
+
+@app.route("/pulsar/comando/<int:subtype>")
+def pulsar_command(subtype: int):
+    catalog = get_pulsar_catalog()
+    entry = next((item for item in catalog["entries"] if item["subtype"] == subtype), None)
+    if entry is None:
+        return page("<p class='err'>subtype fuera de la matriz Pulsar</p>"), 404
+    pair = entry.get("pair")
+    pair_html = "sin par semántico identificado"
+    if pair:
+        pair_entry = next(item for item in catalog["entries"] if item["subtype"] == pair)
+        pair_html = f"<a href='{pulsar_entry_url(pair)}'>{pair} — {html.escape(pair_entry['message'])}</a>"
+    meta_values = [
+        ("subtype", html.escape(str(entry["subtype"]))), ("mensaje", html.escape(entry["message"])),
+        ("namespace", html.escape(entry["namespace"])), ("dirección", html.escape(entry["direction"])),
+        ("categoría", html.escape(entry["category_title"])), ("confianza", html.escape(entry["confidence"])),
+        ("evidencia dinámica", html.escape(entry.get("dynamic_evidence") or "—")),
+        ("par req/resp", pair_html), ("frames capturados", html.escape(str(entry.get("frame_count", 0)))),
+    ]
+    meta = "".join(f"<tr><td style='color:#8b949e'>{k}</td><td>{v}</td></tr>" for k, v in meta_values)
+    fixture_decoded = ""
+    if entry.get("fixture"):
+        decoded = pulsar.decode_frame(bytes.fromhex(entry["fixture"]["hex"]), pulsar.load_matrix())
+        fixture_decoded = "<h3>Decodificación del fixture</h3>" + render_decoded_tree(decoded, entry)
+    body = f"""<section><h2>{subtype} — {html.escape(entry['message'])}</h2>
+<p><a href='/pulsar'>volver al catálogo</a> · modo <b class='{pulsar_mode_class(entry['mode'])}'>{html.escape(entry['mode'])}</b></p>
+<p class='{pulsar_mode_class(entry['mode'])}'>{html.escape(entry['treatment'])}</p>
+<table>{meta}</table></section>
+<section><h2>Campos</h2>{pulsar_field_rows(entry)}</section>
+<section><h2>Fixture sintético</h2>{render_fixture(entry.get('fixture'))}{fixture_decoded}</section>
+<section><h2>Frames observados</h2>{render_frame_refs(entry.get('frames', []))}</section>
+<section><h2>Uso defensivo</h2>
+<p class='fld'>Usar el subtype y la dirección para clasificar sesiones, correlacionar respuestas y priorizar detecciones.
+La presencia de un tipo en la matriz prueba capacidad implementada; no implica que se haya ejercitado operativamente.
+Las capacidades simuladas/bloqueadas no deben transmitirse desde esta consola documental.</p>
+<p>Fuente metodológica: <a href='{report_url(catalog['matrix_report'])}'>{catalog['matrix_report']}</a></p></section>"""
+    return page(body)
+
+
+@app.route("/pulsar/frames")
+def pulsar_frames():
+    catalog = get_pulsar_catalog()
+    matrix = pulsar.load_matrix()
+    frames = catalog["frames"]
+    subtype_filter = request.args.get("subtype", "")
+    q = request.args.get("q", "").lower()
+    if subtype_filter.isdigit():
+        frames = [frame for frame in frames if frame["subtype"] == int(subtype_filter)]
+    if q:
+        frames = [frame for frame in frames if q in (frame["message"] + frame["name"] + frame["source"]).lower()]
+    correlations = pulsar.correlate_frames(catalog["frames"], matrix)
+    anomalies = pulsar.frame_anomalies(catalog["frames"], matrix)
+    rows = []
+    for frame in frames[-160:]:
+        src = quote(frame["path"], safe="")
+        rows.append(f"<tr><td>{html.escape(frame['ts'])}</td><td>{frame['subtype']}</td>"
+                    f"<td><a href='/pulsar/comando/{frame['subtype']}'>{html.escape(frame['message'])}</a></td>"
+                    f"<td>{html.escape(frame['direction'])}</td><td>{frame['size']}</td>"
+                    f"<td><a href='/pulsar/frame?src={src}'>{html.escape(frame['name'])}</a><br><small>{html.escape(frame['source'])}</small></td></tr>")
+    corr_rows = "".join(
+        f"<tr><td>{html.escape(str(item['subtype_pair']))}</td><td>{html.escape(item['request']['name'])}</td>"
+        f"<td>{html.escape(item['response']['name'])}</td><td>{item['delta_ms']} ms</td></tr>" for item in correlations)
+    anomaly_html = "".join(f"<li>{html.escape(item)}</li>" for item in anomalies) or "<li>sin anomalías estructurales en frames indexados</li>"
+    raw_hex = request.args.get("hex", "")
+    raw_result = ""
+    if raw_hex.strip():
+        try:
+            raw = bytes.fromhex(re.sub(r"[^0-9a-fA-F]", "", raw_hex))
+            decoded = pulsar.decode_frame(raw, matrix)
+            entry = next((item for item in catalog["entries"] if item["subtype"] == decoded.get("subtype")), None)
+            raw_result = (f"<h3>Resultado inspector raw</h3><p>subtype {decoded.get('subtype')} — {html.escape(str(decoded.get('message')))} · "
+                          f"longitud declarada {decoded.get('declared_length', '?')} · inner {decoded.get('inner_length', '?')}</p>" +
+                          render_decoded_tree(decoded, entry) + f"<pre>{html.escape(hex_dump(raw))}</pre>")
+        except Exception as exc:  # noqa: BLE001
+            raw_result = f"<p class='err'>hex inválido: {html.escape(str(exc))}</p>"
+    body = f"""<section><h2>Inspector de frames Pulsar</h2>
+<p>{len(frames)} frames visibles de {len(catalog['frames'])} indexados. Modo raw: solo inspección local, sin transmisión.</p>
+<form method=get style='display:flex;gap:8px;margin-bottom:10px'><input name=subtype value='{html.escape(subtype_filter)}' placeholder='subtype'>
+<input name=q value='{html.escape(q)}' placeholder='buscar mensaje/archivo' style='flex:1'><button>filtrar</button></form>
+<table><tr><th>timestamp</th><th>sub</th><th>mensaje</th><th>dirección</th><th>bytes</th><th>frame/fuente</th></tr>{''.join(rows)}</table></section>
+<section><h2>Correlación request/response</h2><table><tr><th>par</th><th>request</th><th>response</th><th>delta</th></tr>{corr_rows}</table>
+<h3>Anomalías</h3><ul>{anomaly_html}</ul></section>
+<section><h2>Decodificador raw pasivo</h2>
+<form method=get><label>frame hex</label><input name=hex value='{html.escape(raw_hex)}' placeholder='8a0100…'><button>decodificar</button></form>
+{raw_result}</section>"""
+    return page(body)
+
+
+@app.route("/pulsar/frame")
+def pulsar_frame_detail():
+    relpath = request.args.get("src", "")
+    path = safe_frame_path(relpath)
+    if path is None or not path.exists():
+        return page("<p class='err'>frame no encontrado o fuera de las rutas de evidencia permitidas</p>"), 404
+    data = path.read_bytes()
+    matrix = pulsar.load_matrix()
+    decoded = pulsar.decode_frame(data, matrix)
+    catalog = get_pulsar_catalog()
+    entry = next((item for item in catalog["entries"] if item["subtype"] == decoded.get("subtype")), None)
+    body = f"""<section><h2>Frame {html.escape(path.name)}</h2>
+<p><a href='/pulsar/frames'>volver al inspector</a> · subtype {decoded.get('subtype')} — {html.escape(str(decoded.get('message')))} ·
+dirección {html.escape(str(decoded.get('direction')))} · {len(data)} bytes</p>
+<p class='fld'>{html.escape(path.relative_to(REPO).as_posix())}</p>
+<h3>Árbol protobuf genérico</h3>{render_decoded_tree(decoded, entry)}
+<h3>Hex</h3><pre>{html.escape(hex_dump(data))}</pre></section>"""
+    return page(body)
 
 
 # ------------------------------------------------------------- artefactos

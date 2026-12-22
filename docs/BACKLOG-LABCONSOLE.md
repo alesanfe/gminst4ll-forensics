@@ -75,6 +75,41 @@ hash/nombre y no un backend de relaciones; no hay ingesta estructurada de Sysmon
 en las fichas; CAM-001..012 seguira siendo el grafo completo con evidencia obligatoria;
 imports/secciones/firma PE y analizadores STA completos siguen pendientes.
 
+## Estado de ejecucion — 2026-12-22 (FASE 5 parcial, incremento PUL v0.3)
+
+Implementado primer corte documental de **PUL-001..054**:
+
+- `scripts/dynamic/pulsar_catalog.py` construye el catalogo desde
+  `detection/protocols/pulsar_protobuf_matrix.csv/json` y lo correlaciona pasivamente con
+  frames capturados en `derived/lab/dyn/*/evidence/c2_frames`, `derived/lab/dyn/pulsar-c2-run`
+  y `derived/lab/console/c2_frames`.
+- La matriz real contiene **126 mensajes**. El antiguo “94 comandos” era una cuenta de panel
+  operativo y ademas estaba inflada: filtraba direcciones por subcadena `server`, por lo que
+  incluia respuestas `client_to_server`. Direcciones exactas actuales: 82 `server_to_client`,
+  40 `client_to_server`, 3 bidireccionales y 1 desconocido. En el panel legacy protegido quedan
+  85 mensajes salientes/bidireccionales y 74 serializables sin campos complejos.
+- `/pulsar` ofrece matriz visual por modo/categoria, filtros, cobertura observada y fichas
+  individuales `/pulsar/comando/<subtype>` con campos protobuf-net, par semantico, tratamiento
+  defensivo, fixture sintetico y frames capturados.
+- `/pulsar/frames` es inspector pasivo con timeline, decodificacion generica, hex, arbol,
+  anomalias y correlacion req/resp cuando existan ambos lados en la misma sesion. El modo raw
+  es solo inspeccion local: decodifica hex pegado sin transmitir nada.
+- Los fixtures se serializan con wire-type correcto (campo subtype length-delimited) y valores
+  inequivocamente ficticios. Estado inicial: 93 fixtures automaticos; 33 mensajes no tienen
+  fixture porque contienen enums/complejos/anidados. La decodificacion valida outer wire=2,
+  longitud y trailing.
+- Cobertura inicial indexada: 12 mensajes `observed_dynamic`, 9 subtypes con frames y 47
+  frames totales. No hay correlaciones req/resp confirmadas porque las capturas actuales son
+  mayormente mensajes `client_to_server` de telemetria/respuesta; no consta el comando servidor
+  correspondiente en el mismo stream. La UI lo expone como ausencia de evidencia, no como exito.
+- Modos aplicados por categoria: 42 documentados, 64 simulados y 20 bloqueados. Las acciones
+  ofensivas no se activan desde el catalogo; el panel C2 legacy sigue separado, con gate,
+  confirmaciones y CSRF, hasta completar la migracion FASE 4-5.
+
+Pendiente dentro de PUL: fixtures manuales para mensajes complejos, comparador de frames,
+busqueda por bytes/valor, exportacion de fixtures, evidencias etiquetadas por sesion y
+sustitucion completa del panel legacy operativo.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
