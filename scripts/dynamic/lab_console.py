@@ -36,6 +36,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import campaign_graph as camgraph
+import evidence_chain as evidence
 import lab_isolation as isolation
 import lab_workspace as workspace
 import old_workspace as oldws
@@ -450,7 +451,7 @@ def decode_frame(data: bytes) -> dict:
 
 
 # ------------------------------------------------------------------- flask
-from flask import Flask, request, redirect, abort  # noqa: E402
+from flask import Flask, request, redirect, abort, url_for  # noqa: E402
 
 app = Flask(__name__)
 CSRF_TOKEN = secrets.token_urlsafe(32)
@@ -573,7 +574,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -1357,6 +1358,183 @@ def grafo_export():
     from flask import Response
     return Response(content, mimetype=mime, headers={
         "Content-Disposition": f"attachment; filename=campaign_edges.{fmt}"})
+
+
+# ------------------------------------------------------------- custodia e informes
+@app.route("/custodia")
+def custodia():
+    validation = evidence.validate_log()
+    events = evidence.load_events()
+    events.reverse()
+    event_filter = request.args.get("evento", "")
+    q = request.args.get("q", "").lower()
+    if event_filter:
+        events = [e for e in events if e.get("event") == event_filter]
+    if q:
+        events = [e for e in events if q in str(e.get("artifact", "")).lower()
+                  or q in json.dumps(e.get("details", {}), ensure_ascii=False).lower()]
+    shown = events[:300]
+    counts: dict[str, int] = {}
+    names: dict[str, str] = {}
+    for event in evidence.load_events():
+        counts[event["event"]] = counts.get(event["event"], 0) + 1
+        name = event.get("details", {}).get("name")
+        if name and event.get("artifact"):
+            names[event["artifact"]] = name
+    by_type = " · ".join(f"<b>{t}</b> {c}" for t, c in sorted(counts.items()))
+    state_class = "st-pass" if validation["valid"] else "st-fail"
+    state_text = "válida" if validation["valid"] else "MANIPULADA — errores: " + "; ".join(validation["errors"][:4])
+    rows = []
+    reg_lookup = {}
+    try:
+        for art in load_registry().get("artifacts", []):
+            reg_lookup[art["sha256"]] = art["name"]
+    except Exception:
+        pass
+    for event in shown:
+        artifact = event.get("artifact") or ""
+        label = reg_lookup.get(artifact) or names.get(artifact) or artifact[:16]
+        link = (f"<a href='/custodia/artefacto/{artifact}'>{html.escape(label)}</a>"
+                if artifact else "<span class='fld'>—</span>")
+        details = json.dumps(event.get("details", {}), ensure_ascii=False)
+        rows.append(f"<tr><td class='fld'>{event.get('ts', '')}</td><td><b>{html.escape(event.get('event', ''))}</b></td>"
+                    f"<td>{link}</td><td class='fld'>{html.escape(event.get('actor', ''))}</td>"
+                    f"<td class='fld'>{html.escape(details[:160])}</td>"
+                    f"<td><small>{str(event.get('hash', ''))[:16]}…</small></td></tr>")
+    opts = "".join(f"<option {'selected' if t == event_filter else ''}>{t}</option>"
+                   for t in [""] + evidence.EVENT_TYPES)
+    body = f"""<section><h2>Cadena de custodia</h2>
+<p>Ledger append-only con hash-chain — {validation['count']} entradas · estado:
+<b class='{state_class}'>{state_text}</b> · último hash <small>{str(validation.get('last_hash') or '—')[:24]}…</small></p>
+<p>{by_type}</p>
+<p style='color:#8b949e'>Cubre adquisición, verificación de integridad, accesos, extracciones, recuperación de
+cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separada (<a href='/laboratorio'>laboratorio</a>).
+<a href='/informe/integridad'>informe de integridad MD</a> · reverificar re-hashea el corpus y registra el resultado.</p>
+<form method=post action='/custodia/verificar' style='margin-bottom:10px'>{csrf_input()}<button>Reverificar integridad del corpus</button></form>
+<form method=get style='display:flex;gap:8px;margin-bottom:8px'>
+<select name=evento><option value=''>evento…</option>{opts}</select>
+<input name=q value='{html.escape(q)}' placeholder='buscar sha/nombre/detalle' style='flex:2'><button>filtrar</button></form>
+<table><tr><th>ts UTC</th><th>evento</th><th>artefacto</th><th>actor</th><th>detalles</th><th>hash</th></tr>
+{''.join(rows) or "<tr><td colspan=6 class='empty'>sin eventos</td></tr>"}</table>
+{f"<p class='fld'>mostrando {len(shown)} de {len(events)} eventos filtrados</p>" if len(events) > len(shown) else ""}</section>"""
+    return page(body)
+
+
+@app.route("/custodia/verificar", methods=["POST"])
+def custodia_verificar():
+    summary = evidence.verify_integrity()
+    return redirect(url_for("custodia"))
+
+
+@app.route("/custodia/artefacto/<sha256>")
+def custodia_artefacto(sha256: str):
+    reg = load_registry()
+    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
+    if not art:
+        return page("<p class='err'>artefacto no encontrado</p>"), 404
+    events = evidence.events_for_artifact(sha256)
+    rows = "".join(
+        f"<tr><td class='fld'>{e.get('ts')}</td><td><b>{html.escape(e.get('event', ''))}</b></td>"
+        f"<td class='fld'>{html.escape(e.get('actor', ''))}</td>"
+        f"<td class='fld'>{html.escape(json.dumps(e.get('details', {}), ensure_ascii=False)[:220])}</td>"
+        f"<td><small>{str(e.get('hash', ''))[:16]}…</small></td></tr>" for e in reversed(events))
+    body = f"""<section><h2>Custodia — {html.escape(art['name'])}</h2>
+<p><a href='/artefacto/{sha256}'>ficha del artefacto</a> · <a href='/custodia'>ledger completo</a> ·
+<a href='/informe/artefacto/{sha256}'>descargar informe MD</a> · <a href='/informe/artefacto/{sha256}?fmt=json'>JSON</a></p>
+<p>{len(events)} eventos registrados · sha256 <code>{sha256}</code></p>
+<table><tr><th>ts UTC</th><th>evento</th><th>actor</th><th>detalles</th><th>hash</th></tr>
+{rows or "<tr><td colspan=5 class='empty'>sin eventos todavía</td></tr>"}</table></section>"""
+    return page(body)
+
+
+def artifact_static_summary(art: dict) -> dict:
+    """Resumen estático para informes usando la misma resolución que la ficha
+    (local o cuarentena XOR decodificada en memoria)."""
+    summary: dict[str, str] = {}
+    try:
+        analysis = None
+        if str(art.get("path", "")).startswith("git-blob:"):
+            blob = oldws.recovered_bytes(art)
+            if blob is not None:
+                analysis = stan.analyze_file(data=blob, name=art["name"])
+        else:
+            apath = artifact_repo_path(art)
+            if apath and apath.exists() and int(art.get("size") or 0) < 30 * 1024 * 1024:
+                analysis = stan.analyze_file(apath)
+        if not analysis or not analysis.get("available"):
+            summary["nota"] = "contenido no disponible para análisis estático"
+            return summary
+        summary["formato"] = str(analysis.get("format"))
+        header = analysis.get("header")
+        if header:
+            summary["arquitectura"] = str(header.get("machine"))
+            summary["imphash"] = str(header.get("imphash"))
+            summary["imports totales"] = str(analysis.get("imports_count"))
+            if analysis.get("overlay_size"):
+                summary["overlay"] = f"{analysis['overlay_size']} bytes"
+        warnings = analysis.get("warnings") or []
+        if warnings:
+            summary["avisos"] = "; ".join(str(w) for w in warnings[:5])
+        script = analysis.get("script") or {}
+        caps = script.get("capabilities") or {}
+        if caps:
+            summary["capacidades-script"] = ", ".join(sorted(caps)[:8])
+        yara_hits = analysis.get("yara") or []
+        if yara_hits:
+            summary["yara"] = ", ".join(str(h.get("rule", h)) for h in yara_hits[:6])
+    except Exception as exc:
+        summary["nota"] = f"análisis estático no disponible en exportación ({exc})"
+    return summary
+
+
+@app.route("/informe/artefacto/<sha256>")
+def informe_artefacto(sha256: str):
+    reg = load_registry()
+    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
+    if not art:
+        return page("<p class='err'>artefacto no encontrado</p>"), 404
+    ws = workspace.build_workspace(art, reg, REPO)
+    graph = get_graph()
+    edges = [e for e in graph["edges"] if e["source"] == sha256 or e["target"] == sha256]
+    custody = evidence.events_for_artifact(sha256)
+    evid = ws.get("evidence", []) or []
+    static_summary = artifact_static_summary(art)
+    fmt = request.args.get("fmt", "md")
+    evidence.append_event("exportacion", sha256, {
+        "name": art["name"], "tipo-informe": "ficha-artefacto", "formato": fmt,
+        "evidence": "informe generado desde registro+grafo+custodia (pasivo)",
+    })
+    if fmt == "json":
+        payload = {
+            "generated": evidence.utcnow(), "tipo": "ficha-artefacto",
+            "artifact": {k: art.get(k) for k in ("name", "sha256", "sha1", "md5", "size", "type",
+                                                 "family", "family_label", "provenance", "source", "acquired")},
+            "static_summary": static_summary,
+            "relationships": edges,
+            "evidence": evid[:15],
+            "custody": custody,
+        }
+        from flask import Response
+        return Response(json.dumps(payload, ensure_ascii=False, indent=2), mimetype="application/json",
+                        headers={"Content-Disposition": f"attachment; filename=informe-{art['name'][:30]}.json"})
+    md = evidence.build_artifact_report_md(art, static_summary, edges, custody, evid)
+    from flask import Response
+    return Response(md, mimetype="text/markdown; charset=utf-8",
+                    headers={"Content-Disposition": f"attachment; filename=informe-{art['name'][:30]}.md"})
+
+
+@app.route("/informe/integridad")
+def informe_integridad():
+    summary = evidence.verify_integrity(record_events=False)
+    validation = evidence.validate_log()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "integridad-corpus", "formato": "md",
+        "ok": summary["counts"]["ok"], "mismatch": summary["counts"]["mismatch"],
+    })
+    md = evidence.build_integrity_report_md(summary, validation)
+    from flask import Response
+    return Response(md, mimetype="text/markdown; charset=utf-8",
+                    headers={"Content-Disposition": "attachment; filename=informe-integridad.md"})
 
 
 # ------------------------------------------------------------- workspace OLD

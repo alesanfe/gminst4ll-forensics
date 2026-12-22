@@ -235,6 +235,37 @@ Pendiente dentro de CAM: layout por comunidades/familias, timeline integrado en 
 aristas de infraestructura cuando exista la extraccion IOC completa, navegacion
 vecindad-por-nodo y union con la vista de relaciones de cada ficha.
 
+## Estado de ejecucion — 2026-12-22 (FASE 15 parcial, incremento EVD v0.7)
+
+Implementado primer corte de **EVD-001..022**:
+
+- `scripts/dynamic/evidence_chain.py` — ledger de custodia **append-only con hash-chain**
+  (patron separado de la auditoria de acciones dinamicas) con vocabulario: adquisicion,
+  verificacion-integridad, acceso, extraccion, recuperacion-cuarentena, exportacion,
+  operacion. CLI `--seed`/`--verify`.
+- **Adquisiciones sembradas retroactivamente** desde el registro: 52/52 artefactos con
+  hashes (sha256/sha1/md5), procedencia y fecha documentada. Idempotente.
+- **Verificacion de integridad del corpus completo**: 52/52 OK, 0 discrepancias — los
+  15 artefactos en cuarentena XOR se verifican decodificados **en memoria** contra el
+  sha256 original del registro (nada vuelve a disco en claro).
+- `/custodia` — ledger navegable con estado de la cadena (valida/MANIPULADA), conteo por
+  tipo, filtros por evento y busqueda libre; reverificacion del corpus via POST con CSRF
+  (pasivo: solo lectura+hash, no toca la VM).
+- `/custodia/artefacto/<sha256>` — historial de custodia por artefacto.
+- **Informes exportables** (2 de los 12 tipos objetivo, en MD y JSON):
+  - `/informe/artefacto/<sha256>` — ficha forense: identificacion y hashes, resumen
+    estatico pasivo (misma resolucion local/cuarentena que la ficha web), relaciones del
+    grafo **con su evidencia**, evidencias asociadas y cadena de custodia.
+  - `/informe/integridad` — estado del corpus y de la cadena de custodia.
+  - Toda exportacion queda registrada como evento `exportacion` en el propio ledger.
+- Deteccion de manipulacion verificada en test: alterar cualquier entrada invalida la
+  cadena y el panel lo muestra.
+
+Pendiente dentro de EVD: los 10 tipos de informe restantes (familia/campana, IOC,
+timeline, sesiones dinamicas, protocolo, comparativo, ejecutivo, tecnico completo,
+adicciones, anexos), exportacion PDF, eventos de acceso en lectura de fichas (hoy solo
+exportaciones), sellado temporal externo y firma del ledger.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
