@@ -1523,9 +1523,20 @@ def informe_artefacto(sha256: str):
                     headers={"Content-Disposition": f"attachment; filename=informe-{art['name'][:30]}.md"})
 
 
+INTEGRITY_CACHE: dict = {"ts": 0.0, "summary": None}
+
+
+def get_integrity_summary(max_age: int = 300) -> dict:
+    now = time.time()
+    if INTEGRITY_CACHE["summary"] is None or now - INTEGRITY_CACHE["ts"] > max_age:
+        INTEGRITY_CACHE["summary"] = evidence.verify_integrity(record_events=False)
+        INTEGRITY_CACHE["ts"] = now
+    return INTEGRITY_CACHE["summary"]
+
+
 @app.route("/informe/integridad")
 def informe_integridad():
-    summary = evidence.verify_integrity(record_events=False)
+    summary = get_integrity_summary()
     validation = evidence.validate_log()
     evidence.append_event("exportacion", None, {
         "tipo-informe": "integridad-corpus", "formato": "md",
