@@ -62,3 +62,17 @@ Extraidos pasivamente de strings. IOCs operativos:
 
 Accion defensiva directa: bloqueo/alerta de los endpoints sociales listados y de
 `localhost/json` (CDP) en EDR; busqueda de `access_token` OAuth de Reddit en logs.
+
+## Robo de credenciales de navegador (ampliacion 3)
+
+- Ambos stealers localizan el fichero **`Local State` de Chromium** (contiene la clave
+  maestra AES para descifrar contraseñas/cookies almacenadas) con manejo de errores en
+  español: "Archivo Local State no encontrado", "Buscando Local State final en: ",
+  "Error parseando JSON de Local State: ".
+- Navegadores objetivo visibles: **Chrome/Chromium, Brave, Opera GX, Yandex, Edge** —
+  combinado con el abuso del endpoint CDP (`localhost/json`) cubre tanto extraccion de
+  perfiles en disco como sesiones vivas.
+- "Wallets Found: " confirma enumeracion de monederos; modulo `wallets/mod.rs` en ambas
+  builds.
+- maximusz incorpora **logica anti-timeout** en el robo de Discord ("[DISCORD TIMEOUT]
+  - Excedido tiempo total") — control de ejecucion para entornos lentos/analisis.
