@@ -37,6 +37,7 @@ from urllib.parse import quote
 
 import campaign_graph as camgraph
 import evidence_chain as evidence
+import ioc_inventory as iocinv
 import lab_isolation as isolation
 import lab_workspace as workspace
 import old_workspace as oldws
@@ -574,7 +575,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -1546,6 +1547,68 @@ def informe_integridad():
     from flask import Response
     return Response(md, mimetype="text/markdown; charset=utf-8",
                     headers={"Content-Disposition": "attachment; filename=informe-integridad.md"})
+
+
+# ------------------------------------------------------------- IOC inventory
+IOC_CACHE: dict = {"ts": 0.0, "data": None}
+
+
+def get_iocs(max_age: int = 300) -> dict:
+    now = time.time()
+    if IOC_CACHE["data"] is None or now - IOC_CACHE["ts"] > max_age:
+        IOC_CACHE["data"] = iocinv.extract_iocs(REPO)
+        IOC_CACHE["ts"] = now
+    return IOC_CACHE["data"]
+
+
+@app.route("/ioc")
+def ioc_panel():
+    inv = get_iocs()
+    tipo = request.args.get("tipo", "")
+    q = request.args.get("q", "").lower()
+    items = sorted(inv.items(), key=lambda kv: (kv[1]["type"], kv[0]))
+    if tipo:
+        items = [(k, v) for k, v in items if v["type"] == tipo]
+    if q:
+        items = [(k, v) for k, v in items if q in k.lower() or q in "|".join(v["artifacts"]).lower()]
+    types: dict[str, int] = {}
+    for entry in inv.values():
+        types[entry["type"]] = types.get(entry["type"], 0) + 1
+    rows = []
+    for value, entry in items[:400]:
+        conf = "st-pass" if entry["confidence"] == "hecho" else "st-warn"
+        arts = ", ".join(html.escape(a) for a in entry["artifacts"][:4]) or "<span class=fld>—</span>"
+        rep = entry["first_report"]
+        rep_html = f"<a href='{report_url(rep)}'>abrir</a>" if rep.endswith(".md") else html.escape(rep[:40])
+        rows.append(f"<tr><td class=fld><b>{html.escape(value[:90])}</b></td><td>{html.escape(entry['type'])}</td>"
+                    f"<td class='{conf}'>{entry['confidence']}</td><td class=fld>{arts}</td><td>{rep_html}</td></tr>")
+    opts = "".join(f"<option {'selected' if tp == tipo else ''}>{tp}</option>" for tp in ["", "url", "dominio", "ip", "wallet", "email"])
+    by_type = " · ".join(f"<b>{tp}</b> {n}" for tp, n in sorted(types.items()))
+    body = f"""<section><h2>Inventario global de IOCs</h2>
+<p><b>{len(inv)}</b> IOCs únicos extraídos pasivamente de informes y evidencias · {by_type}</p>
+<p style='color:#8b949e'>Confianza hecho = extraído de código o documentación primaria; indicio = mención en informe.
+Cada IOC abre el informe de origen. <a href='/ioc/export?fmt=json'>export json</a> · <a href='/ioc/export?fmt=csv'>csv</a> —
+la exportación queda en custodia. Ruido de OS filtrado; la extracción de IPs privadas se omite.</p>
+<form method=get style='display:flex;gap:8px;margin-bottom:8px'>
+<select name=tipo><option value=''>tipo…</option>{opts}</select>
+<input name=q value='{html.escape(q)}' placeholder='buscar ioc/artefacto' style='flex:2'><button>filtrar</button></form>
+<table><tr><th>IOC</th><th>tipo</th><th>confianza</th><th>artefactos mencionados</th><th>evidencia</th></tr>
+{''.join(rows) or "<tr><td colspan=5 class=empty>sin resultados</td></tr>"}</table></section>"""
+    return page(body)
+
+
+@app.route("/ioc/export")
+def ioc_export():
+    fmt = request.args.get("fmt", "json")
+    inv = get_iocs()
+    evidence.append_event("exportacion", None, {"tipo-informe": "inventario-ioc", "formato": fmt, "iocs": len(inv)})
+    from flask import Response
+    if fmt == "csv":
+        return Response(iocinv.export_csv(inv), mimetype="text/csv",
+                        headers={"Content-Disposition": "attachment; filename=iocs.csv"})
+    payload = {"generated": evidence.utcnow(), "count": len(inv), "iocs": {k: v for k, v in inv.items()}}
+    return Response(json.dumps(payload, ensure_ascii=False, indent=2), mimetype="application/json",
+                    headers={"Content-Disposition": "attachment; filename=iocs.json"})
 
 
 # ------------------------------------------------------------- extracción PyInstaller

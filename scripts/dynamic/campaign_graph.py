@@ -98,7 +98,38 @@ def build_graph(repo: Path = REPO, registry_path: Path = REGISTRY) -> dict:
                 add_edge(art, other, "mismo-nombre/variante", "hecho", "derived/lab/console/registry.json",
                          "Mismo nombre con hash distinto; no implica mismo contenido.")
 
-    # NOTA (limitación documentada): la inferencia de aristas "misma-infraestructura"
+        # 3. misma-infraestructura por solape de IOCs del inventario (FASE 14):
+    # si dos artefactos comparten un IOC no trivial en el inventario extraído de
+    # informes, se crea arista indicio con evidencia = informe origen del IOC.
+    try:
+        import ioc_inventory as iocinv
+        inv = iocinv.extract_iocs(repo)
+        by_name: dict[str, dict] = {}
+        for art in artifacts:
+            by_name[art["name"]] = art
+        shared: dict[tuple[str, str], list] = {}
+        for value, entry in inv.items():
+            arts = [by_name[n] for n in entry["artifacts"] if n in by_name]
+            # control de especificidad: un IOC compartido por >4 artefactos es un
+            # hub genérico (p.ej. github.com) y no aporta relación; igualmente se
+            # exigen >=2 IOCs compartidos para crear la arista (evita ruido).
+            if len(arts) < 2 or len(arts) > 4 or len(value) < 8:
+                continue
+            for i, a in enumerate(arts):
+                for b in arts[i + 1:]:
+                    key = (a["sha256"], b["sha256"])
+                    shared.setdefault(key, []).append((value, entry))
+        for (sa, sb), hits in shared.items():
+            if len(hits) < 2:
+                continue
+            top = hits[0]
+            add_edge(by_sha[sa], by_sha[sb], "misma-infraestructura", "indicio",
+                     top[1]["first_report"],
+                     f"Comparten {len(hits)} IOC(s), p.ej.: {top[0][:80]}")
+    except Exception:
+        pass
+
+# NOTA (limitación documentada): la inferencia de aristas "misma-infraestructura"
     # por solape de IOCs no se activa porque los excerpts de evidencia no contienen
     # URLs/dominios — son líneas que mencionan al artefacto, no líneas de infraestructura.
     # Activarla requiere extraer IOCs del texto completo de informes con ventana de

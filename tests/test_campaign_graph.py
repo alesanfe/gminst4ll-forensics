@@ -64,3 +64,27 @@ def test_grafo_route_renders_svg_and_filters():
     # exportaciones
     assert client.get("/grafo/export?fmt=json").status_code == 200
     assert client.get("/grafo/export?fmt=csv").status_code == 200
+
+
+def test_infra_edges_are_specific_and_evidenced():
+    graph = cg.build_graph()
+    infra = [e for e in graph["edges"] if e["type"] == "misma-infraestructura"]
+    # control anti-ruido: aristas específicas, todas indicio y con evidencia abrible
+    assert 0 < len(infra) < 30
+    assert all(e["confidence"] == "indicio" for e in infra)
+    assert all(e["evidence_ok"] for e in infra)
+    assert all("IOC" in e["note"] or "ecosistema" in e["note"] for e in infra)
+
+
+def test_ioc_inventory_and_exports():
+    import ioc_inventory as iocinv
+    import lab_console as console
+    inv = iocinv.extract_iocs()
+    assert len(inv) > 30
+    assert any("discord" in k for k in inv)  # webhook UBSER
+    types = {e["type"] for e in inv.values()}
+    assert {"url", "dominio", "ip", "wallet"} & types
+    client = console.app.test_client()
+    assert client.get("/ioc").status_code == 200
+    assert client.get("/ioc/export?fmt=json").status_code == 200
+    assert client.get("/ioc/export?fmt=csv").status_code == 200

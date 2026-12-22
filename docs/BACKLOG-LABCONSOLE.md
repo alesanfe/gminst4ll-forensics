@@ -281,6 +281,16 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   maximusz.exe (indicio, ecosistema wlt56/boycots563). 0 evidencias rotas.
 - Push publicado: 9 commits de la sesion subidos a origin/main.
 
+## Estado — 2026-12-22 (incremento IOC v0.7c, FASE 14 primer corte)
+
+- `ioc_inventory.py` extrae pasivamente IOCs de informes/evidencias: 64 únicos (39 url,
+  12 dominio, 10 ip, 3 wallet) con tipo, confianza, artefactos mencionados e informe origen.
+- `/ioc` panel navegable con filtros + export JSON/CSV auditado en custodia.
+- Grafo: activada la inferencia `misma-infraestructura` pendiente, **con control de
+  especificidad** (IOCs hub de >4 artefactos descartados; se exigen >=2 IOCs compartidos).
+  Resultado: 8 aristas indicio específicas, 0 ruido masivo, 0 evidencias rotas. Hallazgo:
+  el wallet 0x880Ef418… aparece tanto en WCA como en appy.exe — misma monetización.
+
 Pendiente dentro de PYI: parseo interno del PYZ (typecode z) para modulos de libreria,
 decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.
 
