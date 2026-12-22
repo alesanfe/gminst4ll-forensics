@@ -38,6 +38,7 @@ from urllib.parse import quote
 import lab_isolation as isolation
 import lab_workspace as workspace
 import pulsar_catalog as pulsar
+import windate_analysis as windate
 
 REPO = Path(__file__).resolve().parents[2]
 MATRIX_CSV = REPO / "detection" / "protocols" / "pulsar_protobuf_matrix.csv"
@@ -569,7 +570,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/tasking>tasking windate32</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -616,22 +617,45 @@ def laboratorio_emergencia():
     return page(isolation_page(status, msg))
 
 
+def render_script_analysis(analysis: dict) -> str:
+    sev_class = {"informativo": "st-pass", "medio": "st-manual", "alto": "st-warn", "crítico": "st-fail"}
+    rows = []
+    for flag in analysis["flags"]:
+        evidence = "<br>".join(f"L{m['line']}: <code>{html.escape(m['text'])}</code>" for m in flag["evidence"])
+        rows.append(f"<tr><td class='{sev_class.get(flag['severity'], '')}'><b>{html.escape(flag['severity'])}</b></td>"
+                    f"<td>{html.escape(flag['name'])}</td><td>{html.escape(flag['note'])}</td>"
+                    f"<td>{flag['count']}</td><td class='fld'>{evidence}</td></tr>")
+    if not rows:
+        return "<div class='empty'>sin flags: el clasificador no detectó capacidades conocidas</div>"
+    return ("<table><tr><th>severidad</th><th>flag</th><th>descripción</th><th>n</th><th>evidencia</th></tr>"
+            + "".join(rows) + "</table>")
+
+
 @app.route("/tasking", methods=["GET", "POST"])
 def tasking():
+    """Panel de tasking controlado: solo fixtures de observación pre-aprobados.
+
+    WIN-013+: el editor arbitrario de PowerShell fue sustituido. El envío queda
+    limitado a la biblioteca de fixtures read-only, con gate+CSRF+confirmación+auditoría.
+    """
     msg = ""
     if request.method == "POST":
         action = request.form.get("action")
         gate = dynamic_gate_status()
         if not gate.get("gate", {}).get("ok"):
             msg = gate_failure_msg(gate)
-        elif action == "send":
-            content = request.form.get("content", "")
-            digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
-            details = {"action": "tasking_send", "bytes": len(content.encode("utf-8")), "sha256": digest,
-                       "gate_checked_at": gate.get("generated"), "gate_critical_passed": gate.get("gate", {}).get("critical_passed")}
-            if isolation.INTERACTIVE_CONFIRMATIONS and request.form.get("confirm") != "yes":
+        elif action == "send_fixture":
+            fid = request.form.get("fixture", "")
+            content = windate.fixture_script(fid)
+            if content is None:
+                msg = "<p class='err'>fixture desconocido — solo se admiten fixtures de la biblioteca</p>"
+            elif isolation.INTERACTIVE_CONFIRMATIONS and request.form.get("confirm") != "yes":
                 msg = "<p class='err'>acción no ejecutada: falta confirmación explícita</p>"
             else:
+                digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                details = {"action": "tasking_send", "fixture": fid, "bytes": len(content.encode("utf-8")),
+                           "sha256": digest, "gate_checked_at": gate.get("generated"),
+                           "gate_critical_passed": gate.get("gate", {}).get("critical_passed")}
                 ok, audit = audit_dynamic("dynamic_action_requested", details)
                 if not ok:
                     msg = f"<p class='err'>acción bloqueada: no se pudo auditar ({html.escape(str(audit))})</p>"
@@ -642,7 +666,8 @@ def tasking():
                     rc, out = gc_push(tmp, GUEST_DATA + r"\tasking.ps1")
                     rc2, out2 = gc_ps(f"Remove-Item '{GUEST_DATA}\\tasking_done.flag' -Force -EA SilentlyContinue; 'flag-reset'")
                     audit_dynamic("dynamic_action_completed", {**details, "rc": rc, "flag_rc": rc2})
-                    msg = (f"<p class='{'ok' if rc == 0 else 'err'}'>tasking.ps1 → guest rc={rc}; rearmado flag rc={rc2}</p>")
+                    msg = (f"<p class='{'ok' if rc == 0 else 'err'}'>fixture <b>{html.escape(fid)}</b> → guest rc={rc}; "
+                           f"rearmado flag rc={rc2}. Resultado esperado en C:\\infra\\logs\\winrecon-*.log tras el próximo poll.</p>")
         elif action == "clear":
             details = {"action": "tasking_clear", "gate_checked_at": gate.get("generated"),
                        "gate_critical_passed": gate.get("gate", {}).get("critical_passed")}
@@ -655,19 +680,160 @@ def tasking():
                 msg = f"<p class='ok'>tasking limpiado rc={rc}</p>"
     cur = ""
     rc, cur_out = gc_ps(f"Get-Content '{GUEST_DATA}\\tasking.ps1' -Raw -EA SilentlyContinue", 12, 10000)
-    if rc == 0:
+    if rc == 0 and cur_out.strip():
         cur = cur_out
-    body = f"""<section><h2>Tasking → WinDate32 (polling ~15 s)</h2>{msg}
-<form method=post>{csrf_input()}<input type=hidden name=action value=send>
-<label>PowerShell que el RAT ejecutará en el próximo poll</label>
-<textarea name=content spellcheck=false>{html.escape(cur)}</textarea>
-<label style='color:#d29922'><input type=checkbox name=confirm value=yes style='width:auto;margin-right:6px'>confirmo ejecución dinámica tras verificar el gate de aislamiento</label>
-<button>Enviar tasking</button></form>
+    cur_block = "<div class='empty'>no hay tasking.ps1 activo en el guest</div>"
+    if cur:
+        analysis = windate.classify_script(cur)
+        cur_block = (f"<p>sha256 <code>{analysis['sha256'][:16]}…</code> · {analysis['lines']} líneas · "
+                     f"peor flag: <b>{html.escape(analysis['worst'])}</b></p>"
+                     f"<pre>{html.escape(cur[:3000])}</pre>" + render_script_analysis(analysis))
+    fixture_rows = []
+    for fid in windate.fixture_ids():
+        fixture = windate.FIXTURES[fid]
+        analysis = windate.classify_script(fixture["script"])
+        flags_txt = ", ".join(flag["name"] for flag in analysis["flags"]) or "—"
+        fixture_rows.append(
+            f"<tr><td><input type=radio name=fixture value='{fid}'></td><td><b>{fid}</b><br>"
+            f"<small style='color:#8b949e'>{html.escape(fixture['title'])}</small></td>"
+            f"<td class='fld'>{html.escape(fixture['note'])}</td><td class='fld'>{html.escape(flags_txt)}</td>"
+            f"<td><a href='/windate/script/fixture-{fid}'>visor</a></td></tr>")
+    history = windate.tasking_history()
+    hist_rows = "".join(
+        f"<tr><td>{html.escape(str(row['ts']))}</td><td>{'clear' if row.get('clear') else 'send'}</td>"
+        f"<td class='fld'>{html.escape((row.get('sha256') or '—')[:16])}</td><td>{row.get('bytes')}</td>"
+        f"<td>{html.escape(str(row.get('rc')))}</td><td>{html.escape(row.get('hash', ''))}</td></tr>"
+        for row in history[:30])
+    hist_table = ("<table><tr><th>ts</th><th>acción</th><th>sha256</th><th>bytes</th><th>rc</th><th>audit</th></tr>"
+                  + hist_rows + "</table>") if history else "<div class='empty'>sin envíos auditados todavía — el historial se construye desde isolation_audit.jsonl (hash-chain)</div>"
+    body = f"""<section><h2>Tasking → WinDate32 — modo controlado por fixtures</h2>{msg}
+<p class='warn'><b>WIN-013+:</b> el editor arbitrario de PowerShell fue retirado. La consola ya no canaliza
+código libre al implante: solo fixtures de observación de solo lectura, pre-clasificados y auditados por hash.
+El análisis completo está en <a href='/windate'>/windate</a>.</p>
+<h3>Tasking activo en el guest</h3>{cur_block}</section>
+<section><h2>Biblioteca de fixtures de observación</h2>
+<form method=post>{csrf_input()}<input type=hidden name=action value=send_fixture>
+<table><tr><th></th><th>fixture</th><th>efecto esperado</th><th>flags del clasificador</th><th></th></tr>{''.join(fixture_rows)}</table>
+<label style='color:#d29922'><input type=checkbox name=confirm value=yes style='width:auto;margin-right:6px'>confirmo envío del fixture seleccionado tras verificar el gate de aislamiento</label>
+<button>Enviar fixture</button></form>
 <form method=post style='margin-top:8px'>{csrf_input()}<input type=hidden name=action value=clear>
 <button class=danger>Limpiar tasking + flag</button></form>
-<p>El RAT hace poll cada ~15 s; al recibir scripts ejecuta y crea tasking_done.flag.
-Resultados: pestaña <a href=/logs>logs</a> (tasking-deploy.log) y salida del script.
-La acción queda registrada por hash, sin copiar el script al audit log.</p></section>"""
+<p style='color:#8b949e'>El RAT hace poll cada ~15 s; al ejecutar crea tasking_done.flag. Los fixtures escriben
+su salida en <code>C:\\infra\\logs\\winrecon-*.log</code> — recuperable vía guestcontrol (pestaña logs / análisis manual).
+Cada envío queda registrado por hash en la auditoría; el contenido del fixture es público en el visor.</p></section>
+<section><h2>Historial de tasking auditado</h2>{hist_table}</section>"""
+    return page(body)
+
+
+@app.route("/windate")
+def windate_panel():
+    events = windate.scan_infra_events(REPO)
+    summary = windate.workspace_summary(events)
+    polling = windate.analyze_polling(events)
+    anomalies = windate.polling_anomalies(polling, events)
+    chain_events = [e for e in events if e["kind"] == "http" and e["class"] in {"dead-drop", "payload-delivery"}]
+    endpoint_rows = []
+    for row in polling:
+        cls = row["class"]
+        cls_style = {"dead-drop": "st-warn", "payload-delivery": "st-warn", "os-noise": "", "unknown": "st-fail"}.get(cls, "")
+        intervals = ", ".join(str(i) for i in row["intervals"][:12]) or "—"
+        endpoint_rows.append(
+            f"<tr><td class='fld'><b>{html.escape(row['endpoint'])}</b><br><small style='color:#8b949e'>{html.escape(row['note'])}</small></td>"
+            f"<td class='{cls_style}'>{cls}</td><td>{html.escape(row['attribution'])}</td><td>{row['hits']}</td>"
+            f"<td>{html.escape(str(row['median']))}</td><td class='fld'>{html.escape(intervals)}</td></tr>")
+    tl_rows = []
+    for event in chain_events[-60:]:
+        tl_rows.append(f"<tr><td>{html.escape(event['ts'])}</td><td>{html.escape(event['class'])}</td>"
+                       f"<td class='fld'>{html.escape(event['method'] + ' ' + event['host'] + event['path'])}</td>"
+                       f"<td>{html.escape(str(event.get('status') or '—'))}</td><td>{event.get('bytes', 0)}</td>"
+                       f"<td>{html.escape(event.get('label', '-'))}</td><td class='fld'>{html.escape(event['ua'][:80])}</td></tr>")
+    anomaly_html = "".join(f"<li>{html.escape(item)}</li>" for item in anomalies) or "<li>sin anomalías detectadas</li>"
+    body = f"""<section><h2>WinDate32 — workspace de análisis histórico</h2>
+<p><b>{summary['events_total']}</b> eventos de infra ({summary['http_total']} HTTP, {summary['dns_total']} DNS) ·
+{summary['chain_hits']} hits de cadena · {summary['noise_hits']} ruido-OS · {summary['unknown_hits']} desconocidos ·
+ventana {html.escape(str(summary['first']))} → {html.escape(str(summary['last']))}</p>
+<p style='color:#8b949e'>fuentes: {html.escape(', '.join(summary['sources']))}. Identificación del implante documentada en
+<a href='{report_url('reports/analysis/APPY-WINDATE32-STATIC-20261217.md')}'>APPY-WINDATE32-STATIC</a> y
+<a href='{report_url('reports/analysis/DINAMICO-INFRA-DEADDROP.md')}'>DINAMICO-INFRA-DEADDROP</a>.
+Todo lo mostrado aquí es evidencia capturada, no simulación.</p>
+<p><a href='/windate/scripts'>scripts: inventario, visor, comparador</a> · <a href='/tasking'>tasking controlado por fixtures</a></p></section>
+<section><h2>Anomalías</h2><ul>{anomaly_html}</ul></section>
+<section><h2>Polling por endpoint (intervalos en segundos)</h2>
+<table><tr><th>endpoint</th><th>clase</th><th>atribución</th><th>hits</th><th>mediana s</th><th>intervalos</th></tr>
+{''.join(endpoint_rows)}</table></section>
+<section><h2>Timeline de cadena (dead-drops + payload delivery)</h2>
+<table><tr><th>ts</th><th>clase</th><th>request</th><th>status</th><th>bytes</th><th>label</th><th>user-agent</th></tr>
+{''.join(tl_rows)}</table></section>"""
+    return page(body)
+
+
+@app.route("/windate/scripts")
+def windate_scripts():
+    items = windate.inventory_scripts(REPO)
+    rows = []
+    for item in items:
+        analysis = item["analysis"]
+        flags = ", ".join(flag["name"] for flag in analysis["flags"]) or "—"
+        rows.append(f"<tr><td><a href='/windate/script/{item['id']}'>{html.escape(item['id'])}</a></td>"
+                    f"<td class='fld'>{html.escape(item['title'])}</td><td class='fld'>{html.escape(item['path'])}</td>"
+                    f"<td><code>{analysis['sha256'][:12]}</code></td><td>{analysis['lines']}</td>"
+                    f"<td>{html.escape(analysis['worst'])}</td><td class='fld'>{html.escape(flags)}</td></tr>")
+    options = "".join(f"<option value='{item['id']}'>{html.escape(item['id'])}</option>" for item in items)
+    body = f"""<section><h2>Scripts WinDate32 — inventario y análisis estático pasivo</h2>
+<p><a href='/windate'>volver al workspace</a> · clasificación regex pasiva; ningún script se ejecuta aquí.</p>
+<table><tr><th>id</th><th>título</th><th>origen</th><th>sha256</th><th>líneas</th><th>peor flag</th><th>flags</th></tr>
+{''.join(rows)}</table></section>
+<section><h2>Comparador</h2>
+<form method=get action='/windate/diff' style='display:flex;gap:8px'>
+<select name=a>{options}</select><select name=b>{options}</select><button>comparar</button></form></section>"""
+    return page(body)
+
+
+def find_script_item(script_id: str) -> dict | None:
+    for item in windate.inventory_scripts(REPO):
+        if item["id"] == script_id:
+            return item
+    return None
+
+
+@app.route("/windate/script/<script_id>")
+def windate_script_view(script_id: str):
+    item = find_script_item(script_id)
+    if item is None:
+        return page("<p class='err'>script no encontrado en el inventario</p>"), 404
+    analysis = item["analysis"]
+    numbered = "\n".join(f"{i:4d}  {line}" for i, line in enumerate(item["text"].splitlines(), 1))
+    body = f"""<section><h2>{html.escape(item['id'])} — visor pasivo</h2>
+<p><a href='/windate/scripts'>inventario</a> · sha256 <code>{analysis['sha256']}</code> · {analysis['lines']} líneas ·
+peor flag <b>{html.escape(analysis['worst'])}</b></p>
+<h3>Clasificación</h3>{render_script_analysis(analysis)}
+<h3>Contenido</h3><pre>{html.escape(numbered)}</pre></section>"""
+    return page(body)
+
+
+@app.route("/windate/diff")
+def windate_diff():
+    import difflib
+    ida, idb = request.args.get("a", ""), request.args.get("b", "")
+    item_a, item_b = find_script_item(ida), find_script_item(idb)
+    if item_a is None or item_b is None:
+        return page("<p class='err'>selecciona dos scripts válidos del inventario</p>"), 404
+    diff = list(difflib.unified_diff(item_a["text"].splitlines(), item_b["text"].splitlines(),
+                                     fromfile=ida, tofile=idb, lineterm=""))
+    if diff:
+        rows = []
+        for line in diff[:400]:
+            cls = ""
+            if line.startswith("+") and not line.startswith("+++"):
+                cls = " style='color:#3fb950'"
+            elif line.startswith("-") and not line.startswith("---"):
+                cls = " style='color:#f85149'"
+            rows.append(f"<span{cls}>{html.escape(line)}</span>")
+        diff_html = "<pre>" + "\n".join(rows) + "</pre>"
+    else:
+        diff_html = "<div class='empty'>scripts idénticos</div>"
+    body = f"""<section><h2>Comparador: {html.escape(ida)} ↔ {html.escape(idb)}</h2>
+<p><a href='/windate/scripts'>inventario</a></p>{diff_html}</section>"""
     return page(body)
 
 

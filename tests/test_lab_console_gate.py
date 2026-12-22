@@ -108,17 +108,27 @@ def test_dynamic_gate_closes_when_audit_chain_is_invalid(monkeypatch, tmp_path):
 
 def test_tasking_requires_confirmation_and_audits_hash_only(gated_client, tmp_path):
     client, pushes, _ = gated_client
-    response = client.post("/tasking", data={"action": "send", "content": "Write-Output secret", "csrf": console.CSRF_TOKEN})
+    # WIN-013+: el editor arbitrario fue retirado; solo fixtures de la biblioteca
+    response = client.post("/tasking", data={"action": "send_fixture", "fixture": "recon-procesos", "csrf": console.CSRF_TOKEN})
     assert b"falta confirmaci" in response.data
     assert not pushes
 
     response = client.post("/tasking", data={
-        "action": "send", "content": "Write-Output secret", "confirm": "yes", "csrf": console.CSRF_TOKEN,
+        "action": "send_fixture", "fixture": "recon-procesos", "confirm": "yes", "csrf": console.CSRF_TOKEN,
     })
-    assert b"tasking.ps1" in response.data
-    assert pushes
+    assert b"fixture" in response.data and b"recon-procesos" in response.data
+    assert pushes and pushes[0][0] == "tasking.ps1"
     audit = tmp_path / "isolation_audit.jsonl"
     assert audit.exists()
     audit_text = audit.read_text(encoding="utf-8")
     assert "tasking_send" in audit_text
-    assert "Write-Output secret" not in audit_text
+    assert "recon-procesos" in audit_text  # fixture id publico, no el script
+    assert "Get-Process" not in audit_text  # el contenido no se copia al audit log
+
+    # la accion antigua de editor arbitrario ya no existe: no empuja nada nuevo
+    pushes_before = len(pushes)
+    client.post("/tasking", data={
+        "action": "send", "content": "Write-Output secret", "confirm": "yes", "csrf": console.CSRF_TOKEN,
+    })
+    assert len(pushes) == pushes_before
+    assert "Write-Output secret" not in (tmp_path / "isolation_audit.jsonl").read_text(encoding="utf-8")

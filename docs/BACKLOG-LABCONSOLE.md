@@ -110,6 +110,42 @@ Pendiente dentro de PUL: fixtures manuales para mensajes complejos, comparador d
 busqueda por bytes/valor, exportacion de fixtures, evidencias etiquetadas por sesion y
 sustitucion completa del panel legacy operativo.
 
+## Estado de ejecucion — 2026-12-22 (FASE 4 parcial, incremento WIN v0.4)
+
+Implementado primer corte de **WIN-001..030** con la sustitucion clave de **WIN-013+**:
+
+- `scripts/dynamic/windate_analysis.py` analiza pasivamente la evidencia ya capturada:
+  parsea los logs del infra simulado (`infra_hits*.log`, deduplicando snapshots),
+  clasifica endpoints (dead-drop token/config, payload delivery, ruido-OS, desconocido)
+  con atribucion documentada, calcula polling por endpoint (hits/mediana/intervalos),
+  detecta anomalias (endpoints no documentados, repolling de dead-drop, cobertura
+  incompleta de reconstruccion, mezcla de user-agents) y clasifica scripts PowerShell
+  por capacidades (download cradle, ejecucion, encoded, persistencia, evasion AV,
+  credenciales, recon) con evidencia por linea. Leer Run keys ya no se confunde con
+  crear persistencia.
+- `/windate` — dashboard historico: resumen de eventos, anomalias, tabla de polling
+  por endpoint y timeline de la cadena (dead-drops + payload delivery) con status,
+  bytes, label y user-agent. Todo es evidencia capturada, enlazada a informes.
+- `/windate/scripts` + visor `/windate/script/<id>` + comparador `/windate/diff` —
+  inventario de scripts (tasking local + biblioteca de fixtures), clasificacion
+  estatica pasiva y diff unificado coloreado.
+- **`/tasking` ya no tiene editor arbitrario de PowerShell.** El envio queda limitado
+  a fixtures de observacion de solo lectura pre-aprobados (recon-procesos, recon-red,
+  recon-persistencia, recon-sistema), cada uno clasificado e inspeccionable en el visor
+  antes de enviar, con gate+CSRF+confirmacion+auditoria por hash y salida documentada
+  en `C:\infra\logs\winrecon-*.log`. Se conserva la accion de limpieza y aparece el
+  historial de tasking auditado en la hash-chain.
+
+Cobertura inicial parseada: ~100+ eventos deduplicados, 24+ hits de cadena,
+endpoint no reconstruido detectado (`pastebin.com/raw/H2JvSRJP` respondido con default —
+gap de cobertura visible). Historial de tasking auditado arranca vacio porque ningun
+envio previo paso por la consola auditada; los fixtures futuros lo poblaran.
+
+Pendiente dentro de WIN: ingesta de PCINFO/UUID/intervalo del propio implante
+(requiere parseo de sus posts), integracion de winrecon-*.log como evidencia
+descargable, replay de scripts documentados en informes, persistencia/RMA detallada,
+IOC export y el resto de WIN-001..012 en profundidad.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
