@@ -76,3 +76,16 @@ Accion defensiva directa: bloqueo/alerta de los endpoints sociales listados y de
   builds.
 - maximusz incorpora **logica anti-timeout** en el robo de Discord ("[DISCORD TIMEOUT]
   - Excedido tiempo total") — control de ejecucion para entornos lentos/analisis.
+
+## Clipboard y wallets (ampliacion 4)
+
+- **Resultado negativo documentado**: ningun artefacto contiene wallets del atacante
+  hardcodeadas (escaneo BTC/ETH/TRX/XMR sobre contenido completo) — las direcciones de
+  destino se obtienen en runtime desde C2/config, lo que eleva el valor de la captura
+  de trafico en el dinamico.
+- **zachar.exe/maximusz.exe roban el contenido del portapapeles** ("Clipboard: ",
+  GetClipboardData); maximusz lo persiste en disco ("Error al crear directorio para
+  guardar clipboard: ") — robo de datos copiados (semillas, direcciones, contraseñas),
+  no solo sustitucion clipper.
+- **zuwax.exe registra AddClipboardFormatListener** — monitorizacion activa del
+  portapapeles coherente con comportamiento clipper en el loader empaquetado.
