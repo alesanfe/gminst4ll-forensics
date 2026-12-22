@@ -146,6 +146,37 @@ Pendiente dentro de WIN: ingesta de PCINFO/UUID/intervalo del propio implante
 descargable, replay de scripts documentados en informes, persistencia/RMA detallada,
 IOC export y el resto de WIN-001..012 en profundidad.
 
+## Estado de ejecucion — 2026-12-22 (FASE 11 parcial, incremento STA v0.5)
+
+Implementado primer corte de **STA-001..020**:
+
+- `scripts/dynamic/static_analysis.py` — analizadores pasivos universales:
+  - **PE** via pefile: arquitectura, timestamp (con aviso de timestomping), subsystem,
+    imphash, secciones con entropia individual, imports con DLLs y funciones de interes
+    defensivo, deteccion .NET, presencia de firma Authenticode, overlay, heuristicas de
+    packing (entropia >7.0, pocos imports, secciones UPX) y cookie PyInstaller.
+  - **scripts** (BAT/CMD/PS1/VBS/JS/Python/Lua): clasificador por capacidades con
+    evidencia por linea (ejecucion, descarga, persistencia, ofuscacion, recon, red-C2,
+    anti-analisis, disruptivo, clipper, junk-vars poliglota).
+  - **ZIP**: listado de entradas con tamano/compresion/cifrado. RAR detectado por magic
+    (sin parseo de contenido por ahora).
+  - **YARA**: escaneo con las 7 reglas del propio repositorio, compiladas juntas con
+    cache; matches visibles en la ficha con regla/namespace/tags.
+- La pestaña estatico de `/artefacto/<sha256>` ahora abre con el analisis profundo
+  (cabecera PE, heuristicas, secciones, imports, flags de script, ZIP, YARA) antes de
+  la vista pasiva de strings/hex ya existente. Resultado cacheado por mtime.
+
+Hallazgo de cobertura documentado: **ninguna muestra del registro con fichero local
+matchea hoy las reglas YARA del repo** — las reglas apuntan a contenido extraido/
+desofuscado (ej. `TREZ_SystemSP_EmbeddedBatch` validado contra
+`derived/lab/systemsp-neutralized/embedded_batch_full.txt`) y los binarios originales
+estan packetados/ofuscados o solo-git-blob. El binario TREZ de 875 MB tampoco matchea
+sus propias reglas: gap real de deteccion a tratar al iterar reglas (FASE 14 IOC).
+
+Pendiente dentro de STA: parseo RAR (unrar/rarfile), extraction PyInstaller guiada,
+imports/exports completos con paginacion, analisis de recursos PE, validacion de firma
+(no solo presencia), perfiles MSI/Inno/NSIS y vista de overlaps de entropia.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

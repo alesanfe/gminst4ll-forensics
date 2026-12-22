@@ -11,7 +11,7 @@
 ## Verificación de código
 
 - Compilar consola/aislamiento/workspace: `python -m py_compile scripts/dynamic/lab_console.py scripts/dynamic/lab_isolation.py scripts/dynamic/lab_workspace.py`
-- Tests actuales: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py -q`
+- Tests actuales: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py tests/test_static_analysis.py -q`
 
 ## Regenerar registro de artefactos
 

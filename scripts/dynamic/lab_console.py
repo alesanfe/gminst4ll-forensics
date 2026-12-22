@@ -38,6 +38,7 @@ from urllib.parse import quote
 import lab_isolation as isolation
 import lab_workspace as workspace
 import pulsar_catalog as pulsar
+import static_analysis as stan
 import windate_analysis as windate
 
 REPO = Path(__file__).resolve().parents[2]
@@ -1334,18 +1335,91 @@ def artifact_repo_path(art: dict) -> Path | None:
     return None
 
 
+STATIC_CACHE: dict[str, tuple] = {}
+
+
+def render_deep_static(analysis: dict) -> str:
+    """Render STA: análisis estático profundo (PE/script/contenedor/YARA)."""
+    if not analysis.get("available"):
+        return f"<p class='warn'>análisis profundo no disponible: {html.escape(str(analysis.get('reason', '?')))}</p>"
+    parts = [f"<p>formato detectado: <b>{html.escape(str(analysis.get('format')))}</b> · "
+             f"entropía 256KB: {analysis.get('entropy')}</p>"]
+    header = analysis.get("header")
+    if header:
+        rows = "".join(f"<tr><td style='color:#8b949e'>{k}</td><td>{html.escape(str(v))}</td></tr>" for k, v in [
+            ("arquitectura", header["machine"]), ("compilación (puede estar manipulada)", header["timestamp"]),
+            ("subsystem", header["subsystem"]), ("DLL", header["dll"]), ("entrypoint", header["entrypoint"]),
+            ("imphash", header["imphash"]), ("secciones", header["sections_count"]), (".NET CLR", header["is dotnet"]),
+            ("firmado (presencia)", analysis.get("signed")), ("overlay bytes", analysis.get("overlay_size", 0)),
+            ("imports totales", analysis.get("imports_count"))])
+        parts.append(f"<h3>Cabecera PE</h3><table>{rows}</table>")
+        warnings = analysis.get("warnings", [])
+        if warnings:
+            parts.append("<h3>Heurísticas</h3><ul>" + "".join(
+                f"<li class='warn'>{html.escape(w)}</li>" for w in warnings) + "</ul>")
+        sections = analysis.get("sections", [])
+        if sections:
+            srows = "".join(
+                f"<tr><td>{html.escape(s['name'])}</td><td>{s['vsize']:,}</td><td>{s['raw']:,}</td>"
+                f"<td class='{'st-warn' if s['entropy'] > 7.0 else ''}'>{s['entropy']}</td></tr>" for s in sections)
+            parts.append("<h3>Secciones</h3><table><tr><th>nombre</th><th>vsize</th><th>raw</th><th>entropía</th></tr>"
+                         + srows + "</table>")
+        suspicious = analysis.get("suspicious_imports", [])
+        if suspicious:
+            parts.append("<h3>Imports de interés defensivo</h3><pre>" + html.escape("\n".join(suspicious[:40])) + "</pre>")
+        dlls = analysis.get("dlls", [])
+        if dlls:
+            parts.append(f"<h3>DLLs importadas ({len(dlls)})</h3><pre>{html.escape(', '.join(dlls[:40]))}</pre>")
+    script = analysis.get("script")
+    if script:
+        rows = []
+        for flag in script["flags"]:
+            evidence = "<br>".join(f"L{m['line']}: <code>{html.escape(m['text'])}</code>" for m in flag["evidence"])
+            rows.append(f"<tr><td><b>{html.escape(flag['name'])}</b></td><td>{html.escape(flag['note'])}</td>"
+                        f"<td>{flag['count']}</td><td class='fld'>{evidence}</td></tr>")
+        table = ("<table><tr><th>flag</th><th>descripción</th><th>n</th><th>evidencia</th></tr>" + "".join(rows) + "</table>") \
+            if rows else "<div class='empty'>sin flags de script detectados</div>"
+        parts.append(f"<h3>Clasificación de script ({script['lines']} líneas{', truncado' if script.get('truncated') else ''})</h3>{table}")
+    entries = analysis.get("entries")
+    if entries is not None:
+        erows = "".join(
+            f"<tr><td class='fld'>{html.escape(e['name'])}</td><td>{e['size']:,}</td><td>{e['compressed']:,}</td>"
+            f"<td>{'⚠ cifrado' if e['encrypted'] else ''}</td></tr>" for e in entries[:80])
+        parts.append(f"<h3>Contenido ZIP ({analysis.get('count')} entradas, {analysis.get('encrypted_entries')} cifradas)</h3>"
+                     "<table><tr><th>entrada</th><th>bytes</th><th>comprimido</th><th></th></tr>" + erows + "</table>")
+    yara_matches = analysis.get("yara", [])
+    if yara_matches:
+        yrows = "".join(f"<tr><td><b>{html.escape(m['rule'])}</b></td><td>{html.escape(m['namespace'])}</td>"
+                        f"<td>{html.escape(', '.join(m['tags']))}</td></tr>" for m in yara_matches)
+        parts.append("<h3 class='st-fail'>YARA — coincidencias con reglas del repositorio</h3>"
+                     "<table><tr><th>regla</th><th>namespace</th><th>tags</th></tr>" + yrows + "</table>")
+    else:
+        parts.append("<h3>YARA</h3><div class='empty'>sin coincidencias con las reglas del repositorio</div>")
+    if analysis.get("error"):
+        parts.append(f"<p class='err'>error de parseo: {html.escape(analysis['error'])}</p>")
+    return "".join(parts)
+
+
 def artifact_static_block(art: dict) -> str:
     static_block = ""
     apath = artifact_repo_path(art)
     if apath and apath.exists() and art["size"] < 20 * 1024 * 1024:
+        cache_key = str(apath)
+        try:
+            mtime = apath.stat().st_mtime
+        except OSError:
+            mtime = 0
+        if STATIC_CACHE.get(cache_key, (None, None))[0] != mtime:
+            STATIC_CACHE[cache_key] = (mtime, stan.analyze_file(apath))
+        static_block = "<h3>Análisis estático profundo (STA, pasivo)</h3>" + render_deep_static(STATIC_CACHE[cache_key][1])
         try:
             data = apath.read_bytes()
             strs = re.findall(rb"[\x20-\x7e]{8,}", data)
             hits = sorted({s.decode() for s in strs if re.search(
                 rb"(?i)(http|\.exe|\.bat|powershell|rustc|wallet|bc1|0x[a-f0-9]{30,})", s)} )[:25]
             if hits:
-                static_block = ("<h3>Strings destacados (pasivo)</h3><pre>" +
-                                html.escape("\n".join(hits)) + "</pre>")
+                static_block += ("<h3>Strings destacados (pasivo)</h3><pre>" +
+                                 html.escape("\n".join(hits)) + "</pre>")
             if art.get("type") in {"BAT", "PS1", "VBS", "Lua", "Python", "script/texto"}:
                 preview = data[:8192].decode("utf-8", "replace")
                 numbered = "\n".join(f"{idx:04d}  {line}" for idx, line in enumerate(preview.splitlines(), 1))
