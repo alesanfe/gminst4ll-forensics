@@ -11,7 +11,9 @@ import hashlib
 import io
 import math
 import re
+import struct
 import zipfile
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -199,6 +201,199 @@ def analyze_zip(path: Path | None = None, data: bytes | None = None) -> dict:
     return result
 
 
+RAR5_SIGNATURE = b"Rar!\x1a\x07\x01\x00"
+RAR4_SIGNATURE = b"Rar!\x1a\x07\x00"
+
+
+def read_rar_vint(data: bytes, pos: int) -> tuple[int, int]:
+    value = 0
+    shift = 0
+    for _ in range(10):
+        if pos >= len(data):
+            raise ValueError("vint truncado")
+        byte = data[pos]
+        pos += 1
+        value |= (byte & 0x7F) << shift
+        if not byte & 0x80:
+            return value, pos
+        shift += 7
+    raise ValueError("vint demasiado largo")
+
+
+def parse_rar_extra(blob: bytes) -> list[dict]:
+    records = []
+    pos = 0
+    while pos < len(blob):
+        start = pos
+        try:
+            size, size_end = read_rar_vint(blob, pos)
+            record_type, data_start = read_rar_vint(blob, size_end)
+        except ValueError:
+            records.append({"type": "truncado", "offset": start})
+            break
+        end = size_end + size
+        if end > len(blob) or end < data_start:
+            records.append({"type": record_type, "offset": start, "error": "tamaño inválido"})
+            break
+        body = blob[data_start:end]
+        record = {"type": record_type, "offset": start, "size": size}
+        if record_type == 1 and len(body) >= 3:
+            try:
+                version, pos2 = read_rar_vint(body, 0)
+                flags, pos2 = read_rar_vint(body, pos2)
+                record.update({
+                    "encryption_version": version, "encryption_flags": flags,
+                    "kdf_log2": body[pos2], "salt_len": min(16, max(0, len(body) - pos2 - 1)),
+                })
+            except (ValueError, IndexError):
+                record["error"] = "registro de cifrado truncado"
+        records.append(record)
+        pos = end
+    return records
+
+
+def parse_rar_file_header(data: bytes, pos: int, header_end: int, packed_size: int) -> dict:
+    file_flags, pos = read_rar_vint(data, pos)
+    unpacked_size, pos = read_rar_vint(data, pos)
+    attributes, pos = read_rar_vint(data, pos)
+    mtime_raw = None
+    data_crc = None
+    if file_flags & 0x0002:
+        mtime_raw = struct.unpack("<I", data[pos:pos + 4])[0]
+        pos += 4
+    if file_flags & 0x0004:
+        data_crc = struct.unpack("<I", data[pos:pos + 4])[0]
+        pos += 4
+    compression, pos = read_rar_vint(data, pos)
+    host_os, pos = read_rar_vint(data, pos)
+    name_len, pos = read_rar_vint(data, pos)
+    if pos + name_len > header_end:
+        raise ValueError("nombre truncado")
+    name = data[pos:pos + name_len].decode("utf-8", "replace")
+    pos += name_len
+    extra = parse_rar_extra(data[pos:header_end]) if pos < header_end else []
+    encrypted = any(record.get("type") == 1 for record in extra)
+    mtime = None
+    if mtime_raw is not None:
+        mtime = datetime.fromtimestamp(mtime_raw, timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    dict_bits = (compression & 0x7C00) >> 10
+    return {
+        "name": name, "size": unpacked_size, "compressed": packed_size,
+        "encrypted": encrypted, "directory": bool(file_flags & 1),
+        "size_unknown": bool(file_flags & 8), "attributes": attributes,
+        "mtime": mtime, "crc32": f"{data_crc:08x}" if data_crc is not None else None,
+        "compression_version": compression & 0x3F, "compression_method": (compression & 0x380) >> 7,
+        "solid": bool(compression & 0x40), "dictionary_size": 128 * 1024 * (1 << dict_bits),
+        "host_os": {0: "Windows", 1: "Unix"}.get(host_os, str(host_os)),
+        "extra_records": extra,
+    }
+
+
+def analyze_rar(path: Path | None = None, data: bytes | None = None) -> dict:
+    result: dict = {"format": "RAR"}
+    if data is None:
+        try:
+            data = path.read_bytes() if path is not None else b""
+        except OSError as exc:
+            result["error"] = str(exc)
+            return result
+    sig_offset = data.find(RAR5_SIGNATURE, 0, min(len(data), 1024 * 1024 + len(RAR5_SIGNATURE)))
+    if sig_offset < 0:
+        if data.find(RAR4_SIGNATURE, 0, min(len(data), 1024 * 1024 + len(RAR4_SIGNATURE))) >= 0:
+            result.update({"rar_version": 4, "error": "RAR4 detectado; parser implementado para RAR5"})
+        else:
+            result["error"] = "firma RAR no encontrada"
+        return result
+    result.update({
+        "rar_version": 5, "signature_offset": sig_offset,
+        "archive_encrypted": False, "count": 0, "encrypted_entries": 0,
+    })
+    entries = []
+    service_entries = []
+    blocks = []
+    offset = sig_offset + len(RAR5_SIGNATURE)
+    end_seen = False
+    parse_note = ""
+    for _ in range(2048):
+        if offset + 5 > len(data):
+            parse_note = "archivo truncado antes del siguiente header"
+            break
+        block_offset = offset
+        expected_crc = struct.unpack("<I", data[offset:offset + 4])[0]
+        try:
+            header_size, body_start = read_rar_vint(data, offset + 4)
+        except ValueError:
+            parse_note = "header size truncado"
+            break
+        header_end = body_start + header_size
+        if header_size <= 0 or header_size > 2 * 1024 * 1024 or header_end > len(data):
+            parse_note = "header inválido o cifrado; inventario detenido"
+            break
+        crc_ok = zlib.crc32(data[offset + 4:header_end]) & 0xffffffff == expected_crc
+        try:
+            pos = body_start
+            block_type, pos = read_rar_vint(data, pos)
+            header_flags, pos = read_rar_vint(data, pos)
+            extra_size = 0
+            packed_size = 0
+            if header_flags & 1:
+                extra_size, pos = read_rar_vint(data, pos)
+            if header_flags & 2:
+                packed_size, pos = read_rar_vint(data, pos)
+        except ValueError:
+            parse_note = "campos comunes truncados"
+            break
+        block = {"offset": block_offset, "type": block_type, "flags": header_flags,
+                 "header_size": header_size, "data_size": packed_size, "crc_ok": crc_ok}
+        if len(blocks) < 80:
+            blocks.append(block)
+        if not crc_ok:
+            parse_note = "CRC de header inválido; probablemente cabeceras cifradas o archivo corrupto"
+            break
+        try:
+            if block_type == 1:
+                archive_flags, pos = read_rar_vint(data, pos)
+                result["archive_flags"] = archive_flags
+                result["solid_archive"] = bool(archive_flags & 4)
+                result["recovery_record"] = bool(archive_flags & 8)
+                result["locked_archive"] = bool(archive_flags & 0x10)
+            elif block_type == 4:
+                version, pos2 = read_rar_vint(data, pos)
+                enc_flags, pos2 = read_rar_vint(data, pos2)
+                result["archive_encrypted"] = True
+                result["archive_encryption"] = {
+                    "version": version, "flags": enc_flags,
+                    "kdf_log2": data[pos2] if pos2 < header_end else None,
+                }
+            elif block_type in {2, 3}:
+                item = parse_rar_file_header(data, pos, header_end, packed_size)
+                item["service"] = block_type == 3
+                if block_type == 2:
+                    entries.append(item)
+                else:
+                    service_entries.append(item)
+            elif block_type == 5:
+                end_seen = True
+        except (ValueError, struct.error, IndexError) as exc:
+            parse_note = f"header tipo {block_type} no parseable: {exc}"
+            break
+        offset = header_end + packed_size
+        if block_type == 5:
+            break
+    result["entries"] = entries
+    result["service_entries"] = service_entries
+    result["count"] = len(entries)
+    result["service_count"] = len(service_entries)
+    result["encrypted_entries"] = sum(1 for entry in entries if entry["encrypted"])
+    result["blocks"] = blocks
+    result["end_seen"] = end_seen
+    if result["archive_encrypted"] and not entries:
+        parse_note = "cabeceras cifradas: inventario de nombres no disponible sin descifrar (no se descifra en host)"
+    if parse_note:
+        result["parse_note"] = parse_note
+    return result
+
+
 # ------------------------------------------------------------------- YARA
 _YARA_CACHE: dict[tuple, "object"] = {}
 
@@ -248,6 +443,8 @@ def analyze_file(path: Path | None = None, max_bytes: int = 30 * 1024 * 1024,
         result.update(analyze_pe(path, data=data))
     elif fmt == "ZIP":
         result.update(analyze_zip(path, data=data))
+    elif fmt == "RAR":
+        result.update(analyze_rar(path, data=data))
     elif fmt in {"BAT", "PS1", "VBS", "Python", "Lua", "JS", "texto", "binario"}:
         if fmt != "binario" or data[:200].lstrip()[:1] in {b"@"}:
             result["script"] = analyze_script(probe, data)

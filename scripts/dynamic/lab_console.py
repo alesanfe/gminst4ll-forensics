@@ -1775,6 +1775,21 @@ def old_panel():
                 f"<td>{info['toc_entries']}</td><td>{info['package_len']:,}</td></tr>")
     pyi_table = ("<table><tr><th>binario</th><th>python</th><th>lib</th><th>entradas TOC</th><th>pkg bytes</th></tr>"
                  + "".join(pyi_rows) + "</table>") if pyi_rows else "<div class='empty'>sin PyInstaller detectados en ficheros accesibles</div>"
+    mims_rar_path = REPO / "derived" / "osint-git-20261221" / "triage-wave1" / "mims.rar"
+    mims_rar_html = "<div class='empty'>mims.rar no está disponible en derived/osint-git-20261221/triage-wave1</div>"
+    if mims_rar_path.exists():
+        rar = stan.analyze_rar(mims_rar_path)
+        rar_rows = "".join(
+            f"<tr><td class='fld'>{html.escape(entry['name'])}</td><td>{entry['size']:,}</td>"
+            f"<td>{entry['compressed']:,}</td><td>{entry.get('compression_method', '?')}</td>"
+            f"<td>{'sí' if entry.get('encrypted') else 'no'}</td><td>{html.escape(str(entry.get('crc32') or '—'))}</td></tr>"
+            for entry in rar.get("entries", []))
+        mims_rar_html = (
+            f"<p>contenedor cuarentenado parseado pasivamente: <b>{rar.get('count', 0)} entrada(s)</b>, "
+            f"{rar.get('encrypted_entries', 0)} cifrada(s); cabeceras cifradas: <b>{'sí' if rar.get('archive_encrypted') else 'no'}</b>. "
+            "Solo inventario de metadata — no se descifra ni extrae en host.</p>"
+            "<table><tr><th>entrada</th><th>bytes originales</th><th>empaquetados</th><th>método</th><th>cifrada</th><th>crc32</th></tr>"
+            + rar_rows + "</table>")
     body = f"""<section><h2>OLD — artefactos olvidados, recuperación y paneles día-0</h2>
 <p>blobs solo-git: <b>{recovered_count}/{blob_total} recuperados</b> verificados por sha256 en
 <code>derived/recovered/</code> · regenerar con <code>python scripts/dynamic/old_workspace.py --recover</code>.
@@ -1787,7 +1802,8 @@ Las copias recuperadas alimentan automáticamente el análisis estático, string
 <section><h2>MIMS / RUST — estado</h2>
 <p class='warn'>mims.exe ya es analizable estáticamente tras la recuperación (ver su ficha). Su dinámico controlado
 día-0 (MIMS-001..008) sigue pendiente y requiere sesión aislada con gate. Los stubs Rust (bazuken/baguvix/bathman/PAROHY.exe,
-270KB uniformes) comparten tamaño — compararlos con el diff de <a href='/windate/scripts'>scripts</a> o CMP futuro.</p></section>"""
+270KB uniformes) comparten tamaño — compararlos con el diff de <a href='/windate/scripts'>scripts</a> o CMP futuro.</p>
+<h3>mims.rar — inventario RAR5 pasivo</h3>{mims_rar_html}</section>"""
     return page(body)
 
 
@@ -1986,11 +2002,25 @@ def render_deep_static(analysis: dict) -> str:
         parts.append(f"<h3>Clasificación de script ({script['lines']} líneas{', truncado' if script.get('truncated') else ''})</h3>{table}")
     entries = analysis.get("entries")
     if entries is not None:
-        erows = "".join(
-            f"<tr><td class='fld'>{html.escape(e['name'])}</td><td>{e['size']:,}</td><td>{e['compressed']:,}</td>"
-            f"<td>{'⚠ cifrado' if e['encrypted'] else ''}</td></tr>" for e in entries[:80])
-        parts.append(f"<h3>Contenido ZIP ({analysis.get('count')} entradas, {analysis.get('encrypted_entries')} cifradas)</h3>"
-                     "<table><tr><th>entrada</th><th>bytes</th><th>comprimido</th><th></th></tr>" + erows + "</table>")
+        container_fmt = str(analysis.get("format", "contenedor"))
+        if analysis.get("parse_note"):
+            parts.append(f"<p class='warn'>{html.escape(analysis['parse_note'])}</p>")
+        if container_fmt == "RAR":
+            meta = (f"RAR{analysis.get('rar_version', '?')} · servicio interno: {analysis.get('service_count', 0)} · "
+                    f"fin de archivo visto: {'sí' if analysis.get('end_seen') else 'no'}")
+            erows = "".join(
+                f"<tr><td class='fld'>{html.escape(e['name'])}</td><td>{e['size']:,}</td><td>{e['compressed']:,}</td>"
+                f"<td>{e.get('compression_method', '?')}</td><td>{html.escape(e.get('mtime') or '—')}</td>"
+                f"<td>{'⚠ cifrado' if e['encrypted'] else ''}</td></tr>" for e in entries[:80])
+            parts.append(f"<h3>Contenido RAR ({analysis.get('count')} entradas, {analysis.get('encrypted_entries')} cifradas)</h3>"
+                         f"<p style='color:#8b949e'>{meta}</p>"
+                         "<table><tr><th>entrada</th><th>bytes</th><th>empaquetado</th><th>método</th><th>mtime</th><th></th></tr>" + erows + "</table>")
+        else:
+            erows = "".join(
+                f"<tr><td class='fld'>{html.escape(e['name'])}</td><td>{e['size']:,}</td><td>{e['compressed']:,}</td>"
+                f"<td>{'⚠ cifrado' if e['encrypted'] else ''}</td></tr>" for e in entries[:80])
+            parts.append(f"<h3>Contenido {html.escape(container_fmt)} ({analysis.get('count')} entradas, {analysis.get('encrypted_entries')} cifradas)</h3>"
+                         "<table><tr><th>entrada</th><th>bytes</th><th>comprimido</th><th></th></tr>" + erows + "</table>")
     yara_matches = analysis.get("yara", [])
     if yara_matches:
         yrows = "".join(f"<tr><td><b>{html.escape(m['rule'])}</b></td><td>{html.escape(m['namespace'])}</td>"

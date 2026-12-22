@@ -65,6 +65,9 @@ def test_old_panel_and_ficha_routes():
     panel = client.get("/old")
     assert panel.status_code == 200
     assert b"recuperado" in panel.data
+    if (ROOT / "derived" / "osint-git-20261221" / "triage-wave1" / "mims.rar").exists():
+        assert b"mims.bin" in panel.data
+        assert b"1b220c4f" in panel.data
     reg = registry()
     z = next(a for a in reg["artifacts"] if a["name"] == "zuwax.exe")
     ficha = client.get(f"/artefacto/{z['sha256']}?tab=estatico")

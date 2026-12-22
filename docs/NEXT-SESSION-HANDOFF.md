@@ -5,8 +5,8 @@
 Dile al agente: **"continúa el proyecto gminst4ll-forensics según docs/NEXT-SESSION-HANDOFF.md"**.
 El estado detallado por incremento está en `docs/BACKLOG-LABCONSOLE.md` (secciones
 "Estado — 2026-12-22"). El estado previo estaba commiteado/pusheado; comprobar
-`git status` porque la resolución de x3imvjlb puede existir como commit local aún no
-pusheado. Consola:
+`git status` porque los incrementos de esta sesión pueden existir como commits locales
+aún no pusheados. Consola:
 `python scripts/dynamic/lab_console.py --port 8777` (puede quedar una instancia activa).
 
 ## Contexto mínimo imprescindible
@@ -24,28 +24,26 @@ pusheado. Consola:
 
 ## Frentes pendientes en orden de prioridad
 
-1. **Parseo RAR de mims.rar** — verificar si `rarfile` está instalado (`pip show rarfile`);
-   si no, parseo manual de headers RAR5 para listado (solo lectura). mims.exe (2,2 MB,
-   PE x86, profundamente empaquetado, 0 strings) es el artefacto prioritario sin cubrir.
-2. **Dinámico día-0 de mims (MIMS-001..008)** — requiere sesión con VM: snapshot previo,
+1. **Dinámico día-0 de mims (MIMS-001..008)** — requiere sesión con VM: snapshot previo,
    ejecución controlada en guest, captura de red/procesos/registro, comparación pre/post,
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
-   van hardcodeadas — se obtienen en runtime).
-3. **YARA/Sigma desde hallazgos nuevos** (alto valor/esfuerzo): regla para la cadena CDP
+   van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
+   `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
+2. **YARA/Sigma desde hallazgos nuevos** (alto valor/esfuerzo): regla para la cadena CDP
    (`taskkill` + `--remote-debugging-port=` + `localhost/json` + `Network.getAllCookies`),
    Sigma para navegadores relanzados con debugging por proceso no padre, YARA para el
    stealer Rust (`src/modules/credentials/` + strings español "Wallets Found: "/Local State)
    y regla específica para el Prysmax Python recuperado de x3imvjlb.
-4. **Aplicar `unwrap_python_loader` a los type-'s' restantes** y batch-scan de módulos
+3. **Aplicar `unwrap_python_loader` a los type-'s' restantes** y batch-scan de módulos
    no-stdlib del PYZ de x3imvjlb (605 módulos — revisar si alguno es propio además del stub).
-5. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
+4. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
    ejecutivo…), export PDF, sellado del ledger. **IOC restante**: export STIX 2.1.
-6. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
+5. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
    INF/LOG, CMP (comparador — ya hay base en la comparativa Rust), UX.
 
-Resuelto en esta sesión: **reversing completo de x3imvjlb**. La cadena ya no es
-"3 capas pendientes" sino cuatro transformaciones invertidas pasivamente; ver
-`reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md`.
+Resueltos en esta sesión: **reversing completo de x3imvjlb** (ver
+`reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md`) y **parseo RAR5 pasivo de
+mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contenedores).
 
 ## Hallazgos clave de esta sesión (para no re-descubrir)
 

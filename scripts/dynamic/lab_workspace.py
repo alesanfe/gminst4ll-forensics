@@ -368,7 +368,7 @@ def analysis_profile(art: dict[str, Any]) -> list[dict[str, str]]:
         add("deobfuscación/AST o linter estático", "pendiente", "perfil STA-script de FASE 11")
         add("replay simulado", "pendiente", "fixtures controlados en workspaces específicos")
     elif artifact_type in {"RAR", "ZIP"}:
-        add("inventario de contenedor", "disponible/parcial", "relaciones contenido-extraído cuando existen evidencias")
+        add("inventario de contenedor", "disponible/parcial", "ZIP y RAR5 pasivos; RAR4 y cabeceras cifradas quedan acotados sin descifrar")
         add("navegación recursiva y extracción cuarentenada", "pendiente", "ART/contenedores de FASE 1")
     else:
         add("clasificación de formato", "parcial", "tipo inferido por magic/extension; requiere perfil específico")

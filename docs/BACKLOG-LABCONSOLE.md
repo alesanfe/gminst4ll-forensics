@@ -328,6 +328,22 @@ Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..01
   payload final. Grafo curado actualizado con tres aristas respaldadas por el informe
   `X3IMVJLB-LOADER-ANALYSIS-20261222.md`.
 
+## Estado — 2026-12-22 (incremento RAR5/MIMS v0.7h)
+
+- `static_analysis.analyze_rar` implementa parser **RAR5 pasivo puro** (sin `rarfile`
+  ni UnRAR): vint, CRC de headers, main/file/service/end blocks, extra records,
+  compresión, tamaños, CRC32 de datos, host OS, mtime y marcado de cifrado. No extrae
+  ni descifra datos en host.
+- `mims.rar` queda inventariado: una entrada real `mims.bin`, 2.201.600 bytes
+  originales / 2.199.376 empaquetados, método 3, CRC32 `1b220c4f`, datos cifrados;
+  cabeceras NO cifradas (por eso el nombre es visible). Servicio interno `QO` y fin
+  de archivo válidos. Visible en `/old` sin abrir el contenido.
+- El analizador universal ahora inventaria RAR5 en fichas (`beket.rar` lista
+  `appy.exe`) y acota correctamente `SystemSP.rar`: cabeceras cifradas — no hay
+  inventario de nombres sin descifrar, y se informa sin intentarlo.
+- Validación: RAR5 sintético construido en test con CRC correcto + controles reales
+  sobre `beket.rar`, `SystemSP.rar` y `mims.rar` derivado.
+
 ## Estado — 2026-12-22 (incremento PYZ v0.7d)
 
 - Parseo pasivo del ZlibArchive interno (typecode z): cabecera PYZ+pymagic+toc(4B BE @8),

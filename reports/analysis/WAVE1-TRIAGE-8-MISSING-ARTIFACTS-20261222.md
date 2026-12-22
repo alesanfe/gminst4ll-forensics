@@ -34,7 +34,10 @@ Los **8 restantes** nunca habían sido triados. Todos pertenecen a la primera ol
 ## Pendiente dentro de estos 8
 
 - `mims.exe`: unpacking dinámico en la VM (Defender lo firma en host — es el único
-  de los 8 con detección activa, lo cual sugiere que el payload empaquetado es conocido)
+  de los 8 con detección activa, lo cual sugiere que el payload empaquetado es conocido).
+  Nota posterior: `mims.rar` ya está inventariado pasivamente como RAR5 — contiene
+  `mims.bin` de 2.201.600 bytes con datos cifrados y cabeceras visibles; esto no
+  sustituye el dinámico, solo completa la custodia/contenedor.
 - `zzzzz.exe`: completar revisión del PYZ restante (x3imvjlb ya quedó resuelto pasivamente como Prysmax Python)
 - `zuwax.exe`: mencionado en OSINT-ATTRIBUTION pero sin análisis propio (destino de los
   stubs bazuken/baguvix — sumar al pendiente)
