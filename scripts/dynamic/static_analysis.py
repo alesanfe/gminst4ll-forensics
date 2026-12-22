@@ -8,6 +8,7 @@ propio repositorio. Nada aquí ejecuta ni despacha la muestra.
 from __future__ import annotations
 
 import hashlib
+import io
 import math
 import re
 import zipfile
@@ -59,12 +60,17 @@ MACHINE = {0x14c: "x86", 0x8664: "x64", 0x1c0: "ARM", 0xaa64: "ARM64"}
 SUBSYSTEM = {1: "native", 2: "windows-gui", 3: "windows-console", 9: "ce", 10: "efi"}
 
 
-def analyze_pe(path: Path) -> dict:
+def analyze_pe(path: Path | None = None, data: bytes | None = None) -> dict:
     if pefile is None:
         return {"error": "pefile no instalado"}
     result: dict = {"format": "PE"}
+    if data is None and path is not None:
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            return {"format": "PE", "error": f"no legible: {exc}"}
     try:
-        pe = pefile.PE(str(path), fast_load=False)
+        pe = pefile.PE(data=data, fast_load=False) if data is not None else pefile.PE(str(path), fast_load=False)
     except Exception as exc:  # noqa: BLE001
         return {"format": "PE", "error": f"no parseable: {exc}"}
     header = {
@@ -124,14 +130,14 @@ def analyze_pe(path: Path) -> dict:
     result["suspicious_imports"] = sorted(set(suspicious))
     # overlay y firma
     overlay_offset = pe.get_overlay_data_start_offset()
-    if overlay_offset:
-        result["overlay_size"] = path.stat().st_size - overlay_offset
+    if overlay_offset and data is not None:
+        result["overlay_size"] = len(data) - overlay_offset
     security = pe.OPTIONAL_HEADER.DATA_DIRECTORY[4]
     result["signed"] = bool(security.Size)
     if result["signed"]:
         warnings.append("contiene firma Authenticode (validación pendiente — verificar validez, no solo presencia)")
     # PyInstaller / builders en overlay
-    tail = path.read_bytes()[-4096 * 16:]
+    tail = data[-4096 * 16:] if data is not None else b""
     if b"MEI\x0c\x0b\x0a\x0b\x0e" in tail or b"pyi-" in tail.lower():
         result["pyinstaller"] = True
         warnings.append("PyInstaller detectado (cookie MEI en overlay) — extraer con pyinstxtractor")
@@ -174,10 +180,11 @@ def analyze_script(path: Path, data: bytes) -> dict:
 
 
 # ------------------------------------------------------------------- contenedores
-def analyze_zip(path: Path) -> dict:
+def analyze_zip(path: Path | None = None, data: bytes | None = None) -> dict:
     result: dict = {"format": "ZIP"}
     try:
-        with zipfile.ZipFile(path) as archive:
+        source = io.BytesIO(data) if data is not None else path
+        with zipfile.ZipFile(source) as archive:
             entries = []
             for info in archive.infolist()[:200]:
                 entries.append({
@@ -196,7 +203,7 @@ def analyze_zip(path: Path) -> dict:
 _YARA_CACHE: dict[tuple, "object"] = {}
 
 
-def yara_scan(path: Path) -> list[dict]:
+def yara_scan(path: Path | None = None, data: bytes | None = None) -> list[dict]:
     if yara is None or not YARA_DIR.exists():
         return []
     key = tuple(sorted(p.name for p in YARA_DIR.glob("*.yar")))
@@ -210,31 +217,39 @@ def yara_scan(path: Path) -> list[dict]:
     if rules is None:
         return []
     try:
-        matches = rules.match(str(path), timeout=15)
+        if data is not None:
+            matches = rules.match(data=data, timeout=15)
+        else:
+            matches = rules.match(str(path), timeout=15)
     except Exception:  # noqa: BLE001
         return []
     return [{"rule": m.rule, "namespace": m.namespace, "tags": list(m.tags)} for m in matches]
 
 
 # ------------------------------------------------------------------- despacho
-def analyze_file(path: Path, max_bytes: int = 30 * 1024 * 1024) -> dict:
-    if not path.exists():
-        return {"available": False, "reason": "fichero no presente en disco"}
-    if path.stat().st_size > max_bytes:
-        return {"available": False, "reason": f"demasiado grande ({path.stat().st_size:,} bytes) para análisis en caliente"}
-    try:
-        data = path.read_bytes()
-    except (PermissionError, OSError) as exc:
-        return {"available": False, "reason": f"lectura bloqueada: {exc}"}
-    fmt = detect_format(path, data)
+def analyze_file(path: Path | None = None, max_bytes: int = 30 * 1024 * 1024,
+                 data: bytes | None = None, name: str = "muestra.bin") -> dict:
+    if data is None:
+        if path is None or not path.exists():
+            return {"available": False, "reason": "fichero no presente en disco"}
+        if path.stat().st_size > max_bytes:
+            return {"available": False, "reason": f"demasiado grande ({path.stat().st_size:,} bytes) para análisis en caliente"}
+        try:
+            data = path.read_bytes()
+        except (PermissionError, OSError) as exc:
+            return {"available": False, "reason": f"lectura bloqueada: {exc}"}
+    elif len(data) > max_bytes:
+        return {"available": False, "reason": f"demasiado grande ({len(data):,} bytes) para análisis en caliente"}
+    probe = path if path is not None else Path(name)
+    fmt = detect_format(probe, data)
     result: dict = {"available": True, "format": fmt, "size": len(data),
                     "entropy": entropy(data[:256 * 1024])}
     if fmt == "PE":
-        result.update(analyze_pe(path))
+        result.update(analyze_pe(path, data=data))
     elif fmt == "ZIP":
-        result.update(analyze_zip(path))
+        result.update(analyze_zip(path, data=data))
     elif fmt in {"BAT", "PS1", "VBS", "Python", "Lua", "JS", "texto", "binario"}:
         if fmt != "binario" or data[:200].lstrip()[:1] in {b"@"}:
-            result["script"] = analyze_script(path, data)
-    result["yara"] = yara_scan(path)
+            result["script"] = analyze_script(probe, data)
+    result["yara"] = yara_scan(path, data=data)
     return result

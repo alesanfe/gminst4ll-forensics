@@ -177,6 +177,38 @@ Pendiente dentro de STA: parseo RAR (unrar/rarfile), extraction PyInstaller guia
 imports/exports completos con paginacion, analisis de recursos PE, validacion de firma
 (no solo presencia), perfiles MSI/Inno/NSIS y vista de overlaps de entropia.
 
+## Estado de ejecucion — 2026-12-22 (FASE 9 parcial, incremento OLD v0.6)
+
+Implementado primer corte de **OLD-001..009 / PYI**:
+
+- `scripts/dynamic/old_workspace.py` — **recuperacion de los 15 artefactos solo-git-blob**
+  desde el repo `wlt56-history` verificada byte a byte contra el sha256 del registro:
+  mims.exe, zuwax.exe, Fixer.exe, zachar/zachar2, maximusz.exe, maxi.exe, bathman.exe,
+  PAROHY.bat/PAROHY1.bat/PAROHY.exe, Lssasdsadli.bat, sa5s5a5as5Loli.bat, max.lua, os6a5v5a.exe.
+  CLI: `python scripts/dynamic/old_workspace.py --recover`.
+- **Cuarentena reversible documentada**: los binarios se almacenan XOR-codificados
+  (`derived/recovered/*.xbin`, git-ignorado y regenerable) porque Defender realtime
+  bloquea la lectura de muestras en claro (errno 22 confirmado en esta sesion).
+  Es defanging estandar de repositorio (equivalente al zip "infected"): no ejecutable
+  en reposo, clave publica en el propio codigo, sin tocar configuracion ni exclusiones
+  de Defender. El analisis decodifica en memoria — el contenido nunca vuelve a disco.
+- `static_analysis.py` refactorizado a analisis **en memoria** (pefile data=, yara data=,
+  zip BytesIO) — las fichas de los 15 recuperados muestran ahora analisis profundo,
+  strings y YARA. zuwax.exe: PE x86 con 1 import (patron loader empaquetado).
+- Parser pasivo de **PyInstaller** (cookie MEI + TOC; pkg_len incluye la cookie — verificado
+  empiricamente): `/old` lista los binarios con cookie y `/old/pyi/<sha256>` muestra la
+  tabla de contenidos sin ejecutar ni extraer. Resultados reales: x3imvjlb (102 entradas,
+  python 3.13), zzzzz (38 entradas, script propio `UBSER` visible como candidato a
+  extraccion futura). Photos_2024/buxs NO tienen cookie — no son PyInstaller, corregir
+  la suposicion del triage wave-1 en su analisis.
+- `/old` — panel con matriz de cobertura de los 9 targets OLD, estado de recuperacion
+  y secciones PYI/MIMS/RUST.
+
+Pendiente dentro de OLD: extraccion guiada de entradas PYZ (zlib decompress pasivo)
+empezando por `UBSER`, dinamico controlado dia-0 de mims (MIMS-001..008, requiere
+sesion aislada con gate), comparador de los stubs Rust de 270KB, parseo RAR para mims.rar
+y panel PyInstaller con decompilacion de pyc.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

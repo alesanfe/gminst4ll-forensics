@@ -37,6 +37,7 @@ from urllib.parse import quote
 
 import lab_isolation as isolation
 import lab_workspace as workspace
+import old_workspace as oldws
 import pulsar_catalog as pulsar
 import static_analysis as stan
 import windate_analysis as windate
@@ -571,7 +572,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -1229,6 +1230,107 @@ dirección {html.escape(str(decoded.get('direction')))} · {len(data)} bytes</p>
     return page(body)
 
 
+# ------------------------------------------------------------- workspace OLD
+@app.route("/old")
+def old_panel():
+    groups = oldws.inventory()
+    reg = load_registry()
+    recovered_count = 0
+    blob_total = 0
+    for art in reg["artifacts"]:
+        if str(art.get("path", "")).startswith("git-blob:"):
+            blob_total += 1
+            if oldws.recovered_for(art):
+                recovered_count += 1
+    rows = []
+    for key, hits in sorted(groups.items()):
+        if not hits:
+            rows.append(f"<tr><td><b>{html.escape(key)}</b></td><td colspan=5 class='st-fail'>ausente del registro</td></tr>")
+            continue
+        for hit in hits:
+            state_class = {"local": "st-pass", "recuperado": "st-pass", "solo-git-blob": "st-fail"}.get(hit["state"], "")
+            rows.append(
+                f"<tr><td><a href='/artefacto/{hit['sha256']}'>{html.escape(hit['name'])}</a><br>"
+                f"<small style='color:#8b949e'>{html.escape(key)}</small></td>"
+                f"<td>{hit['type']}</td><td>{hit['size']:,}</td>"
+                f"<td class='{state_class}'><b>{hit['state']}</b></td>"
+                f"<td>{hit['panel']}</td><td class='fld'>{html.escape(hit['note'])}</td></tr>")
+    # panel PYI: binarios locales/recuperados con cookie
+    pyi_rows = []
+    for art in reg["artifacts"]:
+        if art["type"] != "PE" or art["size"] > 25 * 1024 * 1024:
+            continue
+        cache_key = art["sha256"]
+        info = PYI_CACHE.get(cache_key)
+        if info is None:
+            blob_data = oldws.recovered_bytes(art) if str(art.get("path", "")).startswith("git-blob:") else None
+            apath = artifact_repo_path(art)
+            if blob_data is not None:
+                info = oldws.pyinstaller_info(data=blob_data) or False
+            elif apath and apath.exists():
+                info = oldws.pyinstaller_info(apath) or False
+            else:
+                info = False
+            PYI_CACHE[cache_key] = info
+        if info:
+            pyi_rows.append(
+                f"<tr><td><a href='/old/pyi/{art['sha256']}'>{html.escape(art['name'])}</a></td>"
+                f"<td>{html.escape(info['python_version'])}</td><td>{html.escape(info.get('python_lib') or '—')}</td>"
+                f"<td>{info['toc_entries']}</td><td>{info['package_len']:,}</td></tr>")
+    pyi_table = ("<table><tr><th>binario</th><th>python</th><th>lib</th><th>entradas TOC</th><th>pkg bytes</th></tr>"
+                 + "".join(pyi_rows) + "</table>") if pyi_rows else "<div class='empty'>sin PyInstaller detectados en ficheros accesibles</div>"
+    body = f"""<section><h2>OLD — artefactos olvidados, recuperación y paneles día-0</h2>
+<p>blobs solo-git: <b>{recovered_count}/{blob_total} recuperados</b> verificados por sha256 en
+<code>derived/recovered/</code> · regenerar con <code>python scripts/dynamic/old_workspace.py --recover</code>.
+Las copias recuperadas alimentan automáticamente el análisis estático, strings y YARA de sus fichas.</p>
+<table><tr><th>artefacto</th><th>tipo</th><th>bytes</th><th>estado</th><th>panel</th><th>nota</th></tr>
+{''.join(rows)}</table></section>
+<section><h2>PYI — estructura PyInstaller parseada pasivamente</h2>
+<p style='color:#8b949e'>cookie MEI + tabla de contenidos sin ejecutar ni extraer; el detalle abre la lista de módulos embebidos.</p>
+{pyi_table}</section>
+<section><h2>MIMS / RUST — estado</h2>
+<p class='warn'>mims.exe ya es analizable estáticamente tras la recuperación (ver su ficha). Su dinámico controlado
+día-0 (MIMS-001..008) sigue pendiente y requiere sesión aislada con gate. Los stubs Rust (bazuken/baguvix/bathman/PAROHY.exe,
+270KB uniformes) comparten tamaño — compararlos con el diff de <a href='/windate/scripts'>scripts</a> o CMP futuro.</p></section>"""
+    return page(body)
+
+
+PYI_CACHE: dict = {}
+
+
+@app.route("/old/pyi/<sha256>")
+def old_pyi_detail(sha256: str):
+    reg = load_registry()
+    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
+    if art is None:
+        return page("<p class='err'>artefacto no encontrado</p>"), 404
+    blob_data = oldws.recovered_bytes(art) if str(art.get("path", "")).startswith("git-blob:") else None
+    if blob_data is not None:
+        info = oldws.pyinstaller_info(data=blob_data)
+    else:
+        apath = artifact_repo_path(art)
+        if not apath or not apath.exists():
+            return page("<p class='err'>fichero no accesible</p>"), 404
+        info = oldws.pyinstaller_info(apath)
+    if not info:
+        return page("<p class='err'>sin cookie PyInstaller en este binario</p>"), 404
+    rows = []
+    for entry in info["entries"][:600]:
+        type_label = oldws.PYI_TYPES.get(entry["type"], entry["type"])
+        highlight = " style='color:#d29922'" if entry["type"] == "s" and not entry["name"].startswith("pyi") else ""
+        rows.append(f"<tr><td{highlight}>{html.escape(entry['name'])}</td><td>{html.escape(type_label)}</td>"
+                    f"<td>{entry['size']:,}</td><td>{entry['compressed_size']:,}</td>"
+                    f"<td>{'sí' if entry['compressed'] else ''}</td></tr>")
+    body = f"""<section><h2>PyInstaller TOC — {html.escape(art['name'])}</h2>
+<p><a href='/old'>panel OLD</a> · <a href='/artefacto/{sha256}'>ficha</a> ·
+python <b>{html.escape(info['python_version'])}</b> ({html.escape(info.get('python_lib') or '?')}) ·
+{info['toc_entries']} entradas · paquete {info['package_len']:,} bytes · parseo pasivo, nada ejecutado ni extraído.</p>
+<p style='color:#8b949e'>entradas tipo <i>s</i> no-pyi (naranja) son scripts propios embebidos — candidatos a extracción futura.</p>
+<table><tr><th>nombre</th><th>tipo</th><th>bytes</th><th>comprimido</th><th>zlib</th></tr>
+{''.join(rows)}</table></section>"""
+    return page(body)
+
+
 # ------------------------------------------------------------- artefactos
 REGISTRY_JSON = LOCAL_STATE / "registry.json"
 
@@ -1323,7 +1425,10 @@ def render_profile(rows: list[dict]) -> str:
 
 
 def artifact_repo_path(art: dict) -> Path | None:
-    raw = Path(str(art.get("path", "")))
+    raw_str = str(art.get("path", ""))
+    if raw_str.startswith("git-blob:"):
+        return oldws.recovered_for(art)  # copia verificada por sha256, si existe
+    raw = Path(raw_str)
     if raw.is_absolute() or ".." in raw.parts:
         return None
     try:
@@ -1404,15 +1509,32 @@ def artifact_static_block(art: dict) -> str:
     static_block = ""
     apath = artifact_repo_path(art)
     if apath and apath.exists() and art["size"] < 20 * 1024 * 1024:
-        cache_key = str(apath)
+        is_quarantined = str(art.get("path", "")).startswith("git-blob:")
+        if is_quarantined:
+            blob_data = oldws.recovered_bytes(art)
+            cache_key = "quarantine-" + art["sha256"]
+            if cache_key not in STATIC_CACHE and blob_data is not None:
+                STATIC_CACHE[cache_key] = (0, stan.analyze_file(data=blob_data, name=art["name"]))
+            if blob_data is None:
+                static_block = "<p class='warn'>cuarentena presente pero no decodificable/verificable</p>"
+                return static_block
+            analysis = STATIC_CACHE[cache_key][1]
+            static_block = ("<h3>Análisis estático profundo (STA, pasivo — en memoria desde cuarentena XOR)</h3>"
+                            + render_deep_static(analysis))
+            data = blob_data
+        else:
+            cache_key = str(apath)
+            try:
+                mtime = apath.stat().st_mtime
+            except OSError:
+                mtime = 0
+            if STATIC_CACHE.get(cache_key, (None, None))[0] != mtime:
+                STATIC_CACHE[cache_key] = (mtime, stan.analyze_file(apath))
+            static_block = "<h3>Análisis estático profundo (STA, pasivo)</h3>" + render_deep_static(STATIC_CACHE[cache_key][1])
+            data = None
         try:
-            mtime = apath.stat().st_mtime
-        except OSError:
-            mtime = 0
-        if STATIC_CACHE.get(cache_key, (None, None))[0] != mtime:
-            STATIC_CACHE[cache_key] = (mtime, stan.analyze_file(apath))
-        static_block = "<h3>Análisis estático profundo (STA, pasivo)</h3>" + render_deep_static(STATIC_CACHE[cache_key][1])
-        try:
+            if data is None:
+                data = apath.read_bytes()
             data = apath.read_bytes()
             strs = re.findall(rb"[\x20-\x7e]{8,}", data)
             hits = sorted({s.decode() for s in strs if re.search(
