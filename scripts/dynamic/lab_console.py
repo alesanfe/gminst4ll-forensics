@@ -21,15 +21,20 @@ from __future__ import annotations
 import argparse
 import base64
 import csv
+import hashlib
 import html
 import io
 import json
 import re
+import secrets
 import struct
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
+
+import lab_isolation as isolation
 
 REPO = Path(__file__).resolve().parents[2]
 MATRIX_CSV = REPO / "detection" / "protocols" / "pulsar_protobuf_matrix.csv"
@@ -39,8 +44,11 @@ HITS_LOG = LOCAL_STATE / "infra_hits.log"
 DEPLOY_LOG = LOCAL_STATE / "tasking-deploy.log"
 POSTS_DIR = LOCAL_STATE / "posts"
 
-VBOX = r"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
-GUEST_USER, GUEST_PASS = "analyst", "Malware2026!"
+VBOX = isolation.VBOX
+GUEST_USER, GUEST_PASS = isolation.GUEST_USER, isolation.GUEST_PASS
+VM = "gminst4ll-analysis"
+CONSOLE_HOST = "127.0.0.1"
+ISOLATION_LOCK = threading.Lock()
 GUEST_DATA = r"C:\infra\data"
 GUEST_LOGS = r"C:\infra\logs"
 GUEST_QUEUE = GUEST_DATA + r"\c2_queue"
@@ -66,17 +74,18 @@ def vbox(args: list[str], timeout: int = 90) -> tuple[int, str]:
         return -2, str(e)
 
 
-def gc_run(exe: str, args: list[str], timeout: int = 90) -> tuple[int, str]:
+def gc_run(exe: str, args: list[str], timeout: int = 90,
+           guest_timeout_ms: int = 60000) -> tuple[int, str]:
     base = ["guestcontrol", VM, "run", "--username", GUEST_USER,
-            "--password", GUEST_PASS, "--wait-stdout", "--timeout", "60000",
+            "--password", GUEST_PASS, "--wait-stdout", "--timeout", str(guest_timeout_ms),
             "--exe", exe, "--"] + args
     return vbox(base, timeout)
 
 
-def gc_ps(command: str, timeout: int = 90) -> tuple[int, str]:
+def gc_ps(command: str, timeout: int = 90, guest_timeout_ms: int = 60000) -> tuple[int, str]:
     enc = base64.b64encode(command.encode("utf-16le")).decode("ascii")
     return gc_run(PS_EXE, ["-NoProfile", "-ExecutionPolicy", "Bypass",
-                           "-EncodedCommand", enc], timeout)
+                           "-EncodedCommand", enc], timeout, guest_timeout_ms)
 
 
 def gc_push(host: Path, guest: str) -> tuple[int, str]:
@@ -91,14 +100,190 @@ def gc_pull(guest: str, host: Path) -> tuple[int, str]:
 
 
 def probe() -> bool:
-    rc, out = gc_run(CMD_EXE, ["/c", "echo", "UP"], 60)
-    return "UP" in out
+    rc, out = gc_run(CMD_EXE, ["/c", "echo", "UP"], 12, 10000)
+    return rc == 0 and "UP" in out
 
 
 def vm_state() -> str:
     rc, out = vbox(["showvminfo", VM, "--machinereadable"], 20)
     m = re.search(r'VMState="([^"]+)"', out)
     return m.group(1) if m else f"unknown rc={rc}"
+
+
+# ------------------------------------------------------------ aislamiento LAB
+def cached_isolation(max_age: int | None = 300) -> dict | None:
+    path = LOCAL_STATE / isolation.LATEST_STATUS
+    if not path.exists():
+        return None
+    try:
+        if max_age is not None and time.time() - path.stat().st_mtime > max_age:
+            return None
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def get_isolation_status(max_age: int = 300, force: bool = False,
+                         trigger: str = "console", allow_stale: bool = False) -> dict:
+    effective_age = None if allow_stale else max_age
+    if not force:
+        cached = cached_isolation(effective_age)
+        if cached is not None:
+            return cached
+    with ISOLATION_LOCK:
+        if not force:
+            cached = cached_isolation(effective_age)
+            if cached is not None:
+                return cached
+        return isolation.verify_isolation(VM, LOCAL_STATE, CONSOLE_HOST, True, trigger)
+
+
+def dynamic_gate_status() -> dict:
+    """Evalúa el gate crítico en caliente; no usa caché para evitar dinámicos tras un cambio de red."""
+    try:
+        with ISOLATION_LOCK:
+            status = isolation.evaluate_isolation(VM, LOCAL_STATE, CONSOLE_HOST, include_guest=False)
+        audit_state = isolation.validate_audit_log(LOCAL_STATE / isolation.AUDIT_LOG)
+        if audit_state["exists"] and not audit_state["valid"] and "LAB-014" not in status["gate"]["critical_failures"]:
+            status["gate"]["ok"] = False
+            status["gate"]["critical_failures"].append("LAB-014")
+            for check in status.get("checks", []):
+                if check["id"] == "LAB-017":
+                    check["status"] = "fail"
+                    check["evidence"] += "; audit hash-chain inválido (LAB-014)"
+                    break
+        return status
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "generated": "error",
+            "overall": "fail",
+            "checks": [],
+            "counts": {},
+            "gate": {"ok": False, "critical_failures": ["gate-error"],
+                     "critical_total": 0, "critical_passed": 0},
+            "errors": [f"no se pudo verificar aislamiento: {exc}"],
+        }
+
+
+def audit_dynamic(event: str, details: dict) -> tuple[bool, dict | str]:
+    payload = {"vm": VM, **details}
+    return isolation.append_audit_event(LOCAL_STATE, event, payload)
+
+
+def gate_failure_msg(status: dict) -> str:
+    failures = status.get("gate", {}).get("critical_failures", [])
+    detail = ", ".join(failures) or "verificación no disponible"
+    return (f"<p class='err'>gate de aislamiento CERRADO ({html.escape(detail)}). "
+            "La acción dinámica no se ha ejecutado. Revisa <a href='/laboratorio'>laboratorio</a>.</p>")
+
+
+def status_text(status: str) -> str:
+    return {"pass": "PASS", "warn": "WARN", "fail": "FAIL", "manual": "MANUAL"}.get(status, status.upper())
+
+
+def isolation_age_text(status: dict) -> str:
+    try:
+        age = max(0, int(time.time() - isolation.parse_ts(status.get("generated", "")).timestamp()))
+    except (ValueError, TypeError, AttributeError):
+        return "edad desconocida"
+    if age < 60:
+        return f"hace {age}s"
+    if age < 3600:
+        return f"hace {age // 60}min"
+    return f"hace {age // 3600}h{(age % 3600) // 60:02d}min"
+
+
+def isolation_summary_block(status: dict | None = None) -> str:
+    try:
+        status = status or get_isolation_status(max_age=300, allow_stale=True)
+    except Exception as exc:  # noqa: BLE001
+        return f"<section><h2>Aislamiento LAB-001..018</h2><p class='err'>no se pudo evaluar: {html.escape(str(exc))}</p></section>"
+    gate = status.get("gate", {})
+    gate_ok = bool(gate.get("ok"))
+    counts = status.get("counts", {})
+    failures = gate.get("critical_failures", [])
+    fail_txt = ", ".join(failures) if failures else "ninguno"
+    critical_rows = []
+    for check in status.get("checks", []):
+        if check.get("blocking"):
+            critical_rows.append(
+                f"<tr><td>{html.escape(check['id'])}</td><td class='st-{html.escape(check['status'])}'><b>{status_text(check['status'])}</b></td>"
+                f"<td class='fld'>{html.escape(check.get('evidence', ''))}</td></tr>")
+    issues = [c for c in status.get("checks", []) if c["status"] in {"warn", "fail", "manual"}]
+    issue_txt = "; ".join(f"{c['id']} {status_text(c['status'])}" for c in issues) or "sin desviaciones"
+    return f"""<section><h2>Aislamiento pre-detonación LAB-001..018</h2>
+<p>estado global <b class='st-{html.escape(status.get('overall', 'warn'))}'>{status_text(status.get('overall', 'warn'))}</b> ·
+gate dinámico <b class='{'ok' if gate_ok else 'err'}'>{'ABIERTO' if gate_ok else 'CERRADO'}</b> ·
+críticos {gate.get('critical_passed', 0)}/{gate.get('critical_total', 0)} ·
+PASS {counts.get('pass', 0)} · WARN {counts.get('warn', 0)} · MANUAL {counts.get('manual', 0)} · FAIL {counts.get('fail', 0)}</p>
+<table><tr><th>crítico</th><th>estado</th><th>evidencia</th></tr>{''.join(critical_rows)}</table>
+<p style='color:#8b949e'>desviaciones/verificaciones manuales: {html.escape(issue_txt)}</p>
+<p style='color:#8b949e'>última verificación {html.escape(status.get('generated', '?'))} ({html.escape(isolation_age_text(status))}) · fallos críticos: {html.escape(fail_txt)} ·
+<a href='/laboratorio'>matriz completa y evidencias</a></p></section>"""
+
+
+def audit_tail_block(limit: int = 8) -> str:
+    path = LOCAL_STATE / isolation.AUDIT_LOG
+    if not path.exists():
+        return "<p class='warn'>audit log aún no inicializado</p>"
+    rows = []
+    try:
+        lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    except OSError as exc:
+        return f"<p class='err'>no se pudo leer audit log: {html.escape(str(exc))}</p>"
+    for line in reversed(lines[-limit:]):
+        try:
+            rec = json.loads(line)
+            details = json.dumps(rec.get("details", {}), ensure_ascii=False)
+            rows.append(f"<tr><td>{html.escape(rec.get('ts', ''))}</td><td>{html.escape(rec.get('event', ''))}</td>"
+                        f"<td class='fld'>{html.escape(details)}</td><td><small>{html.escape(str(rec.get('hash', ''))[:16])}…</small></td></tr>")
+        except json.JSONDecodeError:
+            rows.append("<tr><td colspan=4 class='err'>línea JSON inválida</td></tr>")
+    return ("<table><tr><th>ts</th><th>evento</th><th>detalles</th><th>hash</th></tr>" +
+            "".join(rows) + "</table>")
+
+
+def isolation_page(status: dict, msg: str = "") -> str:
+    rows = []
+    for check in status.get("checks", []):
+        remediation = check.get("remediation", "")
+        rows.append(
+            f"<tr><td><b>{html.escape(check['id'])}</b></td>"
+            f"<td>{html.escape(check['title'])}<br><small style='color:#8b949e'>{'automático' if check.get('automated') else 'manual/operativo'}"
+            f"{' · crítico' if check.get('blocking') else ''}</small></td>"
+            f"<td class='st-{html.escape(check['status'])}'><b>{status_text(check['status'])}</b></td>"
+            f"<td class='fld'>{html.escape(check.get('evidence', ''))}</td>"
+            f"<td class='fld'>{html.escape(remediation)}</td></tr>")
+    facts = status.get("facts", {})
+    media = facts.get("auxiliary_media", [])
+    media_txt = "; ".join(f"{m['controller']}-{m['port']}-{m['device']}:{m['path']}" for m in media) or "sin medios auxiliares"
+    nics = ", ".join(f"nic{k}={v}" for k, v in sorted(facts.get("nics", {}).items(), key=lambda kv: int(kv[0])))
+    errors = "".join(f"<li>{html.escape(e)}</li>" for e in status.get("errors", []))
+    err_block = f"<h3>Errores de recolección</h3><ul>{errors}</ul>" if errors else ""
+    raw_json = html.escape(json.dumps(status, indent=1, ensure_ascii=False))
+    body = f"""<section><h2>Laboratorio — aislamiento LAB-001..018</h2>{msg}
+<p>VM <b>{html.escape(status.get('vm', '?'))}</b> · estado <b>{html.escape(facts.get('vm_state', '?'))}</b> ·
+verificación <b>{html.escape(status.get('generated', '?'))}</b> ({html.escape(isolation_age_text(status))}) · gate <b class='{'ok' if status.get('gate', {}).get('ok') else 'err'}'>{'ABIERTO' if status.get('gate', {}).get('ok') else 'CERRADO'}</b></p>
+<form method=post action='/laboratorio/verificar' style='margin-bottom:12px'>{csrf_input()}<button>Reverificar ahora</button></form>
+<table><tr><th>ID</th><th>control</th><th>estado</th><th>evidencia observada</th><th>acción/remediación</th></tr>{''.join(rows)}</table></section>
+<section><h2>Hechos relevantes</h2>
+<table>
+<tr><td>NICs</td><td>{html.escape(nics)}</td></tr>
+<tr><td>Guest Net/Count</td><td>{html.escape(str(facts.get('guest_net_count', 'sin-dato')))}</td></tr>
+<tr><td>Snapshots</td><td>{html.escape(', '.join(facts.get('snapshots', [])) or 'sin datos')}</td></tr>
+<tr><td>Medios auxiliares</td><td class='fld'>{html.escape(media_txt)}</td></tr>
+</table>{err_block}</section>
+<section><h2>Modo emergencia</h2>
+<p style='color:#8b949e'>Pausa/reanuda la VM desde el hipervisor. No apaga ni descarta estado; cada acción queda en auditoría.</p>
+<div style='display:flex;gap:24px;flex-wrap:wrap'>
+<form method=post action='/laboratorio/emergencia'>{csrf_input()}<input type=hidden name=action value=pause>
+<label>escribe PAUSAR para confirmar</label><input name=confirm autocomplete=off><button class=danger>Pausar VM</button></form>
+<form method=post action='/laboratorio/emergencia'>{csrf_input()}<input type=hidden name=action value=resume>
+<label>escribe REANUDAR para confirmar</label><input name=confirm autocomplete=off><button>Reanudar VM</button></form>
+</div></section>
+<section><h2>Auditoría hash-chain reciente</h2>{audit_tail_block()}</section>
+<section><h2>Estado JSON</h2><details><summary>ver estado completo</summary><pre>{raw_json}</pre></details></section>"""
+    return body
 
 
 # ------------------------------------------------------------- protobuf utils
@@ -258,20 +443,49 @@ def decode_frame(data: bytes) -> dict:
 
 
 # ------------------------------------------------------------------- flask
-from flask import Flask, request, redirect  # noqa: E402
+from flask import Flask, request, redirect, abort  # noqa: E402
 
 app = Flask(__name__)
+CSRF_TOKEN = secrets.token_urlsafe(32)
+
+
+@app.before_request
+def csrf_protect():
+    if request.method == "POST" and request.form.get("csrf") != CSRF_TOKEN:
+        abort(403)
+
+
+def csrf_input() -> str:
+    return f"<input type=hidden name=csrf value='{html.escape(CSRF_TOKEN)}'>"
 
 
 def status_block() -> str:
     state = vm_state()
     if state != "running":
         return f"<p class='warn'>VM estado: <b>{html.escape(state)}</b> — reanúdala con <code>VBoxManage startvm {VM} --type savedstate</code> (o GUI)</p>"
+    iso_status = cached_isolation(None)
+    facts = iso_status.get("facts", {}) if iso_status else {}
+    probe_info = facts.get("guest_probe", {})
+    if probe_info.get("attempted"):
+        if not probe_info.get("ok"):
+            tail = probe_info.get("output", "")[-240:]
+            return ("<p class='warn'>VM running pero guestcontrol no responde en la verificación reciente "
+                    f"(¿arranque en curso o sesión atascada?)</p><pre>{html.escape(tail)}</pre>")
+        service = facts.get("guest_service_output", "")
+        if service:
+            procs, lsn = service, ""
+            if "LISTENERS" in service:
+                procs, lsn = service.split("LISTENERS", 1)
+                procs = procs.replace("PROCESOS", "", 1)
+            return (f"<p class='ok'>guestcontrol OK (datos de verificación {html.escape(iso_status.get('generated', '?'))})</p>"
+                    f"<h3>Procesos clave</h3><pre>{html.escape(procs.strip())}</pre>"
+                    f"<h3>Listeners infra</h3><pre>{html.escape(lsn.strip() or '(sin listeners observados)')}</pre>")
+        return "<p class='ok'>guestcontrol OK</p><p class='warn'>sin inventario de procesos/listeners en la verificación reciente</p>"
     ok = probe()
     if not ok:
         return "<p class='warn'>VM running pero guestcontrol no responde (¿arranque en curso?)</p>"
-    rc, procs = gc_ps("Get-Process powershell,pulsar_appy,gminst-infra-server -EA SilentlyContinue | Select-Object Id,ProcessName | Format-Table -AutoSize")
-    rc2, lsn = gc_ps("netstat -an | Select-String ':(80|443|4444|53) ' | Select-String LISTEN")
+    rc, procs = gc_ps("Get-Process powershell,pulsar_appy,gminst-infra-server -EA SilentlyContinue | Select-Object Id,ProcessName | Format-Table -AutoSize", 25, 10000)
+    rc2, lsn = gc_ps("netstat -an | Select-String ':(80|443|4444|53) ' | Select-String LISTEN", 25, 10000)
     return (f"<p class='ok'>guestcontrol OK</p><h3>Procesos clave</h3><pre>{html.escape(procs)}</pre>"
             f"<h3>Listeners infra</h3><pre>{html.escape(lsn)}</pre>")
 
@@ -305,7 +519,7 @@ def frames_block() -> str:
 
 def queue_block() -> str:
     """Lista la cola enviada (ficheros .sent recientes)."""
-    rc, out = gc_ps(f"Get-ChildItem '{GUEST_QUEUE}' -File -EA SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 12 -ExpandProperty Name")
+    rc, out = gc_ps(f"Get-ChildItem '{GUEST_QUEUE}' -File -EA SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 12 -ExpandProperty Name", 12, 10000)
     return f"<h3>Cola C2 reciente</h3><pre>{html.escape(out or '(vacía)')}</pre>"
 
 
@@ -327,6 +541,7 @@ body{font:13px/1.45 ui-monospace,Consolas,monospace;background:#0d1117;color:#c9
 nav{background:#161b22;padding:8px 16px;display:flex;gap:14px;position:sticky;top:0}
 nav a{color:#58a6ff;text-decoration:none} main{padding:16px;max-width:1400px}
 .ok{color:#3fb950}.warn{color:#d29922}.err{color:#f85149}
+.st-pass{color:#3fb950}.st-warn{color:#d29922}.st-fail{color:#f85149}.st-manual{color:#bc8cff}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #30363d;padding:4px 8px;text-align:left;vertical-align:top}
 th{background:#161b22}tr.tx td{background:#0f1a12}tr.rx td{background:#0d1420}
 input,select,textarea{background:#0d1117;color:#c9d1d9;border:1px solid #30363d;padding:6px;font:inherit;width:100%}
@@ -338,7 +553,7 @@ h2{margin:0 0 10px;font-size:15px;color:#58a6ff}h3{font-size:13px;color:#8b949e}
 pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/artefactos>artefactos</a><a href=/tasking>tasking windate32</a><a href=/c2>pulsar c2</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/tasking>tasking windate32</a><a href=/c2>pulsar c2</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -348,7 +563,41 @@ def page(body: str) -> str:
 
 @app.route("/")
 def index():
-    return page("<section><h2>Estado del laboratorio</h2>" + status_block() + "</section>")
+    return page(isolation_summary_block() + "<section><h2>Estado del laboratorio</h2>" + status_block() + "</section>")
+
+
+@app.route("/laboratorio")
+def laboratorio():
+    status = get_isolation_status(max_age=300, allow_stale=True)
+    return page(isolation_page(status))
+
+
+@app.route("/laboratorio/verificar", methods=["POST"])
+def laboratorio_verificar():
+    get_isolation_status(force=True, trigger="manual-ui")
+    return redirect("/laboratorio")
+
+
+@app.route("/laboratorio/emergencia", methods=["POST"])
+def laboratorio_emergencia():
+    action = request.form.get("action", "")
+    expected = {"pause": "PAUSAR", "resume": "REANUDAR"}.get(action)
+    if expected is None:
+        msg = "<p class='err'>acción de emergencia no soportada</p>"
+    elif request.form.get("confirm", "").strip().upper() != expected:
+        msg = f"<p class='err'>confirmación incorrecta: escribe {expected}</p>"
+    else:
+        ok, audit = audit_dynamic("emergency_action_requested", {"action": action})
+        if not ok:
+            msg = f"<p class='err'>acción bloqueada: no se pudo auditar ({html.escape(str(audit))})</p>"
+        else:
+            rc, out = vbox(["controlvm", VM, action], 30)
+            audit_dynamic("emergency_action_completed", {"action": action, "rc": rc,
+                                                          "output_tail": out[-300:]})
+            cls = "ok" if rc == 0 else "err"
+            msg = f"<p class='{cls}'>controlvm {action} rc={rc}</p><pre>{html.escape(out[-500:])}</pre>"
+    status = cached_isolation(None) or get_isolation_status(force=True, trigger="emergency")
+    return page(isolation_page(status, msg))
 
 
 @app.route("/tasking", methods=["GET", "POST"])
@@ -356,30 +605,53 @@ def tasking():
     msg = ""
     if request.method == "POST":
         action = request.form.get("action")
-        if action == "send":
+        gate = dynamic_gate_status()
+        if not gate.get("gate", {}).get("ok"):
+            msg = gate_failure_msg(gate)
+        elif action == "send":
             content = request.form.get("content", "")
-            tmp = LOCAL_STATE / "tasking.ps1"
-            LOCAL_STATE.mkdir(parents=True, exist_ok=True)
-            tmp.write_text(content, encoding="utf-8")
-            rc, out = gc_push(tmp, GUEST_DATA + r"\tasking.ps1")
-            rc2, out2 = gc_ps(f"Remove-Item '{GUEST_DATA}\\tasking_done.flag' -Force -EA SilentlyContinue; 'flag-reset'")
-            msg = (f"<p class='{'ok' if rc == 0 else 'err'}'>tasking.ps1 → guest rc={rc}; rearmado flag rc={rc2}</p>")
+            digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+            details = {"action": "tasking_send", "bytes": len(content.encode("utf-8")), "sha256": digest,
+                       "gate_checked_at": gate.get("generated"), "gate_critical_passed": gate.get("gate", {}).get("critical_passed")}
+            if isolation.INTERACTIVE_CONFIRMATIONS and request.form.get("confirm") != "yes":
+                msg = "<p class='err'>acción no ejecutada: falta confirmación explícita</p>"
+            else:
+                ok, audit = audit_dynamic("dynamic_action_requested", details)
+                if not ok:
+                    msg = f"<p class='err'>acción bloqueada: no se pudo auditar ({html.escape(str(audit))})</p>"
+                else:
+                    tmp = LOCAL_STATE / "tasking.ps1"
+                    LOCAL_STATE.mkdir(parents=True, exist_ok=True)
+                    tmp.write_text(content, encoding="utf-8")
+                    rc, out = gc_push(tmp, GUEST_DATA + r"\tasking.ps1")
+                    rc2, out2 = gc_ps(f"Remove-Item '{GUEST_DATA}\\tasking_done.flag' -Force -EA SilentlyContinue; 'flag-reset'")
+                    audit_dynamic("dynamic_action_completed", {**details, "rc": rc, "flag_rc": rc2})
+                    msg = (f"<p class='{'ok' if rc == 0 else 'err'}'>tasking.ps1 → guest rc={rc}; rearmado flag rc={rc2}</p>")
         elif action == "clear":
-            rc, _ = gc_ps(f"Remove-Item '{GUEST_DATA}\\tasking.ps1','{GUEST_DATA}\\tasking_done.flag' -Force -EA SilentlyContinue; 'cleared'")
-            msg = f"<p class='ok'>tasking limpiado rc={rc}</p>"
+            details = {"action": "tasking_clear", "gate_checked_at": gate.get("generated"),
+                       "gate_critical_passed": gate.get("gate", {}).get("critical_passed")}
+            ok, audit = audit_dynamic("dynamic_action_requested", details)
+            if not ok:
+                msg = f"<p class='err'>acción bloqueada: no se pudo auditar ({html.escape(str(audit))})</p>"
+            else:
+                rc, _ = gc_ps(f"Remove-Item '{GUEST_DATA}\\tasking.ps1','{GUEST_DATA}\\tasking_done.flag' -Force -EA SilentlyContinue; 'cleared'")
+                audit_dynamic("dynamic_action_completed", {**details, "rc": rc})
+                msg = f"<p class='ok'>tasking limpiado rc={rc}</p>"
     cur = ""
-    rc, cur_out = gc_ps(f"Get-Content '{GUEST_DATA}\\tasking.ps1' -Raw -EA SilentlyContinue")
+    rc, cur_out = gc_ps(f"Get-Content '{GUEST_DATA}\\tasking.ps1' -Raw -EA SilentlyContinue", 12, 10000)
     if rc == 0:
         cur = cur_out
     body = f"""<section><h2>Tasking → WinDate32 (polling ~15 s)</h2>{msg}
-<form method=post><input type=hidden name=action value=send>
+<form method=post>{csrf_input()}<input type=hidden name=action value=send>
 <label>PowerShell que el RAT ejecutará en el próximo poll</label>
 <textarea name=content spellcheck=false>{html.escape(cur)}</textarea>
+<label style='color:#d29922'><input type=checkbox name=confirm value=yes style='width:auto;margin-right:6px'>confirmo ejecución dinámica tras verificar el gate de aislamiento</label>
 <button>Enviar tasking</button></form>
-<form method=post style='margin-top:8px'><input type=hidden name=action value=clear>
+<form method=post style='margin-top:8px'>{csrf_input()}<input type=hidden name=action value=clear>
 <button class=danger>Limpiar tasking + flag</button></form>
 <p>El RAT hace poll cada ~15 s; al recibir scripts ejecuta y crea tasking_done.flag.
-Resultados: pestaña <a href=/logs>logs</a> (tasking-deploy.log) y salida del script.</p></section>"""
+Resultados: pestaña <a href=/logs>logs</a> (tasking-deploy.log) y salida del script.
+La acción queda registrada por hash, sin copiar el script al audit log.</p></section>"""
     return page(body)
 
 
@@ -387,26 +659,43 @@ Resultados: pestaña <a href=/logs>logs</a> (tasking-deploy.log) y salida del sc
 def c2():
     msg = ""
     if request.method == "POST":
-        try:
-            if request.form.get("mode") == "raw":
-                subtype = int(request.form["subtype"], 0)
-                inner = bytes.fromhex(re.sub(r"[^0-9a-fA-F]", "", request.form["inner"]))
-            else:
-                subtype = int(request.form["subtype"])
-                fields = parse_field_spec(MATRIX[subtype]["fields"])
-                inner = b""
-                for num, ftype, name in fields:
-                    inner += encode_field(num, ftype, request.form.get(f"f_{num}", ""))
-            frame = wrap_subtype(subtype, inner)
-            LOCAL_STATE.mkdir(parents=True, exist_ok=True)
-            fname = LOCAL_STATE / f"cmd_{int(time.time()*1000)}_{subtype}.bin"
-            fname.write_bytes(frame)
-            rc, out = gc_push(fname, GUEST_QUEUE + "\\" + fname.name)
-            msg = (f"<p class='{'ok' if rc == 0 else 'err'}'>encolado {fname.name} "
-                   f"({len(frame)}B) → c2_queue rc={rc} — el infra lo envía al "
-                   f"siguiente ciclo de socket (≤2 s)</p>")
-        except Exception as e:  # noqa: BLE001
-            msg = f"<p class='err'>error: {html.escape(str(e))}</p>"
+        gate = dynamic_gate_status()
+        if not gate.get("gate", {}).get("ok"):
+            msg = gate_failure_msg(gate)
+        else:
+            try:
+                mode = request.form.get("mode", "structured")
+                if mode == "raw":
+                    subtype = int(request.form["subtype"], 0)
+                    inner = bytes.fromhex(re.sub(r"[^0-9a-fA-F]", "", request.form["inner"]))
+                else:
+                    subtype = int(request.form["subtype"])
+                    fields = parse_field_spec(MATRIX[subtype]["fields"])
+                    inner = b""
+                    for num, ftype, name in fields:
+                        inner += encode_field(num, ftype, request.form.get(f"f_{num}", ""))
+                confirm_required = mode == "raw" or subtype in DANGER
+                if isolation.INTERACTIVE_CONFIRMATIONS and confirm_required and request.form.get("confirm") != "yes":
+                    raise ValueError("falta confirmación explícita para comando raw o potencialmente disruptivo")
+                frame = wrap_subtype(subtype, inner)
+                details = {"action": "c2_enqueue", "mode": mode, "subtype": subtype,
+                           "danger": subtype in DANGER, "frame_bytes": len(frame),
+                           "frame_sha256": hashlib.sha256(frame).hexdigest(),
+                           "gate_checked_at": gate.get("generated"),
+                           "gate_critical_passed": gate.get("gate", {}).get("critical_passed")}
+                ok, audit = audit_dynamic("dynamic_action_requested", details)
+                if not ok:
+                    raise RuntimeError(f"acción bloqueada: no se pudo auditar ({audit})")
+                LOCAL_STATE.mkdir(parents=True, exist_ok=True)
+                fname = LOCAL_STATE / f"cmd_{int(time.time()*1000)}_{subtype}.bin"
+                fname.write_bytes(frame)
+                rc, out = gc_push(fname, GUEST_QUEUE + "\\" + fname.name)
+                audit_dynamic("dynamic_action_completed", {**details, "rc": rc, "file": fname.name})
+                msg = (f"<p class='{'ok' if rc == 0 else 'err'}'>encolado {fname.name} "
+                       f"({len(frame)}B) → c2_queue rc={rc} — el infra lo envía al "
+                       f"siguiente ciclo de socket (≤2 s)</p>")
+            except Exception as e:  # noqa: BLE001
+                msg = f"<p class='err'>error: {html.escape(str(e))}</p>"
     opts = []
     for c in supported_commands():
         if not c["encodable"]:
@@ -416,16 +705,17 @@ def c2():
     sel = "".join(o for _c, o in opts)
     meta_js = json.dumps({c["subtype"]: {"name": c["name"], "fields": c["fields"], "danger": c["danger"]} for c, _o in opts})
     body = f"""<section><h2>Pulsar C2 — comando al cliente</h2>{msg}
-<form method=post>
+<form method=post>{csrf_input()}
 <label>Comando (server→client, serializable)</label>
 <select name=subtype id=csel onchange=render()>{sel}</select>
 <div id=finputs></div>
 <button id=sendbtn>Enviar comando</button>
 </form></section>
 <section><h2>Modo raw (frame manual)</h2>
-<form method=post><input type=hidden name=mode value=raw>
+<form method=post>{csrf_input()}<input type=hidden name=mode value=raw>
 <label>Subtype (dec o 0x..)</label><input name=subtype>
 <label>Inner payload (hex)</label><input name=inner placeholder='0a05746f6b656e'>
+<label style='color:#d29922'><input type=checkbox name=confirm value=yes style='width:auto;margin-right:6px'>confirmo envío raw tras verificar el gate de aislamiento</label>
 <button>Enviar raw</button></form></section>
 {queue_block()}
 <script>
@@ -433,6 +723,7 @@ var META={meta_js};
 function render(){{
   var s=document.getElementById('csel');var m=META[s.value];
   var h='<p class="'+(m.danger?'danger-note':'')+'">'+(m.danger?'⚠ comando potencialmente destructivo/disruptivo':'')+'</p>';
+  if(m.danger)h+='<label style="color:#d29922"><input type=checkbox name=confirm value=yes style="width:auto;margin-right:6px">confirmo comando potencialmente disruptivo</label>';
   (m.fields||[]).forEach(function(f){{h+='<label>f'+f[0]+' '+f[2]+' ('+f[1]+')</label><input name=f_'+f[0]+'>';}});
   if(!(m.fields||[]).length)h+='<label>(sin campos — comando vacío)</label>';
   document.getElementById('finputs').innerHTML=h;
@@ -543,15 +834,21 @@ Ver informes existentes en <code>reports/analysis/</code>.</p></section>"""
 
 
 def main() -> int:
-    global VM
+    global VM, CONSOLE_HOST
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8777)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--allow-remote", action="store_true", help="permite bind no-loopback bajo responsabilidad del operador")
     ap.add_argument("--vm", default="gminst4ll-analysis")
     args = ap.parse_args()
     VM = args.vm
+    CONSOLE_HOST = args.host
+    if not isolation.is_loopback_host(CONSOLE_HOST) and not args.allow_remote:
+        print(f"error: host {CONSOLE_HOST} no es loopback; usa --host 127.0.0.1 o --allow-remote", file=sys.stderr)
+        return 2
     LOCAL_STATE.mkdir(parents=True, exist_ok=True)
-    print(f"lab console -> http://127.0.0.1:{args.port}  (vm={VM})")
-    app.run(host="127.0.0.1", port=args.port, debug=False)
+    print(f"lab console -> http://{CONSOLE_HOST}:{args.port}  (vm={VM})")
+    app.run(host=CONSOLE_HOST, port=args.port, debug=False)
     return 0
 
 

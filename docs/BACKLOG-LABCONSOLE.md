@@ -17,6 +17,41 @@ y simulan** con evidencias controladas. Cada capacidad tiene un estado:
 Tres modalidades por artefacto: **Estatico** (sin ejecutar), **Dinamico aislado**
 (VM desechable sin conectividad), **Simulacion/replay** (evidencias capturadas).
 
+## Estado de ejecucion — 2026-12-22 (FASE 0, incremento v0.1)
+
+Implementado primer corte operativo de **LAB-001..018**:
+
+- `scripts/dynamic/lab_isolation.py` evalua los 18 controles y emite
+  `derived/lab/console/isolation_status.json` mas `isolation_audit.jsonl` con hash-chain.
+- `/laboratorio` muestra la matriz completa con evidencia/remediacion por check;
+  `/` incluye resumen y controles criticos visibles.
+- Gate pre-detonacion en caliente (sin cache) antes de POST dinamicos de tasking/C2;
+  las acciones quedan auditadas por metadatos/hash, sin copiar scripts al log.
+- Confirmaciones explicitas para tasking arbitrario, comandos C2 marcados peligrosos
+  y modo raw; pausa/reanudacion de emergencia con confirmacion textual.
+- Consola reforzada a loopback por defecto (`--allow-remote` requerido para bind externo)
+  y token CSRF por proceso en todos los POST.
+
+Verificacion real 2026-12-22T12:36Z: **gate ABIERTO, 7/7 criticos PASS**
+(13 PASS / 3 WARN / 2 MANUAL / 0 FAIL en la matriz total) —
+`nic1..nic8=none`, `GuestInfo Net/Count=0`, sin shared folders, clipboard/dragdrop off,
+USB/VRDE/UART/LPT off, endpoint loopback, snapshot `clean-tooled` presente.
+
+Desviaciones visibles pendientes (no bloqueantes para el gate actual):
+
+- **LAB-003 WARN** — custodia local hash-chain pero no WORM fisico/exportacion firmada.
+- **LAB-005 MANUAL** — restauracion aun no ejercitada como drill porque descartaria estado vivo.
+- **LAB-008 WARN** — guestcontrol respondia `TIMEOUT` en la verificacion de las 12:36Z
+  (sonda de infra simulada no disponible en ese momento).
+- **LAB-011 WARN** — medios auxiliares montados: `floppy.img` mutable + ISO de GuestAdditions,
+  `malware.iso` y `tools.iso`; recomendado expulsar antes de nuevas detonaciones.
+- **LAB-018 MANUAL** — verificacion bajo demanda implementada; watcher periodico disponible
+  (`python scripts/dynamic/lab_isolation.py --watch 300`) pero no activo.
+
+Nota de transicion: los paneles operativos WinDate32/Pulsar se mantienen por ahora;
+solo se les ha añadido gate/confirmacion/trazabilidad. La conversion a documentado/simulado
+sigue correspondiendo a FASE 4-5.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
