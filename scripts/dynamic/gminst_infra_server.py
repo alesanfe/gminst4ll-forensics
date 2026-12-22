@@ -384,19 +384,45 @@ def ascii_strings(data: bytes, minimum: int = 4, limit: int = 12):
     return values
 
 
+def c2_queue_pending() -> list[Path]:
+    """Frames .bin en la cola de comandos interactiva (lab_console los empuja aqui)."""
+    queue_dir = DATA_DIR / "c2_queue"
+    if not queue_dir.is_dir():
+        return []
+    return sorted(queue_dir.glob("*.bin"), key=lambda p: p.name)
+
+
+def flush_c2_queue(conn: socket.socket, peer: str) -> None:
+    for path in c2_queue_pending():
+        try:
+            payload = path.read_bytes()
+            if not payload:
+                path.unlink(missing_ok=True)
+                continue
+            send_c2_frame(conn, payload, peer, f"queue:{path.name}")
+            sent = path.with_suffix(".sent")
+            try:
+                path.replace(sent)
+            except OSError:
+                path.unlink(missing_ok=True)
+        except OSError as exc:
+            log(f"C2-QUEUE-ERR {peer} {path.name}: {exc}")
+
+
 def handle_c2_client(raw_conn: socket.socket, addr, context: ssl.SSLContext) -> None:
     peer = f"{addr[0]}:{addr[1]}"
     conn = None
     try:
         conn = context.wrap_socket(raw_conn, server_side=True)
         log(f"C2-TLS {peer} version={conn.version()} cipher={conn.cipher()}")
-        conn.settimeout(10)
+        conn.settimeout(2)
         buf = b""
         frame_index = 0
         while True:
             try:
                 chunk = conn.recv(65536)
             except socket.timeout:
+                flush_c2_queue(conn, peer)
                 continue
             if not chunk:
                 log(f"C2-CLOSE {peer}")
