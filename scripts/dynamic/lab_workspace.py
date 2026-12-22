@@ -65,6 +65,11 @@ CATEGORY_LABELS = {
 # dan navegacion inicial sin inventar relaciones no documentadas.
 CURATED_EDGES = [
     {
+        "source": "zachar.exe", "target": "maximusz.exe", "type": "misma-familia",
+        "confidence": "hecho", "evidence": "reports/analysis/RUST-STEALER-COMPARATIVA-20261222.md",
+        "note": "Mismo árbol fuente src/modules/{credentials,cookies,discord} — builds distintas del mismo stealer Rust.",
+    },
+    {
         "source": "zzzzz.exe", "target": "Photos_2024.exe", "type": "descarga-a",
         "confidence": "hecho", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
         "note": "UBSER descarga Photos_2024.exe desde github.com/boycots563/wlt56 (extracción pasiva marshal).",
