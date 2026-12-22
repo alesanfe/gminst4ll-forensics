@@ -190,7 +190,7 @@ def pyinstaller_info(path: Path | None = None, data: bytes | None = None) -> dic
         name = name_raw.decode(errors="replace")
         entries.append({
             "name": name, "type": typecd, "compressed": bool(cflag),
-            "compressed_size": cmpr, "size": uncmpr,
+            "compressed_size": cmpr, "size": uncmpr, "pos": pos_in_pkg,
         })
         cursor += entry_len
         if len(entries) > 2000:
@@ -198,8 +198,92 @@ def pyinstaller_info(path: Path | None = None, data: bytes | None = None) -> dic
     return {
         "python_version": f"{pyver // 100}.{pyver % 100}" if pyver else "?",
         "python_lib": libname, "package_len": pkg_len, "toc_entries": len(entries),
-        "entries": entries, "cookie_size": cookie_size,
+        "entries": entries, "cookie_size": cookie_size, "pkg_start": pkg_start,
     }
+
+
+def extract_entry(data: bytes, info: dict, entry: dict) -> bytes | None:
+    """Extrae pasivamente una entrada del CArchive: zlib decompress en memoria.
+    Nunca escribe a disco ni ejecuta nada."""
+    try:
+        start = info["pkg_start"] + int(entry["pos"])
+        blob = data[start:start + int(entry["compressed_size"])]
+        if entry.get("compressed"):
+            import zlib as _zlib
+            blob = _zlib.decompress(blob)
+        return blob
+    except Exception:
+        return None
+
+
+def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
+    """Analiza un code object marshalled sin ejecutarlo. marshal solo construye
+    objetos primitivos (no es pickle — no ejecuta nada); los code objects se
+    inspeccionan recursivamente. Fallback: strings crudos si el formato no es
+    compatible con la versión de python del analista."""
+    import marshal
+    result: dict = {"marshal_ok": False, "imports": [], "names": [], "strings": [],
+                    "consts_summary": [], "error": None}
+    strings: list[str] = []
+    names: set[str] = set()
+    imports: set[str] = set()
+
+    def walk(code, depth: int = 0) -> None:
+        if depth > 12 or len(strings) > 400:
+            return
+        try:
+            import types as _types
+            if isinstance(code, _types.CodeType):
+                for n in code.co_names:
+                    names.add(n)
+                for const in code.co_consts:
+                    walk(const, depth + 1)
+        except Exception:
+            return
+
+    def collect_consts(obj, depth: int = 0) -> None:
+        if depth > 12 or len(strings) > 400:
+            return
+        if isinstance(obj, str) and 2 < len(obj) < 600:
+            strings.append(obj)
+        elif isinstance(obj, (tuple, list, frozenset)):
+            for item in obj:
+                collect_consts(item, depth + 1)
+
+    try:
+        code = marshal.loads(blob)
+        result["marshal_ok"] = True
+        walk(code)
+        import types as _types
+        if isinstance(code, _types.CodeType):
+            for const in code.co_consts:
+                collect_consts(const)
+                if isinstance(const, _types.CodeType):
+                    for sub in const.co_consts:
+                        collect_consts(sub)
+        # heurística de imports: nombres que aparecen en co_names y parecen módulos
+        result["names"] = sorted(names)[:80]
+    except Exception as exc:
+        result["error"] = f"marshal incompatible ({type(exc).__name__})"
+    if not strings:
+        import re as _re
+        raw = _re.findall(rb"[ -~]{5,}", blob)
+        strings = [piece.decode("ascii", "replace") for piece in raw[:200]]
+        result.setdefault("note", "strings crudos (marshal no disponible)")
+    # dedup conservando orden y filtrando ruido trivial
+    seen: set[str] = set()
+    clean: list[str] = []
+    for item in strings:
+        if item in seen or len(item.strip()) < 3:
+            continue
+        seen.add(item)
+        clean.append(item)
+        if len(clean) >= max_strings:
+            break
+    result["strings"] = clean
+    # imports plausibles desde strings con pinta de ruta de módulo
+    result["imports"] = sorted({st for st in clean if st.isidentifier() and st in names})[:30]
+    return result
 
 
 PYI_TYPES = {

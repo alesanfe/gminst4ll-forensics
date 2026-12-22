@@ -65,6 +65,16 @@ CATEGORY_LABELS = {
 # dan navegacion inicial sin inventar relaciones no documentadas.
 CURATED_EDGES = [
     {
+        "source": "zzzzz.exe", "target": "Photos_2024.exe", "type": "descarga-a",
+        "confidence": "hecho", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
+        "note": "UBSER descarga Photos_2024.exe desde github.com/boycots563/wlt56 (extracción pasiva marshal).",
+    },
+    {
+        "source": "zzzzz.exe", "target": "maximusz.exe", "type": "misma-infraestructura",
+        "confidence": "indicio", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
+        "note": "Ambos operan dentro del ecosistema wlt56/boycots563 documentado; webhook Discord de exfiltración.",
+    },
+    {
         "source": "beket.rar", "target": "appy.exe", "type": "contenido-en",
         "confidence": "hecho", "evidence": "reports/analysis/PULSAR-ORIGINAL-RECOVERY-20261221.md",
         "note": "beket.rar contiene un único appy.exe: el ensamblado Pulsar completo.",

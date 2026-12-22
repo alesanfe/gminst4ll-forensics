@@ -1548,6 +1548,65 @@ def informe_integridad():
                     headers={"Content-Disposition": "attachment; filename=informe-integridad.md"})
 
 
+# ------------------------------------------------------------- extracción PyInstaller
+def pyi_data_for(sha256: str):
+    reg = load_registry()
+    art = next((a for a in reg["artifacts"] if a["sha256"] == sha256), None)
+    if not art:
+        return None, None, None
+    if str(art.get("path", "")).startswith("git-blob:"):
+        data = oldws.recovered_bytes(art)
+    else:
+        apath = artifact_repo_path(art)
+        try:
+            data = apath.read_bytes() if apath and apath.exists() else None
+        except OSError:
+            data = None
+    if data is None:
+        return art, None, None
+    return art, data, oldws.pyinstaller_info(data=data)
+
+
+@app.route("/old/pyi/<sha256>/entry/<path:entry_name>")
+def old_pyi_entry(sha256: str, entry_name: str):
+    art, data, info = pyi_data_for(sha256)
+    if not art or not info:
+        return page("<p class='err'>artefacto o PyInstaller no encontrado</p>"), 404
+    entry = next((e for e in info["entries"] if e["name"] == entry_name), None)
+    if not entry:
+        return page(f"<p class='err'>entrada {html.escape(entry_name)} no existe en el archivo</p>"), 404
+    blob = oldws.extract_entry(data, info, entry)
+    if blob is None:
+        return page("<p class='err'>no se pudo descomprimir la entrada</p>"), 500
+    evidence.append_event("extraccion", sha256, {
+        "name": art["name"], "entrada": entry_name, "tipo": entry["type"],
+        "size": len(blob), "evidence": "extracción pasiva zlib+marshal en memoria (PYI)",
+    })
+    analysis = oldws.analyze_marshalled(blob) if entry["type"] in {"s", "m", "M"} else {"strings": [], "names": [], "marshal_ok": False, "note": "tipo binario — solo hex"}
+    interesting = [st for st in analysis.get("strings", []) if re.search(
+        r"(?i)(https?://|webhook|schtasks|powershell|\.exe|/create|startup|remov|usb|wallet|discord|github)", st)]
+    other = [st for st in analysis.get("strings", []) if st not in interesting]
+    hex_lines = []
+    for off in range(0, min(len(blob), 512), 16):
+        chunk = blob[off:off + 16]
+        hexpart = " ".join(f"{b:02x}" for b in chunk)
+        asci = "".join(chr(b) if 32 <= b < 127 else "." for b in chunk)
+        hex_lines.append(f"{off:08x}  {hexpart:<48s}  {asci}")
+    body = f"""<section><h2>Extracción pasiva — {html.escape(art['name'])} :: {html.escape(entry_name)}</h2>
+<p><a href='/old/pyi/{sha256}'>tabla PyInstaller</a> · <a href='/artefacto/{sha256}'>ficha</a> ·
+tipo <b>{entry['type']}</b> ({html.escape(str(oldws.PYI_TYPES.get(entry['type'], '?')))} ·
+{entry['compressed_size']:,} → <b>{len(blob):,}</b> bytes descomprimidos ·
+marshal: {'<b class=st-pass>compatible</b>' if analysis.get('marshal_ok') else '<span class=st-warn>no compatible — strings crudos</span>'}</p>
+<p style='color:#8b949e'>Extracción zlib en memoria, sin escribir ni ejecutar nada. marshal solo construye objetos
+primitivos (no es pickle); los code objects se inspeccionan recursivamente sin instanciar ejecución.
+La extracción queda registrada en la <a href='/custodia/artefacto/{sha256}'>cadena de custodia</a>.</p>
+{f"<h3>Capacidades/IOCs destacados ({len(interesting)})</h3><pre style='border-color:#d29922'>" + html.escape(chr(10).join(interesting[:60])) + "</pre>" if interesting else ""}
+<h3>Strings extraídos ({len(other)})</h3><pre>{html.escape(chr(10).join(other[:80]))}</pre>
+<h3>Nombre/imports del code object ({len(analysis.get('names', []))})</h3><pre>{html.escape(", ".join(analysis.get("names", [])[:60])) or "—"}</pre>
+<h3>Hex (primeros 512 bytes)</h3><pre>{html.escape(chr(10).join(hex_lines))}</pre></section>"""
+    return page(body)
+
+
 # ------------------------------------------------------------- workspace OLD
 @app.route("/old")
 def old_panel():
@@ -1636,14 +1695,17 @@ def old_pyi_detail(sha256: str):
     for entry in info["entries"][:600]:
         type_label = oldws.PYI_TYPES.get(entry["type"], entry["type"])
         highlight = " style='color:#d29922'" if entry["type"] == "s" and not entry["name"].startswith("pyi") else ""
-        rows.append(f"<tr><td{highlight}>{html.escape(entry['name'])}</td><td>{html.escape(type_label)}</td>"
+        name_html = html.escape(entry["name"])
+        if entry["type"] in {"s", "m", "M"}:
+            name_html = f"<a href='/old/pyi/{sha256}/entry/{name_html}'>{name_html}</a>"
+        rows.append(f"<tr><td{highlight}>{name_html}</td><td>{html.escape(type_label)}</td>"
                     f"<td>{entry['size']:,}</td><td>{entry['compressed_size']:,}</td>"
                     f"<td>{'sí' if entry['compressed'] else ''}</td></tr>")
     body = f"""<section><h2>PyInstaller TOC — {html.escape(art['name'])}</h2>
 <p><a href='/old'>panel OLD</a> · <a href='/artefacto/{sha256}'>ficha</a> ·
 python <b>{html.escape(info['python_version'])}</b> ({html.escape(info.get('python_lib') or '?')}) ·
 {info['toc_entries']} entradas · paquete {info['package_len']:,} bytes · parseo pasivo, nada ejecutado ni extraído.</p>
-<p style='color:#8b949e'>entradas tipo <i>s</i> no-pyi (naranja) son scripts propios embebidos — candidatos a extracción futura.</p>
+<p style='color:#8b949e'>entradas tipo <i>s/m/M</i> son <b>extraíbles pasivamente</b> — pulsa el nombre para zlib+marshal en memoria, con registro en custodia.</p>
 <table><tr><th>nombre</th><th>tipo</th><th>bytes</th><th>comprimido</th><th>zlib</th></tr>
 {''.join(rows)}</table></section>"""
     return page(body)

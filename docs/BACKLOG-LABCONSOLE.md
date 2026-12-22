@@ -261,6 +261,29 @@ Implementado primer corte de **EVD-001..022**:
 - Deteccion de manipulacion verificada en test: alterar cualquier entrada invalida la
   cadena y el panel lo muestra.
 
+## Estado de ejecucion — 2026-12-22 (incremento PYI-extract v0.7b)
+
+Implementada **extraccion pasiva de entradas PyInstaller** (parte de PYI-001..010 y OLD):
+
+- `old_workspace.extract_entry` + `analyze_marshalled`: zlib-decompress en memoria e
+  inspeccion recursiva de code objects marshal (marshal NO es pickle — no ejecuta nada),
+  con fallback a strings crudos si la version no es compatible.
+- `/old/pyi/<sha256>/entry/<nombre>` — visor de entrada: capacidades/IOCs destacados,
+  strings, nombres del code object y hex; entradas s/m/M enlazadas desde la tabla TOC.
+- Toda extraccion queda registrada como evento `extraccion` en la cadena de custodia.
+- **Hallazgo real documentado** en `reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md`:
+  el script propio UBSER de zzzzz.exe implementa persistencia por schtasks ONLOGON,
+  descarga Photos_2024.exe desde github.com/boycots563/wlt56, exfiltra a webhook de
+  Discord, se propaga por unidades USB removibles y oculta su ventana
+  (GetConsoleWindow/ShowWindow/CREATE_NO_WINDOW).
+- Grafo de campana actualizado con aristas curadas respaldadas por esa evidencia:
+  zzzzz.exe —[descarga-a]→ Photos_2024.exe (hecho) y zzzzz.exe —[misma-infraestructura]→
+  maximusz.exe (indicio, ecosistema wlt56/boycots563). 0 evidencias rotas.
+- Push publicado: 9 commits de la sesion subidos a origin/main.
+
+Pendiente dentro de PYI: parseo interno del PYZ (typecode z) para modulos de libreria,
+decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.
+
 Pendiente dentro de EVD: los 10 tipos de informe restantes (familia/campana, IOC,
 timeline, sesiones dinamicas, protocolo, comparativo, ejecutivo, tecnico completo,
 adicciones, anexos), exportacion PDF, eventos de acceso en lectura de fichas (hoy solo

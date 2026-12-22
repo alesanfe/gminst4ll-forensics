@@ -74,3 +74,39 @@ def test_old_panel_and_ficha_routes():
     pyi = client.get(f"/old/pyi/{x['sha256']}")
     assert pyi.status_code == 200
     assert b"pyimod02_importers" in pyi.data
+
+
+def test_extract_ubser_passive_marshal():
+    import json as _json
+    reg = _json.loads((ROOT / "derived" / "lab" / "console" / "registry.json").read_text(encoding="utf-8"))
+    art = next((a for a in reg["artifacts"] if a["name"] == "zzzzz.exe"), None)
+    if art is None:
+        return  # muestra no presente en este entorno
+    from pathlib import Path as _P
+    data = _P(ow.REPO / art["path"]).read_bytes()
+    info = ow.pyinstaller_info(data=data)
+    entry = next(e for e in info["entries"] if e["name"] == "UBSER")
+    blob = ow.extract_entry(data, info, entry)
+    assert blob is not None and len(blob) == entry["size"]
+    analysis = ow.analyze_marshalled(blob)
+    assert analysis["marshal_ok"] is True
+    joined = chr(10).join(analysis["strings"])
+    assert "schtasks" in joined
+    assert "Photos_2024.exe" in joined
+    assert "discord.com/api/webhooks" in joined
+
+
+def test_extract_route_and_custody():
+    import json as _json
+    import lab_console as console
+    reg = _json.loads((ROOT / "derived" / "lab" / "console" / "registry.json").read_text(encoding="utf-8"))
+    art = next((a for a in reg["artifacts"] if a["name"] == "zzzzz.exe"), None)
+    if art is None:
+        return
+    client = console.app.test_client()
+    response = client.get(f"/old/pyi/{art['sha256']}/entry/UBSER")
+    assert response.status_code == 200
+    assert b"webhook" in response.data or b"schtasks" in response.data
+    assert client.get(f"/old/pyi/{art['sha256']}/entry/INEXISTENTE").status_code == 404
+    import evidence_chain as ev
+    assert any(e["event"] == "extraccion" for e in ev.events_for_artifact(art["sha256"]))
