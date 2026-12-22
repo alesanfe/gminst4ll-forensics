@@ -73,3 +73,20 @@ BACKLOG ORIGINAL COMPLETO. Solo quedan tareas de mantenimiento:
 - Dropbox scl/fi: contenido tras abuse-wall incluso con browser headless real — no extraíble automatizado
 - Reddit/Playwright: `python -m playwright install chromium-headless-shell` + headless chromium sortea el 403 de reddit — técnica de vigilancia reusable
 - Chains gratis sin key: XRP xrplcluster.com JSON-RPC, ADA api.koios.rest, ZEC/BCH api.blockchair.com
+
+
+## Cierre de residuales — 2026-12-21 (segunda ronda, todo cerrado)
+
+1. **compiledcode.bin zachar2** ✅ — extraído con innounp 2.72: script de 1317B 100% benigno
+   (CheckBusyModule + GRANTRIGHTUWP del vendor); caveat de troyanización eliminado
+2. **nanana.zip** ✅ cerrado como irrecuperable — abuse-wall Dropbox incluso con browser headless;
+   Wayback Machine no indexa la URL (y archive.org estaba caído al verificar). Artefacto perdido
+   salvo fuente alternativa futura
+3. **subtype 20 Pulsar** ✅ — `SetUserActiveWindowStatus` (telemetría ventana activa); el frame10
+   del capstone era la consola de la propia infra en foreground. Matriz validada con 12º subtype
+4. **VM laboratorio** ✅ decisión tomada: **mantener savestate** (verificado VMState="saved"
+   2026-12-21T21:55Z) — el estado caliente endgame es costoso de reproducir y la VM está aislada
+   (NICs en "none"). Si algún día hace falta disco: descartar savestate libera la RAM volcada,
+   el disco VDI puede conservarse para arranques limpios
+5. **Vigilancia pasiva** ✅ ejecutada 2026-12-21: wlt56 dormido desde 2026-11-05, dead-drop
+   `194.59.30.238:4782` sin rotación
