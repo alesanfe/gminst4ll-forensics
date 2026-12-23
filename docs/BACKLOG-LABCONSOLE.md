@@ -625,6 +625,13 @@ exportaciones), sellado temporal externo y firma del ledger.
   en grafo con tipo+confianza / relacionados por capacidades-infraestructura / sin relación).
   Auditado en custodia. Verificado: kamzat↔WCA → mismo payload; Host↔WCA → descarga-a.
 
+## Estado — 2026-12-23 (incremento UX v0.7y — búsqueda global + navegación)
+
+- `/buscar?q=`: búsqueda global sobre artefactos (nombre/sha256/familia con enlace a ficha),
+  informes de análisis por nombre e IOCs; enlace cruzado a la búsqueda de telemetría dinámica.
+- Navegación principal ampliada: buscar, comparar, sysmon, capturas, telemetría — las vistas
+  de los últimos incrementos ya no son huérfanas.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

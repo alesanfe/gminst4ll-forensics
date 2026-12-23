@@ -576,7 +576,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -1962,6 +1962,55 @@ def cmp_artifacts():
 <table>{ioc_rows or "<tr><td class='empty'>ninguno compartido</td></tr>"}</table>
 <h3>Aristas directas en el grafo ({len(direct)})</h3>
 <table><tr><th>tipo</th><th>confianza</th><th>evidencia</th></tr>{edge_rows or "<tr><td colspan=3 class='empty'>sin aristas directas</td></tr>"}</table>
+</section>"""
+    return page(body)
+
+
+@app.route("/buscar")
+def buscar_global():
+    q = request.args.get("q", "").strip()
+    results = {"artefactos": [], "informes": [], "iocs": [], "telemetria": 0}
+    if q:
+        needle = q.lower()
+        reg = load_registry()
+        for art in reg.get("artifacts", []):
+            if (needle in art["name"].lower() or needle in art["sha256"].lower()
+                    or needle in (art.get("family") or "").lower()):
+                results["artefactos"].append(art)
+        analysis_dir = REPO / "reports" / "analysis"
+        if analysis_dir.exists():
+            for file in sorted(analysis_dir.glob("*.md")):
+                if needle in file.name.lower():
+                    results["informes"].append(file.name)
+        inv = get_iocs()
+        for value, entry in inv.items():
+            if needle in value.lower():
+                results["iocs"].append((value, entry["type"], len(entry["artifacts"])))
+    art_rows = "".join(
+        f"<tr><td><a href='/artefacto/{a['sha256']}'>{html.escape(a['name'])}</a></td>"
+        f"<td>{html.escape(a.get('family') or '—')}</td><td><small>{a['sha256'][:20]}…</small></td></tr>"
+        for a in results["artefactos"][:25])
+    rep_rows = "".join(
+        f"<tr><td><a href='/reporte/reports/analysis/{html.escape(name)}'>{html.escape(name)}</a></td></tr>"
+        for name in results["informes"][:25])
+    ioc_rows = "".join(
+        f"<tr><td><code>{html.escape(v)}</code></td><td>{html.escape(t)}</td><td>{n}</td></tr>"
+        for v, t, n in results["iocs"][:25])
+    telemetry_note = ""
+    if q:
+        telemetry_note = (f"<p>¿En telemetría dinámica? <a href='/dyn/logs?q={html.escape(q)}'>buscar «{html.escape(q)}» en logs capturados</a> · "
+                          f"<a href='/dyn/sysmon'>vista Sysmon</a></p>")
+    body = f"""<section><h2>Búsqueda global</h2>
+<form method=get style='display:flex;gap:8px;margin-bottom:12px'>
+<input name=q value='{html.escape(q)}' placeholder='artefacto, sha256, familia, informe o IOC…' style='flex:3' autofocus>
+<button>buscar</button></form>
+{telemetry_note}
+<h3>Artefactos ({len(results['artefactos'])})</h3>
+<table><tr><th>nombre</th><th>familia</th><th>sha256</th></tr>{art_rows or '<tr><td colspan=3 class=empty>sin coincidencias</td></tr>'}</table>
+<h3>Informes de análisis ({len(results['informes'])})</h3>
+<table>{rep_rows or '<tr><td class=empty>sin coincidencias</td></tr>'}</table>
+<h3>IOCs ({len(results['iocs'])})</h3>
+<table><tr><th>valor</th><th>tipo</th><th>artefactos</th></tr>{ioc_rows or '<tr><td colspan=3 class=empty>sin coincidencias</td></tr>'}</table>
 </section>"""
     return page(body)
 
