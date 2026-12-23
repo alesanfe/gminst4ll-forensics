@@ -576,7 +576,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -2063,6 +2063,59 @@ def buscar_global():
 <table>{rep_rows or '<tr><td class=empty>sin coincidencias</td></tr>'}</table>
 <h3>IOCs ({len(results['iocs'])})</h3>
 <table><tr><th>valor</th><th>tipo</th><th>artefactos</th></tr>{ioc_rows or '<tr><td colspan=3 class=empty>sin coincidencias</td></tr>'}</table>
+</section>"""
+    return page(body)
+
+
+@app.route("/cmp/multi")
+def cmp_multi():
+    reg = load_registry()
+    arts = sorted(reg.get("artifacts", []), key=lambda a: a["name"])
+    selected = request.args.getlist("s")
+    options = "".join(f"<option value='{a['sha256']}'{' selected' if a['sha256'] in selected else ''}>"
+                      f"{html.escape(a['name'])}</option>" for a in arts)
+    form = (f"<form method=get action='/cmp/multi' style='margin-bottom:12px'>"
+            f"<select name=s multiple size=10 style='min-width:340px'>{options}</select>"
+            f"<button style='vertical-align:top'>comparar selección</button></form>")
+    chosen = [a for a in arts if a["sha256"] in selected]
+    if len(chosen) < 2:
+        return page(f"<section><h2>Comparación múltiple</h2><p>Selecciona 2+ artefactos (ctrl+clic) — matrices de capacidades, strings y funciones del batch-scan.</p>{form}</section>")
+    scan = get_pyi_batch()
+    inv = get_iocs()
+    caps_by_art = {a["name"]: sorted({c for r in scan["rows"] if r["artifact"] == a["name"] for c in r.get("capabilities", [])}) for a in chosen}
+    all_caps = sorted({c for caps in caps_by_art.values() for c in caps})
+    freq = {c: sum(1 for caps in caps_by_art.values() if c in caps) for c in all_caps}
+    matrix_cols = sorted(all_caps, key=lambda c: (-freq[c], c))[:18]
+    head = "".join(f"<th><small>{html.escape(c)}</small></th>" for c in matrix_cols)
+    rows = ""
+    for a in chosen:
+        cells = "".join(f"<td>{'✓' if c in caps_by_art[a['name']] else ''}</td>" for c in matrix_cols)
+        rows += f"<tr><td><a href='/artefacto/{a['sha256']}'>{html.escape(a['name'])}</a></td>{cells}</tr>"
+    str_sets = {}
+    fn_sets = {}
+    for a in chosen:
+        str_sets[a["name"]] = {v for r in scan["rows"] if r["artifact"] == a["name"] for v in (r.get("interesting_strings") or [])}
+        fn_sets[a["name"]] = {v for r in scan["rows"] if r["artifact"] == a["name"] for v in (r.get("function_names") or [])}
+    def intersections(sets):
+        vals = list(sets.values())
+        if not vals or not any(vals):
+            return set(), False
+        return set.intersection(*vals) if all(vals) else set(), any(vals)
+    shared_str, in_batch_str = intersections(str_sets)
+    shared_fn, in_batch_fn = intersections(fn_sets)
+    ioc_sets = {a["name"]: {v for v, e in inv.items() if a["name"] in e.get("artifacts", [])} for a in chosen}
+    shared_iocs = set.intersection(*ioc_sets.values()) if all(ioc_sets.values()) else set()
+    str_html = "".join(f"<li><code>{html.escape(v)}</code></li>" for v in sorted(shared_str)[:20]) or "<li>—</li>"
+    fn_html = "".join(f"<li><code>{html.escape(v)}</code></li>" for v in sorted(shared_fn)[:20]) or "<li>—</li>"
+    ioc_html = "".join(f"<li><code>{html.escape(v)}</code></li>" for v in sorted(shared_iocs)[:20]) or "<li>—</li>"
+    batch_note = "" if (in_batch_str or in_batch_fn) else "<p class='warn'>Ninguno de los seleccionados está cubierto por el batch-scan PyInstaller — strings/funciones no disponibles.</p>"
+    evidence.append_event("exportacion", None, {"tipo-informe": "comparacion-multiple", "formato": "html", "artefactos": len(chosen)})
+    body = f"""<section><h2>Comparación múltiple — {len(chosen)} artefactos</h2>{form}{batch_note}
+<h3>Matriz de capacidades batch-scan</h3>
+<table><tr><th>artefacto</th>{head}</tr>{rows}</table>
+<h3>Strings de interés comunes a todos ({len(shared_str)})</h3><ul>{str_html}</ul>
+<h3>Funciones comunes a todos ({len(shared_fn)})</h3><ul>{fn_html}</ul>
+<h3>IOCs comunes a todos ({len(shared_iocs)})</h3><ul>{ioc_html}</ul>
 </section>"""
     return page(body)
 

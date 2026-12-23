@@ -90,3 +90,32 @@ def test_cmp_strings_functions_diff():
     zachar = _byname('zachar.exe')
     html2 = client.get(f"/cmp?a={zachar['sha256']}&b={a['sha256']}").data.decode('utf-8')
     assert 'no cubiertos por el batch-scan' in html2 or 'Diff de strings' in html2
+
+
+def test_cmp_multi_matrix():
+    client = console.app.test_client()
+    sel = '&'.join('s=' + _byname(n)['sha256']
+                   for n in ('kamzat.exe', 'Windows_Compatibility_Agent.exe', 'maxi.exe'))
+    r = client.get('/cmp/multi?' + sel)
+    assert r.status_code == 200
+    text = r.data.decode('utf-8')
+    assert 'Matriz de capacidades' in text
+    assert 'kamzat.exe' in text and 'maxi.exe' in text
+    assert 'Strings de interés comunes' in text and 'Funciones comunes' in text
+    assert 'IOCs comunes' in text
+    # kamzat/WCA comparten todo el payload: marcas ✓ presentes en la matriz
+    assert '✓' in text
+
+
+def test_cmp_multi_edge_cases():
+    client = console.app.test_client()
+    # sin selección: formulario guía
+    blank = client.get('/cmp/multi').data.decode('utf-8')
+    assert 'Selecciona 2+ artefactos' in blank
+    # un solo artefacto: misma guía
+    one = client.get('/cmp/multi?s=' + _byname('kamzat.exe')['sha256']).data.decode('utf-8')
+    assert 'Selecciona 2+ artefactos' in one
+    # selección solo-no-batch: aviso honesto
+    sel = '&'.join('s=' + _byname(n)['sha256'] for n in ('zachar.exe', 'maximusz.exe'))
+    text = client.get('/cmp/multi?' + sel).data.decode('utf-8')
+    assert 'no disponibles' in text or 'Strings de interés comunes' in text

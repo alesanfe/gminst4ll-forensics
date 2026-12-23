@@ -648,6 +648,13 @@ exportaciones), sellado temporal externo y firma del ledger.
   artefacto y expone compartidos/solo-A/solo-B en HTML, MD y JSON del comparador — sin coste
   de análisis adicional (datos ya cacheados). Artefactos fuera del batch muestran aviso honesto.
 
+## Estado — 2026-12-23 (incremento CMP v0.8b — multi-comparación)
+
+- `/cmp/multi?s=<sha>&s=<sha>…`: selector múltiple con matriz artefacto×capacidad (columnas
+  ordenadas por frecuencia), intersección de strings de interés, funciones e IOCs comunes a
+  todos los seleccionados. Aviso honesto si ninguno está cubierto por el batch-scan. Enlazado
+  en la navegación. Auditado en custodia.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
