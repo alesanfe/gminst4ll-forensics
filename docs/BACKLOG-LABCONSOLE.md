@@ -573,7 +573,15 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   estáticamente) tiene 37 coincidencias en la telemetría capturada — el comportamiento
   inferido pasivamente queda confirmado en evidencia dinámica real.
 
-Pendiente LOG: correlación req/resp, ingesta EVTX/pcap frames,
+## Estado — 2026-12-23 (incremento LOG v0.7u — inventario de capturas)
+
+- `parse_pcap_header`/`inventory_captures` en `dyn_telemetry.py`: parseo pasivo de
+  cabeceras pcap clásicas (endianness por magic, sin contenido de paquetes), conteo de
+  paquetes, rango temporal y truncados documentados; recuento de frames C2 por directorio.
+- Vista `/dyn/capturas` HTML+JSON auditada: 7 pcaps (la captura nocturna fakenet tiene
+  4.279 paquetes en 6,5 h) + 46 frames en 2 directorios.
+
+Pendiente LOG: correlación req/resp, ingesta EVTX y decodificación de contenido pcap,
 
 Pendiente dentro de EVD: sellado temporal externo y firma del ledger (todo lo demás
 completo: custodia hash-chain, 12/12 informes MD/JSON/PDF, STIX 2.1).

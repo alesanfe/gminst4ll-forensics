@@ -1796,6 +1796,38 @@ def dyn_logs():
     return page(body)
 
 
+@app.route("/dyn/capturas")
+def dyn_capturas():
+    fmt = request.args.get("fmt", "html")
+    inv = dyntel.inventory_captures()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "inventario-capturas", "formato": fmt,
+        "pcaps": len(inv["pcaps"]), "frame-dirs": len(inv["frames"]),
+    })
+    if fmt == "json":
+        return _report_response({"generated": evidence.utcnow(), "tipo": "inventario-capturas", **inv},
+                                "json", "inventario-capturas")
+    rows = "".join(
+        f"<tr><td><code>{html.escape(pc['file'])}</code></td><td>{pc.get('packets', 0)}</td>"
+        f"<td>{pc.get('size', 0):,}</td><td>{html.escape((pc.get('ts_first') or '—')[:19])} → {html.escape((pc.get('ts_last') or '—')[:19])}</td>"
+        f"<td>{html.escape(pc.get('error') or '')}</td></tr>"
+        for pc in inv["pcaps"])
+    frame_rows = "".join(
+        f"<tr><td><code>{html.escape(d)}</code></td><td>{n}</td></tr>"
+        for d, n in sorted(inv["frames"].items()))
+    total_packets = sum(pc.get("packets", 0) for pc in inv["pcaps"])
+    body = f"""<section><h2>Capturas de red y frames C2 — inventario pasivo</h2>
+<p>{len(inv['pcaps'])} pcaps ({total_packets:,} paquetes totales) · {sum(inv['frames'].values())} frames C2 en {len(inv['frames'])} directorios ·
+parseo de cabeceras sin contenido de paquetes · <a href='/dyn/capturas?fmt=json'>JSON</a></p>
+<h3>pcap</h3>
+<table><tr><th>archivo</th><th>paquetes</th><th>bytes fichero</th><th>rango UTC</th><th>nota</th></tr>
+{rows or "<tr><td colspan=5 class='empty'>sin capturas pcap</td></tr>"}</table>
+<h3>frames C2 (cubiertos además por el catálogo Pulsar)</h3>
+<table><tr><th>directorio</th><th>frames</th></tr>
+{frame_rows or "<tr><td colspan=2 class='empty'>sin frames</td></tr>"}</table></section>"""
+    return page(body)
+
+
 @app.route("/informe/tecnico")
 def informe_tecnico():
     fmt = request.args.get("fmt", "md")

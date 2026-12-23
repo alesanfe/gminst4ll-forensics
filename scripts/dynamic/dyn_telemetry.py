@@ -197,3 +197,64 @@ def search_dyn_logs(query: str, dyn_root: Path | None = None, max_file_bytes: in
                     break
     return {'query': query, 'results': results, 'scanned': scanned, 'skipped': skipped}
 
+def parse_pcap_header(path: Path) -> dict | None:
+    """Parseo pasivo de cabeceras pcap clásicas (sin contenido de paquetes).
+
+    Cuenta registros de paquete y extrae rango temporal/tamaños. Soporta
+    endianness por magic; pcapng y truncados se documentan sin fallar. """
+    import struct
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) < 24:
+        return {'file': None, 'error': 'truncado o vacío', 'packets': 0}
+    magic = data[:4]
+    if magic == bytes.fromhex('d4c3b2a1'):
+        endian = '<'
+    elif magic == bytes.fromhex('a1b2c3d4'):
+        endian = '>'
+    elif magic == bytes.fromhex('0a0d0d0a'):
+        return {'error': 'pcapng (no soportado en este corte)', 'packets': 0}
+    else:
+        return {'error': f'magic desconocido {magic.hex()}', 'packets': 0}
+    offset = 24
+    count = 0
+    total_bytes = 0
+    ts_first = ts_last = None
+    while offset + 16 <= len(data):
+        ts_sec, _ts_usec, incl_len, _orig_len = struct.unpack_from(endian + 'IIII', data, offset)
+        if incl_len > 16 * 1024 * 1024:
+            break  # corrupto: no seguir escaneando basura
+        offset += 16 + incl_len
+        count += 1
+        total_bytes += incl_len
+        ts_first = ts_sec if ts_first is None else min(ts_first, ts_sec)
+        ts_last = ts_sec if ts_last is None else max(ts_last, ts_sec)
+    from datetime import datetime, timezone
+    fmt = lambda t: datetime.fromtimestamp(t, tz=timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z') if t else None
+    return {'packets': count, 'bytes': total_bytes, 'ts_first': fmt(ts_first), 'ts_last': fmt(ts_last)}
+
+
+def inventory_captures(dyn_root: Path | None = None) -> dict:
+    """Inventario pasivo de capturas de red: pcaps parseados + frames C2 por sesión."""
+    root = dyn_root or DYN
+    pcaps: list[dict] = []
+    frames: dict[str, int] = {}
+    if not root.exists():
+        return {'pcaps': pcaps, 'frames': frames}
+    for file in sorted(root.rglob('*')):
+        if not file.is_file():
+            continue
+        low = file.name.lower()
+        if low.endswith(('.pcap', '.pcapng')):
+            info = parse_pcap_header(file) or {'error': 'ilegible', 'packets': 0}
+            info['file'] = str(file.relative_to(REPO)).replace(chr(92), '/')
+            info['session'] = file.parent.name
+            info['size'] = file.stat().st_size
+            pcaps.append(info)
+        elif low.endswith('.bin') and 'frame' in low:
+            key = str(file.parent.relative_to(root)).replace(chr(92), '/')
+            frames[key] = frames.get(key, 0) + 1
+    return {'pcaps': pcaps, 'frames': frames}
+

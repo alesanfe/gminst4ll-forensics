@@ -120,3 +120,32 @@ def test_search_dyn_logs_unit_and_route():
     assert payload['tipo'] == 'busqueda-logs-dinamicos' and len(payload['results']) >= 10
     blank = client.get('/dyn/logs')
     assert blank.status_code == 200
+
+
+def test_inventory_captures_unit_and_route():
+    inv = dyntel.inventory_captures()
+    assert len(inv['pcaps']) >= 5
+    big = max(inv['pcaps'], key=lambda pc: pc.get('packets', 0))
+    assert big['packets'] > 1000  # captura nocturna fakenet
+    assert big['ts_first'] and big['ts_last'] and big['ts_first'] < big['ts_last']
+    # truncados documentados sin error de parseo
+    truncated = [pc for pc in inv['pcaps'] if pc.get('error')]
+    assert truncated and all(pc['packets'] == 0 for pc in truncated)
+    # frames C2 inventariados
+    assert inv['frames'].get('pulsar-c2-run', 0) >= 30
+    # magic endianness unitario
+    import struct, tempfile, os
+    with tempfile.TemporaryDirectory() as tmp:
+        fake = Path(tmp) / 't.pcap'
+        hdr = struct.pack('<IHHIIII', 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1)
+        pkt = struct.pack('<IIII', 1700000000, 0, 4, 4) + b'abcd'
+        fake.write_bytes(hdr + pkt + pkt)
+        parsed = dyntel.parse_pcap_header(fake)
+        assert parsed['packets'] == 2 and parsed['bytes'] == 8
+    # ruta
+    client = console.app.test_client()
+    html = client.get('/dyn/capturas')
+    assert html.status_code == 200 and 'paquetes totales' in html.data.decode('utf-8')
+    import json as jsonlib
+    payload = jsonlib.loads(client.get('/dyn/capturas?fmt=json').data)
+    assert payload['tipo'] == 'inventario-capturas' and len(payload['pcaps']) >= 5
