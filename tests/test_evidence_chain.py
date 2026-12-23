@@ -212,3 +212,36 @@ def test_technical_adiciones_anexos_reports():
     events = ev.load_events()
     tipos = {(e.get("details") or {}).get("tipo-informe") for e in events if e["event"] == "exportacion"}
     assert {"tecnico", "adiciones", "anexos"} <= tipos
+
+
+def test_pdf_export_all_report_types():
+    import report_pdf
+    # unidades del renderer
+    assert report_pdf.sanitize("a→b↔c") == "a->b<->c"
+    assert "<b>" in report_pdf.inline("**negrita**")
+    assert "Courier" in report_pdf.inline("`code`")
+    assert "&lt;" in report_pdf.inline("<script>")
+    # pdf válido desde markdown con tabla, encabezados y listas
+    sample = "# Título\n\n## Sección\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- item\n\ntexto final\n"
+    pdf = report_pdf.md_to_pdf_bytes(sample, title="test")
+    assert pdf[:5] == b"%PDF-" and len(pdf) > 800
+    client = console.app.test_client()
+    reg = console.load_registry()
+    sha = reg["artifacts"][0]["sha256"]
+    rutas = [
+        "/informe/integridad?fmt=pdf", "/informe/campana?fmt=pdf", "/informe/ioc?fmt=pdf",
+        "/informe/timeline?fmt=pdf", "/informe/ejecutivo?fmt=pdf", "/informe/protocolo?fmt=pdf",
+        "/informe/comparativo?fmt=pdf", "/informe/sesiones?fmt=pdf", "/informe/tecnico?fmt=pdf",
+        "/informe/adiciones?fmt=pdf", "/informe/anexos?fmt=pdf", f"/informe/artefacto/{sha}?fmt=pdf",
+    ]
+    for ruta in rutas:
+        r = client.get(ruta)
+        assert r.status_code == 200, ruta
+        assert r.data[:5] == b"%PDF-", ruta
+        assert len(r.data) > 1500, ruta
+        assert "application/pdf" in r.content_type
+    # custodia registra las exportaciones pdf
+    events = ev.load_events()
+    pdf_exports = [e for e in events if e["event"] == "exportacion"
+                   and (e.get("details") or {}).get("formato") == "pdf"]
+    assert len(pdf_exports) >= len(rutas)

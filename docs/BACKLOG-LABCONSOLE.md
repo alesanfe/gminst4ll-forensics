@@ -519,8 +519,26 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
     custodia con estado del hash-chain.
 - Regresión: `test_technical_adiciones_anexos_reports`. Suite: 87 tests.
 
-Pendiente dentro de EVD: exportación PDF, sellado temporal externo y firma del ledger.
-Los 12 tipos de informe quedan completos en MD/JSON.
+## Estado — 2026-12-23 (incremento EVD-PDF v0.7p)
+
+- **Exportación PDF de los 12 tipos de informe** (`?fmt=pdf` en cualquier `/informe/*`),
+  implementada en `scripts/dynamic/report_pdf.py` con reportlab platypus:
+  - renderer del subconjunto markdown de los informes: encabezados, tablas pipe con
+    cabecera repetida y filas alternas, listas, reglas horizontales, inline `codigo`/
+    **negrita**/~~tachado~~ con escaping XML;
+  - pie de página con **sha256 del markdown fuente** + paginación (integridad
+    evidenciable del contenido exportado); metadatos de autor/título;
+  - transliteración determinista de caracteres no cubiertos por WinAnsi (flechas → `->`).
+- `/informe/integridad` y `/informe/artefacto/<sha256>` migrados al patrón común
+  `_report_response` (antes hardcodeaban MD); integridad gana además fmt=json.
+- Exportaciones PDF auditadas en custodia como el resto (formato=pdf).
+- Regresión: `test_pdf_export_all_report_types` — unidades del renderer + magic bytes,
+  tamaño mínimo y content-type en las 12 rutas + registro en custodia. Suite: 88 tests.
+
+Pendiente dentro de EVD: sellado temporal externo y firma del ledger (todo lo demás
+completo: custodia hash-chain, 12/12 informes MD/JSON/PDF, STIX 2.1).
+
+
 
 
 

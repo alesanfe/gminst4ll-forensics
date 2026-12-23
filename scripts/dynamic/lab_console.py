@@ -1415,7 +1415,7 @@ cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separ
 <a href='/informe/ioc'>ioc</a> · <a href='/informe/timeline'>timeline</a> ·
 <a href='/informe/protocolo'>protocolo</a> · <a href='/informe/comparativo'>comparativo</a> ·
 <a href='/informe/sesiones'>sesiones</a> · <a href='/informe/tecnico'>técnico</a> ·
-<a href='/informe/adiciones'>adiciones</a> · <a href='/informe/anexos'>anexos</a> — cada uno en MD y JSON (`?fmt=json`), auditados en custodia.
+<a href='/informe/adiciones'>adiciones</a> · <a href='/informe/anexos'>anexos</a> — cada uno en MD, JSON (`?fmt=json`) y PDF (`?fmt=pdf`), auditados en custodia.
 Reverificar re-hashea el corpus y registra el resultado.</p>
 <form method=post action='/custodia/verificar' style='margin-bottom:10px'>{csrf_input()}<button>Reverificar integridad del corpus</button></form>
 <form method=get style='display:flex;gap:8px;margin-bottom:8px'>
@@ -1447,7 +1447,7 @@ def custodia_artefacto(sha256: str):
         f"<td><small>{str(e.get('hash', ''))[:16]}…</small></td></tr>" for e in reversed(events))
     body = f"""<section><h2>Custodia — {html.escape(art['name'])}</h2>
 <p><a href='/artefacto/{sha256}'>ficha del artefacto</a> · <a href='/custodia'>ledger completo</a> ·
-<a href='/informe/artefacto/{sha256}'>descargar informe MD</a> · <a href='/informe/artefacto/{sha256}?fmt=json'>JSON</a></p>
+<a href='/informe/artefacto/{sha256}'>descargar informe MD</a> · <a href='/informe/artefacto/{sha256}?fmt=json'>JSON</a> · <a href='/informe/artefacto/{sha256}?fmt=pdf'>PDF</a></p>
 <p>{len(events)} eventos registrados · sha256 <code>{sha256}</code></p>
 <table><tr><th>ts UTC</th><th>evento</th><th>actor</th><th>detalles</th><th>hash</th></tr>
 {rows or "<tr><td colspan=5 class='empty'>sin eventos todavía</td></tr>"}</table></section>"""
@@ -1521,13 +1521,9 @@ def informe_artefacto(sha256: str):
             "evidence": evid[:15],
             "custody": custody,
         }
-        from flask import Response
-        return Response(json.dumps(payload, ensure_ascii=False, indent=2), mimetype="application/json",
-                        headers={"Content-Disposition": f"attachment; filename=informe-{art['name'][:30]}.json"})
+        return _report_response(payload, fmt, f"informe-{art['name'][:30]}")
     md = evidence.build_artifact_report_md(art, static_summary, edges, custody, evid)
-    from flask import Response
-    return Response(md, mimetype="text/markdown; charset=utf-8",
-                    headers={"Content-Disposition": f"attachment; filename=informe-{art['name'][:30]}.md"})
+    return _report_response(md, fmt, f"informe-{art['name'][:30]}")
 
 
 INTEGRITY_CACHE: dict = {"ts": 0.0, "summary": None}
@@ -1543,16 +1539,20 @@ def get_integrity_summary(max_age: int = 300) -> dict:
 
 @app.route("/informe/integridad")
 def informe_integridad():
+    fmt = request.args.get("fmt", "md")
     summary = get_integrity_summary()
     validation = evidence.validate_log()
     evidence.append_event("exportacion", None, {
-        "tipo-informe": "integridad-corpus", "formato": "md",
+        "tipo-informe": "integridad-corpus", "formato": fmt,
         "ok": summary["counts"]["ok"], "mismatch": summary["counts"]["mismatch"],
     })
+    if fmt == "json":
+        payload = {"generated": evidence.utcnow(), "tipo": "integridad-corpus",
+                   "summary": {k: v for k, v in summary.items() if k != "results"},
+                   "validation": validation}
+        return _report_response(payload, fmt, "informe-integridad")
     md = evidence.build_integrity_report_md(summary, validation)
-    from flask import Response
-    return Response(md, mimetype="text/markdown; charset=utf-8",
-                    headers={"Content-Disposition": "attachment; filename=informe-integridad.md"})
+    return _report_response(md, fmt, "informe-integridad")
 
 
 def _report_response(md_or_payload, fmt: str, filename: str):
@@ -1560,6 +1560,11 @@ def _report_response(md_or_payload, fmt: str, filename: str):
     if fmt == "json":
         return Response(json.dumps(md_or_payload, ensure_ascii=False, indent=2), mimetype="application/json",
                         headers={"Content-Disposition": f"attachment; filename={filename}.json"})
+    if fmt == "pdf":
+        import report_pdf
+        pdf = report_pdf.md_to_pdf_bytes(md_or_payload, title=filename)
+        return Response(pdf, mimetype="application/pdf",
+                        headers={"Content-Disposition": f"attachment; filename={filename}.pdf"})
     return Response(md_or_payload, mimetype="text/markdown; charset=utf-8",
                     headers={"Content-Disposition": f"attachment; filename={filename}.md"})
 
