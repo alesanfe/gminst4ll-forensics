@@ -1,3 +1,5 @@
+Ver docs/backlog/BACKLOG-PROXIMA-SESION-20261223.md para el backlog completo mapeado contra el backlog maestro.
+
 # Handoff — próxima sesión gminst4ll-forensics (2026-12-22)
 
 ## Cómo retomar
