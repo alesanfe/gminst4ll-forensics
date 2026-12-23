@@ -1807,11 +1807,20 @@ def dyn_capturas():
     if fmt == "json":
         return _report_response({"generated": evidence.utcnow(), "tipo": "inventario-capturas", **inv},
                                 "json", "inventario-capturas")
-    rows = "".join(
-        f"<tr><td><code>{html.escape(pc['file'])}</code></td><td>{pc.get('packets', 0)}</td>"
-        f"<td>{pc.get('size', 0):,}</td><td>{html.escape((pc.get('ts_first') or '—')[:19])} → {html.escape((pc.get('ts_last') or '—')[:19])}</td>"
-        f"<td>{html.escape(pc.get('error') or '')}</td></tr>"
-        for pc in inv["pcaps"])
+    rows = ""
+    for pc in inv["pcaps"]:
+        conv_html = ""
+        if pc.get("packets", 0) > 0:
+            decoded = dyntel.decode_pcap_conversations(REPO / pc["file"])
+            if not decoded.get("error"):
+                conv_html = "<br>".join(
+                    f"<small><code>{html.escape(c['src'])}:{c['sport']} → {html.escape(c['dst'])}:{c['dport']}</code> {c['proto']}×{c['packets']}</small>"
+                    for c in decoded["conversations"][:5])
+                protos = ", ".join(f"{k}×{v}" for k, v in decoded["protocols"].items())
+                conv_html = f"<small>{html.escape(protos)} · {decoded['unique_conversations']} conversaciones</small><br>" + conv_html
+        rows += (f"<tr><td><code>{html.escape(pc['file'])}</code></td><td>{pc.get('packets', 0)}</td>"
+                 f"<td>{pc.get('size', 0):,}</td><td>{html.escape((pc.get('ts_first') or '—')[:19])} → {html.escape((pc.get('ts_last') or '—')[:19])}</td>"
+                 f"<td>{html.escape(pc.get('error') or '')}</td><td>{conv_html}</td></tr>")
     frame_rows = "".join(
         f"<tr><td><code>{html.escape(d)}</code></td><td>{n}</td></tr>"
         for d, n in sorted(inv["frames"].items()))
@@ -1820,8 +1829,8 @@ def dyn_capturas():
 <p>{len(inv['pcaps'])} pcaps ({total_packets:,} paquetes totales) · {sum(inv['frames'].values())} frames C2 en {len(inv['frames'])} directorios ·
 parseo de cabeceras sin contenido de paquetes · <a href='/dyn/capturas?fmt=json'>JSON</a></p>
 <h3>pcap</h3>
-<table><tr><th>archivo</th><th>paquetes</th><th>bytes fichero</th><th>rango UTC</th><th>nota</th></tr>
-{rows or "<tr><td colspan=5 class='empty'>sin capturas pcap</td></tr>"}</table>
+<table><tr><th>archivo</th><th>paquetes</th><th>bytes fichero</th><th>rango UTC</th><th>nota</th><th>protocolos/conversaciones top</th></tr>
+{rows or "<tr><td colspan=6 class='empty'>sin capturas pcap</td></tr>"}</table>
 <h3>frames C2 (cubiertos además por el catálogo Pulsar)</h3>
 <table><tr><th>directorio</th><th>frames</th></tr>
 {frame_rows or "<tr><td colspan=2 class='empty'>sin frames</td></tr>"}</table></section>"""

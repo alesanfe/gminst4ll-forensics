@@ -581,7 +581,16 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
 - Vista `/dyn/capturas` HTML+JSON auditada: 7 pcaps (la captura nocturna fakenet tiene
   4.279 paquetes en 6,5 h) + 46 frames en 2 directorios.
 
-Pendiente LOG: correlación req/resp, ingesta EVTX y decodificación de contenido pcap,
+## Estado — 2026-12-23 (incremento LOG v0.7v — decodificación pcap)
+
+- `decode_pcap_conversations` en `dyn_telemetry.py`: decodificación pasiva de paquetes
+  consciente del linktype (los exports del lab son **linktype 12 raw IP**, no Ethernet —
+  detectado empíricamente), agregando conversaciones src:sport→dst:dport por protocolo.
+- `/dyn/capturas` muestra protocolos y top-5 conversaciones por captura. Hallazgo metodológico
+  documentado: el tráfico es mayoritariamente loopback (127.0.0.1:443 TCP) porque fakenet
+  intercepta los intentos TLS de las muestras — el pcap preserva la evidencia del intento.
+
+Pendiente LOG: correlación req/resp, ingesta EVTX,
 
 Pendiente dentro de EVD: sellado temporal externo y firma del ledger (todo lo demás
 completo: custodia hash-chain, 12/12 informes MD/JSON/PDF, STIX 2.1).

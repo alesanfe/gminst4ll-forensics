@@ -258,3 +258,56 @@ def inventory_captures(dyn_root: Path | None = None) -> dict:
             frames[key] = frames.get(key, 0) + 1
     return {'pcaps': pcaps, 'frames': frames}
 
+def decode_pcap_conversations(path: Path, max_packets: int = 200000) -> dict:
+    """Decodificación pasiva de paquetes: conversaciones agregadas por endpoints.
+
+    Soporta linktype 1 (Ethernet) y 12 (raw IP) —los exports del lab son raw IP—.
+    Solo cabeceras IP/TCP/UDP: sin reconstruir payload. """
+    import struct
+    from collections import Counter
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return {'error': 'ilegible'}
+    if len(data) < 24 or data[:4] != bytes.fromhex('d4c3b2a1'):
+        return {'error': 'no es pcap LE clásico'}
+    linktype = struct.unpack_from('<I', data, 20)[0]
+    if linktype not in (1, 12):
+        return {'error': f'linktype {linktype} no soportado'}
+    eth_offset = 14 if linktype == 1 else 0
+    convs: Counter = Counter()
+    protos: Counter = Counter()
+    offset = 24
+    parsed = 0
+    while offset + 16 <= len(data) and parsed < max_packets:
+        _ts, _us, incl, _orig = struct.unpack_from('<IIII', data, offset)
+        if incl > 16 * 1024 * 1024:
+            break
+        pkt = data[offset + 16:offset + 16 + incl]
+        offset += 16 + incl
+        parsed += 1
+        if len(pkt) < eth_offset + 20:
+            continue
+        ip = pkt[eth_offset:]
+        if (ip[0] >> 4) != 4:
+            continue
+        ihl = (ip[0] & 0x0F) * 4
+        proto = ip[9]
+        src = '.'.join(str(b) for b in ip[12:16])
+        dst = '.'.join(str(b) for b in ip[16:20])
+        sport = dport = 0
+        if proto in (6, 17) and len(ip) >= ihl + 4:
+            sport, dport = struct.unpack_from('>HH', ip, ihl)
+        proto_name = {1: 'ICMP', 6: 'TCP', 17: 'UDP'}.get(proto, str(proto))
+        protos[proto_name] += 1
+        convs[(src, sport, dst, dport, proto_name)] += 1
+    top = [{'src': k[0], 'sport': k[1], 'dst': k[2], 'dport': k[3], 'proto': k[4], 'packets': v}
+           for k, v in convs.most_common(20)]
+    hosts: Counter = Counter()
+    for (src, _sp, dst, _dp, _pr), count in convs.items():
+        hosts[src] += count
+        hosts[dst] += count
+    return {'parsed': parsed, 'protocols': dict(protos.most_common()),
+            'conversations': top, 'unique_conversations': len(convs),
+            'top_hosts': hosts.most_common(10)}
+

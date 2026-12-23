@@ -149,3 +149,23 @@ def test_inventory_captures_unit_and_route():
     import json as jsonlib
     payload = jsonlib.loads(client.get('/dyn/capturas?fmt=json').data)
     assert payload['tipo'] == 'inventario-capturas' and len(payload['pcaps']) >= 5
+
+
+def test_decode_pcap_conversations_real_and_route():
+    # captura nocturna real: TCP dominante, loopback por intercepción fakenet
+    big = Path('derived/lab/dyn/pcap/packets_20261215_003136.pcap')
+    out = dyntel.decode_pcap_conversations(big)
+    assert out['parsed'] > 4000
+    assert out['protocols'].get('TCP', 0) > 1000
+    assert out['unique_conversations'] > 100
+    hosts = dict(out['top_hosts'])
+    assert '127.0.0.1' in hosts  # fakenet intercepta en loopback — documentado
+    conv = out['conversations'][0]
+    assert {'src', 'sport', 'dst', 'dport', 'proto', 'packets'} <= set(conv)
+    # pcap vacío no rompe
+    empty = dyntel.decode_pcap_conversations(Path('derived/lab/dyn/pcap/packets_20261215_002419.pcap'))
+    assert empty.get('error') or empty.get('parsed', 0) == 0
+    # ruta muestra las conversaciones
+    client = console.app.test_client()
+    html = client.get('/dyn/capturas').data.decode('utf-8')
+    assert 'conversaciones' in html and 'TCP' in html
