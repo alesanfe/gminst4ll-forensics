@@ -95,3 +95,28 @@ def test_sysmon_observations_in_artifact_comportamiento():
     assert 'Telemetría Sysmon' not in text2
     # caché poblado tras las vistas
     assert console.SYSMON_CACHE['data'] is not None
+
+
+def test_search_dyn_logs_unit_and_route():
+    # unidad contra telemetría real
+    out = dyntel.search_dyn_logs('schtasks')
+    assert out['scanned'] > 100
+    assert len(out['results']) > 0
+    hit = out['results'][0]
+    assert hit['line'] > 0 and hit['file'] and hit['session'] and hit['text']
+    assert all('schtasks' in r['text'].lower() for r in out['results'][:10])
+    # consulta sin resultados y consulta vacía
+    assert len(dyntel.search_dyn_logs('término-inexistente-zzz')['results']) == 0
+    assert dyntel.search_dyn_logs('')['results'] == []
+    # hallazgo real: el flag WCA patchupdate411 aparece en telemetría capturada
+    flag = dyntel.search_dyn_logs('patchupdate411')
+    assert len(flag['results']) >= 10
+    # rutas
+    client = console.app.test_client()
+    html = client.get('/dyn/logs?q=schtasks')
+    assert html.status_code == 200 and 'coincidencias' in html.data.decode('utf-8')
+    import json as jsonlib
+    payload = jsonlib.loads(client.get('/dyn/logs?q=patchupdate411&fmt=json').data)
+    assert payload['tipo'] == 'busqueda-logs-dinamicos' and len(payload['results']) >= 10
+    blank = client.get('/dyn/logs')
+    assert blank.status_code == 200

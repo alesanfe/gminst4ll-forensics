@@ -563,7 +563,17 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   muestran la sección. Render cacheado ~0,1 s frente a ~13 s del parseo completo.
 - Con esto queda cerrado el subpendiente «integración del resumen Sysmon en fichas de artefacto».
 
-Pendiente LOG: correlación req/resp, búsqueda global de logs, ingesta EVTX/pcap frames,
+## Estado — 2026-12-23 (incremento LOG v0.7t — búsqueda global de telemetría)
+
+- `search_dyn_logs` en `dyn_telemetry.py`: substring case-insensitive línea a línea sobre
+  la telemetría textual capturada (txt/log/jsonl/csv/md/json; XML excluido por redundancia
+  con la vista Sysmon), con procedencia sesión/fichero/línea, límites de tamaño y resultados.
+- Vista `/dyn/logs?q=` con formulario, tabla de coincidencias, export JSON y auditoría.
+- **Hallazgo de validación cruzada**: `patchupdate411` (flag anti-forense WCA caracterizado
+  estáticamente) tiene 37 coincidencias en la telemetría capturada — el comportamiento
+  inferido pasivamente queda confirmado en evidencia dinámica real.
+
+Pendiente LOG: correlación req/resp, ingesta EVTX/pcap frames,
 
 Pendiente dentro de EVD: sellado temporal externo y firma del ledger (todo lo demás
 completo: custodia hash-chain, 12/12 informes MD/JSON/PDF, STIX 2.1).

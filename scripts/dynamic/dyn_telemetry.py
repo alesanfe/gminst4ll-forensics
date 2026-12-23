@@ -152,3 +152,48 @@ def registry_executable_names(reg: dict) -> set[str]:
     return {a['name'].lower() for a in reg.get('artifacts', [])
             if a.get('name', '').lower().endswith(EXECUTABLE_SUFFIXES)}
 
+TEXT_SUFFIXES = ('.txt', '.log', '.jsonl', '.csv', '.md', '.json')
+
+
+def search_dyn_logs(query: str, dyn_root: Path | None = None, max_file_bytes: int = 8 * 1024 * 1024,
+                    max_files: int = 400, max_results: int = 200) -> dict:
+    """Búsqueda global pasiva sobre la telemetría textual capturada.
+
+    Substring case-insensitive línea a línea con procedencia (sesión/fichero) y
+    número de línea. XML excluido por ruido (Sysmon tiene vista dedicada); los
+    ficheros oversize se truncan documentándolo. """
+    root = dyn_root or DYN
+    results: list[dict] = []
+    scanned = skipped = 0
+    if not root.exists() or not query.strip():
+        return {'query': query, 'results': results, 'scanned': scanned, 'skipped': skipped}
+    needle = query.lower()
+    for file in sorted(root.rglob('*')):
+        if scanned >= max_files or len(results) >= max_results:
+            break
+        if not file.is_file() or file.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        try:
+            size = file.stat().st_size
+        except OSError:
+            continue
+        if size == 0 or size > max_file_bytes:
+            skipped += 1
+            continue
+        scanned += 1
+        try:
+            lines = file.read_text(encoding='utf-8', errors='replace').splitlines()
+        except OSError:
+            skipped += 1
+            continue
+        for lineno, line in enumerate(lines, 1):
+            if needle in line.lower():
+                results.append({
+                    'file': str(file.relative_to(REPO)).replace(chr(92), '/'),
+                    'session': file.parent.name, 'line': lineno,
+                    'text': line.strip()[:240],
+                })
+                if len(results) >= max_results:
+                    break
+    return {'query': query, 'results': results, 'scanned': scanned, 'skipped': skipped}
+

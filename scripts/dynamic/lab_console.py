@@ -1767,6 +1767,35 @@ correlación con corpus: <strong>{total_corr}</strong> artefacto(s) observado(s)
     return page(body)
 
 
+@app.route("/dyn/logs")
+def dyn_logs():
+    q = request.args.get("q", "").strip()
+    fmt = request.args.get("fmt", "html")
+    out = dyntel.search_dyn_logs(q) if q else {"query": q, "results": [], "scanned": 0, "skipped": 0}
+    if q:
+        evidence.append_event("exportacion", None, {
+            "tipo-informe": "busqueda-logs-dinamicos", "formato": fmt,
+            "hits": len(out["results"]), "ficheros": out["scanned"],
+        })
+    if fmt == "json":
+        return _report_response({"generated": evidence.utcnow(), "tipo": "busqueda-logs-dinamicos", **out},
+                                "json", "busqueda-logs")
+    rows = "".join(
+        f"<tr><td><code>{html.escape(r['session'])}</code></td><td><code>{html.escape(r['file'].split('/')[-1])}</code></td>"
+        f"<td>{r['line']}</td><td><code>{html.escape(r['text'])}</code></td></tr>"
+        for r in out["results"])
+    body = f"""<section><h2>Búsqueda en telemetría textual dinámica</h2>
+<p>Búsqueda pasiva línea a línea sobre los logs/exports capturados en la VM aislada
+(txt/log/jsonl/csv/md/json; XML excluido —Sysmon tiene vista propia en <a href='/dyn/sysmon'>/dyn/sysmon</a>).</p>
+<form method=get style='display:flex;gap:8px;margin-bottom:10px'>
+<input name=q value='{html.escape(q)}' placeholder='término a buscar (ej. schtasks, 8.8.8.8, patchupdate411)' style='flex:3'>
+<button>buscar</button></form>
+{f"<p><strong>{len(out['results'])}</strong> coincidencias en {out['scanned']} ficheros escaneados ({out['skipped']} omitidos por tamaño) · <a href='/dyn/logs?q={html.escape(q)}&fmt=json'>JSON</a></p>" if q else ""}
+{f"<table><tr><th>sesión</th><th>fichero</th><th>línea</th><th>contenido</th></tr>{rows}</table>" if out["results"] else ""}
+</section>"""
+    return page(body)
+
+
 @app.route("/informe/tecnico")
 def informe_tecnico():
     fmt = request.args.get("fmt", "md")
