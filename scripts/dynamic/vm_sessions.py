@@ -250,6 +250,31 @@ def finalize_session(session_id: str, note: str = "") -> dict:
     return session
 
 
+def restore_baseline(vm: str = vg.VM, snapshot: str = BASELINE_SNAPSHOT,
+                     poweroff_timeout: int = 60) -> dict:
+    """Restaura la VM al snapshot baseline (procedimiento documentado en LAB-005).
+
+    Secuencia: poweroff (si corriendo) → snapshot restore → arranque. Registra el
+    procedimiento completo en la cadena de auditoría. No espera al arranque del
+    guest — la disponibilidad del canal se comprueba con channel_status."""
+    audit("dyn_restore_requested", {"vm": vm, "snapshot": snapshot})
+    steps = []
+    rc, out = vg.run_vbox(["controlvm", vm, "poweroff"], timeout=poweroff_timeout)
+    steps.append({"step": "poweroff", "rc": rc})
+    import time as _time
+    _time.sleep(3)
+    rc, out = vg.run_vbox(["snapshot", vm, "restore", snapshot], timeout=300)
+    steps.append({"step": "restore", "rc": rc, "tail": out[-120:]})
+    if rc != 0:
+        audit("dyn_restore_completed", {"vm": vm, "snapshot": snapshot, "ok": False, "steps": steps})
+        raise RuntimeError(f"snapshot restore falló: {out[-150:]}")
+    rc, out = vg.run_vbox(["startvm", vm], timeout=120)
+    steps.append({"step": "startvm", "rc": rc})
+    ok = all(st["rc"] == 0 for st in steps)
+    audit("dyn_restore_completed", {"vm": vm, "snapshot": snapshot, "ok": ok, "steps": steps})
+    return {"ok": ok, "steps": steps}
+
+
 def channel_status(vm: str = vg.VM) -> dict:
     """Estado del canal y la VM sin efectos laterales relevantes (probe benigno echo)."""
     rc, out = vg.run_vbox(["showvminfo", vm, "--machinereadable"], timeout=30)
@@ -271,6 +296,8 @@ def main() -> int:
     sub = parser.add_subparsers(dest="mode", required=True)
     sub.add_parser("list")
     sub.add_parser("status")
+    rb = sub.add_parser("restore")
+    rb.add_argument("--yes", action="store_true", help="confirmar restauracion (destruye estado actual)")
     c = sub.add_parser("create")
     c.add_argument("name")
     c.add_argument("--sha256")
@@ -291,6 +318,12 @@ def main() -> int:
         return 0
     if args.mode == "status":
         print(json.dumps(channel_status(), indent=2))
+        return 0
+    if args.mode == "restore":
+        if not args.yes:
+            print("requiere --yes: la restauracion destruye el estado actual de la VM")
+            return 2
+        print(json.dumps(restore_baseline(), indent=2, default=str))
         return 0
     if args.mode == "create":
         s = create_session(args.name, args.sha256)

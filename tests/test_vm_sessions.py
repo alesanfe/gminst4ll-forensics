@@ -140,3 +140,38 @@ def test_panel_renders_and_requires_confirm(monkeypatch, tmp_path):
                                            "confirm": "yes", "csrf": console.CSRF_TOKEN})
     assert "sesión creada" in r.data.decode("utf-8")
     assert any(s["name"] == "paneltest" for s in vs.list_sessions())
+
+
+def test_restore_baseline_procedure(monkeypatch):
+    """La restauración ejecuta poweroff→restore→startvm y audita el procedimiento."""
+    calls = []
+    audited = []
+    monkeypatch.setattr(vs, "audit", lambda ev, det: audited.append((ev, det)))
+
+    def fake_vbox(args, timeout=60):
+        calls.append(args[:2])
+        return 0, ""
+
+    monkeypatch.setattr(vs.vg, "run_vbox", fake_vbox)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    result = vs.restore_baseline()
+    assert result["ok"] is True
+    assert ["controlvm", "gminst4ll-analysis"] in calls
+    assert ["snapshot", "gminst4ll-analysis"] in calls
+    assert ["startvm", "gminst4ll-analysis"] in calls
+    events = [e for e, _ in audited]
+    assert "dyn_restore_requested" in events and "dyn_restore_completed" in events
+
+
+def test_restore_baseline_failure_reported(monkeypatch):
+    """Si el restore falla, se audita el fallo y se levanta error — sin startvm."""
+    monkeypatch.setattr(vs, "audit", lambda ev, det: None)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+
+    def fake_vbox(args, timeout=60):
+        return (1, "error de prueba") if args[0] == "snapshot" else (0, "")
+
+    monkeypatch.setattr(vs.vg, "run_vbox", fake_vbox)
+    import pytest as _pt
+    with _pt.raises(RuntimeError, match="restore"):
+        vs.restore_baseline()

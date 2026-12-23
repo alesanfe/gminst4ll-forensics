@@ -707,6 +707,12 @@ exportaciones), sellado temporal externo y firma del ledger.
 - Regresión: parseo, emparejamiento sin huérfanos, atribución puerto+ventana (positivo y negativo),
   vista HTML/JSON. Suite: 120 tests.
 
+## Estado — 2026-12-23 (incremento DYN v0.8g — restauración baseline)
+
+- `vm_sessions.restore_baseline` + CLI `--yes`: poweroff → snapshot restore clean-tooled →
+  arranque, procedimiento auditado paso a paso (LAB-005 ejercitable desde la capa de sesiones).
+- Nav: enlace req/resp (huérfano). Regresión: procedimiento y fallo de restore. Suite: 122 tests.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

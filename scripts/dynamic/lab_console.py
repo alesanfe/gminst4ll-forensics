@@ -577,7 +577,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/infra>infra</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a><a href=/dyn/sesiones>sesiones-vm</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/infra>infra</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a><a href=/dyn/correlacion>req/resp</a><a href=/dyn/sesiones>sesiones-vm</a></nav>
 <main>__BODY__</main>"""
 
 
