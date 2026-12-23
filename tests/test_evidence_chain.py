@@ -116,3 +116,54 @@ def test_campaign_ioc_timeline_reports_md_and_json():
     events = ev.load_events()
     tipos = {(e.get("details") or {}).get("tipo-informe") for e in events if e["event"] == "exportacion"}
     assert {"campana", "ioc", "timeline"} <= tipos
+
+
+def test_executive_protocol_comparative_sessions_reports():
+    client = console.app.test_client()
+    # ejecutivo: cifras verificadas y hallazgos derivados de datos
+    md = client.get("/informe/ejecutivo")
+    assert md.status_code == 200 and "text/markdown" in md.content_type
+    text = md.data.decode("utf-8")
+    assert "Cifras verificadas" in text and "Hallazgos principales" in text
+    assert "**52**" in text  # artefactos registrados
+    assert "kamzat.exe" in text and "Builds idénticas byte a byte" in text
+    assert "STIX 2.1" in text
+    payload = json.loads(client.get("/informe/ejecutivo?fmt=json").data)
+    assert payload["cifras"]["artifacts"] == 52
+    assert payload["cifras"]["detections"]["sigma"] >= 25
+    assert payload["cifras"]["edges_hecho"] > 0
+    # protocolo: matriz Pulsar data-driven
+    md_p = client.get("/informe/protocolo")
+    assert md_p.status_code == 200
+    text_p = md_p.data.decode("utf-8")
+    assert "mensajes totales: **126**" in text_p
+    assert "GetSystemInfoResponse" in text_p
+    assert "documentado" in text_p and "bloqueado" in text_p
+    payload_p = json.loads(client.get("/informe/protocolo?fmt=json").data)
+    assert payload_p["summary"]["total"] == 126
+    assert any(o["message"] == "GetSystemInfoResponse" for o in payload_p["observed"])
+    # comparativo: familias por hash idéntico + batch-scan
+    md_c = client.get("/informe/comparativo")
+    assert md_c.status_code == 200
+    text_c = md_c.data.decode("utf-8")
+    assert "Familias por payload final idéntico" in text_c
+    assert "kamzat.exe::max" in text_c and "Windows_Compatibility_Agent.exe::max" in text_c
+    assert "92,7%" in text_c
+    payload_c = json.loads(client.get("/informe/comparativo?fmt=json").data)
+    fam = payload_c["families"][0]
+    assert "kamzat.exe::max" in fam["members"] and "Windows_Compatibility_Agent.exe::max" in fam["members"]
+    assert len(payload_c["rows"]) == 9
+    # sesiones: inventario honesto de evidencia dinámica
+    md_s = client.get("/informe/sesiones")
+    assert md_s.status_code == 200
+    text_s = md_s.data.decode("utf-8")
+    assert "inventario de evidencia capturada" in text_s
+    assert "f23-systemsp" in text_s and "sysmon" in text_s
+    payload_s = json.loads(client.get("/informe/sesiones?fmt=json").data)
+    f23 = next(s for s in payload_s["sessions"] if s["session"] == "f23-systemsp")
+    assert f23["kinds"].get("sysmon", 0) >= 1
+    assert all(s["files"] > 0 for s in payload_s["sessions"])
+    # custodia registra los cuatro tipos
+    events = ev.load_events()
+    tipos = {(e.get("details") or {}).get("tipo-informe") for e in events if e["event"] == "exportacion"}
+    assert {"ejecutivo", "protocolo", "comparativo", "sesiones-dinamicas"} <= tipos

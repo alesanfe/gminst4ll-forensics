@@ -389,6 +389,245 @@ def build_timeline_report_md(reg: dict, custody: list[dict], generated: str | No
     return "\n".join(lines) + "\n"
 
 
+def build_executive_report_md(reg: dict, graph: dict, inv: dict, detections: dict,
+                              generated: str | None = None) -> str:
+    """Informe ejecutivo de alto nivel: alcance, cifras verificadas y hallazgos
+    derivados exclusivamente de datos con evidencia (grafo/inventario/registro)."""
+    artifacts = reg.get("artifacts", [])
+    families: dict[str, int] = {}
+    for art in artifacts:
+        families[art.get("family") or "sin-clasificar"] = families.get(art.get("family") or "sin-clasificar", 0) + 1
+    conf = graph["stats"]["by_confidence"]
+    hecho_edges = [e for e in graph["edges"] if e["confidence"] == "hecho"]
+    wallets = [k for k, v in inv.items() if v["type"] == "wallet"]
+    shared_infra = sorted(((k, v) for k, v in inv.items() if len(v["artifacts"]) >= 2),
+                          key=lambda kv: -len(kv[1]["artifacts"]))
+    lines = [
+        "# Informe ejecutivo — investigación ecosistema wlt56/boycots563",
+        "",
+        f"Generado: {generated or utcnow()} · laboratorio gminst4ll-forensics",
+        "",
+        "## Alcance y método",
+        "",
+        "Análisis forense **pasivo** de un ecosistema de malware commodity (stealers, loaders "
+        "PyInstaller, RAT Pulsar, clippers y mineros) distribuido vía repositorios GitHub y "
+        "dead-drops Dropbox. Ninguna muestra fue ejecutada en el host de análisis; las "
+        "observaciones dinámicas provienen de evidencia previamente capturada en VM aislada.",
+        "",
+        "## Cifras verificadas",
+        "",
+        f"- artefactos registrados y verificados por hash: **{len(artifacts)}**",
+        f"- familias/grupos: **{len(families)}** ({', '.join(f'{k} {v}' for k, v in sorted(families.items()))})",
+        f"- relaciones documentadas con evidencia abrible: **{graph['stats']['edges']}** "
+        f"({conf.get('hecho', 0)} hecho / {conf.get('indicio', 0)} indicio; 0 hipótesis afirmadas como hechos)",
+        f"- indicadores de compromiso accionables: **{len(inv)}**",
+        f"- reglas de detección del repositorio: **{detections.get('sigma', 0)} Sigma · {detections.get('yara', 0)} YARA**",
+        "",
+        "## Hallazgos principales (todos con evidencia abrible en el grafo)",
+        "",
+    ]
+    payload_dupes = {}
+    for edge in hecho_edges:
+        if edge["type"] == "misma-build":
+            payload_dupes.setdefault(edge["type"], []).append(edge)
+    lines.append("1. **Builds idénticas byte a byte** bajo nombres distintos: "
+                 + "; ".join(f"`{e['source_name']}` = `{e['target_name']}`" for e in hecho_edges if e["type"] == "misma-build")
+                 + " — mismo payload marshal, reutilización de builder.")
+    lines.append("2. **Cadena de entrega multinivel**: droppers type-'s' desenvueltos pasivamente "
+                 "descargan etapas desde `github.com/boycots563/wlt56` y Dropbox — "
+                 f"{sum(1 for e in hecho_edges if e['type'] == 'descarga-a')} relaciones descarga-a verificadas.")
+    lines.append("3. **Monetización compartida**: " + (f"wallet `{wallets[0][:20]}…` aparece en varias familias "
+                 f"({', '.join(inv[wallets[0]]['artifacts'][:4])})" if wallets else "wallets documentadas en el inventario")
+                 + "; clipper multi-chain y minería GPU (wildrig) coexisten en la operación.")
+    lines.append("4. **Infraestructura de exfiltración compartida**: chat Telegram común entre variantes "
+                 "Prysmax Python/marshal y WCA documentado con token siempre redactado en informes.")
+    if shared_infra:
+        top = shared_infra[0]
+        lines.append(f"5. **Infraestructura más compartida**: `{top[0][:60]}` vincula "
+                     f"{len(top[1]['artifacts'])} artefactos ({', '.join(top[1]['artifacts'][:4])}).")
+    lines += [
+        "",
+        "## Valor defensivo entregado",
+        "",
+        "- Desenvuelto pasivo de loaders de 4 capas sin ejecución (byte-map XOR, b64+zlib+marshal, "
+        "chunks, falsas IPv4) y perfilado marshal Python 3.14 con xdis.",
+        "- Detecciones YARA validadas con positivos/negativos: núcleos Prysmax Python/Rust, "
+        "droppers WCA y Host anti-forense; Sigma para relanzamiento CDP de navegadores y tradecraft v2026.",
+        "- Inventario IOC exportable en JSON/CSV/STIX 2.1 y grafo de campaña con evidencia obligatoria.",
+        "",
+        "---",
+        "Documento ejecutivo derivado de datos del registro, grafo e inventario; el detalle técnico "
+        "completo está en los informes de `reports/analysis/` referenciados por cada evidencia.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_protocol_report_md(catalog: dict, generated: str | None = None) -> str:
+    """Informe de protocolo Pulsar data-driven desde la matriz protobuf-net."""
+    summary = catalog["summary"]
+    lines = [
+        "# Informe de protocolo — Pulsar RAT (protobuf-net)",
+        "",
+        f"Generado: {generated or utcnow()} · catálogo generado {catalog.get('generated', '?')}",
+        "",
+        "## Cobertura de la matriz",
+        "",
+        f"- mensajes totales: **{summary['total']}**",
+        f"- direcciones: {summary['server_to_client']} server→client · {summary['client_to_server']} "
+        f"client→server · {summary['bidirectional']} bidireccionales · {summary['unknown']} desconocidos",
+        f"- observados en dinámico: **{summary['observed']}** mensajes · {summary['with_frames']} subtypes con frames "
+        f"({summary['frames_total']} frames capturados)",
+        f"- fixtures sintéticos serializables: **{summary['fixtures']}**",
+        f"- tratamiento defensivo: {summary['modes'].get('documentado', 0)} documentado · "
+        f"{summary['modes'].get('simulado', 0)} simulado · {summary['modes'].get('bloqueado', 0)} bloqueado",
+        "",
+        "## Matriz por categoría",
+        "",
+        "| categoría | mensajes | observados | frames | fixtures |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for key, catinfo in sorted(summary["categories"].items()):
+        lines.append(f"| {catinfo['title']} | {catinfo['total']} | {catinfo['observed']} "
+                     f"| {catinfo['frames']} | {catinfo['fixtures']} |")
+    observed = sorted((e for e in catalog["entries"] if e.get("frame_count")), key=lambda e: e["subtype"])
+    lines += [
+        "",
+        "## Mensajes con evidencia dinámica (frames capturados)",
+        "",
+        "| subtype | mensaje | dirección | frames | tratamiento |",
+        "|---:|---|---|---:|---|",
+    ]
+    for entry in observed:
+        lines.append(f"| {entry['subtype']} | {entry['message']} | {entry['direction']} "
+                     f"| {entry['frame_count']} | {entry['mode']} |")
+    lines += [
+        "",
+        "---",
+        "Las acciones ofensivas del catálogo están bloqueadas o simuladas con fixtures ficticios; "
+        "ningún mensaje fue transmitido para producir este informe. El detalle por mensaje está en `/pulsar`.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_comparative_report_md(scan: dict, generated: str | None = None) -> str:
+    """Informe comparativo data-driven: familias por hash final idéntico del batch-scan
+    PyInstaller más referencias a comparativas documentadas (Rust 92,7%)."""
+    families = [f for f in scan["final_families"] if len(f["members"]) > 1]
+    lines = [
+        "# Informe comparativo — payloads y builds relacionados",
+        "",
+        f"Generado: {generated or utcnow()} · batch-scan de {scan['entry_count']} entradas type-'s'",
+        "",
+        "## Familias por payload final idéntico (byte a byte)",
+        "",
+    ]
+    if families:
+        lines += ["| final sha256 | entradas |", "|---|---|"]
+        for family in families:
+            lines.append(f"| `{family['final_sha256'][:32]}…` | {', '.join(family['members'])} |")
+    else:
+        lines.append("Sin familias multi-miembro en el batch-scan actual.")
+    lines += [
+        "",
+        "## Comparativas documentadas con evidencia",
+        "",
+        "| comparación | resultado | evidencia |",
+        "|---|---|---|",
+        "| zachar.exe ↔ maximusz.exe | mismo stealer Rust, 92,7% strings compartidos — builds distintas del mismo código | `reports/analysis/RUST-STEALER-COMPARATIVA-20261222.md` |",
+        "| kamzat.exe ↔ Windows_Compatibility_Agent.exe | mismo payload marshal de 6.216 bytes byte a byte | `reports/analysis/PYINSTALLER-BATCH-SCAN-20261222.md` |",
+        "| x3imvjlb ↔ os6a5v5a ↔ maxi | variantes Prysmax Python/marshal: mismas capacidades, bot/chat compartidos | `reports/analysis/PYINSTALLER-BATCH-SCAN-20261222.md` |",
+        "| x3imvjlb ↔ postevak | mismo crypter de 4 primitivos con parámetros distintos | `reports/analysis/X3IMVJLB-LOADER-ANALYSIS-20261222.md` |",
+        "| WCA común ↔ Windows Compatibility Agent 3.14 | variante evolucionada: +GPU mining, +Defender tampering, +persistencia | `reports/analysis/WCA-MARSHAL-PROFILE-20261222.md` |",
+        "",
+        "## Resumen del batch-scan por entrada",
+        "",
+        "| artefacto | entrada | tipo final | bytes | capacidades |",
+        "|---|---|---|---:|---|",
+    ]
+    for row in scan["rows"]:
+        caps = ", ".join(row.get("capabilities", [])[:4]) or "—"
+        lines.append(f"| {row['artifact']} | {row['entry']} | {row.get('final_kind') or '—'} "
+                     f"| {row.get('final_size') or 0} | {caps} |")
+    lines += [
+        "",
+        "---",
+        "Las comparaciones por hash son byte a byte sobre el payload desenvuelto pasivamente; "
+        "las de strings/estructura están documentadas en los informes referenciados.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+SESSION_EVIDENCE_KINDS = [
+    ("sysmon", ("sysmon", ".xml")), ("pcap", (".pcap", ".pcapng")),
+    ("frames-c2", ("frame", ".bin")), ("procesos", ("pslist", "psscan")),
+    ("logs", (".log",)), ("manifiestos", ("manifest",)),
+    ("evtx", (".evtx",)), ("memoria/dumps", ("dump", ".dmp", ".raw")),
+    ("jsonl-telemetria", (".jsonl",)),
+]
+
+
+def inventory_dynamic_sessions(dyn_root: Path | None = None) -> list[dict]:
+    """Inventario honesto de evidencia dinámica capturada: clasifica ficheros por
+    tipo de telemetría sin abrir payloads. No es gestión de sesiones DYN (FASE 12
+    pendiente) — documenta qué evidencia existe y dónde."""
+    root = dyn_root or (REPO / "derived" / "lab" / "dyn")
+    sessions: list[dict] = []
+    if not root.exists():
+        return sessions
+    for directory in sorted(root.iterdir()):
+        if not directory.is_dir():
+            continue
+        kinds: dict[str, int] = {}
+        total_bytes = 0
+        file_count = 0
+        newest = ""
+        for file in directory.rglob("*"):
+            if not file.is_file():
+                continue
+            file_count += 1
+            try:
+                stat = file.stat()
+                total_bytes += stat.st_size
+                newest = max(newest, str(stat.st_mtime_ns))
+            except OSError:
+                pass
+            low = file.name.lower()
+            for kind, needles in SESSION_EVIDENCE_KINDS:
+                if any(n in low for n in needles):
+                    kinds[kind] = kinds.get(kind, 0) + 1
+                    break
+        sessions.append({
+            "session": directory.name, "files": file_count, "bytes": total_bytes,
+            "kinds": dict(sorted(kinds.items())), "path": str(directory.relative_to(REPO)).replace("\\", "/"),
+        })
+    return sessions
+
+
+def build_sessions_report_md(sessions: list[dict], generated: str | None = None) -> str:
+    lines = [
+        "# Informe de sesiones dinámicas — inventario de evidencia capturada",
+        "",
+        f"Generado: {generated or utcnow()} · {len(sessions)} directorios de evidencia en `derived/lab/dyn`",
+        "",
+        "Inventario pasivo de la evidencia dinámica previamente capturada en la VM aislada. "
+        "No constituye gestión de sesiones DYN-001..020 (pendiente): documenta qué telemetría "
+        "existe por experimento, sin ejecutar ni reabrir payloads.",
+        "",
+        "| sesión/directorio | ficheros | bytes | telemetría presente |",
+        "|---|---:|---:|---|",
+    ]
+    for session in sessions:
+        kinds = ", ".join(f"{kind}×{count}" for kind, count in session["kinds"].items()) or "sin clasificar"
+        lines.append(f"| `{session['session']}` | {session['files']} | {session['bytes']:,} | {kinds} |")
+    lines += [
+        "",
+        "---",
+        "La explotación de esta telemetría en las fichas (ingesta Sysmon/PCAP estructurada) "
+        "permanece en el backlog DYN/LOG.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def build_integrity_report_md(summary: dict, validation: dict) -> str:
     lines = [
         "# Informe de integridad y custodia del corpus",

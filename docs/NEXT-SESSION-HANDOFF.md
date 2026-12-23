@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (85 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (86 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,10 +29,10 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **EVD restante**: 7 tipos de informe pendientes (sesiones dinámicas, protocolo,
-   comparativo, ejecutivo, técnico completo, adiciones, anexos), export PDF, sellado
-   temporal externo y firma del ledger. Ya cubiertos: ficha-artefacto, integridad,
-   campaña, IOC y timeline.
+2. **EVD restante**: 3 tipos de informe pendientes (técnico completo/compendio,
+   adiciones, anexos), export PDF, sellado temporal externo y firma del ledger.
+   Ya cubiertos (9/12): ficha-artefacto, integridad, campaña, IOC, timeline, ejecutivo,
+   protocolo, comparativo y sesiones dinámicas.
 3. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
    INF/LOG, CMP (comparador — ya hay base en la comparativa Rust), UX.
 4. **Decompilación más completa de bytecode Python 3.14** si aparece una herramienta
@@ -48,7 +48,8 @@ mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contene
 (`WCA-MARSHAL-PROFILE-20261222.md`, `wca_python_loader.yar`) y **perfilado marshal de
 Windows_Compatibility_Agent_Host.exe** como loader anti-forense/downloader Python 3.14
 (`WCA-HOST-MARSHAL-PROFILE-20261222.md`) y **export STIX 2.1 + informes EVD** del
-inventario IOC (`/ioc/export?fmt=stix`, `/informe/campana|ioc|timeline` en MD/JSON).
+inventario IOC (`/ioc/export?fmt=stix`, `/informe/campana|ioc|timeline` en MD/JSON) y
+**informes EVD ejecutivo/protocolo/comparativo/sesiones** data-driven (9/12 tipos cubiertos).
 
 ## Hallazgos clave de esta sesión (para no re-descubrir)
 
@@ -84,6 +85,9 @@ inventario IOC (`/ioc/export?fmt=stix`, `/informe/campana|ioc|timeline` en MD/JS
   x_lab_* y wallets como observable custom x-crypto-wallet.
 - Informes EVD data-driven: campaña (corpus+grafo+infra), IOC (por tipo/confianza) y
   timeline (adquisición+compilación PE no fiable+custodia), todos MD/JSON y auditados.
+- Informes ejecutivo/protocolo/comparativo/sesiones: cifras verificadas con evidencia,
+  matriz Pulsar 126 mensajes, familias por hash idéntico (kamzat/WCA) e inventario
+  honesto de 23 directorios de evidencia dinámica (sysmon/pcap/frames/procesos).
 - Grafo: 32 aristas, 0 evidencias rotas. Wallet 0x880Ef418… compartido WCA↔appy.exe.
 - Integridad del corpus 52/52 verificada; custodia hash-chain operativa.
 

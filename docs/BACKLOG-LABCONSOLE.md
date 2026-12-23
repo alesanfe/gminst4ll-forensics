@@ -479,6 +479,33 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   (validación, determinismo, confianza, wallets custom, report refs) y
   `test_campaign_ioc_timeline_reports_md_and_json` (contenido MD/JSON, ordenación y custodia).
 
+## Estado — 2026-12-23 (incremento EVD-informes v0.7n)
+
+- **Cuatro tipos de informe EVD nuevos** (9 de 12 objetivo cubiertos), todos MD+JSON,
+  auditados en custodia y enlazados desde `/custodia`:
+  - `/informe/ejecutivo` — alcance/método, cifras verificadas (artefactos, familias,
+    aristas por confianza, IOCs, detecciones), hallazgos derivados exclusivamente de
+    datos con evidencia (builds idénticas, cadena descarga-a, monetización compartida)
+    y valor defensivo entregado.
+  - `/informe/protocolo` — matriz Pulsar data-driven desde `pulsar_catalog`: 126 mensajes,
+    direcciones, cobertura observada/frames, fixtures y tratamiento por categoría más
+    tabla de mensajes con evidencia dinámica.
+  - `/informe/comparativo` — familias por hash final idéntico del batch-scan (kamzat/WCA
+    byte a byte), comparativas documentadas con evidencia (Rust 92,7%, crypter x3/postevak)
+    y resumen completo del batch por entrada.
+  - `/informe/sesiones` — inventario honesto de evidencia dinámica en `derived/lab/dyn`:
+    23 directorios clasificados por telemetría (sysmon, pcap, frames-c2, procesos, logs,
+    manifiestos, dumps). Documentado explícitamente como inventario, no como gestión de
+    sesiones DYN-001..020 (que sigue pendiente).
+- `get_pyi_batch` cachea el batch-scan (600 s) compartido entre `/old/pyi-batch` e
+  `/informe/comparativo`; el refresh manual sigue disponible.
+- Regresión: `test_executive_protocol_comparative_sessions_reports` valida contenido
+  MD/JSON de los cuatro informes, familias comparativas, telemetría f23 y registro en
+  custodia. Suite: 86 tests.
+
+Pendiente dentro de EVD: 3 tipos de informe (técnico completo/compendio, adiciones,
+anexos), exportación PDF, sellado temporal externo y firma del ledger.
+
 Pendiente dentro de EVD/IOC: 7 tipos de informe (sesiones dinámicas, protocolo,
 comparativo, ejecutivo, técnico completo, adiciones, anexos), exportación PDF,
 sellado temporal externo y firma del ledger.

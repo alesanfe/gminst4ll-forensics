@@ -1410,9 +1410,11 @@ def custodia():
 <p>{by_type}</p>
 <p style='color:#8b949e'>Cubre adquisición, verificación de integridad, accesos, extracciones, recuperación de
 cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separada (<a href='/laboratorio'>laboratorio</a>).</p>
-<p>Informes exportables: <a href='/informe/integridad'>integridad</a> ·
-<a href='/informe/campana'>campaña</a> · <a href='/informe/ioc'>ioc</a> ·
-<a href='/informe/timeline'>timeline</a> — cada uno en MD y JSON (`?fmt=json`), auditados en custodia.
+<p>Informes exportables: <a href='/informe/ejecutivo'>ejecutivo</a> ·
+<a href='/informe/integridad'>integridad</a> · <a href='/informe/campana'>campaña</a> ·
+<a href='/informe/ioc'>ioc</a> · <a href='/informe/timeline'>timeline</a> ·
+<a href='/informe/protocolo'>protocolo</a> · <a href='/informe/comparativo'>comparativo</a> ·
+<a href='/informe/sesiones'>sesiones</a> — cada uno en MD y JSON (`?fmt=json`), auditados en custodia.
 Reverificar re-hashea el corpus y registra el resultado.</p>
 <form method=post action='/custodia/verificar' style='margin-bottom:10px'>{csrf_input()}<button>Reverificar integridad del corpus</button></form>
 <form method=get style='display:flex;gap:8px;margin-bottom:8px'>
@@ -1619,6 +1621,95 @@ def informe_timeline():
         rows.sort(key=lambda row: str(row["ts"]))
         return _report_response({"generated": now, "tipo": "timeline", "events": rows}, fmt, "informe-timeline")
     return _report_response(evidence.build_timeline_report_md(reg, custody, now), fmt, "informe-timeline")
+
+
+def get_pyi_batch(max_age: int = 600) -> dict:
+    now = time.time()
+    if "scan" not in PYI_BATCH_CACHE or now - PYI_BATCH_CACHE.get("ts", 0) > max_age:
+        PYI_BATCH_CACHE["scan"] = oldws.scan_pyinstaller_batch()
+        PYI_BATCH_CACHE["ts"] = now
+    return PYI_BATCH_CACHE["scan"]
+
+
+@app.route("/informe/ejecutivo")
+def informe_ejecutivo():
+    fmt = request.args.get("fmt", "md")
+    reg = load_registry()
+    graph = get_graph()
+    inv = get_iocs()
+    detections = {
+        "sigma": len(list((REPO / "detection" / "sigma").glob("*.yml"))),
+        "yara": len(list((REPO / "detection" / "yara").glob("*.yar"))),
+    }
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {"tipo-informe": "ejecutivo", "formato": fmt})
+    if fmt == "json":
+        conf = graph["stats"]["by_confidence"]
+        payload = {
+            "generated": now, "tipo": "ejecutivo",
+            "cifras": {
+                "artifacts": len(reg.get("artifacts", [])), "graph_edges": graph["stats"]["edges"],
+                "edges_hecho": conf.get("hecho", 0), "edges_indicio": conf.get("indicio", 0),
+                "iocs": len(inv), "detections": detections,
+            },
+            "families": sorted({a.get("family") or "sin-clasificar" for a in reg.get("artifacts", [])}),
+            "wallets": [k for k, v in inv.items() if v["type"] == "wallet"],
+        }
+        return _report_response(payload, fmt, "informe-ejecutivo")
+    return _report_response(evidence.build_executive_report_md(reg, graph, inv, detections, now), fmt, "informe-ejecutivo")
+
+
+@app.route("/informe/protocolo")
+def informe_protocolo():
+    fmt = request.args.get("fmt", "md")
+    catalog = get_pulsar_catalog()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "protocolo", "formato": fmt, "mensajes": catalog["summary"]["total"],
+    })
+    if fmt == "json":
+        payload = {
+            "generated": now, "tipo": "protocolo", "summary": catalog["summary"],
+            "observed": [{"subtype": e["subtype"], "message": e["message"], "direction": e["direction"],
+                          "frames": e["frame_count"], "mode": e["mode"]}
+                         for e in catalog["entries"] if e.get("frame_count")],
+        }
+        return _report_response(payload, fmt, "informe-protocolo")
+    return _report_response(evidence.build_protocol_report_md(catalog, now), fmt, "informe-protocolo")
+
+
+@app.route("/informe/comparativo")
+def informe_comparativo():
+    fmt = request.args.get("fmt", "md")
+    scan = get_pyi_batch()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "comparativo", "formato": fmt, "entradas": scan["entry_count"],
+    })
+    if fmt == "json":
+        payload = {
+            "generated": now, "tipo": "comparativo",
+            "families": [f for f in scan["final_families"] if len(f["members"]) > 1],
+            "rows": [{"artifact": r["artifact"], "entry": r["entry"], "final_kind": r.get("final_kind"),
+                      "final_sha256": r.get("final_sha256"), "final_size": r.get("final_size"),
+                      "capabilities": r.get("capabilities", [])} for r in scan["rows"]],
+        }
+        return _report_response(payload, fmt, "informe-comparativo")
+    return _report_response(evidence.build_comparative_report_md(scan, now), fmt, "informe-comparativo")
+
+
+@app.route("/informe/sesiones")
+def informe_sesiones():
+    fmt = request.args.get("fmt", "md")
+    sessions = evidence.inventory_dynamic_sessions()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "sesiones-dinamicas", "formato": fmt, "sesiones": len(sessions),
+    })
+    if fmt == "json":
+        return _report_response({"generated": now, "tipo": "sesiones-dinamicas", "sessions": sessions},
+                                fmt, "informe-sesiones")
+    return _report_response(evidence.build_sessions_report_md(sessions, now), fmt, "informe-sesiones")
 
 
 # ------------------------------------------------------------- IOC inventory
@@ -1894,9 +1985,10 @@ PYI_BATCH_CACHE: dict = {}
 
 @app.route("/old/pyi-batch")
 def old_pyi_batch():
-    if "scan" not in PYI_BATCH_CACHE or request.args.get("refresh") == "1":
-        PYI_BATCH_CACHE["scan"] = oldws.scan_pyinstaller_batch()
-    scan = PYI_BATCH_CACHE["scan"]
+    if request.args.get("refresh") == "1":
+        PYI_BATCH_CACHE.pop("scan", None)
+        PYI_BATCH_CACHE.pop("ts", None)
+    scan = get_pyi_batch()
     rows = []
     for row in scan["rows"]:
         caps = " ".join(f"<span class='chip st-pass'>{html.escape(cap)}</span>" for cap in row.get("capabilities", []))
