@@ -1834,6 +1834,109 @@ Inventario histórico de evidencia: <a href='/informe/sesiones'>/informe/sesione
     return page(body)
 
 
+CORR_CACHE: dict = {"ts": 0.0, "data": None}
+
+
+def get_correlation_data() -> dict:
+    """Correlación req/resp global cacheada (600 s): todos los infra-hits + sysmon."""
+    now = time.time()
+    if CORR_CACHE["data"] is not None and now - CORR_CACHE["ts"] < 600:
+        return CORR_CACHE["data"]
+    files = []
+    all_events = []
+    for xml in sorted((REPO / "derived" / "lab" / "dyn").rglob("*sysmon*.xml")):
+        try:
+            all_events.extend(dyntel.parse_sysmon_events(xml))
+        except Exception:
+            continue
+    for log in sorted((REPO / "derived" / "lab" / "dyn").rglob("*hits*.log")):
+        entries = dyntel.parse_infra_hits(log)
+        if not entries:
+            continue
+        rr = dyntel.correlate_reqresp(entries)
+        attr = dyntel.attribute_processes(entries, all_events)
+        files.append({
+            "file": str(log.relative_to(REPO)).replace("\\", "/"),
+            "session": log.parent.name,
+            "entries": len(entries),
+            "pairs": len(rr["pairs"]),
+            "orphan_req": len(rr["orphan_requests"]),
+            "orphan_resp": len(rr["orphan_responses"]),
+            "attributed": len(attr["attributed"]),
+            "hits": attr["hits"],
+            "latencies": [p["latency_ms"] for p in rr["pairs"]],
+            "sample_pairs": [
+                {"target": p["key"][3], "status": p["resp"].get("status", "?"),
+                 "latency_ms": p["latency_ms"], "label": p["resp"].get("label", "-"),
+                 "ua": p["req"].get("ua", "-")[:60]}
+                for p in rr["pairs"][:12]
+            ],
+            "sample_attr": [
+                {"target": r["hit"].get("target") or r["hit"].get("qname", "?"),
+                 "image": r["process"]["image"].split("\\")[-1] if r["process"] else None,
+                 "ts": r["hit"]["ts"][:19]}
+                for r in attr["attributed"][:15]
+            ],
+        })
+    data = {"generated": evidence.utcnow(), "files": files,
+            "total_pairs": sum(f["pairs"] for f in files),
+            "total_attributed": sum(f["attributed"] for f in files),
+            "total_hits": sum(f["hits"] for f in files)}
+    CORR_CACHE.update(ts=now, data=data)
+    return data
+
+
+@app.route("/dyn/correlacion")
+def dyn_correlacion():
+    """LOG — correlación req/resp: peticiones infra-server emparejadas con sus
+    respuestas (clave exacta proto+puerto+método+target) y atribución a procesos
+    vía SourcePort Sysmon. Documenta honestamente los huecos de cobertura."""
+    fmt = request.args.get("fmt", "html")
+    data = get_correlation_data()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "correlacion-reqresp", "formato": fmt, "ficheros": len(data["files"]),
+    })
+    if fmt == "json":
+        return _report_response(data, fmt, "correlacion-reqresp")
+    rows = []
+    for f in data["files"]:
+        cov = f"{f['attributed']}/{f['hits']}" if f["hits"] else "—"
+        lat = f" · latencia mediana {sorted(f['latencies'])[len(f['latencies']) // 2]} ms" if f["latencies"] else ""
+        rows.append(f"<tr><td><code>{html.escape(f['file'][-58:])}</code></td><td>{f['entries']}</td>"
+                    f"<td>{f['pairs']}</td><td>{f['orphan_req']}/{f['orphan_resp']}</td>"
+                    f"<td>{html.escape(cov)}{lat}</td></tr>")
+    main_file = max(data["files"], key=lambda f: f["pairs"], default=None)
+    pairs_rows = ""
+    if main_file:
+        for sp in main_file["sample_pairs"]:
+            pairs_rows += (f"<tr><td>{html.escape(sp['target'][:70])}</td><td>{html.escape(str(sp['status']))}</td>"
+                           f"<td>{sp['latency_ms']} ms</td><td>{html.escape(sp['label'])}</td>"
+                           f"<td><small>{html.escape(sp['ua'])}</small></td></tr>")
+    attr_rows = ""
+    for f in data["files"]:
+        for a in f["sample_attr"]:
+            if a["image"]:
+                attr_rows += (f"<tr><td>{html.escape(a['ts'])}</td><td>{html.escape(a['target'][:60])}</td>"
+                              f"<td><b>{html.escape(a['image'])}</b></td><td><code>{html.escape(f['session'][:30])}</code></td></tr>")
+    body = f"""<section><h2>Correlación req/resp — infra simulada ↔ Sysmon</h2>
+<p>Emparejamiento de peticiones HTTP al infra-server simulado con sus respuestas por clave exacta
+(proto+puerto origen+método+target) y atribución a procesos vía <code>SourcePort</code> de Sysmon EID 3
+(el divert loopback preserva el socket cliente, así que el puerto efímero coincide).
+<b>Limitación honesta</b>: la atribución solo cubre ventanas donde coexistan hits y export Sysmon —
+varias ventanas de hits caen en huecos entre exports (las capturas pcap tampoco solapan con los exports
+con red: terminan antes; la telemetría de red de esas detonaciones no existe).
+Export: <a href='/dyn/correlacion?fmt=json'>JSON</a>.</p>
+<p>{len(data['files'])} logs de hits · <b>{data['total_pairs']} pares req/resp</b> emparejados ·
+<b>{data['total_attributed']}/{data['total_hits']}</b> hits atribuidos a proceso</p>
+<h3>Por fichero</h3>
+<table><tr><th>log</th><th>entradas</th><th>pares</th><th>huérfanos req/resp</th><th>atribución</th></tr>
+{''.join(rows)}</table>
+{f"<h3>Pares req/resp — {html.escape(main_file['file'][-50:])}</h3><table><tr><th>target</th><th>status</th><th>latencia</th><th>label</th><th>user-agent</th></tr>{pairs_rows}</table>" if main_file else ""}
+{f"<h3>Atribución a procesos (SourcePort exacto)</h3><table><tr><th>ts</th><th>target</th><th>proceso</th><th>sesión</th></tr>{attr_rows}</table>" if attr_rows else "<p class='empty'>sin atribuciones en las ventanas cubiertas</p>"}
+</section>"""
+    return page(body)
+
+
 @app.route("/dyn/sysmon")
 def dyn_sysmon():
     fmt = request.args.get("fmt", "html")

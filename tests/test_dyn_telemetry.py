@@ -186,3 +186,57 @@ def test_find_repeated_errors_unit_and_view():
     assert 'Errores repetidos' in blank and 'diverter' in blank
     searched = client.get('/dyn/logs?q=schtasks').data.decode('utf-8')
     assert 'Errores repetidos' not in searched
+
+
+def test_reqresp_correlation():
+    """Correlación req/resp: parseo de hits, emparejamiento y atribución."""
+    entries = dyntel.parse_infra_hits()
+    assert len(entries) > 50
+    kinds = {e["kind"] for e in entries}
+    assert "HTTP" in kinds and "HTTP-RESP" in kinds and "DNS" in kinds
+    # campos clave parseados
+    http = [e for e in entries if e["kind"] == "HTTP"]
+    assert all("src_port" in e and "target" in e for e in http)
+    # emparejamiento: el log real empareja todo sin huérfanos
+    rr = dyntel.correlate_reqresp(entries)
+    assert rr["pairs"], "debe haber pares req/resp"
+    for pair in rr["pairs"]:
+        assert pair["latency_ms"] >= 0
+        assert pair["resp"].get("status")
+    # petición y respuesta comparten clave exacta
+    p0 = rr["pairs"][0]
+    assert p0["req"]["src_port"] == p0["resp"]["src_port"]
+    assert p0["req"]["target"] == p0["resp"]["target"]
+
+
+def test_reqresp_attribution_logic():
+    """La atribución une por SourcePort exacto dentro de tolerancia temporal."""
+    entries = [
+        {"ts": "2026-12-15T12:00:10.000+00:00", "kind": "HTTP", "src": "127.0.0.1:50001",
+         "src_port": "50001", "method": "GET", "target": "c2.example/x"},
+        {"ts": "2026-12-15T12:00:11.000+00:00", "kind": "HTTP", "src": "127.0.0.1:50002",
+         "src_port": "50002", "method": "GET", "target": "c2.example/y"},
+    ]
+    sysmon = [
+        {"id": 3, "ts": "2026-12-15T12:00:10.1000000Z",
+         "data": {"SourcePort": "50001", "Image": "C:\evil\mims.exe", "ProcessId": "1",
+                  "DestinationIp": "1.2.3.4", "DestinationPort": "443", "UtcTime": "2026-12-15 12:00:10.100"}},
+        {"id": 3, "ts": "2026-12-15T12:30:00.0000000Z",  # mismo puerto, fuera de ventana
+         "data": {"SourcePort": "50002", "Image": "C:\evil\late.exe", "ProcessId": "2",
+                  "DestinationIp": "1.2.3.4", "DestinationPort": "443", "UtcTime": "2026-12-15 12:30:00.000"}},
+    ]
+    attr = dyntel.attribute_processes(entries, sysmon)
+    assert len(attr["attributed"]) == 1  # solo el primero: puerto+ventana correctos
+    assert attr["attributed"][0]["process"]["image"].endswith("mims.exe")
+    assert len(attr["unattributed"]) == 1  # el de las 12:30 queda fuera de tolerancia
+
+
+def test_correlacion_view():
+    client = console.app.test_client()
+    r = client.get("/dyn/correlacion")
+    assert r.status_code == 200
+    text = r.data.decode("utf-8")
+    assert "Correlación req/resp" in text and "pares req/resp" in text
+    assert "SourcePort" in text  # documentación del método
+    r = client.get("/dyn/correlacion?fmt=json")
+    assert r.status_code == 200

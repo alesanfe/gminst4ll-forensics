@@ -694,6 +694,19 @@ exportaciones), sellado temporal externo y firma del ledger.
   hash detectado, gate obsoleto bloquea, transiciones inválidas, path traversal rechazado,
   CSRF+confirmación en panel. Suite: 117 tests.
 
+## Estado — 2026-12-23 (incremento LOG v0.8f — correlación req/resp)
+
+- **`/dyn/correlacion`**: emparejamiento req/resp del infra-server simulado por clave exacta
+  (proto+puerto origen+método+target) — 1.563 pares en 30+ logs, latencias y labels por petición —
+  más **atribución a procesos vía SourcePort exacto de Sysmon EID 3** (el divert loopback preserva
+  el socket cliente): 87 hits atribuidos en las ventanas con cobertura.
+- **Hallazgo de cobertura documentado**: las ventanas de hits caen parcialmente en huecos entre
+  exports Sysmon, y las capturas pcap no solapan con ningún export con red (terminan antes) —
+  la telemetría de red de esas detonaciones no existe; lección para futuras sesiones DYN:
+  captura+sysmon concurrentes. Cache 600 s; export JSON auditado.
+- Regresión: parseo, emparejamiento sin huérfanos, atribución puerto+ventana (positivo y negativo),
+  vista HTML/JSON. Suite: 120 tests.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

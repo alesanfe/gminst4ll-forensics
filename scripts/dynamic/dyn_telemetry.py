@@ -371,3 +371,141 @@ def find_repeated_errors(dyn_root: Path | None = None, max_file_bytes: int = 8 *
         REPEATED_ERRORS_CACHE['ts'] = time.time()
     return rows
 
+
+
+# ---------------------------------------------------------------------------
+# Correlación req/resp: infra-server hits ↔ Sysmon network-connect
+# ---------------------------------------------------------------------------
+
+INFRA_HITS = DYN / "infra_hits_now.log"
+
+
+def parse_infra_hits(path: "Path | None" = None, max_bytes: int = 20 * 1024 * 1024) -> list[dict]:
+    """Parsea el log del infra-server simulado a entradas tipadas.
+
+    Formatos: `TS DNS src qname=Q qtype=T answer=ANS`,
+    `TS HTTP proto src METHOD host/path len=N sha256=S ua=UA`,
+    `TS HTTP-RESP proto src METHOD host/path status=C bytes=N label=L`,
+    líneas de control (INFRA-START/-LISTEN) como tipo ctrl."""
+    import re as _re
+    path = path or INFRA_HITS
+    entries: list[dict] = []
+    if not path.exists():
+        return entries
+    try:
+        raw = path.read_bytes()[:max_bytes].decode("utf-8", "replace")
+    except OSError:
+        return entries
+    pat = _re.compile(r"^(\S+)\s+(\S+)\s+(.*)$")
+    for lineno, line in enumerate(raw.splitlines(), 1):
+        m = pat.match(line.strip())
+        if not m:
+            continue
+        ts, kind, rest = m.groups()
+        entry = {"ts": ts, "kind": kind, "line": lineno}
+        if kind == "DNS":
+            mm = _re.match(r"(\S+)\s+qname=(\S+)\s+qtype=(\S+)\s+answer=(\S*)", rest)
+            if mm:
+                entry.update(src=mm.group(1), qname=mm.group(2), answer=mm.group(4))
+                entries.append(entry)
+        elif kind in ("HTTP", "HTTP-RESP"):
+            mm = _re.match(r"(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(.*)$", rest)
+            if mm:
+                proto, src, method, target, tail = mm.groups()
+                port = src.rsplit(":", 1)[-1]
+                entry.update(proto=proto, src=src, src_port=port, method=method, target=target)
+                for kv in _re.finditer(r"(\w+)=([^\s]+)", tail):
+                    entry[kv.group(1)] = kv.group(2)
+                entries.append(entry)
+        elif kind == "HTTP-POST-SAVED":
+            entry["detail"] = rest
+            entries.append(entry)
+    return entries
+
+
+def correlate_reqresp(entries: list[dict]) -> dict:
+    """Empareja peticiones HTTP con sus respuestas por (proto, src_port, method, target).
+
+    Devuelve pares con latencia, peticiones huérfanas y respuestas sin petición."""
+    from datetime import datetime as _dt
+
+    def parse_ts(ts: str) -> float:
+        try:
+            return _dt.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            return 0.0
+
+    pending: dict[tuple, dict] = {}
+    pairs: list[dict] = []
+    orphan_resp: list[dict] = []
+    for e in entries:
+        key = (e.get("proto"), e.get("src_port"), e.get("method"), e.get("target"))
+        if e["kind"] == "HTTP":
+            pending[key] = e
+        elif e["kind"] == "HTTP-RESP":
+            req = pending.pop(key, None)
+            if req is None:
+                orphan_resp.append(e)
+            else:
+                pairs.append({
+                    "req": req, "resp": e,
+                    "latency_ms": round((parse_ts(e["ts"]) - parse_ts(req["ts"])) * 1000),
+                    "key": key,
+                })
+    return {
+        "pairs": pairs,
+        "orphan_requests": list(pending.values()),
+        "orphan_responses": orphan_resp,
+        "total_http": len([e for e in entries if e["kind"] == "HTTP"]),
+        "total_resp": len([e for e in entries if e["kind"] == "HTTP-RESP"]),
+    }
+
+
+def attribute_processes(entries: list[dict], sysmon_events: list[dict],
+                        tolerance_s: float = 5.0) -> dict:
+    """Atribuye hits de infra a procesos vía SourcePort exacto + ventana temporal.
+
+    El divert loopback preserva el socket cliente: el puerto efímero que ve el
+    infra-server es el mismo SourcePort que Sysmon registra en EID 3."""
+    from datetime import datetime as _dt
+
+    def parse_ts(ts: str) -> float:
+        try:
+            return _dt.fromisoformat(ts.replace("Z", "+00:00").replace(" ", "T")).timestamp()
+        except Exception:
+            return 0.0
+
+    net_events = []
+    for ev in sysmon_events:
+        if ev.get("id") != 3:
+            continue
+        d = ev.get("data", {})
+        try:
+            net_events.append({
+                "ts": parse_ts(ev.get("ts") or d.get("UtcTime", "")),
+                "src_port": d.get("SourcePort", ""),
+                "image": d.get("Image", "?"),
+                "dest": f"{d.get('DestinationHostname') or d.get('DestinationIp', '?')}:{d.get('DestinationPort', '?')}",
+                "pid": d.get("ProcessId", "?"),
+            })
+        except Exception:
+            continue
+    hits = [e for e in entries if e["kind"] in ("HTTP", "DNS")]
+    attributed: list[dict] = []
+    unattributed: list[dict] = []
+    for hit in hits:
+        hit_ts = parse_ts(hit["ts"])
+        sport = hit.get("src", "").rsplit(":", 1)[-1]
+        best = None
+        for nev in net_events:
+            if nev["src_port"] == sport and abs(nev["ts"] - hit_ts) <= tolerance_s:
+                if best is None or abs(nev["ts"] - hit_ts) < abs(best["ts"] - hit_ts):
+                    best = nev
+        row = {"hit": hit, "process": best}
+        (attributed if best else unattributed).append(row)
+    return {
+        "attributed": attributed,
+        "unattributed": unattributed,
+        "net_events": len(net_events),
+        "hits": len(hits),
+    }
