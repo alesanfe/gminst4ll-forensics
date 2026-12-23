@@ -1721,7 +1721,9 @@ def informe_sesiones():
 @app.route("/dyn/sysmon")
 def dyn_sysmon():
     fmt = request.args.get("fmt", "html")
-    sessions = dyntel.ingest_sysmon()
+    reg = load_registry()
+    artifact_names = dyntel.registry_executable_names(reg)
+    sessions = dyntel.ingest_sysmon(artifact_names=artifact_names)
     evidence.append_event("exportacion", None, {
         "tipo-informe": "telemetria-sysmon", "formato": fmt, "ficheros": len(sessions),
     })
@@ -1742,19 +1744,26 @@ def dyn_sysmon():
                 lines.append("- DNS: " + ", ".join(f"{n}×{c}" for n, c in sess["top_dns"][:6]))
             if sess["top_dest_ips"]:
                 lines.append("- destinos: " + ", ".join(f"{n}×{c}" for n, c in sess["top_dest_ips"][:6]))
+            corr = sess.get("correlation") or {}
+            if corr:
+                lines.append("- **artefactos del corpus observados**: " + ", ".join(
+                    f"`{name}` ({h['events']} ev, tipos {h['types']})" for name, h in corr.items()))
             lines.append("")
         return _report_response(chr(10).join(lines) + chr(10), fmt, "telemetria-sysmon")
     rows = "".join(
         f"<tr><td><code>{sess['file']}</code></td><td>{sess['total']}</td>"
         f"<td>{(sess['ts_first'] or '?')[:19]} → {(sess['ts_last'] or '?')[:19]}</td>"
         f"<td>{', '.join(f'{k}×{v}' for k, v in list(sess['by_type'].items())[:5])}</td>"
-        f"<td>{', '.join(n for n, _ in sess['top_processes'][:4])}</td></tr>"
+        f"<td>{', '.join(n for n, _ in sess['top_processes'][:4])}</td>"
+        f"<td>{', '.join(f'<code>{n}</code>×{h['events']}' for n, h in (sess.get('correlation') or {}).items()) or '—'}</td></tr>"
         for sess in sessions)
+    total_corr = sum(len(s.get("correlation") or {}) for s in sessions)
     body = f"""<section><h2>Telemetría Sysmon — ingesta pasiva</h2>
 <p>{len(sessions)} exports XML ingeridos · export: <a href='/dyn/sysmon?fmt=md'>MD</a> ·
-<a href='/dyn/sysmon?fmt=json'>JSON</a> · <a href='/dyn/sysmon?fmt=pdf'>PDF</a></p>
-<table><tr><th>archivo</th><th>eventos</th><th>rango UTC</th><th>tipos principales</th><th>procesos top</th></tr>
-{rows or "<tr><td colspan=5 class='empty'>sin exports sysmon</td></tr>"}</table></section>"""
+<a href='/dyn/sysmon?fmt=json'>JSON</a> · <a href='/dyn/sysmon?fmt=pdf'>PDF</a> ·
+correlación con corpus: <strong>{total_corr}</strong> artefacto(s) observado(s)</p>
+<table><tr><th>archivo</th><th>eventos</th><th>rango UTC</th><th>tipos principales</th><th>procesos top</th><th>corpus</th></tr>
+{rows or "<tr><td colspan=6 class='empty'>sin exports sysmon</td></tr>"}</table></section>"""
     return page(body)
 
 

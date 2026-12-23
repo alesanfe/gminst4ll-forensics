@@ -101,8 +101,9 @@ def summarize_events(events: list[dict]) -> dict:
     }
 
 
-def ingest_sysmon(dyn_root: Path | None = None) -> list[dict]:
-    """Ingesta todos los exports Sysmon XML bajo derived/lab/dyn."""
+def ingest_sysmon(dyn_root: Path | None = None, artifact_names: set[str] | None = None) -> list[dict]:
+    """Ingesta todos los exports Sysmon XML bajo derived/lab/dyn. Si se pasan
+    nombres de artefactos del corpus, añade la correlación por fichero."""
     root = dyn_root or DYN
     sessions: list[dict] = []
     if not root.exists():
@@ -112,5 +113,42 @@ def ingest_sysmon(dyn_root: Path | None = None) -> list[dict]:
         summary = summarize_events(events)
         summary["file"] = str(xml_file.relative_to(REPO)).replace("\\", "/")
         summary["session"] = xml_file.parent.name
+        if artifact_names:
+            summary["correlation"] = correlate_artifacts(events, artifact_names)
         sessions.append(summary)
     return sessions
+
+EXECUTABLE_SUFFIXES = ('.exe', '.bat', '.dll', '.ps1', '.vbs')
+CORRELATION_KEYS = ('Image', 'TargetFilename', 'ImageLoaded', 'SourceImage')
+
+
+def correlate_artifacts(events: list[dict], artifact_names: set[str]) -> dict:
+    """Correlación LOG: qué artefactos registrados aparecen en la telemetría.
+
+    Busca nombres exactos de artefactos ejecutables del corpus en rutas de
+    imagen/fichero de los eventos. Devuelve {nombre: {eventos, tipos, primera}}.
+    """
+    sep = chr(92)
+    hits: dict[str, dict] = {}
+    for event in events:
+        seen_in_event: set[str] = set()
+        for key in CORRELATION_KEYS:
+            value = event['data'].get(key, '')
+            if not value:
+                continue
+            base = value.split(sep)[-1].lower()
+            if base in artifact_names and base not in seen_in_event:
+                seen_in_event.add(base)
+                entry = hits.setdefault(base, {'events': 0, 'types': set(), 'first_ts': None})
+                entry['events'] += 1
+                entry['types'].add(event['id'])
+                if event['ts'] and (entry['first_ts'] is None or event['ts'] < entry['first_ts']):
+                    entry['first_ts'] = event['ts']
+    return {name: {'events': h['events'], 'types': sorted(h['types']), 'first_ts': h['first_ts']}
+            for name, h in sorted(hits.items())}
+
+
+def registry_executable_names(reg: dict) -> set[str]:
+    return {a['name'].lower() for a in reg.get('artifacts', [])
+            if a.get('name', '').lower().endswith(EXECUTABLE_SUFFIXES)}
+

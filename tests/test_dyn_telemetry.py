@@ -48,3 +48,34 @@ def test_sysmon_event_normalization():
     assert summary["top_dns"] == [("example.com", 1)]
     assert summary["top_dest_ips"] == [("1.2.3.4", 1)]
     assert "1 process-create" in summary["by_type"]
+
+
+def test_correlate_artifacts_real_and_unit():
+    # real: el export systemsp-v2 ejecuta artefactos del corpus
+    import json
+    reg = json.loads((Path('derived/lab/console/registry.json')).read_text(encoding='utf-8'))
+    names = dyntel.registry_executable_names(reg)
+    assert 'appy.exe' in names and len(names) >= 30
+    sessions = dyntel.ingest_sysmon(artifact_names=names)
+    corr = {s['file']: s.get('correlation', {}) for s in sessions if s.get('correlation')}
+    assert corr, 'sin correlación en telemetría real'
+    merged = {n for c in corr.values() for n in c}
+    assert 'babuchen.bat' in merged and 'max.vbs' in merged
+    # unidad: conteo, tipos y primera aparición
+    events = [
+        {'id': 1, 'ts': '2026-12-17T12:00:00Z', 'data': {'Image': 'C:\T\max.vbs'}},
+        {'id': 11, 'ts': '2026-12-17T11:59:00Z', 'data': {'TargetFilename': 'C:\T\max.vbs'}},
+        {'id': 1, 'ts': '2026-12-17T12:00:01Z', 'data': {'Image': 'C:\Windows\svchost.exe'}},
+    ]
+    out = dyntel.correlate_artifacts(events, {'max.vbs'})
+    assert out['max.vbs']['events'] == 2
+    assert sorted(out['max.vbs']['types']) == [1, 11]
+    assert out['max.vbs']['first_ts'] == '2026-12-17T11:59:00Z'
+    # ruta expone la correlación en los tres formatos
+    client = console.app.test_client()
+    payload = json.loads(client.get('/dyn/sysmon?fmt=json').data)
+    assert any(s.get('correlation') for s in payload['sessions'])
+    md = client.get('/dyn/sysmon?fmt=md').data.decode('utf-8')
+    assert 'artefactos del corpus observados' in md
+    html = client.get('/dyn/sysmon').data.decode('utf-8')
+    assert 'babuchen.bat' in html

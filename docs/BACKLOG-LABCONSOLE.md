@@ -544,6 +544,16 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
 - Vista `/dyn/sysmon` en HTML + export MD/JSON/PDF auditado en custodia.
 - Regresión: `tests/test_dyn_telemetry.py` (3 tests: ingesta real, rutas, normalización).
 
+## Estado — 2026-12-23 (incremento LOG v0.7r — correlación Sysmon↔corpus)
+
+- `correlate_artifacts` en `dyn_telemetry.py`: escanea Image/TargetFilename/ImageLoaded/
+  SourceImage de todos los eventos buscando nombres exactos de artefactos ejecutables del
+  corpus; devuelve nº de eventos, tipos EID y primera aparición por artefacto.
+- `/dyn/sysmon` integra la correlación en HTML (columna corpus), MD (negrita) y JSON.
+- **Hallazgo validado en regresión**: el export `systemsp-v2` ejecutó `babuchen.bat`,
+  `max.vbs`, `rodendron.vbs` y `winstatchecking.bat` del corpus — evidencia directa
+  de qué componentes corrieron en la VM durante esa sesión.
+
 Pendiente LOG: correlación req/resp, búsqueda global de logs, ingesta EVTX/pcap frames,
 integración del resumen Sysmon en fichas de artefacto.
 
