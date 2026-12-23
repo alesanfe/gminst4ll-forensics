@@ -1837,6 +1837,68 @@ parseo de cabeceras sin contenido de paquetes · <a href='/dyn/capturas?fmt=json
     return page(body)
 
 
+@app.route("/cmp")
+def cmp_artifacts():
+    reg = load_registry()
+    arts = sorted(reg.get("artifacts", []), key=lambda a: a["name"])
+    sha_a = request.args.get("a", "")
+    sha_b = request.args.get("b", "")
+    options = "".join(f"<option value='{a['sha256']}'>{html.escape(a['name'])} ({a['sha256'][:10]})</option>" for a in arts)
+    form = f"""<form method=get style='display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap'>
+<select name=a><option value=''>artefacto A…</option>{options}</select>
+<select name=b><option value=''>artefacto B…</option>{options}</select>
+<button>comparar</button></form>"""
+    art_a = next((a for a in arts if a["sha256"] == sha_a), None)
+    art_b = next((a for a in arts if a["sha256"] == sha_b), None)
+    if not art_a or not art_b or sha_a == sha_b:
+        hint = "<p>Selecciona dos artefactos distintos para comparar lado a lado.</p>" if not (art_a and art_b) else "<p class='warn'>A y B son el mismo artefacto.</p>"
+        return page(f"<section><h2>Comparador de artefactos</h2>{form}{hint}</section>")
+    scan = get_pyi_batch()
+    caps_a = sorted({c for r in scan["rows"] if r["artifact"] == art_a["name"] for c in r.get("capabilities", [])})
+    caps_b = sorted({c for r in scan["rows"] if r["artifact"] == art_b["name"] for c in r.get("capabilities", [])})
+    inv = get_iocs()
+    iocs_a = {v for v, e in inv.items() if art_a["name"] in e.get("artifacts", [])}
+    iocs_b = {v for v, e in inv.items() if art_b["name"] in e.get("artifacts", [])}
+    graph = get_graph()
+    direct = [e for e in graph["edges"] if {e["source"], e["target"]} == {sha_a, sha_b}]
+    shared_caps = sorted(set(caps_a) & set(caps_b))
+    shared_iocs = sorted(iocs_a & iocs_b)
+    same_final = any(r["artifact"] == art_a["name"] and r2["artifact"] == art_b["name"]
+                     and r.get("final_sha256") and r.get("final_sha256") == r2.get("final_sha256")
+                     for r in scan["rows"] for r2 in scan["rows"])
+    if sha_a == sha_b:
+        verdict = "mismo artefacto"
+    elif same_final:
+        verdict = "mismo payload final byte a byte (builds/empaquetados distintos del mismo código)"
+    elif direct:
+        verdict = f"relacionados en grafo: {direct[0]['type']} ({direct[0]['confidence']})"
+    elif shared_caps or shared_iocs:
+        verdict = "relacionados por capacidades/infraestructura compartida"
+    else:
+        verdict = "sin relación directa conocida"
+    def meta_rows(art):
+        return (f"<tr><td>{html.escape(art['name'])}</td></tr>"
+                f"<tr><td><small>{art['sha256'][:32]}…</small></td></tr>"
+                f"<tr><td>{html.escape(art.get('family') or '—')} · {html.escape(art.get('type') or '—')} · {art.get('size') or 0:,} bytes</td></tr>")
+    caps_html_a = "".join(f"<li>{html.escape(c)}{' <strong>compartida</strong>' if c in shared_caps else ''}</li>" for c in caps_a) or "<li>—</li>"
+    caps_html_b = "".join(f"<li>{html.escape(c)}{' <strong>compartida</strong>' if c in shared_caps else ''}</li>" for c in caps_b) or "<li>—</li>"
+    ioc_rows = "".join(f"<tr><td><code>{html.escape(v)}</code></td></tr>" for v in shared_iocs[:20])
+    edge_rows = "".join(f"<tr><td>{html.escape(e['type'])}</td><td>{html.escape(e['confidence'])}</td><td><small>{html.escape(str(e['evidence'])[:120])}</small></td></tr>" for e in direct)
+    evidence.append_event("exportacion", None, {"tipo-informe": "comparacion-artefactos", "formato": "html"})
+    body = f"""<section><h2>Comparador de artefactos</h2>{form}
+<h3>Veredicto: {html.escape(verdict)}</h3>
+<table><tr><th>A</th><th>B</th></tr><tr><td><table>{meta_rows(art_a)}</table></td><td><table>{meta_rows(art_b)}</table></td></tr></table>
+<h3>Capacidades batch-scan ({len(shared_caps)} compartidas)</h3>
+<table><tr><th>A — {html.escape(art_a['name'])}</th><th>B — {html.escape(art_b['name'])}</th></tr>
+<tr><td><ul>{caps_html_a}</ul></td><td><ul>{caps_html_b}</ul></td></tr></table>
+<h3>IOCs compartidos ({len(shared_iocs)})</h3>
+<table>{ioc_rows or "<tr><td class='empty'>ninguno compartido</td></tr>"}</table>
+<h3>Aristas directas en el grafo ({len(direct)})</h3>
+<table><tr><th>tipo</th><th>confianza</th><th>evidencia</th></tr>{edge_rows or "<tr><td colspan=3 class='empty'>sin aristas directas</td></tr>"}</table>
+</section>"""
+    return page(body)
+
+
 @app.route("/informe/tecnico")
 def informe_tecnico():
     fmt = request.args.get("fmt", "md")

@@ -611,6 +611,14 @@ timeline, sesiones dinamicas, protocolo, comparativo, ejecutivo, tecnico complet
 adicciones, anexos), exportacion PDF, eventos de acceso en lectura de fichas (hoy solo
 exportaciones), sellado temporal externo y firma del ledger.
 
+## Estado — 2026-12-23 (incremento CMP v0.7w — comparador primer corte)
+
+- `/cmp?a=<sha>&b=<sha>`: comparador lado a lado con selector, metadatos, capacidades
+  batch-scan marcando compartidas, IOCs compartidos, aristas directas del grafo y
+  **veredicto computado** (mismo artefacto / mismo payload final byte a byte / relacionados
+  en grafo con tipo+confianza / relacionados por capacidades-infraestructura / sin relación).
+  Auditado en custodia. Verificado: kamzat↔WCA → mismo payload; Host↔WCA → descarga-a.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies
