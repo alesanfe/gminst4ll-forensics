@@ -1837,6 +1837,77 @@ parseo de cabeceras sin contenido de paquetes · <a href='/dyn/capturas?fmt=json
     return page(body)
 
 
+def compute_comparison(art_a: dict, art_b: dict, scan: dict, inv: dict, graph: dict) -> dict:
+    sha_a, sha_b = art_a["sha256"], art_b["sha256"]
+    caps_a = sorted({c for r in scan["rows"] if r["artifact"] == art_a["name"] for c in r.get("capabilities", [])})
+    caps_b = sorted({c for r in scan["rows"] if r["artifact"] == art_b["name"] for c in r.get("capabilities", [])})
+    iocs_a = {v for v, e in inv.items() if art_a["name"] in e.get("artifacts", [])}
+    iocs_b = {v for v, e in inv.items() if art_b["name"] in e.get("artifacts", [])}
+    direct = [e for e in graph["edges"] if {e["source"], e["target"]} == {sha_a, sha_b}]
+    same_final = any(r["artifact"] == art_a["name"] and r2["artifact"] == art_b["name"]
+                     and r.get("final_sha256") and r.get("final_sha256") == r2.get("final_sha256")
+                     for r in scan["rows"] for r2 in scan["rows"])
+    shared_caps = sorted(set(caps_a) & set(caps_b))
+    shared_iocs = sorted(iocs_a & iocs_b)
+    if sha_a == sha_b:
+        verdict = "mismo artefacto"
+    elif same_final:
+        verdict = "mismo payload final byte a byte (builds/empaquetados distintos del mismo código)"
+    elif direct:
+        verdict = f"relacionados en grafo: {direct[0]['type']} ({direct[0]['confidence']})"
+    elif shared_caps or shared_iocs:
+        verdict = "relacionados por capacidades/infraestructura compartida"
+    else:
+        verdict = "sin relación directa conocida"
+    return {
+        "a": {"name": art_a["name"], "sha256": sha_a, "family": art_a.get("family"),
+                "type": art_a.get("type"), "size": art_a.get("size"), "capabilities": caps_a},
+        "b": {"name": art_b["name"], "sha256": sha_b, "family": art_b.get("family"),
+                "type": art_b.get("type"), "size": art_b.get("size"), "capabilities": caps_b},
+        "shared_capabilities": shared_caps, "shared_iocs": shared_iocs,
+        "verdict": verdict, "same_final_payload": same_final,
+        "edges": [{"type": e["type"], "confidence": e["confidence"], "evidence": e["evidence"]} for e in direct],
+    }
+
+
+def build_comparison_md(cmp: dict, generated: str) -> str:
+    lines = [
+        f"# Comparación {cmp['a']['name']} ↔ {cmp['b']['name']}", "",
+        f"Generado: {generated} · comparador pasivo data-driven", "",
+        f"## Veredicto: {cmp['verdict']}", "",
+        "| campo | A | B |", "|---|---|---|",
+        f"| artefacto | {cmp['a']['name']} | {cmp['b']['name']} |",
+        f"| sha256 | `{cmp['a']['sha256'][:32]}…` | `{cmp['b']['sha256'][:32]}…` |",
+        f"| familia | {cmp['a']['family'] or '—'} | {cmp['b']['family'] or '—'} |",
+        f"| tipo | {cmp['a']['type'] or '—'} | {cmp['b']['type'] or '—'} |",
+        f"| bytes | {cmp['a']['size'] or 0:,} | {cmp['b']['size'] or 0:,} |",
+        "", f"## Capacidades compartidas ({len(cmp['shared_capabilities'])})", "",
+    ]
+    for cap in cmp["shared_capabilities"]:
+        lines.append(f"- `{cap}`")
+    if not cmp["shared_capabilities"]:
+        lines.append("Ninguna.")
+    lines += ["", f"## IOCs compartidos ({len(cmp['shared_iocs'])})", ""]
+    for ioc in cmp["shared_iocs"][:30]:
+        lines.append(f"- `{ioc}`")
+    if not cmp["shared_iocs"]:
+        lines.append("Ninguno.")
+    lines += ["", f"## Aristas directas del grafo ({len(cmp['edges'])})", "",
+              "| tipo | confianza | evidencia |", "|---|---|---|"]
+    for edge in cmp["edges"]:
+        lines.append(f"| {edge['type']} | {edge['confidence']} | {str(edge['evidence'])[:100]} |")
+    if not cmp["edges"]:
+        lines.append("| — | — | sin aristas directas |")
+    lines += ["", "## Capacidades por artefacto", "",
+              "| A | B |", "|---|---|"]
+    maxlen = max(len(cmp["a"]["capabilities"]), len(cmp["b"]["capabilities"]), 1)
+    ca = cmp["a"]["capabilities"] + [""] * maxlen
+    cb = cmp["b"]["capabilities"] + [""] * maxlen
+    for i in range(maxlen):
+        lines.append(f"| {ca[i]} | {cb[i]} |")
+    return chr(10).join(lines) + chr(10)
+
+
 @app.route("/cmp")
 def cmp_artifacts():
     reg = load_registry()
@@ -1854,28 +1925,24 @@ def cmp_artifacts():
         hint = "<p>Selecciona dos artefactos distintos para comparar lado a lado.</p>" if not (art_a and art_b) else "<p class='warn'>A y B son el mismo artefacto.</p>"
         return page(f"<section><h2>Comparador de artefactos</h2>{form}{hint}</section>")
     scan = get_pyi_batch()
-    caps_a = sorted({c for r in scan["rows"] if r["artifact"] == art_a["name"] for c in r.get("capabilities", [])})
-    caps_b = sorted({c for r in scan["rows"] if r["artifact"] == art_b["name"] for c in r.get("capabilities", [])})
     inv = get_iocs()
-    iocs_a = {v for v, e in inv.items() if art_a["name"] in e.get("artifacts", [])}
-    iocs_b = {v for v, e in inv.items() if art_b["name"] in e.get("artifacts", [])}
     graph = get_graph()
+    cmp = compute_comparison(art_a, art_b, scan, inv, graph)
+    caps_a, caps_b = cmp["a"]["capabilities"], cmp["b"]["capabilities"]
+    shared_caps, shared_iocs = cmp["shared_capabilities"], cmp["shared_iocs"]
+    verdict = cmp["verdict"]
     direct = [e for e in graph["edges"] if {e["source"], e["target"]} == {sha_a, sha_b}]
-    shared_caps = sorted(set(caps_a) & set(caps_b))
-    shared_iocs = sorted(iocs_a & iocs_b)
-    same_final = any(r["artifact"] == art_a["name"] and r2["artifact"] == art_b["name"]
-                     and r.get("final_sha256") and r.get("final_sha256") == r2.get("final_sha256")
-                     for r in scan["rows"] for r2 in scan["rows"])
-    if sha_a == sha_b:
-        verdict = "mismo artefacto"
-    elif same_final:
-        verdict = "mismo payload final byte a byte (builds/empaquetados distintos del mismo código)"
-    elif direct:
-        verdict = f"relacionados en grafo: {direct[0]['type']} ({direct[0]['confidence']})"
-    elif shared_caps or shared_iocs:
-        verdict = "relacionados por capacidades/infraestructura compartida"
-    else:
-        verdict = "sin relación directa conocida"
+    fmt = request.args.get("fmt", "html")
+    if fmt in ("md", "json", "pdf"):
+        evidence.append_event("exportacion", None, {
+            "tipo-informe": "comparacion-artefactos", "formato": fmt,
+            "a": art_a["name"], "b": art_b["name"],
+        })
+        if fmt == "json":
+            return _report_response({"generated": evidence.utcnow(), "tipo": "comparacion-artefactos", **cmp},
+                                    "json", f"cmp-{art_a['name'][:20]}-vs-{art_b['name'][:20]}")
+        return _report_response(build_comparison_md(cmp, evidence.utcnow()), fmt,
+                                f"cmp-{art_a['name'][:20]}-vs-{art_b['name'][:20]}")
     def meta_rows(art):
         return (f"<tr><td>{html.escape(art['name'])}</td></tr>"
                 f"<tr><td><small>{art['sha256'][:32]}…</small></td></tr>"
@@ -2631,11 +2698,15 @@ SYSMON_CACHE: dict = {"ts": 0.0, "data": None}
 
 def get_sysmon_sessions(max_age: int = 600) -> list[dict]:
     now = time.time()
-    if SYSMON_CACHE["data"] is None or now - SYSMON_CACHE["ts"] > max_age:
-        reg = load_registry()
+    reg = load_registry()
+    arts = reg.get("artifacts", [])
+    fingerprint = (len(arts), arts[0]["sha256"] if arts else "")
+    if (SYSMON_CACHE["data"] is None or now - SYSMON_CACHE["ts"] > max_age
+            or SYSMON_CACHE.get("fingerprint") != fingerprint):
         SYSMON_CACHE["data"] = dyntel.ingest_sysmon(
             artifact_names=dyntel.registry_executable_names(reg))
         SYSMON_CACHE["ts"] = now
+        SYSMON_CACHE["fingerprint"] = fingerprint
     return SYSMON_CACHE["data"]
 
 

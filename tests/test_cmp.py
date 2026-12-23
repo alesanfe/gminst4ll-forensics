@@ -40,3 +40,33 @@ def test_cmp_selector_and_invalid():
     assert 'Selecciona dos artefactos' in blank
     bad = client.get('/cmp?a=deadbeef&b=cafe').data.decode('utf-8')
     assert 'Selecciona dos artefactos' in bad
+
+
+def test_cmp_export_formats():
+    client = console.app.test_client()
+    a, b = _byname('kamzat.exe'), _byname('Windows_Compatibility_Agent.exe')
+    url = f"/cmp?a={a['sha256']}&b={b['sha256']}"
+    # md: estructura y veredicto
+    md = client.get(url + '&fmt=md')
+    assert md.status_code == 200 and 'text/markdown' in md.content_type
+    text = md.data.decode('utf-8')
+    assert 'Veredicto' in text and 'mismo payload final' in text
+    assert 'kamzat.exe' in text and 'Capacidades compartidas' in text
+    # json: campos estructurados
+    import json
+    payload = json.loads(client.get(url + '&fmt=json').data)
+    assert payload['tipo'] == 'comparacion-artefactos'
+    assert payload['same_final_payload'] is True
+    assert payload['a']['name'] == 'kamzat.exe' and payload['b']['name'] == 'Windows_Compatibility_Agent.exe'
+    assert 'verdict' in payload and 'shared_capabilities' in payload
+    # pdf: magic bytes
+    pdf = client.get(url + '&fmt=pdf')
+    assert pdf.status_code == 200 and pdf.data[:5] == b'%PDF-'
+
+
+def test_cmp_html_unchanged_after_refactor():
+    client = console.app.test_client()
+    host = _byname('Windows_Compatibility_Agent_Host.exe')
+    agent = _byname('Windows Compatibility Agent.exe')
+    text = client.get(f"/cmp?a={host['sha256']}&b={agent['sha256']}").data.decode('utf-8')
+    assert 'relacionados en grafo' in text and 'descarga-a' in text

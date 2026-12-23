@@ -611,6 +611,12 @@ timeline, sesiones dinamicas, protocolo, comparativo, ejecutivo, tecnico complet
 adicciones, anexos), exportacion PDF, eventos de acceso en lectura de fichas (hoy solo
 exportaciones), sellado temporal externo y firma del ledger.
 
+## Estado — 2026-12-23 (incremento CMP v0.7x — export de comparaciones)
+
+- `compute_comparison`/`build_comparison_md` extraídos como helpers reutilizables: la lógica
+  de veredicto ya no está duplicada entre HTML y export.
+- `/cmp` soporta `fmt=md/json/pdf` auditados en custodia además del HTML interactivo.
+
 ## Estado — 2026-12-23 (incremento CMP v0.7w — comparador primer corte)
 
 - `/cmp?a=<sha>&b=<sha>`: comparador lado a lado con selector, metadatos, capacidades
