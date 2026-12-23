@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import sys
+import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,8 +41,17 @@ def extract_iocs(repo: Path = REPO) -> dict:
         low = value.lower()
         if any(n in low for n in NOISE) or len(value) < 5:
             return
+        if "..." in value:
+            return  # URLs/dominios truncados editorialmente en informes: no accionables
         if kind == "ip" and (value.startswith("127.") or value.startswith("0.") or value == "255.255.255.255"):
             return
+        if kind == "dominio":
+            if low in {"localhost", "localdomain"} or not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", low):
+                return
+        if kind == "url":
+            host = re.sub(r"^https?://", "", low).split("/")[0].split(":")[0]
+            if host in {"localhost", ""} or host.startswith("127.") or host == "0.0.0.0":
+                return  # endpoints loopback = infra simulada del laboratorio o TTP local, no IOC de actor
         entry = iocs.setdefault(value, {"type": kind, "reports": set(), "artifacts": set(), "confidence": "indicio"})
         entry["reports"].add(report)
         entry["artifacts"].update(artifacts)
@@ -77,6 +87,126 @@ def extract_iocs(repo: Path = REPO) -> dict:
             "first_report": sorted(entry["reports"])[0] if entry["reports"] else "",
         }
     return result
+
+
+# ------------------------------------------------------------------ STIX 2.1
+STIX_NS = uuid.UUID("6f4f40f4-6c21-4c90-9e31-7dbab2f164d5")
+STIX_PATTERN_TYPES = {
+    "url": "url:value", "dominio": "domain-name:value",
+    "ip": "ipv4-addr:value", "email": "email-addr:value",
+    "wallet": "x-crypto-wallet:value",
+}
+STIX_CONFIDENCE = {"hecho": 85, "indicio": 50, "hipotesis": 20}
+
+
+def _stix_id(kind: str, seed: str) -> str:
+    return f"{kind}--{uuid.uuid5(STIX_NS, kind + ':' + seed)}"
+
+
+def _stix_escape(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("'", "\\'")
+
+
+def export_stix(inv: dict, generated: str | None = None) -> dict:
+    """Exporta el inventario como bundle STIX 2.1 con ids deterministas.
+
+    Convenciones: un indicator SDO por IOC con pattern STIX, confianza numérica
+    (hecho=85/indicio=50), provenance en propiedades custom x_lab_* y un report
+    SDO que agrupa todas las referencias. Los wallets usan el tipo observable
+    custom x-crypto-wallet (limitación documentada: no hay SCO estándar).
+    """
+    from datetime import datetime, timezone
+    now = generated or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    identity_id = _stix_id("identity", "gminst4ll-forensics-lab")
+    objects: list[dict] = [{
+        "type": "identity", "spec_version": "2.1", "id": identity_id,
+        "created": now, "modified": now,
+        "name": "gminst4ll-forensics laboratorio de análisis pasivo",
+        "identity_class": "organization",
+        "description": "Inventario IOC extraído pasivamente de informes forenses del ecosistema wlt56/boycots563.",
+    }]
+    indicator_ids: list[str] = []
+    for value, entry in sorted(inv.items()):
+        pattern_prop = STIX_PATTERN_TYPES.get(entry["type"])
+        if pattern_prop is None:
+            continue
+        pattern = f"[{pattern_prop} = '{_stix_escape(value)}']"
+        ind_id = _stix_id("indicator", pattern)
+        if ind_id in indicator_ids:
+            continue
+        indicator_ids.append(ind_id)
+        provenance = "; ".join(entry["reports"][:3])
+        objects.append({
+            "type": "indicator", "spec_version": "2.1", "id": ind_id,
+            "created": now, "modified": now,
+            "name": f"{entry['type']} {value[:80]}",
+            "description": (f"IOC tipo {entry['type']} con confianza {entry['confidence']} "
+                            f"extraído pasivamente de: {provenance}"),
+            "pattern": pattern, "pattern_type": "stix", "valid_from": now,
+            "confidence": STIX_CONFIDENCE.get(entry["confidence"], 50),
+            "labels": ["malicious-activity"],
+            "created_by_ref": identity_id,
+            "x_lab_confidence": entry["confidence"],
+            "x_lab_reports": entry["reports"],
+            "x_lab_artifacts": entry["artifacts"],
+        })
+    report_id = _stix_id("report", "inventario-ioc-global")
+    objects.append({
+        "type": "report", "spec_version": "2.1", "id": report_id,
+        "created": now, "modified": now, "published": now,
+        "name": "Inventario global de IOCs — gminst4ll-forensics",
+        "description": (f"{len(indicator_ids)} indicadores extraídos pasivamente de informes "
+                        "y evidencias; nada fue ejecutado para producirlos."),
+        "report_types": ["threat-report"],
+        "created_by_ref": identity_id,
+        "object_refs": indicator_ids,
+    })
+    return {
+        "type": "bundle", "id": _stix_id("bundle", f"ioc-inventory-{now}"),
+        "objects": objects,
+    }
+
+
+def validate_stix_bundle(bundle: dict) -> list[str]:
+    """Validación estructural ligera STIX 2.1 (sin dependencia stix2)."""
+    errors: list[str] = []
+    if bundle.get("type") != "bundle":
+        errors.append("type raíz no es bundle")
+    if not re.fullmatch(r"bundle--[0-9a-f-]{36}", str(bundle.get("id", ""))):
+        errors.append("id de bundle malformado")
+    objects = bundle.get("objects")
+    if not isinstance(objects, list) or not objects:
+        errors.append("bundle sin objects")
+        return errors
+    ids: set[str] = set()
+    for obj in objects:
+        otype = obj.get("type", "")
+        oid = str(obj.get("id", ""))
+        if not re.fullmatch(re.escape(otype) + r"--[0-9a-f-]{36}", oid):
+            errors.append(f"id malformado para {otype}: {oid[:50]}")
+        if oid in ids:
+            errors.append(f"id duplicado: {oid}")
+        ids.add(oid)
+        if otype not in {"bundle"} and otype in {"identity", "indicator", "report", "relationship", "malware", "campaign", "threat-actor"}:
+            if obj.get("spec_version") != "2.1":
+                errors.append(f"{oid}: falta spec_version 2.1")
+            for key in ("created", "modified"):
+                if not obj.get(key):
+                    errors.append(f"{oid}: falta {key}")
+        if otype == "indicator":
+            for key in ("pattern", "pattern_type", "valid_from"):
+                if not obj.get(key):
+                    errors.append(f"{oid}: indicator sin {key}")
+    for obj in objects:
+        if obj.get("type") == "relationship":
+            for key in ("source_ref", "target_ref"):
+                if obj.get(key) not in ids:
+                    errors.append(f"{obj['id']}: {key} no resuelve")
+        if obj.get("type") == "report":
+            for ref in obj.get("object_refs", []):
+                if ref not in ids:
+                    errors.append(f"{obj['id']}: object_ref {ref} no resuelve")
+    return errors
 
 
 def export_csv(inv: dict) -> str:

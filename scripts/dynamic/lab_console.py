@@ -1409,8 +1409,11 @@ def custodia():
 <b class='{state_class}'>{state_text}</b> · último hash <small>{str(validation.get('last_hash') or '—')[:24]}…</small></p>
 <p>{by_type}</p>
 <p style='color:#8b949e'>Cubre adquisición, verificación de integridad, accesos, extracciones, recuperación de
-cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separada (<a href='/laboratorio'>laboratorio</a>).
-<a href='/informe/integridad'>informe de integridad MD</a> · reverificar re-hashea el corpus y registra el resultado.</p>
+cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separada (<a href='/laboratorio'>laboratorio</a>).</p>
+<p>Informes exportables: <a href='/informe/integridad'>integridad</a> ·
+<a href='/informe/campana'>campaña</a> · <a href='/informe/ioc'>ioc</a> ·
+<a href='/informe/timeline'>timeline</a> — cada uno en MD y JSON (`?fmt=json`), auditados en custodia.
+Reverificar re-hashea el corpus y registra el resultado.</p>
 <form method=post action='/custodia/verificar' style='margin-bottom:10px'>{csrf_input()}<button>Reverificar integridad del corpus</button></form>
 <form method=get style='display:flex;gap:8px;margin-bottom:8px'>
 <select name=evento><option value=''>evento…</option>{opts}</select>
@@ -1549,6 +1552,75 @@ def informe_integridad():
                     headers={"Content-Disposition": "attachment; filename=informe-integridad.md"})
 
 
+def _report_response(md_or_payload, fmt: str, filename: str):
+    from flask import Response
+    if fmt == "json":
+        return Response(json.dumps(md_or_payload, ensure_ascii=False, indent=2), mimetype="application/json",
+                        headers={"Content-Disposition": f"attachment; filename={filename}.json"})
+    return Response(md_or_payload, mimetype="text/markdown; charset=utf-8",
+                    headers={"Content-Disposition": f"attachment; filename={filename}.md"})
+
+
+@app.route("/informe/campana")
+def informe_campana():
+    fmt = request.args.get("fmt", "md")
+    reg = load_registry()
+    graph = get_graph()
+    inv = get_iocs()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "campana", "formato": fmt,
+        "artefactos": len(reg.get("artifacts", [])), "aristas": graph["stats"]["edges"],
+    })
+    if fmt == "json":
+        payload = {
+            "generated": now, "tipo": "campana",
+            "corpus": {"artifacts": len(reg.get("artifacts", [])),
+                       "families": sorted({a.get("family") or "sin-clasificar" for a in reg.get("artifacts", [])})},
+            "graph_stats": graph["stats"],
+            "edges": [{"source": e["source_name"], "target": e["target_name"], "type": e["type"],
+                       "confidence": e["confidence"], "evidence": e["evidence"]} for e in graph["edges"]],
+            "top_iocs": {k: v for k, v in list(sorted(inv.items(), key=lambda kv: (-len(kv[1]["artifacts"]), kv[0])))[:25]},
+        }
+        return _report_response(payload, fmt, "informe-campana")
+    return _report_response(evidence.build_campaign_report_md(reg, graph, inv, now), fmt, "informe-campana")
+
+
+@app.route("/informe/ioc")
+def informe_ioc():
+    fmt = request.args.get("fmt", "md")
+    inv = get_iocs()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {"tipo-informe": "ioc", "formato": fmt, "iocs": len(inv)})
+    if fmt == "json":
+        return _report_response({"generated": now, "tipo": "ioc", "count": len(inv), "iocs": inv}, fmt, "informe-ioc")
+    return _report_response(evidence.build_ioc_report_md(inv, now), fmt, "informe-ioc")
+
+
+@app.route("/informe/timeline")
+def informe_timeline():
+    fmt = request.args.get("fmt", "md")
+    reg = load_registry()
+    custody = evidence.load_events()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "timeline", "formato": fmt, "eventos-custodia": len(custody),
+    })
+    if fmt == "json":
+        rows = []
+        for art in reg.get("artifacts", []):
+            if art.get("acquired"):
+                rows.append({"ts": str(art["acquired"]), "event": "adquisicion", "artifact": art["name"]})
+            if art.get("pe_timestamp"):
+                rows.append({"ts": str(art["pe_timestamp"])[:19], "event": "compilacion-pe-no-fiable", "artifact": art["name"]})
+        for event in custody:
+            rows.append({"ts": event.get("ts"), "event": f"custodia:{event.get('event')}",
+                         "artifact": (event.get("details") or {}).get("name") or event.get("artifact")})
+        rows.sort(key=lambda row: str(row["ts"]))
+        return _report_response({"generated": now, "tipo": "timeline", "events": rows}, fmt, "informe-timeline")
+    return _report_response(evidence.build_timeline_report_md(reg, custody, now), fmt, "informe-timeline")
+
+
 # ------------------------------------------------------------- IOC inventory
 IOC_CACHE: dict = {"ts": 0.0, "data": None}
 
@@ -1587,8 +1659,9 @@ def ioc_panel():
     body = f"""<section><h2>Inventario global de IOCs</h2>
 <p><b>{len(inv)}</b> IOCs únicos extraídos pasivamente de informes y evidencias · {by_type}</p>
 <p style='color:#8b949e'>Confianza hecho = extraído de código o documentación primaria; indicio = mención en informe.
-Cada IOC abre el informe de origen. <a href='/ioc/export?fmt=json'>export json</a> · <a href='/ioc/export?fmt=csv'>csv</a> —
-la exportación queda en custodia. Ruido de OS filtrado; la extracción de IPs privadas se omite.</p>
+Cada IOC abre el informe de origen. <a href='/ioc/export?fmt=json'>export json</a> · <a href='/ioc/export?fmt=csv'>csv</a> ·
+<a href='/ioc/export?fmt=stix'>stix 2.1</a> — la exportación queda en custodia. Ruido de OS/loopback y URLs truncadas
+filtrados; la extracción de IPs privadas se omite.</p>
 <form method=get style='display:flex;gap:8px;margin-bottom:8px'>
 <select name=tipo><option value=''>tipo…</option>{opts}</select>
 <input name=q value='{html.escape(q)}' placeholder='buscar ioc/artefacto' style='flex:2'><button>filtrar</button></form>
@@ -1606,6 +1679,13 @@ def ioc_export():
     if fmt == "csv":
         return Response(iocinv.export_csv(inv), mimetype="text/csv",
                         headers={"Content-Disposition": "attachment; filename=iocs.csv"})
+    if fmt == "stix":
+        bundle = iocinv.export_stix(inv, generated=evidence.utcnow())
+        errors = iocinv.validate_stix_bundle(bundle)
+        if errors:
+            return page("<p class='err'>validación STIX falló: " + html.escape("; ".join(errors[:5])) + "</p>"), 500
+        return Response(json.dumps(bundle, ensure_ascii=False, indent=2), mimetype="application/stix+json",
+                        headers={"Content-Disposition": "attachment; filename=iocs-stix21.json"})
     payload = {"generated": evidence.utcnow(), "count": len(inv), "iocs": {k: v for k, v in inv.items()}}
     return Response(json.dumps(payload, ensure_ascii=False, indent=2), mimetype="application/json",
                     headers={"Content-Disposition": "attachment; filename=iocs.json"})

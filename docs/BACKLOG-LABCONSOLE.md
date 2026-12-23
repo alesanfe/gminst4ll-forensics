@@ -452,6 +452,37 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   Host —[descarga-a]→ Windows Compatibility Agent.exe. Evidencia consolidada en
   `reports/analysis/WCA-HOST-MARSHAL-PROFILE-20261222.md`.
 
+## Estado — 2026-12-22 (incremento IOC-STIX+EVD v0.7m)
+
+- `ioc_inventory.export_stix` genera bundle **STIX 2.1** del inventario dinámico: un
+  indicator SDO por IOC con pattern STIX, confianza numérica (hecho=85/indicio=50),
+  provenance en propiedades custom `x_lab_reports`/`x_lab_artifacts`/`x_lab_confidence`,
+  identity del laboratorio y report SDO agrupador. Ids deterministas uuid5 con el mismo
+  namespace del bundle curado (`detection/stix/stix_bundle.json`). Wallets usan el
+  observable custom `x-crypto-wallet` (limitación documentada: no hay SCO estándar).
+- `validate_stix_bundle` — validación estructural ligera sin dependencia stix2: formato
+  de ids, spec_version, unicidad, resolución de relationships/object_refs y campos
+  obligatorios de indicator. `/ioc/export?fmt=stix` valida antes de servir y registra
+  la exportación en custodia.
+- **Limpieza de ruido del inventario** (data-quality): filtrados URLs truncadas
+  editorialmente (`...&dl=1`), endpoints loopback/localhost (infra simulada del laboratorio
+  o TTP local, no IOC de actor) y dominios sin estructura TLD (`localhost`, `pastebin`).
+  Inventario: 62 → **51 IOCs accionables** (28 url, 10 dominio, 10 ip, 3 wallet).
+- **Tres tipos de informe EVD nuevos** (quedan 7 de los 12 objetivo), cada uno MD+JSON
+  y auditado en custodia, enlazados desde `/custodia`:
+  - `/informe/campana` — composición del corpus por familia, las 32 relaciones del grafo
+    con evidencia e infraestructura/monetización compartida rankeada por artefactos.
+  - `/informe/ioc` — inventario completo agrupado por tipo con confianza y evidencia primaria.
+  - `/informe/timeline` — adquisición documentada + compilación PE (etiquetada no fiable
+    por timestomping) + eventos de custodia, ordenado y validado en test.
+- Regresión: `test_ioc_inventory_filters_noise`, `test_ioc_stix_export_validates_and_is_deterministic`
+  (validación, determinismo, confianza, wallets custom, report refs) y
+  `test_campaign_ioc_timeline_reports_md_and_json` (contenido MD/JSON, ordenación y custodia).
+
+Pendiente dentro de EVD/IOC: 7 tipos de informe (sesiones dinámicas, protocolo,
+comparativo, ejecutivo, técnico completo, adiciones, anexos), exportación PDF,
+sellado temporal externo y firma del ledger.
+
 Detalle historico (ya resuelto en este incremento): parseo interno del PYZ (typecode z) para modulos de libreria,
 decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.
 

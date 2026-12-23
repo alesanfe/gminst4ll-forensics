@@ -99,3 +99,51 @@ def test_ioc_inventory_and_exports():
     assert client.get("/ioc").status_code == 200
     assert client.get("/ioc/export?fmt=json").status_code == 200
     assert client.get("/ioc/export?fmt=csv").status_code == 200
+
+
+def test_ioc_inventory_filters_noise():
+    import ioc_inventory as iocinv
+    inv = iocinv.extract_iocs()
+    # URLs truncadas editorialmente en informes no son IOCs accionables
+    assert not any("..." in k for k in inv)
+    # loopback/localhost = infra simulada del laboratorio o TTP local, no infra de actor
+    assert not any(k.startswith(("http://localhost", "https://localhost", "http://127", "https://127")) for k in inv)
+    assert "localhost" not in inv
+    # dominios exigen estructura con TLD
+    import re as _re
+    assert all(_re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", k, _re.I)
+               for k, v in inv.items() if v["type"] == "dominio")
+
+
+def test_ioc_stix_export_validates_and_is_deterministic():
+    import ioc_inventory as iocinv
+    import json
+    inv = iocinv.extract_iocs()
+    bundle = iocinv.export_stix(inv, generated="2026-12-22T12:00:00Z")
+    assert iocinv.validate_stix_bundle(bundle) == []
+    assert bundle["type"] == "bundle"
+    types = {}
+    for obj in bundle["objects"]:
+        types[obj["type"]] = types.get(obj["type"], 0) + 1
+    assert types["indicator"] == len(inv)
+    assert types["identity"] == 1 and types["report"] == 1
+    # confianza mapeada a escala numérica STIX y provenance custom
+    by_pattern = {o["pattern"]: o for o in bundle["objects"] if o["type"] == "indicator"}
+    ipify = by_pattern["[domain-name:value = 'api.ipify.org']"]
+    assert ipify["x_lab_artifacts"] == ["x3imvjlb.exe"]
+    assert ipify["confidence"] in (50, 85)
+    # wallets como observable custom documentado
+    wallets = [o for o in bundle["objects"] if o.get("pattern", "").startswith("[x-crypto-wallet:")]
+    assert len(wallets) == sum(1 for e in inv.values() if e["type"] == "wallet")
+    # report SDO referencia todos los indicators
+    report = next(o for o in bundle["objects"] if o["type"] == "report")
+    assert len(report["object_refs"]) == types["indicator"]
+    # ids deterministas: misma entrada + timestamp => mismo bundle
+    bundle2 = iocinv.export_stix(inv, generated="2026-12-22T12:00:00Z")
+    assert json.dumps(bundle, sort_keys=True) == json.dumps(bundle2, sort_keys=True)
+    # ruta con custodia
+    import lab_console as console
+    response = console.app.test_client().get("/ioc/export?fmt=stix")
+    assert response.status_code == 200
+    served = json.loads(response.data)
+    assert iocinv.validate_stix_bundle(served) == []

@@ -271,6 +271,124 @@ def build_artifact_report_md(art: dict, static_summary: dict | None,
     return "\n".join(lines) + "\n"
 
 
+def build_campaign_report_md(reg: dict, graph: dict, inv: dict, generated: str | None = None) -> str:
+    """Informe de familia/campaña data-driven: composición del corpus, relaciones
+    del grafo con evidencia e infraestructura compartida. Solo afirma hechos con
+    evidencia abrible; el resto se etiqueta como indicio."""
+    artifacts = reg.get("artifacts", [])
+    families: dict[str, list[dict]] = {}
+    for art in artifacts:
+        families.setdefault(art.get("family") or "sin-clasificar", []).append(art)
+    lines = [
+        "# Informe de campaña — ecosistema wlt56/boycots563",
+        "",
+        f"Generado: {generated or utcnow()} · laboratorio gminst4ll-forensics (análisis pasivo)",
+        "",
+        "## 1. Composición del corpus",
+        "",
+        f"- artefactos registrados: **{len(artifacts)}**",
+        f"- relaciones documentadas en grafo: **{graph['stats']['edges']}** "
+        f"({graph['stats']['by_confidence'].get('hecho', 0)} hecho / "
+        f"{graph['stats']['by_confidence'].get('indicio', 0)} indicio), "
+        f"evidencias rotas: **{graph['stats']['evidence_broken']}**",
+        "",
+        "| familia | artefactos | nombres |",
+        "|---|---:|---|",
+    ]
+    for family, members in sorted(families.items()):
+        names = ", ".join(a["name"] for a in members[:8])
+        if len(members) > 8:
+            names += f" (+{len(members) - 8})"
+        lines.append(f"| {family} | {len(members)} | {names} |")
+    lines += ["", "## 2. Relaciones por tipo (con evidencia abrible)", ""]
+    edges = sorted(graph["edges"], key=lambda e: (e["type"], e["source_name"]))
+    lines += ["| origen | tipo | destino | confianza | evidencia |", "|---|---|---|---|---|"]
+    for edge in edges:
+        lines.append(f"| {edge['source_name']} | {edge['type']} | {edge['target_name']} "
+                     f"| {edge['confidence']} | `{edge['evidence']}` |")
+    lines += ["", "## 3. Infraestructura y monetización compartida", ""]
+    ranked = sorted(inv.items(), key=lambda kv: (-len(kv[1]["artifacts"]), kv[0]))
+    lines += ["| IOC | tipo | confianza | artefactos asociados |", "|---|---|---|---|"]
+    for value, entry in ranked[:25]:
+        arts = ", ".join(entry["artifacts"][:5]) or "—"
+        lines.append(f"| `{value[:70]}` | {entry['type']} | {entry['confidence']} | {arts} |")
+    lines += [
+        "",
+        "---",
+        "Informe generado pasivamente desde registro+grafo+inventario IOC. Toda relación "
+        "listada abre su evidencia en el repositorio; las de confianza indicio son "
+        "correlaciones de infraestructura, no atribución directa.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_ioc_report_md(inv: dict, generated: str | None = None) -> str:
+    """Informe IOC completo agrupado por tipo y confianza con procedencia."""
+    types: dict[str, list[tuple[str, dict]]] = {}
+    for value, entry in sorted(inv.items()):
+        types.setdefault(entry["type"], []).append((value, entry))
+    lines = [
+        "# Informe de indicadores de compromiso (IOC)",
+        "",
+        f"Generado: {generated or utcnow()} · {len(inv)} IOCs únicos, extracción pasiva de informes",
+        "",
+        "Confianza **hecho** = extraído de código o documentación primaria; "
+        "**indicio** = mención en informe. Ruido de OS/loopback y URLs truncadas filtrados.",
+        "",
+    ]
+    for kind in ("url", "dominio", "ip", "wallet", "email"):
+        items = types.get(kind, [])
+        if not items:
+            continue
+        lines += [f"## {kind} ({len(items)})", "", "| IOC | confianza | artefactos | evidencia primaria |", "|---|---|---|---|"]
+        for value, entry in items:
+            arts = ", ".join(entry["artifacts"][:4]) or "—"
+            lines.append(f"| `{value[:80]}` | {entry['confidence']} | {arts} | `{entry['first_report']}` |")
+        lines.append("")
+    lines += ["---", "Exportación machine-readable disponible en JSON/CSV/STIX 2.1 desde `/ioc/export`. "
+              "Nada fue ejecutado para producir este inventario."]
+    return "\n".join(lines) + "\n"
+
+
+def build_timeline_report_md(reg: dict, custody: list[dict], generated: str | None = None) -> str:
+    """Informe timeline unificado: adquisición/compilación de artefactos y eventos
+    de custodia ordenados. Fechas de compilación PE se etiquetan como no fiables
+    cuando el análisis estático documentó timestomping en la familia."""
+    rows: list[tuple[str, str, str]] = []
+    for art in reg.get("artifacts", []):
+        if art.get("acquired"):
+            rows.append((str(art["acquired"]), "adquisición documentada", art["name"]))
+        if art.get("pe_timestamp"):
+            rows.append((str(art["pe_timestamp"])[:19], "compilación PE (no fiable — timestomping documentado en la familia)", art["name"]))
+    for event in custody:
+        name = ""
+        details = event.get("details", {}) or {}
+        if details.get("name"):
+            name = str(details["name"])
+        elif event.get("artifact"):
+            name = "`" + str(event["artifact"])[:12] + "…`"
+        rows.append((str(event.get("ts", "")), f"custodia: {event.get('event')}", name or "—"))
+    rows.sort(key=lambda row: row[0])
+    lines = [
+        "# Informe timeline — adquisición, compilación y custodia",
+        "",
+        f"Generado: {generated or utcnow()} · {len(rows)} eventos ordenados",
+        "",
+        "| fecha/hora (UTC) | evento | artefacto |",
+        "|---|---|---|",
+    ]
+    for ts, kind, name in rows:
+        lines.append(f"| {ts} | {kind} | {name} |")
+    lines += [
+        "",
+        "---",
+        "Las fechas de adquisición provienen del registro documentado; las de compilación PE "
+        "se muestran como dato bruto y no como cronología fiable (timestomping habitual en la "
+        "familia). Los eventos de custodia son append-only con hash-chain.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def build_integrity_report_md(summary: dict, validation: dict) -> str:
     lines = [
         "# Informe de integridad y custodia del corpus",

@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (82 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (85 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,8 +29,10 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **EVD restante**: 10 tipos de informe pendientes (familia/campaña, IOC, timeline,
-   ejecutivo…), export PDF, sellado del ledger. **IOC restante**: export STIX 2.1.
+2. **EVD restante**: 7 tipos de informe pendientes (sesiones dinámicas, protocolo,
+   comparativo, ejecutivo, técnico completo, adiciones, anexos), export PDF, sellado
+   temporal externo y firma del ledger. Ya cubiertos: ficha-artefacto, integridad,
+   campaña, IOC y timeline.
 3. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
    INF/LOG, CMP (comparador — ya hay base en la comparativa Rust), UX.
 4. **Decompilación más completa de bytecode Python 3.14** si aparece una herramienta
@@ -45,7 +47,8 @@ mims.rar** (`static_analysis.analyze_rar`, visible en `/old` y fichas de contene
 **perfilado marshal WCA/kamzat** con reconstrucción `xdis` de Python 3.14 más reglas YARA
 (`WCA-MARSHAL-PROFILE-20261222.md`, `wca_python_loader.yar`) y **perfilado marshal de
 Windows_Compatibility_Agent_Host.exe** como loader anti-forense/downloader Python 3.14
-(`WCA-HOST-MARSHAL-PROFILE-20261222.md`).
+(`WCA-HOST-MARSHAL-PROFILE-20261222.md`) y **export STIX 2.1 + informes EVD** del
+inventario IOC (`/ioc/export?fmt=stix`, `/informe/campana|ioc|timeline` en MD/JSON).
 
 ## Hallazgos clave de esta sesión (para no re-descubrir)
 
@@ -75,6 +78,12 @@ Windows_Compatibility_Agent_Host.exe** como loader anti-forense/downloader Pytho
 - Robustez: nunca consultar `co_code` ni usar `dis` nativo sobre code objects Python 3.14
   cargados por marshal host 3.13; puede producir violación de acceso. Usar xdis/objetos
   portables y tratar los objetos nativos como hostiles.
+- Inventario IOC: 51 indicadores accionables tras filtrar ruido (URLs truncadas
+  editorialmente, loopback/localhost de infra simulada, dominios sin TLD). Export STIX 2.1
+  con ids deterministas uuid5, confianza numérica (hecho=85/indicio=50), provenance custom
+  x_lab_* y wallets como observable custom x-crypto-wallet.
+- Informes EVD data-driven: campaña (corpus+grafo+infra), IOC (por tipo/confianza) y
+  timeline (adquisición+compilación PE no fiable+custodia), todos MD/JSON y auditados.
 - Grafo: 32 aristas, 0 evidencias rotas. Wallet 0x880Ef418… compartido WCA↔appy.exe.
 - Integridad del corpus 52/52 verificada; custodia hash-chain operativa.
 
