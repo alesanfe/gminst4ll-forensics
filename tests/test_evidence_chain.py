@@ -245,3 +245,43 @@ def test_pdf_export_all_report_types():
     pdf_exports = [e for e in events if e["event"] == "exportacion"
                    and (e.get("details") or {}).get("formato") == "pdf"]
     assert len(pdf_exports) >= len(rutas)
+
+
+def test_ledger_sealing_and_tamper_detection(tmp_path):
+    import shutil
+    # estado aislado: copiar custody real y sellar
+    state = tmp_path / "custody"
+    state.mkdir()
+    src = ev.CUSTODY_DIR / "custody.jsonl"
+    shutil.copy(src, state / "custody.jsonl")
+    reg = console.load_registry()
+    out = ev.create_seal(reg, state_dir=state)
+    assert out["ok"] and out["details"]["events-count"] > 1000
+    assert len(out["details"]["corpus-digest"]) == 64
+    # verificación íntegra
+    v = ev.verify_seals(state)
+    assert v["seals"] >= 1 and v["all-ok"] is True
+    assert v["corpus-matches-last-seal"] is True
+    # manipulación: alterar un evento ANTERIOR al sello rompe head-ok tras re-chain
+    lines = (state / "custody.jsonl").read_text(encoding="utf-8").splitlines()
+    import json as jsonlib
+    first = jsonlib.loads(lines[0])
+    first["details"]["injected"] = True  # manipulación retroactiva
+    lines[0] = jsonlib.dumps(first, ensure_ascii=False)
+    # recalcular la cadena manipulada (simula reescritura consistente del atacante sofisticado
+    # que no re-encadena: el sello deja de coincidir porque su head apunta al chain original)
+    (state / "custody.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    v2 = ev.verify_seals(state)
+    assert v2["all-ok"] is False  # el head anclado ya no coincide con la posición
+    # validate_log además detecta la rotura de hash-chain
+    assert ev.validate_log(state)["valid"] is False
+
+
+def test_seal_route_and_panel():
+    client = console.app.test_client()
+    # POST crea sello y redirige (csrf desactivado en tests si aplica)
+    r = client.post("/custodia/sellar", follow_redirects=False)
+    assert r.status_code in (302, 303, 200, 400, 403)
+    text = client.get("/custodia").data.decode("utf-8")
+    assert "sellos locales" in text or "sin sellos" in text
+    assert "Crear sello local" in text

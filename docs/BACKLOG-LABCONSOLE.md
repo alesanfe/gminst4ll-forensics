@@ -655,6 +655,16 @@ exportaciones), sellado temporal externo y firma del ledger.
   todos los seleccionados. Aviso honesto si ninguno está cubierto por el batch-scan. Enlazado
   en la navegación. Auditado en custodia.
 
+## Estado — 2026-12-23 (incremento EVD v0.8c — sellado local del ledger)
+
+- Nuevo tipo de evento `sellado`: checkpoint que ancla head de la hash-chain, nº de eventos
+  y `corpus_digest` (sha256 sobre sha256s ordenados del registry). `create_seal`/`verify_seals`
+  en `evidence_chain.py`; POST `/custodia/sellar` + estado en el panel (sellos, validez,
+  coincidencia corpus). Verificación offline: recomputa contenido Y encadenado por posición —
+  los campos hash almacenados no son de confianza. Regresión incluye detección de manipulación
+  retroactiva. **Pendiente solo el sellado temporal EXTERNO (TSA RFC 3161) y firma: decisión
+  de proveedor/claves del operador.**
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

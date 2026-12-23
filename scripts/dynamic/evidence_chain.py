@@ -31,7 +31,7 @@ LOCK = threading.Lock()
 
 EVENT_TYPES = [
     "adquisicion", "verificacion-integridad", "acceso", "extraccion",
-    "recuperacion-cuarentena", "exportacion", "operacion",
+    "recuperacion-cuarentena", "exportacion", "operacion", "sellado",
 ]
 
 
@@ -626,6 +626,78 @@ def build_sessions_report_md(sessions: list[dict], generated: str | None = None)
         "permanece en el backlog DYN/LOG.",
     ]
     return "\n".join(lines) + "\n"
+
+
+def corpus_digest(reg: dict) -> str:
+    """Digest determinista del estado del corpus: sha256 sobre sha256s ordenados."""
+    shas = sorted(a["sha256"] for a in reg.get("artifacts", []) if a.get("sha256"))
+    return hashlib.sha256("".join(shas).encode("ascii")).hexdigest()
+
+
+def create_seal(reg: dict, state_dir: Path | None = None, actor: str = "lab-console") -> dict:
+    """Sellado local del ledger: evento checkpoint que ancla head de la hash-chain,
+    nº de eventos y digest del corpus. Verificable offline sin servicios externos —
+    el sellado temporal externo (TSA RFC 3161) queda como decisión pendiente."""
+    state = state_dir or CUSTODY_DIR
+    events = load_events(state)
+    head = events[-1]["hash"] if events else "0" * 64
+    details = {
+        "chain-head": head, "events-count": len(events),
+        "corpus-digest": corpus_digest(reg), "artifacts": len(reg.get("artifacts", [])),
+        "alcance": "sellado local interno — sin timestamping externo (pendiente decisión TSA)",
+    }
+    ok, result = append_event("sellado", None, details, state_dir=state, actor=actor)
+    if not ok:
+        return {"ok": False, "error": str(result)}
+    return {"ok": True, "seal": result, "details": details}
+
+
+def verify_seals(state_dir: Path | None = None, registry_path: Path | None = None) -> dict:
+    """Verifica los sellos: el head anclado debe coincidir con el hash del evento en
+    la posición events-count-1 de la cadena actual, y el corpus digest con el registry."""
+    state = state_dir or CUSTODY_DIR
+    events = load_events(state)
+    seals = [(i, e) for i, e in enumerate(events) if e["event"] == "sellado"]
+    # recomputar la hash-chain verificando contenido Y encadenado por posición;
+    # cualquier inconsistencia en o antes de la posición anclada invalida el sello
+    recomputed: list[str] = []
+    chain_ok_until: list[bool] = []
+    prev_declared = "0" * 64
+    consistent = True
+    for rec in events:
+        body = {k: v for k, v in rec.items() if k != "hash"}
+        digest = hashlib.sha256(canonical_json(body)).hexdigest()
+        if rec.get("hash") != digest or rec.get("prev_hash") != prev_declared:
+            consistent = False
+        recomputed.append(digest)
+        chain_ok_until.append(consistent)
+        prev_declared = str(rec.get("hash") or prev_declared)
+    checks: list[dict] = []
+    for idx, seal in seals:
+        details = seal.get("details") or {}
+        count = details.get("events-count", 0)
+        expected_head = details.get("chain-head", "")
+        pos_ok = 0 < count <= len(recomputed)
+        head_matches = pos_ok and recomputed[count - 1] == expected_head
+        chain_intact = pos_ok and chain_ok_until[count - 1]
+        actual_head = (recomputed[count - 1] if pos_ok else None) if (head_matches and chain_intact) else None
+        checks.append({
+            "ts": seal["ts"], "position": idx, "events-count": count,
+            "head-ok": bool(actual_head) and actual_head == expected_head,
+            "chain-head": expected_head[:16], "corpus-digest": (details.get("corpus-digest") or "")[:16],
+        })
+    try:
+        reg = load_registry(registry_path)
+        current_corpus = corpus_digest(reg)
+    except Exception:
+        current_corpus = None
+    return {
+        "seals": len(checks), "checks": checks,
+        "all-ok": bool(checks) and all(c["head-ok"] for c in checks),
+        "current-corpus-digest": current_corpus,
+        "corpus-matches-last-seal": bool(checks) and current_corpus is not None
+        and checks[-1]["corpus-digest"] == current_corpus[:16],
+    }
 
 
 def build_technical_report_md(reg: dict, graph: dict, inv: dict, scan: dict, catalog: dict,

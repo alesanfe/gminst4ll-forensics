@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (108 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (110 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,7 +29,7 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **EVD restante**: solo sellado temporal externo y firma del ledger. Los
+2. **EVD restante**: solo sellado temporal EXTERNO (TSA) y firma del ledger — el sellado local verificable ya está hecho. Los
    **12/12 tipos de informe** están cubiertos en MD/JSON/**PDF** (`?fmt=pdf`,
    renderer propio con reportlab, sha256 del fuente en el pie).
 3. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),

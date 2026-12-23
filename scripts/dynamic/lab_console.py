@@ -1405,6 +1405,15 @@ def custodia():
                     f"<td><small>{str(event.get('hash', ''))[:16]}…</small></td></tr>")
     opts = "".join(f"<option {'selected' if t == event_filter else ''}>{t}</option>"
                    for t in [""] + evidence.EVENT_TYPES)
+    seals = evidence.verify_seals()
+    if seals["seals"]:
+        last = seals["checks"][-1]
+        estado = "válidos" if seals["all-ok"] else "¡MANIPULACIÓN DETECTADA!"
+        corpus_txt = "corpus coincide con el último sello" if seals["corpus-matches-last-seal"] else "corpus modificado desde el último sello"
+        seal_html = (f"<p class='fld'>sellos locales: <strong>{seals['seals']}</strong> ({estado}) · último {html.escape(last['ts'][:19])} "
+                     f"anclando {last['events-count']} eventos · {corpus_txt} · sin timestamping externo (TSA pendiente)</p>")
+    else:
+        seal_html = "<p class='fld'>sin sellos todavía — el botón crea un checkpoint verificable del ledger+corpus</p>"
     body = f"""<section><h2>Cadena de custodia</h2>
 <p>Ledger append-only con hash-chain — {validation['count']} entradas · estado:
 <b class='{state_class}'>{state_text}</b> · último hash <small>{str(validation.get('last_hash') or '—')[:24]}…</small></p>
@@ -1419,6 +1428,8 @@ cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separ
 <a href='/informe/adiciones'>adiciones</a> · <a href='/informe/anexos'>anexos</a> — cada uno en MD, JSON (`?fmt=json`) y PDF (`?fmt=pdf`), auditados en custodia.
 Reverificar re-hashea el corpus y registra el resultado.</p>
 <form method=post action='/custodia/verificar' style='margin-bottom:10px'>{csrf_input()}<button>Reverificar integridad del corpus</button></form>
+<form method=post action='/custodia/sellar' style='margin-bottom:10px'>{csrf_input()}<button>Crear sello local del ledger</button></form>
+{seal_html}
 <form method=get style='display:flex;gap:8px;margin-bottom:8px'>
 <select name=evento><option value=''>evento…</option>{opts}</select>
 <input name=q value='{html.escape(q)}' placeholder='buscar sha/nombre/detalle' style='flex:2'><button>filtrar</button></form>
@@ -1426,6 +1437,14 @@ Reverificar re-hashea el corpus y registra el resultado.</p>
 {''.join(rows) or "<tr><td colspan=6 class='empty'>sin eventos</td></tr>"}</table>
 {f"<p class='fld'>mostrando {len(shown)} de {len(events)} eventos filtrados</p>" if len(events) > len(shown) else ""}</section>"""
     return page(body)
+
+
+@app.route("/custodia/sellar", methods=["POST"])
+def custodia_sellar():
+    from flask import redirect
+    reg = load_registry()
+    result = evidence.create_seal(reg)
+    return redirect("/custodia")
 
 
 @app.route("/custodia/verificar", methods=["POST"])
