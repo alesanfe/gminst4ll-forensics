@@ -535,6 +535,18 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
 - Regresión: `test_pdf_export_all_report_types` — unidades del renderer + magic bytes,
   tamaño mínimo y content-type en las 12 rutas + registro en custodia. Suite: 88 tests.
 
+## Estado — 2026-12-23 (incremento LOG v0.7q — FASE 13 primer corte)
+
+- **Ingesta pasiva de telemetría Sysmon** en `scripts/dynamic/dyn_telemetry.py`:
+  parser de exports XML concatenados (raíz sintética), normalización de eventos
+  (id/ts/data), resumen por fichero: conteos por tipo (nombres EID 1-26), top procesos,
+  destinos IP/host, DNS, registro y rango temporal. 14 exports reales ingeridos.
+- Vista `/dyn/sysmon` en HTML + export MD/JSON/PDF auditado en custodia.
+- Regresión: `tests/test_dyn_telemetry.py` (3 tests: ingesta real, rutas, normalización).
+
+Pendiente LOG: correlación req/resp, búsqueda global de logs, ingesta EVTX/pcap frames,
+integración del resumen Sysmon en fichas de artefacto.
+
 Pendiente dentro de EVD: sellado temporal externo y firma del ledger (todo lo demás
 completo: custodia hash-chain, 12/12 informes MD/JSON/PDF, STIX 2.1).
 

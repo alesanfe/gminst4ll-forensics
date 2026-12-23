@@ -41,6 +41,7 @@ import ioc_inventory as iocinv
 import lab_isolation as isolation
 import lab_workspace as workspace
 import old_workspace as oldws
+import dyn_telemetry as dyntel
 import pulsar_catalog as pulsar
 import static_analysis as stan
 import windate_analysis as windate
@@ -1716,6 +1717,45 @@ def informe_sesiones():
         return _report_response({"generated": now, "tipo": "sesiones-dinamicas", "sessions": sessions},
                                 fmt, "informe-sesiones")
     return _report_response(evidence.build_sessions_report_md(sessions, now), fmt, "informe-sesiones")
+
+@app.route("/dyn/sysmon")
+def dyn_sysmon():
+    fmt = request.args.get("fmt", "html")
+    sessions = dyntel.ingest_sysmon()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "telemetria-sysmon", "formato": fmt, "ficheros": len(sessions),
+    })
+    if fmt == "json":
+        return _report_response({"generated": evidence.utcnow(), "tipo": "telemetria-sysmon",
+                                 "sessions": sessions}, "json", "telemetria-sysmon")
+    if fmt in ("md", "pdf"):
+        lines = ["# Telemetría Sysmon — ingesta pasiva de evidencia capturada", "",
+                 f"Generado: {evidence.utcnow()} · {len(sessions)} exports Sysmon", ""]
+        for sess in sessions:
+            lines += [f"## `{sess['file']}`", "",
+                      f"- eventos: **{sess['total']}** ({(sess['ts_first'] or '?')[:19]} → {(sess['ts_last'] or '?')[:19]})",
+                      "- por tipo: " + ", ".join(f"{k}×{v}" for k, v in list(sess["by_type"].items())[:8]),
+                      ""]
+            if sess["top_processes"]:
+                lines.append("- procesos: " + ", ".join(f"{n}×{c}" for n, c in sess["top_processes"][:6]))
+            if sess["top_dns"]:
+                lines.append("- DNS: " + ", ".join(f"{n}×{c}" for n, c in sess["top_dns"][:6]))
+            if sess["top_dest_ips"]:
+                lines.append("- destinos: " + ", ".join(f"{n}×{c}" for n, c in sess["top_dest_ips"][:6]))
+            lines.append("")
+        return _report_response(chr(10).join(lines) + chr(10), fmt, "telemetria-sysmon")
+    rows = "".join(
+        f"<tr><td><code>{sess['file']}</code></td><td>{sess['total']}</td>"
+        f"<td>{(sess['ts_first'] or '?')[:19]} → {(sess['ts_last'] or '?')[:19]}</td>"
+        f"<td>{', '.join(f'{k}×{v}' for k, v in list(sess['by_type'].items())[:5])}</td>"
+        f"<td>{', '.join(n for n, _ in sess['top_processes'][:4])}</td></tr>"
+        for sess in sessions)
+    body = f"""<section><h2>Telemetría Sysmon — ingesta pasiva</h2>
+<p>{len(sessions)} exports XML ingeridos · export: <a href='/dyn/sysmon?fmt=md'>MD</a> ·
+<a href='/dyn/sysmon?fmt=json'>JSON</a> · <a href='/dyn/sysmon?fmt=pdf'>PDF</a></p>
+<table><tr><th>archivo</th><th>eventos</th><th>rango UTC</th><th>tipos principales</th><th>procesos top</th></tr>
+{rows or "<tr><td colspan=5 class='empty'>sin exports sysmon</td></tr>"}</table></section>"""
+    return page(body)
 
 
 @app.route("/informe/tecnico")
