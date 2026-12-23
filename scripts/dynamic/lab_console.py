@@ -1784,6 +1784,14 @@ def dyn_logs():
         f"<tr><td><code>{html.escape(r['session'])}</code></td><td><code>{html.escape(r['file'].split('/')[-1])}</code></td>"
         f"<td>{r['line']}</td><td><code>{html.escape(r['text'])}</code></td></tr>"
         for r in out["results"])
+    err_section = ""
+    if not q:
+        repeated = dyntel.find_repeated_errors()
+        err_section = ("<h3>Errores repetidos en la telemetría (patrones normalizados)</h3>"
+                       "<table><tr><th>nº</th><th>patrón</th><th>sesiones</th></tr>" + "".join(
+                           f"<tr><td>{r['count']}</td><td><code>{html.escape(r['pattern'][:120])}</code></td>"
+                           f"<td><small>{html.escape(', '.join(r['sessions']))}</small></td></tr>"
+                           for r in repeated[:15]) + "</table>")
     body = f"""<section><h2>Búsqueda en telemetría textual dinámica</h2>
 <p>Búsqueda pasiva línea a línea sobre los logs/exports capturados en la VM aislada
 (txt/log/jsonl/csv/md/json; XML excluido —Sysmon tiene vista propia en <a href='/dyn/sysmon'>/dyn/sysmon</a>).</p>
@@ -1792,6 +1800,7 @@ def dyn_logs():
 <button>buscar</button></form>
 {f"<p><strong>{len(out['results'])}</strong> coincidencias en {out['scanned']} ficheros escaneados ({out['skipped']} omitidos por tamaño) · <a href='/dyn/logs?q={html.escape(q)}&fmt=json'>JSON</a></p>" if q else ""}
 {f"<table><tr><th>sesión</th><th>fichero</th><th>línea</th><th>contenido</th></tr>{rows}</table>" if out["results"] else ""}
+{err_section}
 </section>"""
     return page(body)
 

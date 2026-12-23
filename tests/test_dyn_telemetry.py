@@ -169,3 +169,20 @@ def test_decode_pcap_conversations_real_and_route():
     client = console.app.test_client()
     html = client.get('/dyn/capturas').data.decode('utf-8')
     assert 'conversaciones' in html and 'TCP' in html
+
+
+def test_find_repeated_errors_unit_and_view():
+    rows = dyntel.find_repeated_errors()
+    assert len(rows) > 10  # patrones reales en la telemetría
+    top = rows[0]
+    assert top['count'] >= 5 and top['sessions'] and top['example']
+    # normalización: dígitos colapsados en los patrones
+    assert not any('2026' in r['pattern'] for r in rows)
+    # diverter fakenet documentado como error recurrente real
+    assert any('diverter' in r['pattern'] for r in rows)
+    # vista: visible sin query, oculta con query
+    client = console.app.test_client()
+    blank = client.get('/dyn/logs').data.decode('utf-8')
+    assert 'Errores repetidos' in blank and 'diverter' in blank
+    searched = client.get('/dyn/logs?q=schtasks').data.decode('utf-8')
+    assert 'Errores repetidos' not in searched

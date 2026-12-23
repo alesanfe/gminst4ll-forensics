@@ -632,6 +632,16 @@ exportaciones), sellado temporal externo y firma del ledger.
 - Navegación principal ampliada: buscar, comparar, sysmon, capturas, telemetría — las vistas
   de los últimos incrementos ya no son huérfanas.
 
+## Estado — 2026-12-23 (incremento LOG v0.7z — errores repetidos)
+
+- `find_repeated_errors` en `dyn_telemetry.py`: normalización de líneas (timestamps, hex,
+  números y espacios colapsados) y recuento de recurrencias de líneas error/fail/denied/
+  exception con procedencia por sesión. Cacheado 600 s.
+- `/dyn/logs` sin query muestra el ranking: diverter fakenet 46×, excepciones PowerShell
+  22×, httplistener msa_deviceticket 18× — ruido operativo de la infra simulada documentado
+  y distinguible de fallos de muestras.
+- Con esto quedan cubiertos los ítems LOG citados en la fase salvo correlación req/resp y EVTX.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

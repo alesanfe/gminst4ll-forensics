@@ -311,3 +311,63 @@ def decode_pcap_conversations(path: Path, max_packets: int = 200000) -> dict:
             'conversations': top, 'unique_conversations': len(convs),
             'top_hosts': hosts.most_common(10)}
 
+ERROR_KEYWORDS = ('error', 'fail', 'denied', 'exception', 'cannot', 'unable', 'refused')
+
+
+REPEATED_ERRORS_CACHE: dict = {'ts': 0.0, 'data': None}
+
+
+def find_repeated_errors(dyn_root: Path | None = None, max_file_bytes: int = 8 * 1024 * 1024,
+                         min_count: int = 5, max_files: int = 400, max_age: int = 600) -> list[dict]:
+    """Errores repetidos en telemetría textual: normaliza líneas (sin timestamps,
+    rutas ni números) y cuenta recurrencias con procedencia. LOG: errores repetidos."""
+    import re
+    import time
+    if dyn_root is None:
+        now = time.time()
+        if REPEATED_ERRORS_CACHE['data'] is not None and now - REPEATED_ERRORS_CACHE['ts'] < max_age:
+            return REPEATED_ERRORS_CACHE['data']
+    root = dyn_root or DYN
+    patterns: dict[str, dict] = {}
+    if not root.exists():
+        return []
+    scanned = 0
+    for file in sorted(root.rglob('*')):
+        if scanned >= max_files:
+            break
+        if not file.is_file() or file.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        try:
+            size = file.stat().st_size
+        except OSError:
+            continue
+        if size == 0 or size > max_file_bytes:
+            continue
+        scanned += 1
+        try:
+            lines = file.read_text(encoding='utf-8', errors='replace').splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            low = line.lower()
+            if not any(k in low for k in ERROR_KEYWORDS):
+                continue
+            norm = re.sub(r'\d{4}[-/]\d{2}[-/]\d{2}[T ][\d:.]+Z?', '', low)
+            norm = re.sub(r'0x[0-9a-f]+', '0x…', norm)
+            norm = re.sub(r'\d+', 'N', norm)
+            norm = re.sub(r'\s+', ' ', norm).strip()[:160]
+            if len(norm) < 20:
+                continue
+            entry = patterns.setdefault(norm, {'count': 0, 'sources': set(), 'example': line.strip()[:200]})
+            entry['count'] += 1
+            entry['sources'].add(file.parent.name)
+    rows = [
+        {'pattern': pat, 'count': e['count'], 'sessions': sorted(e['sources'])[:6], 'example': e['example']}
+        for pat, e in patterns.items() if e['count'] >= min_count
+    ]
+    rows.sort(key=lambda r: -r['count'])
+    if dyn_root is None:
+        REPEATED_ERRORS_CACHE['data'] = rows
+        REPEATED_ERRORS_CACHE['ts'] = time.time()
+    return rows
+
