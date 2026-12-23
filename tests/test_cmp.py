@@ -25,7 +25,7 @@ def test_cmp_same_payload_verdict():
 def test_cmp_related_and_distinct():
     client = console.app.test_client()
     host = _byname('Windows_Compatibility_Agent_Host.exe')
-    wca = _byname('Windows_Compatibility_Agent.exe')
+    wca = _byname('Windows Compatibility Agent.exe')
     text = client.get(f"/cmp?a={host['sha256']}&b={wca['sha256']}").data.decode('utf-8')
     assert 'relacionados en grafo' in text and 'descarga-a' in text
     # mismo artefacto en ambos lados
