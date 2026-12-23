@@ -665,6 +665,13 @@ exportaciones), sellado temporal externo y firma del ledger.
   retroactiva. **Pendiente solo el sellado temporal EXTERNO (TSA RFC 3161) y firma: decisión
   de proveedor/claves del operador.**
 
+## Estado — 2026-12-23 (incremento INF v0.8d — inventario de infraestructura)
+
+- `/infra`: inventario honesto de la superficie del lab — la consola es el único servicio:
+  bind loopback, gate LAB-017, nº de rutas, superficie por prefijo, ficheros de estado
+  (custodia, registry, aislamiento) con existencia/tamaño. Documentado que no hay más
+  servicios de red que inventariar — la VM se gestiona externamente. Enlazada en navegación.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

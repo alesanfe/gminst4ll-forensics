@@ -39,3 +39,19 @@ def test_nav_has_new_sections():
     text = client.get('/').data.decode('utf-8')
     for link in ('/buscar', '/cmp', '/dyn/sysmon', '/dyn/capturas', '/dyn/logs'):
         assert link in text
+
+
+def test_infra_panel_inventory():
+    client = console.app.test_client()
+    r = client.get('/infra')
+    assert r.status_code == 200
+    text = r.data.decode('utf-8')
+    assert 'Infraestructura del laboratorio' in text
+    assert 'Superficie de rutas' in text and 'Ficheros de estado' in text
+    assert 'loopback' in text  # documentación del bind obligatorio
+    # rutas propias inventariadas
+    assert '/cmp' in text and '/dyn' in text
+    # ficheros de custodia/registry presentes en el inventario
+    assert 'custody.jsonl' in text and 'registry.json' in text
+    # enlazada en navegación
+    assert '/infra' in client.get('/').data.decode('utf-8')

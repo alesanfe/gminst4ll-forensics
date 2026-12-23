@@ -576,7 +576,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/infra>infra</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -2135,6 +2135,56 @@ def cmp_multi():
 <h3>Strings de interés comunes a todos ({len(shared_str)})</h3><ul>{str_html}</ul>
 <h3>Funciones comunes a todos ({len(shared_fn)})</h3><ul>{fn_html}</ul>
 <h3>IOCs comunes a todos ({len(shared_iocs)})</h3><ul>{ioc_html}</ul>
+</section>"""
+    return page(body)
+
+
+@app.route("/infra")
+def infra_panel():
+    """INF primer corte: inventario de la superficie del laboratorio.
+
+    La única infraestructura del lab es esta consola (loopback) más los ficheros
+    de estado derivados — se documenta honestamente ese alcance."""
+    routes: dict[str, list[str]] = {}
+    for rule in app.url_map.iter_rules():
+        if rule.endpoint == "static":
+            continue
+        prefix = "/" + str(rule.rule).strip("/").split("/")[0] if str(rule.rule) != "/" else "/"
+        routes.setdefault(prefix, []).append(str(rule.rule))
+    rows = "".join(
+        f"<tr><td><code>{html.escape(prefix)}</code></td><td>{len(group)}</td>"
+        f"<td><small>{html.escape(', '.join(sorted(group)[:6]))}{'…' if len(group) > 6 else ''}</small></td></tr>"
+        for prefix, group in sorted(routes.items()))
+    state_files = []
+    for candidate in [LOCAL_STATE / "isolation_status.json", LOCAL_STATE / "isolation_audit.jsonl",
+                      REPO / "derived" / "lab" / "custody" / "custody.jsonl",
+                      REPO / "derived" / "lab" / "console" / "registry.json"]:
+        state_files.append({
+            "path": str(candidate.relative_to(REPO)).replace("\\", "/") if candidate.is_relative_to(REPO) else str(candidate),
+            "exists": candidate.exists(),
+            "bytes": candidate.stat().st_size if candidate.exists() else 0,
+        })
+    state_rows = "".join(
+        f"<tr><td><code>{html.escape(f['path'])}</code></td><td>{'sí' if f['exists'] else 'no'}</td><td>{f['bytes']:,}</td></tr>"
+        for f in state_files)
+    try:
+        status = isolation.load_status() if hasattr(isolation, "load_status") else {}
+    except Exception:
+        status = {}
+    gate = html.escape(str(status.get("status", "desconocido")))
+    body = f"""<section><h2>Infraestructura del laboratorio — inventario</h2>
+<p>Alcance honesto: la única infraestructura de análisis es esta consola (bind
+<code>{html.escape(CONSOLE_HOST)}</code>) más los ficheros de estado derivados y la VM aislada
+(gestionada externamente). No hay servicios de red adicionales que inventariar.</p>
+<h3>Servicio consola</h3>
+<table><tr><th>propiedad</th><th>valor</th></tr>
+<tr><td>bind</td><td><code>{html.escape(CONSOLE_HOST)}</code> (loopback obligatorio salvo --allow-remote)</td></tr>
+<tr><td>gate aislamiento LAB-017</td><td>{gate}</td></tr>
+<tr><td>rutas registradas</td><td>{sum(len(g) for g in routes.values())}</td></tr></table>
+<h3>Superficie de rutas por prefijo</h3>
+<table><tr><th>prefijo</th><th>nº</th><th>rutas</th></tr>{rows}</table>
+<h3>Ficheros de estado</h3>
+<table><tr><th>ruta</th><th>existe</th><th>bytes</th></tr>{state_rows}</table>
 </section>"""
     return page(body)
 
