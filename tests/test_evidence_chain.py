@@ -167,3 +167,48 @@ def test_executive_protocol_comparative_sessions_reports():
     events = ev.load_events()
     tipos = {(e.get("details") or {}).get("tipo-informe") for e in events if e["event"] == "exportacion"}
     assert {"ejecutivo", "protocolo", "comparativo", "sesiones-dinamicas"} <= tipos
+
+
+def test_technical_adiciones_anexos_reports():
+    client = console.app.test_client()
+    # técnico: compendio data-driven con cadena de ataque y matriz de capacidades
+    md = client.get("/informe/tecnico")
+    assert md.status_code == 200 and "text/markdown" in md.content_type
+    text = md.data.decode("utf-8")
+    assert "Cadena de ataque reconstruida" in text
+    assert "Perfil técnico por familia" in text and "Matriz de capacidades agregada" in text
+    assert "antiforensic-temp-prefetch-wipe" in text
+    assert "descarga-a" in text
+    payload = json.loads(client.get("/informe/tecnico?fmt=json").data)
+    assert len(payload["attack_chain"]) == 8
+    assert "process-kill-cleanup" in payload["capability_matrix"]
+    assert payload["pulsar_summary"]["total"] == 126
+    # adiciones: errata parseada + informes datados post-baseline
+    md_a = client.get("/informe/adiciones")
+    assert md_a.status_code == 200
+    text_a = md_a.data.decode("utf-8")
+    assert "Errata aplicada" in text_a and "E1" in text_a and "E10" in text_a
+    assert "Adiciones al expediente" in text_a
+    assert "WCA-HOST-MARSHAL-PROFILE-20261222.md" in text_a
+    payload_a = json.loads(client.get("/informe/adiciones?fmt=json").data)
+    assert len(payload_a["errata"]) == 10
+    assert all(e["id"].startswith("E") and e["correction"] for e in payload_a["errata"])
+    dated = [r for r in payload_a["reports"] if r["date"] and r["date"] > "2026-12-16"]
+    assert len(dated) >= 15  # la investigación activa añadió informes tras la v2
+    # anexos: tablas de referencia completas
+    md_x = client.get("/informe/anexos")
+    assert md_x.status_code == 200
+    text_x = md_x.data.decode("utf-8")
+    for needle in ("Anexo A", "Anexo B", "Anexo C", "Anexo D"):
+        assert needle in text_x
+    assert "WCA_Host_AntiForensics_Downloader" in text_x
+    assert "adquisicion" in text_x
+    payload_x = json.loads(client.get("/informe/anexos?fmt=json").data)
+    assert len(payload_x["artifacts"]) == 52
+    assert len(payload_x["detections"]["yara"]) >= 3
+    assert len(payload_x["detections"]["sigma"]) >= 25
+    assert payload_x["custody"]["valid"] is True
+    # custodia registra los tres tipos
+    events = ev.load_events()
+    tipos = {(e.get("details") or {}).get("tipo-informe") for e in events if e["event"] == "exportacion"}
+    assert {"tecnico", "adiciones", "anexos"} <= tipos

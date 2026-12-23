@@ -1414,7 +1414,8 @@ cuarentena y exportaciones. Las acciones dinámicas viven en la auditoría separ
 <a href='/informe/integridad'>integridad</a> · <a href='/informe/campana'>campaña</a> ·
 <a href='/informe/ioc'>ioc</a> · <a href='/informe/timeline'>timeline</a> ·
 <a href='/informe/protocolo'>protocolo</a> · <a href='/informe/comparativo'>comparativo</a> ·
-<a href='/informe/sesiones'>sesiones</a> — cada uno en MD y JSON (`?fmt=json`), auditados en custodia.
+<a href='/informe/sesiones'>sesiones</a> · <a href='/informe/tecnico'>técnico</a> ·
+<a href='/informe/adiciones'>adiciones</a> · <a href='/informe/anexos'>anexos</a> — cada uno en MD y JSON (`?fmt=json`), auditados en custodia.
 Reverificar re-hashea el corpus y registra el resultado.</p>
 <form method=post action='/custodia/verificar' style='margin-bottom:10px'>{csrf_input()}<button>Reverificar integridad del corpus</button></form>
 <form method=get style='display:flex;gap:8px;margin-bottom:8px'>
@@ -1710,6 +1711,74 @@ def informe_sesiones():
         return _report_response({"generated": now, "tipo": "sesiones-dinamicas", "sessions": sessions},
                                 fmt, "informe-sesiones")
     return _report_response(evidence.build_sessions_report_md(sessions, now), fmt, "informe-sesiones")
+
+
+@app.route("/informe/tecnico")
+def informe_tecnico():
+    fmt = request.args.get("fmt", "md")
+    reg = load_registry()
+    graph = get_graph()
+    inv = get_iocs()
+    scan = get_pyi_batch()
+    catalog = get_pulsar_catalog()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {"tipo-informe": "tecnico", "formato": fmt})
+    if fmt == "json":
+        payload = {
+            "generated": now, "tipo": "tecnico",
+            "attack_chain": [{"source": e["source_name"], "target": e["target_name"],
+                              "confidence": e["confidence"], "evidence": e["evidence"]}
+                             for e in graph["edges"] if e["type"] == "descarga-a"],
+            "capability_matrix": {cap: sorted({f"{r['artifact']}::{r['entry']}" for r in scan["rows"]
+                                               if cap in r.get("capabilities", [])})
+                                  for cap in sorted({c for r in scan["rows"] for c in r.get("capabilities", [])})},
+            "pulsar_summary": catalog["summary"],
+        }
+        return _report_response(payload, fmt, "informe-tecnico")
+    return _report_response(evidence.build_technical_report_md(reg, graph, inv, scan, catalog, now),
+                            fmt, "informe-tecnico")
+
+
+@app.route("/informe/adiciones")
+def informe_adiciones():
+    fmt = request.args.get("fmt", "md")
+    reports = evidence.scan_analysis_reports()
+    errata = evidence.parse_errata()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "adiciones", "formato": fmt, "errata": len(errata), "informes": len(reports),
+    })
+    if fmt == "json":
+        return _report_response({"generated": now, "tipo": "adiciones", "errata": errata, "reports": reports},
+                                fmt, "informe-adiciones")
+    return _report_response(evidence.build_adiciones_report_md(reports, errata, now), fmt, "informe-adiciones")
+
+
+@app.route("/informe/anexos")
+def informe_anexos():
+    fmt = request.args.get("fmt", "md")
+    reg = load_registry()
+    inv = get_iocs()
+    custody = evidence.load_events()
+    validation = evidence.validate_log()
+    detections = evidence.inventory_detections()
+    now = evidence.utcnow()
+    evidence.append_event("exportacion", None, {
+        "tipo-informe": "anexos", "formato": fmt, "artefactos": len(reg.get("artifacts", [])),
+    })
+    if fmt == "json":
+        payload = {
+            "generated": now, "tipo": "anexos",
+            "artifacts": [{"name": a["name"], "sha256": a["sha256"], "family": a.get("family"),
+                           "size": a.get("size"), "type": a.get("type")} for a in reg.get("artifacts", [])],
+            "detections": detections,
+            "custody": {"events": len(custody), "valid": validation.get("valid"),
+                        "by_type": {t: sum(1 for e in custody if e["event"] == t)
+                                    for t in sorted({e["event"] for e in custody})}},
+        }
+        return _report_response(payload, fmt, "informe-anexos")
+    return _report_response(evidence.build_anexos_report_md(reg, inv, custody, validation, detections, now),
+                            fmt, "informe-anexos")
 
 
 # ------------------------------------------------------------- IOC inventory

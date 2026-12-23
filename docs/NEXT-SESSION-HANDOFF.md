@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (86 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (87 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -29,10 +29,10 @@ aún no pusheados. Consola:
    restauración. Es la única vía para capturar wallets del atacante (confirmado que no
    van hardcodeadas — se obtienen en runtime). El contenedor ya está inventariado:
    `mims.rar` contiene `mims.bin` (2.201.600 bytes, datos cifrados, cabeceras visibles).
-2. **EVD restante**: 3 tipos de informe pendientes (técnico completo/compendio,
-   adiciones, anexos), export PDF, sellado temporal externo y firma del ledger.
-   Ya cubiertos (9/12): ficha-artefacto, integridad, campaña, IOC, timeline, ejecutivo,
-   protocolo, comparativo y sesiones dinámicas.
+2. **EVD restante**: export PDF, sellado temporal externo y firma del ledger.
+   Los **12/12 tipos de informe** quedaron cubiertos en MD/JSON: ficha-artefacto,
+   integridad, campaña, IOC, timeline, ejecutivo, protocolo, comparativo, sesiones
+   dinámicas, técnico (compendio), adiciones y anexos.
 3. **Fases restantes del roadmap**: DYN-001..020 (sesiones dinámicas con telemetría),
    INF/LOG, CMP (comparador — ya hay base en la comparativa Rust), UX.
 4. **Decompilación más completa de bytecode Python 3.14** si aparece una herramienta

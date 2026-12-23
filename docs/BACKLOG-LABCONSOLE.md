@@ -503,8 +503,26 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   MD/JSON de los cuatro informes, familias comparativas, telemetría f23 y registro en
   custodia. Suite: 86 tests.
 
-Pendiente dentro de EVD: 3 tipos de informe (técnico completo/compendio, adiciones,
-anexos), exportación PDF, sellado temporal externo y firma del ledger.
+## Estado — 2026-12-23 (incremento EVD-informes v0.7o — 12/12 tipos cubiertos)
+
+- **Tres tipos de informe EVD finales — los 12 tipos objetivo quedan cubiertos**,
+  todos MD+JSON, auditados en custodia y enlazados desde `/custodia`:
+  - `/informe/tecnico` — compendio técnico data-driven: cadena de ataque reconstruida
+    desde las 8 aristas `descarga-a` verificadas, perfil por familia con capacidades del
+    batch-scan e IOCs asociados, matriz agregada de 21 capacidades, resumen del protocolo
+    Pulsar y top de infraestructura.
+  - `/informe/adiciones` — errata histórica E1–E10 parseada de
+    `docs/07_ERRATA_Y_CORRECCIONES.md` más inventario de informes de análisis incorporados
+    tras el baseline de publicación v2 (2026-12-16), con fecha extraída del nombre.
+  - `/informe/anexos` — tablas de referencia: A artefactos (52), B detecciones (11 archivos
+    YARA con nombres de regla + 28 Sigma), C IOCs completos por tipo, D estadísticas de
+    custodia con estado del hash-chain.
+- Regresión: `test_technical_adiciones_anexos_reports`. Suite: 87 tests.
+
+Pendiente dentro de EVD: exportación PDF, sellado temporal externo y firma del ledger.
+Los 12 tipos de informe quedan completos en MD/JSON.
+
+
 
 Pendiente dentro de EVD/IOC: 7 tipos de informe (sesiones dinámicas, protocolo,
 comparativo, ejecutivo, técnico completo, adiciones, anexos), exportación PDF,

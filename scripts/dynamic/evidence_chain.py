@@ -628,6 +628,263 @@ def build_sessions_report_md(sessions: list[dict], generated: str | None = None)
     return "\n".join(lines) + "\n"
 
 
+def build_technical_report_md(reg: dict, graph: dict, inv: dict, scan: dict, catalog: dict,
+                              generated: str | None = None) -> str:
+    """Compendio técnico data-driven: cadena de ataque reconstruida, perfiles por
+    familia con capacidades del batch-scan, matriz de capacidades y protocolo."""
+    lines = [
+        "# Informe técnico completo — compendio del análisis pasivo",
+        "",
+        f"Generado: {generated or utcnow()} · compendio data-driven de corpus, grafo, batch-scan y catálogo",
+        "",
+        "## Cadena de ataque reconstruida (relaciones `descarga-a` verificadas)",
+        "",
+    ]
+    downloads = [e for e in graph["edges"] if e["type"] == "descarga-a"]
+    if downloads:
+        lines += ["| etapa | descarga | evidencia |", "|---:|---|---|"]
+        for i, edge in enumerate(sorted(downloads, key=lambda e: (e["source_name"], e["target_name"])), 1):
+            lines.append(f"| {i} | `{edge['source_name']}` → `{edge['target_name']}` "
+                         f"({edge['confidence']}) | {edge['evidence']} |")
+    else:
+        lines.append("Sin relaciones de descarga documentadas en el grafo.")
+    lines += [
+        "",
+        "## Perfil técnico por familia",
+        "",
+        "| familia | artefactos | capacidades observadas (batch-scan) | IOCs asociados |",
+        "|---|---:|---|---:|",
+    ]
+    artifacts = reg.get("artifacts", [])
+    families: dict[str, list[dict]] = {}
+    for art in artifacts:
+        families.setdefault(art.get("family") or "sin-clasificar", []).append(art)
+    caps_by_artifact: dict[str, set] = {}
+    for row in scan["rows"]:
+        caps_by_artifact.setdefault(row["artifact"], set()).update(row.get("capabilities", []))
+    art_family = {a["name"]: a.get("family") or "sin-clasificar" for a in artifacts}
+    iocs_by_family: dict[str, set] = {}
+    for value, entry in inv.items():
+        for art in entry.get("artifacts", []):
+            fam = art_family.get(art)
+            if fam:
+                iocs_by_family.setdefault(fam, set()).add(value)
+    for fam in sorted(families):
+        members = families[fam]
+        caps: set = set()
+        for member in members:
+            caps |= caps_by_artifact.get(member["name"], set())
+        caps_txt = ", ".join(sorted(caps)[:8]) or "—"
+        lines.append(f"| {fam} | {len(members)} | {caps_txt} | {len(iocs_by_family.get(fam, set()))} |")
+    lines += [
+        "",
+        "## Matriz de capacidades agregada (entradas type-'s' desenvueltas)",
+        "",
+        "| capacidad | entradas |",
+        "|---|---|",
+    ]
+    cap_matrix: dict[str, list[str]] = {}
+    for row in scan["rows"]:
+        for cap in row.get("capabilities", []):
+            cap_matrix.setdefault(cap, []).append(f"{row['artifact']}::{row['entry']}")
+    for cap in sorted(cap_matrix, key=lambda c: (-len(cap_matrix[c]), c)):
+        lines.append(f"| `{cap}` | {', '.join(sorted(cap_matrix[cap]))} |")
+    summary = catalog["summary"]
+    lines += [
+        "",
+        "## Protocolo C2 Pulsar (resumen — detalle en `/informe/protocolo`)",
+        "",
+        f"- mensajes documentados: **{summary['total']}** "
+        f"(s→c {summary.get('server_to_client', '—')}, c→s {summary.get('client_to_server', '—')}, "
+        f"bidireccionales {summary.get('bidirectional', '—')})",
+        f"- con evidencia dinámica en frames: {summary.get('observed', '—')} · fixtures: {summary.get('fixtures', '—')}",
+        "",
+        "## Infraestructura y monetización (top por artefactos asociados)",
+        "",
+        "| IOC | tipo | artefactos |",
+        "|---|---|---:|",
+    ]
+    for value, entry in sorted(inv.items(), key=lambda kv: (-len(kv[1]["artifacts"]), kv[0]))[:15]:
+        lines.append(f"| `{value}` | {entry['type']} | {len(entry['artifacts'])} |")
+    lines += [
+        "",
+        "---",
+        "Compendio íntegramente derivado del registro, el grafo de campaña, el batch-scan "
+        "pasivo y el catálogo Pulsar; cualquier cifra es reproducible desde esas fuentes.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def scan_analysis_reports(analysis_dir: Path | None = None) -> list[dict]:
+    """Inventario de informes de análisis con fecha extraída del sufijo del nombre."""
+    import re
+    root = analysis_dir or (REPO / "reports" / "analysis")
+    rows: list[dict] = []
+    if not root.exists():
+        return rows
+    for file in sorted(root.glob("*.md")):
+        match = re.search(r"(\d{8})\.md$", file.name)
+        date = f"{match.group(1)[:4]}-{match.group(1)[4:6]}-{match.group(1)[6:]}" if match else None
+        rows.append({"file": file.name, "date": date, "bytes": file.stat().st_size})
+    rows.sort(key=lambda row: (row["date"] or "0000-00-00", row["file"]))
+    return rows
+
+
+def parse_errata(errata_path: Path | None = None) -> list[dict]:
+    """Extrae las entradas E<n> de la tabla de errata histórica."""
+    import re
+    path = errata_path or (REPO / "docs" / "07_ERRATA_Y_CORRECCIONES.md")
+    entries: list[dict] = []
+    if not path.exists():
+        return entries
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in line.split("|")]
+        if len(cells) >= 5 and re.fullmatch(r"E\d+", cells[1]):
+            entries.append({
+                "id": cells[1], "original": re.sub(r"~~", "", cells[2])[:140],
+                "correction": re.sub(r"~~", "", cells[3])[:200], "evidence": cells[4][:120],
+            })
+    return entries
+
+
+def build_adiciones_report_md(reports: list[dict], errata: list[dict], generated: str | None = None) -> str:
+    """Informe de adiciones y correcciones data-driven: errata aplicada con evidencia
+    más los informes de análisis incorporados al expediente tras la publicación v2."""
+    baseline = "2026-12-16"
+    additions = [row for row in reports if row["date"] and row["date"] > baseline]
+    undated = [row for row in reports if not row["date"]]
+    lines = [
+        "# Informe de adiciones y correcciones del expediente",
+        "",
+        f"Generado: {generated or utcnow()} · baseline de publicación v2: {baseline}",
+        "",
+        "## Errata aplicada (histórica, con evidencia)",
+        "",
+        f"Entradas E1–E{len(errata)} extraídas de `docs/07_ERRATA_Y_CORRECCIONES.md` "
+        "(documento histórico superseded; las limitaciones vigentes están en "
+        "`reports/publication/10-LIMITACIONES-Y-PREGUNTAS.md`).",
+        "",
+        "| # | afirmación original | corrección aplicada |",
+        "|---|---|---|",
+    ]
+    for entry in errata:
+        original = entry["original"].replace("|", "/")
+        correction = entry["correction"].replace("|", "/")
+        lines.append(f"| {entry['id']} | {original}… | {correction}… |")
+    lines += [
+        "",
+        "## Adiciones al expediente tras la publicación v2",
+        "",
+        f"Informes de análisis datados después del baseline ({len(additions)} de "
+        f"{len(reports)} totales en `reports/analysis/`):",
+        "",
+        "| fecha | informe | bytes |",
+        "|---|---|---:|",
+    ]
+    for row in additions:
+        lines.append(f"| {row['date']} | `{row['file']}` | {row['bytes']:,} |")
+    lines += [
+        "",
+        f"Informes sin fecha en el nombre: {len(undated)} "
+        f"({', '.join(row['file'] for row in undated[:6])}{'…' if len(undated) > 6 else ''}).",
+        "",
+        "---",
+        "Las adiciones reflejan la evolución verificada del expediente: cada informe "
+        "posterior documenta hallazgos nuevos o correcciones con su evidencia primaria.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def inventory_detections(detection_root: Path | None = None) -> dict:
+    """Inventario de reglas de detección del repositorio con conteo de reglas YARA."""
+    import re
+    root = detection_root or (REPO / "detection")
+    result: dict[str, list] = {"yara": [], "sigma": []}
+    yara_dir = root / "yara"
+    if yara_dir.exists():
+        for file in sorted(yara_dir.glob("*.yar")):
+            text = file.read_text(encoding="utf-8", errors="replace")
+            names = re.findall(r"rule\s+(\w+)", text)
+            result["yara"].append({"file": file.name, "rules": len(names), "names": names})
+    sigma_dir = root / "sigma"
+    if sigma_dir.exists():
+        for file in sorted(sigma_dir.glob("*.yml")):
+            result["sigma"].append({"file": file.name})
+    return result
+
+
+def build_anexos_report_md(reg: dict, inv: dict, custody: list[dict], validation: dict,
+                           detections: dict, generated: str | None = None) -> str:
+    """Anexos de referencia data-driven: tabla completa de artefactos, inventario de
+    detecciones, IOCs por tipo y estadísticas de custodia."""
+    artifacts = sorted(reg.get("artifacts", []), key=lambda a: (a.get("family") or "", a["name"]))
+    lines = [
+        "# Anexos del expediente — tablas de referencia",
+        "",
+        f"Generado: {generated or utcnow()}",
+        "",
+        "## Anexo A — artefactos registrados",
+        "",
+        "| artefacto | sha256 | familia | bytes | tipo |",
+        "|---|---|---|---:|---|",
+    ]
+    for art in artifacts:
+        lines.append(f"| {art['name']} | `{art['sha256'][:24]}…` | {art.get('family') or '—'} "
+                     f"| {art.get('size') or 0:,} | {art.get('type') or '—'} |")
+    lines += [
+        "",
+        "## Anexo B — inventario de detecciones",
+        "",
+        "### Reglas YARA",
+        "",
+        "| archivo | reglas | nombres |",
+        "|---|---:|---|",
+    ]
+    for yfile in detections["yara"]:
+        lines.append(f"| `detection/yara/{yfile['file']}` | {yfile['rules']} | "
+                     f"{', '.join(yfile['names'][:6])}{'…' if len(yfile['names']) > 6 else ''} |")
+    lines += ["", "### Reglas Sigma", ""]
+    for sfile in detections["sigma"]:
+        lines.append(f"- `detection/sigma/{sfile['file']}`")
+    lines += [
+        "",
+        "## Anexo C — IOCs por tipo",
+        "",
+    ]
+    by_type: dict[str, list[tuple[str, dict]]] = {}
+    for value, entry in inv.items():
+        by_type.setdefault(entry["type"], []).append((value, entry))
+    for tipo in sorted(by_type):
+        rows = sorted(by_type[tipo], key=lambda kv: kv[0])
+        lines += [f"### {tipo} ({len(rows)})", "", "| valor | confianza | artefactos |", "|---|---|---|"]
+        for value, entry in rows:
+            lines.append(f"| `{value}` | {entry['confidence']} | {len(entry['artifacts'])} |")
+        lines.append("")
+    event_types: dict[str, int] = {}
+    for event in custody:
+        event_types[event["event"]] = event_types.get(event["event"], 0) + 1
+    first_ts = custody[0]["ts"] if custody else "—"
+    last_ts = custody[-1]["ts"] if custody else "—"
+    lines += [
+        "## Anexo D — cadena de custodia",
+        "",
+        f"- eventos registrados: **{len(custody)}** ({first_ts} → {last_ts})",
+        f"- hash-chain válido: **{'sí' if validation.get('valid') else 'NO'}**",
+        "",
+        "| tipo de evento | nº |",
+        "|---|---:|",
+    ]
+    for tipo in sorted(event_types):
+        lines.append(f"| {tipo} | {event_types[tipo]} |")
+    lines += [
+        "",
+        "---",
+        "Anexos íntegramente data-driven: regenerarlos tras cualquier cambio del corpus "
+        "garantiza consistencia con el estado verificado.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def build_integrity_report_md(summary: dict, validation: dict) -> str:
     lines = [
         "# Informe de integridad y custodia del corpus",
