@@ -672,6 +672,28 @@ exportaciones), sellado temporal externo y firma del ledger.
   (custodia, registry, aislamiento) con existencia/tamaño. Documentado que no hay más
   servicios de red que inventariar — la VM se gestiona externamente. Enlazada en navegación.
 
+## Estado — 2026-12-23 (incremento DYN v0.8e — conexión VM y ciclo de vida de sesiones)
+
+- **VM conectada**: `gminst4ll-analysis` (Win10 x64, GA 7.1.4, nic1=none) restaurada a
+  `clean-tooled` tras agotamiento de sesiones guestcontrol (32/32 por procesos vivos f23);
+  estado pre-reset inventariado en la cadena de auditoría (`vm_prereset_inventory`) antes
+  del poweroff. Canal guestcontrol verificado en vivo (probe UP).
+- **`scripts/dynamic/vm_sessions.py`** — ciclo de vida DYN-001.. primer corte:
+  create → stage → execute → collect → finalize con manifiesto `session.json` por sesión,
+  máquina de estados, **staging con verificación sha256 dentro del guest**, recolección de
+  evidencia con hash+bytes+procedencia, auditoría de cada operación en la cadena de
+  aislamiento y gate fresco obligatorio (LAB-017 ok + verificación <15 min) para
+  staging/recolección. La ejecución de malware NO se automatiza — reservada a sesión
+  explícita; el staging deja el artefacto listo y verificado.
+- **Panel `/dyn/sesiones`**: estado del canal en vivo (probe), gate, alta de sesiones
+  (CSRF+confirmación), acciones stage/collect/finalize por sesión. Enlazada en nav.
+- **Smoke-test end-to-end en vivo** (sesión `sess-20261223T081032Z-smoke-test`):
+  `max.vbs` stageado con hash verificado en guest, recon de procesos recolectado con
+  sha256, ciclo cerrado — evidencia en `derived/lab/dyn/sessions/`.
+- Regresión: `tests/test_vm_sessions.py` — ciclo completo con canal mockeado, mismatch de
+  hash detectado, gate obsoleto bloquea, transiciones inválidas, path traversal rechazado,
+  CSRF+confirmación en panel. Suite: 117 tests.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

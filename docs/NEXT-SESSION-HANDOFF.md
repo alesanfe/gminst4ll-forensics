@@ -18,7 +18,7 @@ aún no pusheados. Consola:
 - Suites: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py
   tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py
   tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py
-  tests/test_evidence_chain.py tests/test_detections.py -q` (111 tests, último estado todo verde).
+  tests/test_evidence_chain.py tests/test_detections.py -q` (117 tests, último estado todo verde).
 - VM `gminst4ll-analysis` aislada (sin NICs, guestcontrol único canal); acciones dinámicas
   pasan por gate+CSRF+confirmación+auditoría hash-chain.
 
@@ -95,3 +95,13 @@ inventario IOC (`/ioc/export?fmt=stix`, `/informe/campana|ioc|timeline` en MD/JS
 - Todo pasivo: nada se ejecuta fuera de la VM aislada; análisis en memoria para cuarentena.
 - Sin emojis en código ni docs. Español en documentación. Commits con formato Devin.
 - No modificar Defender ni exclusiones; no commitear `derived/` (git-ignored).
+
+
+## Conexión VM (incremento DYN 2026-12-23)
+
+- VM `gminst4ll-analysis` restaurada a `clean-tooled` el 2026-12-23 (sesiones guestcontrol
+  agotadas por f23; pre-reset auditado). Canal verificado en vivo.
+- `vm_sessions.py` gestiona el ciclo de vida: `python scripts/dynamic/vm_sessions.py list|status|create|stage|collect|finalize`.
+- Panel `/dyn/sesiones` en la consola. Staging verifica hash in-guest; gate fresco obligatorio.
+- PENDIENTE: ejecución de malware sigue reservada a sesión explícita (mims día-0);
+  restauración post-sesión automatizada (ahora manual vía VBoxManage); replay/comparación.

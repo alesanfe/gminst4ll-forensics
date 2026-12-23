@@ -42,6 +42,7 @@ import lab_isolation as isolation
 import lab_workspace as workspace
 import old_workspace as oldws
 import dyn_telemetry as dyntel
+import vm_sessions as vmsess
 import pulsar_catalog as pulsar
 import static_analysis as stan
 import windate_analysis as windate
@@ -576,7 +577,7 @@ pre{background:#010409;padding:10px;overflow:auto;border-radius:4px}
 .matrix-cell.st-pass{border-color:#3fb950}.matrix-cell.st-warn{border-color:#d29922}.matrix-cell.st-fail{border-color:#f85149}.matrix-cell.st-manual{border-color:#bc8cff}
 </style>
 <nav><b>lab console</b>
-<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/infra>infra</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a></nav>
+<a href=/>estado</a><a href=/laboratorio>laboratorio</a><a href=/artefactos>artefactos</a><a href=/grafo>grafo</a><a href=/custodia>custodia</a><a href=/ioc>iocs</a><a href=/windate>windate32</a><a href=/pulsar>pulsar catálogo</a><a href=/pulsar/frames>pulsar frames</a><a href=/old>old/pyinstaller</a><a href=/tasking>tasking fixtures</a><a href=/c2>c2 legacy</a><a href=/frames>frames</a><a href=/logs>logs</a><a href=/buscar>buscar</a><a href=/cmp>comparar</a><a href=/infra>infra</a><a href=/cmp/multi>multi</a><a href=/dyn/sysmon>sysmon</a><a href=/dyn/capturas>capturas</a><a href=/dyn/logs>telemetría</a><a href=/dyn/sesiones>sesiones-vm</a></nav>
 <main>__BODY__</main>"""
 
 
@@ -1736,6 +1737,102 @@ def informe_sesiones():
         return _report_response({"generated": now, "tipo": "sesiones-dinamicas", "sessions": sessions},
                                 fmt, "informe-sesiones")
     return _report_response(evidence.build_sessions_report_md(sessions, now), fmt, "informe-sesiones")
+
+@app.route("/dyn/sesiones", methods=["GET", "POST"])
+def dyn_sesiones_panel():
+    """DYN-001.. primer corte: ciclo de vida de sesiones dinámicas contra la VM real.
+
+    El staging/recolección ejecutan vm_sessions (que audita en la cadena de
+    aislamiento y exige gate fresco). La ejecución de malware NO se ofrece aquí:
+    sigue reservada a sesión explícita de VM aislada."""
+    msg = ""
+    if request.method == "POST":
+        action = request.form.get("action", "")
+        sid = request.form.get("session", "")
+        try:
+            if action == "create":
+                name = request.form.get("name", "").strip()
+                sha = request.form.get("sha256", "").strip() or None
+                if isolation.INTERACTIVE_CONFIRMATIONS and request.form.get("confirm") != "yes":
+                    msg = "<p class='err'>falta confirmación explícita</p>"
+                else:
+                    s = vmsess.create_session(name, sha)
+                    msg = f"<p class='ok'>sesión creada: <code>{html.escape(s['id'])}</code></p>"
+            elif action == "stage":
+                s = vmsess.stage_artifact(sid)
+                msg = (f"<p class='ok'>staging verificado por hash en guest: "
+                       f"<code>{html.escape(s['staging']['guest_path'])}</code></p>")
+            elif action == "collect":
+                gp = request.form.get("guest_path", "").strip()
+                if not gp:
+                    msg = "<p class='err'>indica ruta guest a recolectar</p>"
+                elif isolation.INTERACTIVE_CONFIRMATIONS and request.form.get("confirm") != "yes":
+                    msg = "<p class='err'>falta confirmación explícita</p>"
+                else:
+                    s = vmsess.collect_evidence(sid, gp, recursive=bool(request.form.get("recursive")))
+                    ev = s["evidence"][-1]
+                    msg = (f"<p class='ok'>evidencia recolectada: sha256 <code>{ev.get('sha256', '-')[:16]}…</code> "
+                           f"({ev.get('bytes', '?')} bytes)</p>")
+            elif action == "finalize":
+                s = vmsess.finalize_session(sid, request.form.get("note", ""))
+                msg = f"<p class='ok'>sesión finalizada: <code>{html.escape(sid)}</code></p>"
+            else:
+                msg = "<p class='err'>acción desconocida</p>"
+        except PermissionError as exc:
+            msg = f"<p class='err'>gate: {html.escape(str(exc))}</p>"
+        except Exception as exc:
+            msg = f"<p class='err'>{html.escape(str(exc))}</p>"
+    ch = vmsess.channel_status()
+    gate_ok, gate_why = vmsess.gate_fresh()
+    ch_cls = "ok" if ch.get("channel_up") else "err"
+    ch_rows = "".join(f"<tr><td>{html.escape(str(k))}</td><td>{html.escape(str(v))}</td></tr>"
+                      for k, v in ch.items() if k != "probe_tail")
+    chan = (f"<table><tr><th>propiedad</th><th>valor</th></tr>{ch_rows}"
+            f"<tr><td>gate fresco</td><td class='{'ok' if gate_ok else 'err'}'>{html.escape(gate_why)}</td></tr></table>")
+    rows = []
+    for s in vmsess.list_sessions():
+        sid = html.escape(s["id"])
+        ev_n = len(s.get("evidence", []))
+        staged = s.get("staging", {}).get("hash_verified")
+        staged_txt = {True: "<span class='ok'>hash✓</span>", False: "<span class='err'>hash✗</span>", None: "—"}[staged]
+        actions = ""
+        if s["state"] in ("created", "staged", "executed", "collected") and s.get("artifact_sha256") and not s.get("staging"):
+            actions += (f"<form method=post style='display:inline'><input type=hidden name=session value='{sid}'>"
+                        f"<input type=hidden name=action value='stage'><button>stage</button></form> ")
+        if s["state"] in ("staged", "executed", "collected"):
+            actions += (f"<form method=post style='display:inline'><input type=hidden name=session value='{sid}'>"
+                        f"<input type=hidden name=action value='collect'>"
+                        f"<input name=guest_path placeholder='C:\\ruta\\guest' style='width:150px'>"
+                        f"<label style='font-size:11px'><input type=checkbox name=confirm value=yes style='width:auto'>confirmo</label>"
+                        f"<button>recolectar</button></form> "
+                        f"<form method=post style='display:inline'><input type=hidden name=session value='{sid}'>"
+                        f"<input type=hidden name=action value='finalize'>"
+                        f"<input name=note placeholder='nota cierre' style='width:110px'><button>finalizar</button></form>")
+        rows.append(f"<tr><td><code>{sid}</code></td><td>{html.escape(s['state'])}</td>"
+                    f"<td>{html.escape(s.get('artifact_name') or '—')}</td><td>{staged_txt}</td>"
+                    f"<td>{ev_n}</td><td>{html.escape(s.get('created', '')[:19])}</td><td>{actions}</td></tr>")
+    table = ("<table><tr><th>sesión</th><th>estado</th><th>artefacto</th><th>staging</th><th>ev</th><th>creada</th><th>acciones</th></tr>"
+             + ("".join(rows) if rows else "<tr><td colspan=7 class='empty'>sin sesiones gestionadas todavía</td></tr>") + "</table>")
+    body = f"""<section><h2>Sesiones dinámicas — ciclo de vida DYN</h2>
+<p>Ciclo formal create → stage → execute → collect → finalize sobre la VM real.
+El staging verifica sha256 <b>dentro del guest</b>; la recolección trae evidencia con hash y manifiesto;
+todo queda auditado en la cadena de aislamiento. <b>La ejecución de malware no se automatiza</b> —
+sigue reservada a sesión explícita de VM aislada (el staging deja el artefacto listo y verificado).
+Inventario histórico de evidencia: <a href='/informe/sesiones'>/informe/sesiones</a>.</p>
+{msg}
+<h3>Canal host↔VM (probe en vivo)</h3>
+<p class='{ch_cls}'>canal {'<b>operativo</b>' if ch.get('channel_up') else 'caído'}</p>
+{chan}
+<h3>Nueva sesión</h3>
+<form method=post><input type=hidden name=action value='create'>
+<input name=name placeholder='nombre-sesion' required> <input name=sha256 placeholder='sha256 artefacto (opcional)' style='width:340px'>
+<label style='color:#d29922'><input type=checkbox name=confirm value=yes style='width:auto;margin-right:4px'>confirmo</label>
+<button>crear sesión</button></form>
+<h3>Sesiones gestionadas</h3>
+{table}
+</section>"""
+    return page(body)
+
 
 @app.route("/dyn/sysmon")
 def dyn_sysmon():
