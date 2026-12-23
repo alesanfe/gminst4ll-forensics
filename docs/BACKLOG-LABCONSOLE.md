@@ -554,8 +554,16 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   `max.vbs`, `rodendron.vbs` y `winstatchecking.bat` del corpus — evidencia directa
   de qué componentes corrieron en la VM durante esa sesión.
 
+## Estado — 2026-12-23 (incremento LOG v0.7s — telemetría en fichas)
+
+- `render_sysmon_observations` + caché `SYSMON_CACHE` (600 s) en la consola: el tab
+  `comportamiento` de cada ficha muestra ahora la tabla «Telemetría Sysmon — observado en
+  ejecución» cuando el artefacto aparece en algún export (nº de eventos, tipos EID, primera
+  aparición UTC, export origen). Control negativo verificado: artefactos no observados no
+  muestran la sección. Render cacheado ~0,1 s frente a ~13 s del parseo completo.
+- Con esto queda cerrado el subpendiente «integración del resumen Sysmon en fichas de artefacto».
+
 Pendiente LOG: correlación req/resp, búsqueda global de logs, ingesta EVTX/pcap frames,
-integración del resumen Sysmon en fichas de artefacto.
 
 Pendiente dentro de EVD: sellado temporal externo y firma del ledger (todo lo demás
 completo: custodia hash-chain, 12/12 informes MD/JSON/PDF, STIX 2.1).

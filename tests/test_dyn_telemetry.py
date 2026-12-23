@@ -79,3 +79,19 @@ def test_correlate_artifacts_real_and_unit():
     assert 'artefactos del corpus observados' in md
     html = client.get('/dyn/sysmon').data.decode('utf-8')
     assert 'babuchen.bat' in html
+
+
+def test_sysmon_observations_in_artifact_comportamiento():
+    client = console.app.test_client()
+    reg = console.load_registry()
+    art = next(a for a in reg['artifacts'] if a['name'] == 'babuchen.bat')
+    r = client.get(f"/artefacto/{art['sha256']}?tab=comportamiento")
+    assert r.status_code == 200
+    text = r.data.decode('utf-8')
+    assert 'Telemetría Sysmon' in text and 'systemsp-v2' in text
+    # control negativo: artefacto no observado no muestra la sección
+    other = next(a for a in reg['artifacts'] if a['name'] == 'appy.exe')
+    text2 = client.get(f"/artefacto/{other['sha256']}?tab=comportamiento").data.decode('utf-8')
+    assert 'Telemetría Sysmon' not in text2
+    # caché poblado tras las vistas
+    assert console.SYSMON_CACHE['data'] is not None

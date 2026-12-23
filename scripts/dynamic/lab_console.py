@@ -2494,6 +2494,35 @@ def artifact_meta_table(art: dict) -> str:
     return f"<table>{meta_rows}</table>"
 
 
+SYSMON_CACHE: dict = {"ts": 0.0, "data": None}
+
+
+def get_sysmon_sessions(max_age: int = 600) -> list[dict]:
+    now = time.time()
+    if SYSMON_CACHE["data"] is None or now - SYSMON_CACHE["ts"] > max_age:
+        reg = load_registry()
+        SYSMON_CACHE["data"] = dyntel.ingest_sysmon(
+            artifact_names=dyntel.registry_executable_names(reg))
+        SYSMON_CACHE["ts"] = now
+    return SYSMON_CACHE["data"]
+
+
+def render_sysmon_observations(artifact_name: str) -> str:
+    name = artifact_name.lower()
+    rows = []
+    for sess in get_sysmon_sessions():
+        corr = sess.get("correlation") or {}
+        if name in corr:
+            hit = corr[name]
+            rows.append(f"<tr><td><code>{html.escape(sess['file'])}</code></td><td>{hit['events']}</td>"
+                        f"<td>{html.escape(str(hit['types']))}</td><td>{html.escape((hit['first_ts'] or '?')[:19])}</td></tr>")
+    if not rows:
+        return ""
+    return ("<h3>Telemetría Sysmon — observado en ejecución</h3><p style='color:#8b949e'>Correlación pasiva por nombre exacto en exports capturados en la VM aislada.</p>"
+            "<table><tr><th>export</th><th>eventos</th><th>tipos EID</th><th>primera aparición UTC</th></tr>" +
+            "".join(rows) + "</table>")
+
+
 def render_workspace_tab(tab: str, art: dict, ws: dict) -> str:
     evidence_by_category = ws.get("evidence_by_category", {})
     if tab == "metadatos":
@@ -2503,6 +2532,7 @@ def render_workspace_tab(tab: str, art: dict, ws: dict) -> str:
                 "<h3>Vista pasiva local</h3>" + artifact_static_block(art) + "</section>")
     if tab == "comportamiento":
         return ("<section><h2>Comportamiento</h2><p style='color:#8b949e'>Solo evidencia documentada; no se ejecuta la muestra desde esta ficha.</p>" +
+                render_sysmon_observations(art["name"]) +
                 render_evidence_items(evidence_by_category.get("comportamiento", []),
                                       "Sin comportamiento documentado para este artefacto. Falta dinámico aislado o replay controlado.") +
                 "</section>")
