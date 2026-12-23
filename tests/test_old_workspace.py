@@ -253,6 +253,16 @@ def test_pyinstaller_batch_scan_finds_prysmax_variants_safely():
     assert "scheduled-task-persistence" in wca314["capabilities"]
     assert "uac-elevation" in wca314["capabilities"]
 
+    host = rows[("Windows_Compatibility_Agent_Host.exe", "max")]
+    assert host["final_kind"] == "marshal-code"
+    assert host["final_sha256"] == "093fce0851be5e1806ec6d83196c92b01ee9e4525c9d5a469d461384c00b4328"
+    assert host["marshal_format"] == "xdis-python314-marshal-3627"
+    assert {
+        "hidden-command-execution", "process-kill-cleanup", "antiforensic-temp-prefetch-wipe",
+        "dns-hijack-google-dns", "edge-task-cleanup", "dropper-download-execute", "uac-elevation",
+    } <= set(host["capabilities"])
+    assert host["iocs"]["urls"] == ["https://github.com/boycots563/wlt56/raw/main/Windows%20Compatibility%20Agent.exe"]
+
     import re as _re
     serialized = json.dumps(scan)
     assert not _re.search(r"\d{8,12}:[A-Za-z0-9_-]{20,}", serialized)
@@ -287,6 +297,36 @@ def test_xdis_python314_reconstructs_wca_main_control_flow():
     assert any("start.zip?rlkey=" in value for value in constants)
     assert "WinCompUpdateTask" in constants
     assert "zoro" in constants and "roro" in constants
+
+
+def test_xdis_python314_reconstructs_host_antiforensic_flow():
+    reg = registry()
+    art = next((a for a in reg["artifacts"] if a["name"] == "Windows_Compatibility_Agent_Host.exe"), None)
+    if art is None:
+        return
+    data = (ROOT / art["path"]).read_bytes()
+    info = ow.pyinstaller_info(data=data)
+    entry = next(x for x in info["entries"] if x["type"] == "s" and x["name"] == "max")
+    blob = ow.extract_entry(data, info, entry)
+    rows = ow.xdis_function_instructions(blob, "run_all_operations")
+    if rows is None:
+        import pytest
+        pytest.skip("xdis/opcode_314 no disponible en este entorno")
+    json.dumps(rows)
+    globals_seen = [row["argval"] for row in rows if row["opname"] == "LOAD_GLOBAL"]
+    assert globals_seen[:2] == ["check_flag_file", "kill_processes"]
+    for expected in ("clear_temp_completely", "remove_schtask", "set_google_dns", "download_and_run_exe"):
+        assert expected in globals_seen
+
+    download = ow.xdis_function_instructions(blob, "download_and_run_exe")
+    constants = [row["argval"] for row in download if row["opname"] == "LOAD_CONST" and isinstance(row["argval"], str)]
+    assert "Windows Compatibility Agent.exe" in constants
+    assert any("github.com/boycots563/wlt56" in value for value in constants)
+
+    cleanup = ow.xdis_function_instructions(blob, "clear_temp_completely")
+    cleanup_constants = [row["argval"] for row in cleanup if row["opname"] == "LOAD_CONST" and isinstance(row["argval"], str)]
+    assert any("C:\\Windows\\Prefetch" in value for value in cleanup_constants)
+    assert any("patchupdate411.flag" in value for value in cleanup_constants)
 
 
 def test_yara_layered_loader_rule():

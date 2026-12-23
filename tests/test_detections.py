@@ -63,7 +63,9 @@ def test_wca_python_loader_rules_match_unwrapped_variants_not_containers():
         assert matches == {"WCA_Python_Dropper_Common"}
     wca314 = {m.rule for m in rule.match(data=final_payload("Windows Compatibility Agent.exe", "max"))}
     assert wca314 == {"WCA_Python_Dropper_Common", "WCA_Python_Loader_GPU_Persistence"}
-    for artifact_name in ("kamzat.exe", "Windows_Compatibility_Agent.exe", "Windows Compatibility Agent.exe"):
+    host = {m.rule for m in rule.match(data=final_payload("Windows_Compatibility_Agent_Host.exe", "max"))}
+    assert host == {"WCA_Host_AntiForensics_Downloader"}
+    for artifact_name in ("kamzat.exe", "Windows_Compatibility_Agent.exe", "Windows Compatibility Agent.exe", "Windows_Compatibility_Agent_Host.exe"):
         container = artifact_bytes(artifact_name)
         assert container is not None
         assert rule.match(data=container) == []

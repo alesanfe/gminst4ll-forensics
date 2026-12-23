@@ -13,6 +13,7 @@
 - Compilar consola/aislamiento/workspace/análisis: `python -m py_compile scripts/dynamic/lab_console.py scripts/dynamic/lab_isolation.py scripts/dynamic/lab_workspace.py scripts/dynamic/static_analysis.py`
 - Tests actuales: `python -m pytest tests/test_lab_isolation.py tests/test_lab_console_gate.py tests/test_lab_workspace.py tests/test_pulsar_catalog.py tests/test_windate_analysis.py tests/test_static_analysis.py tests/test_old_workspace.py tests/test_campaign_graph.py tests/test_evidence_chain.py tests/test_detections.py -q`
 - `xdis` es dependencia opcional para desensamblar marshal Python 3.14; sin él los perfiles por constantes siguen funcionando y el test específico se omite.
+- Tratar code objects Python 3.14 cargados por `marshal` de host 3.13 como hostiles: no consultar `co_code` por duck typing ni pasarlos a `dis` nativo; usar objetos portables `xdis`/`opcode_314` para evitar violaciones de acceso del analizador.
 
 ## Regenerar registro de artefactos
 

@@ -238,20 +238,58 @@ def _load_code_object(blob: bytes):
     return None, 0
 
 
-def xdis_function_instructions(data: bytes, function_name: str, include_caches: bool = False) -> list[dict] | None:
-    """Desensambla pasivamente una función marshal Python 3.14 con xdis si está disponible."""
-    code, _offset = _load_code_object(data)
-    if code is None:
-        return None
+def _is_code_object_like(obj) -> bool:
+    import types
+    if isinstance(obj, types.CodeType):
+        return True
+    cls = type(obj)
+    if not cls.__module__.startswith("xdis.codetype"):
+        return False
+    return all(hasattr(obj, attr) for attr in ("co_consts", "co_names", "co_name"))
+
+
+def _load_xdis_code_object(blob: bytes):
     try:
-        import types
+        from xdis.unmarshal import load_code
+    except Exception:
+        return None, None
+    for magic_int in (3627, 3626, 3625, 3624, 3620, 3608):
+        try:
+            code = load_code(blob, magic_int)
+        except Exception:
+            continue
+        if _is_code_object_like(code):
+            return code, magic_int
+    return None, None
+
+
+def _load_any_code_object(blob: bytes):
+    code, offset = _load_code_object(blob)
+    if code is not None:
+        return code, offset, "cpython-marshal"
+    code, magic_int = _load_xdis_code_object(blob)
+    if code is not None:
+        return code, 0, f"xdis-python314-marshal-{magic_int}"
+    return None, 0, None
+
+
+def _xdis314_instructions(code):
+    try:
         import xdis
         from xdis.opcodes.opcode_3x import opcode_314
+        return list(xdis.get_instructions_bytes(code, opcode_314))
     except Exception:
         return None
 
+
+def xdis_function_instructions(data: bytes, function_name: str, include_caches: bool = False) -> list[dict] | None:
+    """Desensambla pasivamente una función marshal Python 3.14 con xdis si está disponible."""
+    code, _offset, _marshal_format = _load_any_code_object(data)
+    if code is None:
+        return None
+
     def find(obj):
-        if isinstance(obj, types.CodeType):
+        if _is_code_object_like(obj):
             if obj.co_name == function_name:
                 return obj
             for const in obj.co_consts:
@@ -268,9 +306,8 @@ def xdis_function_instructions(data: bytes, function_name: str, include_caches: 
     target = find(code)
     if target is None:
         return None
-    try:
-        instructions = xdis.get_instructions_bytes(target, opcode_314)
-    except Exception:
+    instructions = _xdis314_instructions(target)
+    if instructions is None:
         return None
     rows = []
     for ins in instructions:
@@ -676,7 +713,7 @@ def unwrap_python_loader(blob: bytes, max_steps: int = 10) -> dict:
         layers.append(layer)
         current = output
     final_profile = profile_python_source(current)
-    final_kind = "python-source" if final_profile.get("ast_ok") else ("marshal-code" if _load_code_object(current)[0] is not None else "binary/unknown")
+    final_kind = "python-source" if final_profile.get("ast_ok") else ("marshal-code" if _load_any_code_object(current)[0] is not None else "binary/unknown")
     if final_kind == "marshal-code":
         final_profile = profile_marshal_payload(current)
     return {
@@ -700,12 +737,13 @@ def profile_marshal_payload(data: bytes, max_strings: int = 120) -> dict:
         "ast_ok": False, "marshal_ok": False, "size": len(data), "sha256": _sha256(data), "lines": 0,
         "imports": [], "functions": [], "classes": [], "interesting_strings": [],
         "iocs": {"urls": [], "domains": [], "telegram_bot_ids": [], "telegram_chat_ids": [], "extension_ids": []},
-        "telegram_token_fingerprints": [], "capabilities": [],
+        "telegram_token_fingerprints": [], "capabilities": [], "marshal_format": None,
     }
-    code, _offset = _load_code_object(data)
+    code, _offset, marshal_format = _load_any_code_object(data)
     if code is None:
         return result
     result["marshal_ok"] = True
+    result["marshal_format"] = marshal_format
     raw_strings: list[str] = []
     names: set[str] = set()
     functions: list[dict] = []
@@ -721,7 +759,7 @@ def profile_marshal_payload(data: bytes, max_strings: int = 120) -> dict:
             return
         if isinstance(obj, str):
             add_string(obj)
-        elif isinstance(obj, types.CodeType):
+        elif _is_code_object_like(obj):
             walk_code(obj, depth + 1)
         elif isinstance(obj, (tuple, list, frozenset)):
             for item in obj:
@@ -735,16 +773,19 @@ def profile_marshal_payload(data: bytes, max_strings: int = 120) -> dict:
         if obj.co_name not in {"<module>", "<lambda>"}:
             functions.append({"name": obj.co_name, "line": obj.co_firstlineno, "end_line": None})
         if depth == 0:
-            try:
-                instructions = list(dis.get_instructions(obj))
+            instructions = None
+            if isinstance(obj, types.CodeType):
+                try:
+                    instructions = list(dis.get_instructions(obj))
+                except Exception:
+                    instructions = None
+            if instructions:
                 for idx, ins in enumerate(instructions[:-1]):
                     nxt = instructions[idx + 1]
                     if ins.opname == "LOAD_CONST" and isinstance(ins.argval, (int, str)) and re.fullmatch(r"\d{5,15}", str(ins.argval)):
                         if nxt.opname in {"STORE_NAME", "STORE_GLOBAL", "STORE_FAST"} and "CHAT_ID" in str(nxt.argval).upper():
                             if str(ins.argval) not in chat_ids:
                                 chat_ids.append(str(ins.argval))
-            except Exception:
-                pass
         for const in obj.co_consts:
             walk_const(const, depth + 1)
 
@@ -848,13 +889,33 @@ def profile_marshal_payload(data: bytes, max_strings: int = 120) -> dict:
         "scheduled-task-persistence",
         "crea persistencia mediante schtasks/Register-ScheduledTask y una tarea WinCompUpdateTask",
         ["schtasks /create", "Register-ScheduledTask", "WinCompUpdateTask"], 2)
+    capability(
+        "hidden-command-execution",
+        "ejecuta comandos sin ventana mediante STARTUPINFO/SW_HIDE/CREATE_NO_WINDOW y salida a DEVNULL",
+        ["STARTF_USESHOWWINDOW", "SW_HIDE", "CREATE_NO_WINDOW", "DEVNULL"], 3)
+    capability(
+        "process-kill-cleanup",
+        "mata procesos de etapas previas o interferencias con taskkill/Stop-Process",
+        ["taskkill /IM", "Stop-Process -Force", "procgov.exe", "Process Guard Runtime Observer.exe"], 3)
+    capability(
+        "antiforensic-temp-prefetch-wipe",
+        "borra TEMP/TMP/Windows Temp y Prefetch para destruir evidencia de ejecución",
+        ["del /f /s /q", "C:\\Windows\\Prefetch", "patchupdate411.flag"], 3)
+    capability(
+        "dns-hijack-google-dns",
+        "fija Google DNS 8.8.8.8 en interfaces y resetea la pila DNS/red",
+        ["netsh interface ip set dns", "8.8.8.8", "ipconfig /flushdns"], 2)
+    capability(
+        "edge-task-cleanup",
+        "elimina tareas MicrosoftEdgeMonitor/Update para limpiar o preparar la cadena",
+        ["schtasks /delete", "MicrosoftEdgeMonitor", "MicrosoftEdgeUpdateTaskMachine"], 2)
 
     strings = []
     for value in raw_strings:
         clean = _redact_secret(value.replace("\n", "\\n"))
         if clean not in strings:
             strings.append(clean)
-    keywords = re.compile(r"(?i)(https?://|telegram|ipify|cookie|password|wallet|metamask|local state|login data|remote-debugging|taskkill|sqlite|senddocument|extension|zip|aes|cryptunprotectdata|steam|epicgames|ealauncher|add-mppreference|wildrig|schtasks|powercfg|win32_videocontroller|unrar|lulilo|patchupdate411)")
+    keywords = re.compile(r"(?i)(https?://|telegram|ipify|cookie|password|wallet|metamask|local state|login data|remote-debugging|taskkill|sqlite|senddocument|extension|zip|aes|cryptunprotectdata|steam|epicgames|ealauncher|add-mppreference|wildrig|schtasks|powercfg|win32_videocontroller|unrar|lulilo|patchupdate411|prefetch|netsh interface|8\.8\.8\.8|create_no_window|devnull|stop-process)")
     interesting = [item for item in strings if keywords.search(item)]
     result["interesting_strings"] = interesting[:max_strings]
     result["functions"] = functions[:80]
@@ -988,7 +1049,6 @@ def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
     objetos primitivos (no es pickle — no ejecuta nada); los code objects se
     inspeccionan recursivamente. Fallback: strings crudos si el formato no es
     compatible con la versión de python del analista."""
-    import marshal
     result: dict = {"marshal_ok": False, "imports": [], "names": [], "strings": [],
                     "consts_summary": [], "error": None}
     strings: list[str] = []
@@ -999,8 +1059,7 @@ def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
         if depth > 12 or len(strings) > 400:
             return
         try:
-            import types as _types
-            if isinstance(code, _types.CodeType):
+            if _is_code_object_like(code):
                 for n in code.co_names:
                     names.add(n)
                 for const in code.co_consts:
@@ -1018,14 +1077,16 @@ def analyze_marshalled(blob: bytes, max_strings: int = 120) -> dict:
                 collect_consts(item, depth + 1)
 
     try:
-        code = marshal.loads(blob)
+        code, _offset, marshal_format = _load_any_code_object(blob)
+        if code is None:
+            raise ValueError("bad marshal data")
         result["marshal_ok"] = True
+        result["marshal_format"] = marshal_format
         walk(code)
-        import types as _types
-        if isinstance(code, _types.CodeType):
+        if _is_code_object_like(code):
             for const in code.co_consts:
                 collect_consts(const)
-                if isinstance(const, _types.CodeType):
+                if _is_code_object_like(const):
                     for sub in const.co_consts:
                         collect_consts(sub)
         # heurística de imports: nombres que aparecen en co_names y parecen módulos
@@ -1131,6 +1192,7 @@ def scan_pyinstaller_batch(registry_path: Path = REGISTRY, max_size: int = 30 * 
                     "final_size": unwrapped.get("final_size"),
                     "final_sha256": unwrapped.get("final_sha256"),
                     "final_kind": unwrapped.get("final_kind"),
+                    "marshal_format": profile.get("marshal_format"),
                     "capabilities": [cap["id"] for cap in profile.get("capabilities", [])],
                     "iocs": profile.get("iocs", {}),
                     "telegram_token_fingerprints": profile.get("telegram_token_fingerprints", []),

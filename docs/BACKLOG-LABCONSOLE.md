@@ -425,6 +425,33 @@ solo lectura). El analisis por lotes de type-'s'/raices PYZ quedo resuelto en v0
   analisis manual previo `WCA-V2026-EVOLUTION-CLIPPER-MINER-20261220.md` en vez de
   redescubrirlo.
 
+## Estado — 2026-12-22 (incremento WCA-HOST v0.7l)
+
+- `Windows_Compatibility_Agent_Host.exe` queda RESUELTO pasivamente: su type-'s' `max`
+  de 12.400 bytes no era `binary/unknown`, sino **marshal crudo Python 3.14 v5** cargable
+  con `xdis` magic 3627. Hash final `093fce0851be5e1806ec6d83196c92b01ee9e4525c9d5a469d461384c00b4328`.
+- Perfil reconstruido: relanzamiento UAC oculto, comandos sin ventana, terminacion de
+  procgov/Process Guard/System Guard/Edge/process*.bat, borrado anti-forense completo de
+  TEMP/TMP/Windows Temp/Prefetch, eliminacion de tareas MicrosoftEdge*, DNS Google
+  8.8.8.8 + flush/register/winsock reset, y descarga/ejecucion elevada de
+  `Windows Compatibility Agent.exe` desde wlt56. No crea `patchupdate411.flag`: solo la
+  comprueba/borra como preparacion.
+- `profile_marshal_payload` admite ahora code objects portables `xdis` sin sondear campos
+  incompatibles de code objects nativos 3.14. Hallazgo de robustez importante: consultar
+  `co_code` o usar `dis` nativo sobre marshal 3.14 cargado por host 3.13 puede provocar
+  violacion de acceso; el pipeline evita esa ruta y usa `xdis`/`opcode_314`.
+- Capacidades batch nuevas: `hidden-command-execution`, `process-kill-cleanup`,
+  `antiforensic-temp-prefetch-wipe`, `dns-hijack-google-dns` y `edge-task-cleanup`;
+  `/old/pyi-batch` muestra ademas el formato marshal usado.
+- `xdis_function_instructions` reconstruye `run_all_operations`, `download_and_run_exe`
+  y `clear_temp_completely` del Host. Regresion valida orden de operaciones, URL de
+  descarga y cadenas Prefetch/flag.
+- `detection/yara/wca_python_loader.yar` añade `WCA_Host_AntiForensics_Downloader`;
+  positivo exacto sobre payload Host desenvuelto, negativos en contenedor crudo y en
+  variantes no-Host. Grafo ampliado a **32 aristas, 0 evidencias rotas** con
+  Host —[descarga-a]→ Windows Compatibility Agent.exe. Evidencia consolidada en
+  `reports/analysis/WCA-HOST-MARSHAL-PROFILE-20261222.md`.
+
 Detalle historico (ya resuelto en este incremento): parseo interno del PYZ (typecode z) para modulos de libreria,
 decompilacion opcional de bytecode, extraccion por lotes con export de IOCs a FASE 14.
 

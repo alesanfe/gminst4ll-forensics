@@ -53,3 +53,27 @@ rule WCA_Python_Loader_GPU_Persistence
     condition:
         $flag and 2 of ($persist*) and 2 of ($defender*, $mine*) and 1 of ($stage*)
 }
+
+
+rule WCA_Host_AntiForensics_Downloader
+{
+    meta:
+        description = "Windows Compatibility Agent Host Python 3.14: limpieza anti-forense TEMP/Prefetch, DNS Google y descarga elevada de Windows Compatibility Agent.exe"
+        author = "gminst4ll-forensics"
+        date = "2026-12-22"
+        reference = "reports/analysis/WCA-HOST-MARSHAL-PROFILE-20261222.md"
+        sample = "Windows_Compatibility_Agent_Host.exe payload max 093fce0851be5e1806ec6d83196c92b01ee9e4525c9d5a469d461384c00b4328"
+        confidence = "alta por combinacion de anti-forense, DNS y URL de la siguiente etapa"
+
+    strings:
+        $prefetch = "Prefetch" ascii
+        $dns_cmd = "netsh interface ip set dns" ascii
+        $dns_ip = "8.8.8.8" ascii
+        $download = "https://github.com/boycots563/wlt56/raw/main/Windows%20Compatibility%20Agent.exe" ascii
+        $flag = "patchupdate411.flag" ascii
+        $observer = "Process Guard Runtime Observer.exe" ascii
+        $edge_tasks = "MicrosoftEdgeUpdateTaskMachine" ascii
+
+    condition:
+        $prefetch and $dns_cmd and $dns_ip and $download and 1 of ($flag, $observer, $edge_tasks)
+}

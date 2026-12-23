@@ -1838,7 +1838,8 @@ def old_pyi_batch():
             f"<tr><td><a href='/artefacto/{row['artifact_sha256']}'>{html.escape(row['artifact'])}</a><br>"
             f"<small style='color:#8b949e'>{html.escape(row['entry'])} · {row['entry_size']:,} bytes</small></td>"
             f"<td>{row.get('layers_unwrapped', 0)}</td><td class='fld'>{html.escape(transforms)}</td>"
-            f"<td>{html.escape(str(row.get('final_kind') or '—'))}<br><small>{str(row.get('final_sha256') or '—')[:16]}</small></td>"
+            f"<td>{html.escape(str(row.get('final_kind') or '—'))}<br><small>{str(row.get('final_sha256') or '—')[:16]}"
+            f"{' · ' + html.escape(str(row.get('marshal_format'))) if row.get('marshal_format') else ''}</small></td>"
             f"<td>{state}</td><td class='fld'>{html.escape(' · '.join(ioc_bits) or '—')}</td>"
             f"<td>{row['pyz_modules']}<br><small style='color:#8b949e'>{row['pyz_third_party_count']} raíces 3rd-party</small></td></tr>")
     family_rows = "".join(

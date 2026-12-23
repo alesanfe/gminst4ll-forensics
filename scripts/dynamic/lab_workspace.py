@@ -120,6 +120,11 @@ CURATED_EDGES = [
         "note": "Comparten patchupdate411.flag, start.zip/zoro, descarga de appy.exe y tradecraft WCA; la variante 3.14 añade minería GPU, tampering Defender y persistencia.",
     },
     {
+        "source": "Windows_Compatibility_Agent_Host.exe", "target": "Windows Compatibility Agent.exe", "type": "descarga-a",
+        "confidence": "hecho", "evidence": "reports/analysis/WCA-HOST-MARSHAL-PROFILE-20261222.md",
+        "note": "Tras limpieza anti-forense y DNS Google, descarga Windows Compatibility Agent.exe desde wlt56 y lo ejecuta elevado/oculto.",
+    },
+    {
         "source": "zzzzz.exe", "target": "Photos_2024.exe", "type": "descarga-a",
         "confidence": "hecho", "evidence": "reports/analysis/ZZZZZ-UBSER-EXTRACT-20261222.md",
         "note": "UBSER descarga Photos_2024.exe desde github.com/boycots563/wlt56 (extracción pasiva marshal).",
