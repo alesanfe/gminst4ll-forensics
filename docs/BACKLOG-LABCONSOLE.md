@@ -642,6 +642,12 @@ exportaciones), sellado temporal externo y firma del ledger.
   y distinguible de fallos de muestras.
 - Con esto quedan cubiertos los ítems LOG citados en la fase salvo correlación req/resp y EVTX.
 
+## Estado — 2026-12-23 (incremento CMP v0.8a — diff strings/funciones)
+
+- `_batch_field_diff` agrega `interesting_strings`/`function_names` del batch-scan por
+  artefacto y expone compartidos/solo-A/solo-B en HTML, MD y JSON del comparador — sin coste
+  de análisis adicional (datos ya cacheados). Artefactos fuera del batch muestran aviso honesto.
+
 ## Fases y alcance
 
 - **FASE 0 — Seguridad y aislamiento (P0)**: LAB-001..018 — inventario de superficies

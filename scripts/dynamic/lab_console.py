@@ -1876,6 +1876,25 @@ def compute_comparison(art_a: dict, art_b: dict, scan: dict, inv: dict, graph: d
         "shared_capabilities": shared_caps, "shared_iocs": shared_iocs,
         "verdict": verdict, "same_final_payload": same_final,
         "edges": [{"type": e["type"], "confidence": e["confidence"], "evidence": e["evidence"]} for e in direct],
+        "strings": _batch_field_diff(scan, art_a["name"], art_b["name"], "interesting_strings"),
+        "functions": _batch_field_diff(scan, art_a["name"], art_b["name"], "function_names"),
+    }
+
+
+def _batch_field_diff(scan: dict, name_a: str, name_b: str, field: str) -> dict:
+    """Diff de campos lista del batch-scan (interesting_strings/function_names)
+    agregados por artefacto sobre todas sus entradas desenvueltas."""
+    vals_a: set = set()
+    vals_b: set = set()
+    for row in scan["rows"]:
+        if row["artifact"] == name_a:
+            vals_a.update(row.get(field) or [])
+        if row["artifact"] == name_b:
+            vals_b.update(row.get(field) or [])
+    return {
+        "shared": sorted(vals_a & vals_b),
+        "only_a": sorted(vals_a - vals_b), "only_b": sorted(vals_b - vals_a),
+        "in_batch": bool(vals_a or vals_b),
     }
 
 
@@ -1914,6 +1933,17 @@ def build_comparison_md(cmp: dict, generated: str) -> str:
     cb = cmp["b"]["capabilities"] + [""] * maxlen
     for i in range(maxlen):
         lines.append(f"| {ca[i]} | {cb[i]} |")
+    for title, key in (("strings de interés", "strings"), ("funciones", "functions")):
+        diff = cmp.get(key) or {}
+        if diff.get("in_batch"):
+            lines += ["", f"## Diff de {title} (batch-scan)", "",
+                      f"- compartidos: {len(diff['shared'])} · solo A: {len(diff['only_a'])} · solo B: {len(diff['only_b'])}", ""]
+            for v in diff["shared"][:20]:
+                lines.append(f"  - compartido: `{v}`")
+            for v in diff["only_a"][:10]:
+                lines.append(f"  - solo A: `{v}`")
+            for v in diff["only_b"][:10]:
+                lines.append(f"  - solo B: `{v}`")
     return chr(10).join(lines) + chr(10)
 
 
@@ -1960,6 +1990,15 @@ def cmp_artifacts():
     caps_html_b = "".join(f"<li>{html.escape(c)}{' <strong>compartida</strong>' if c in shared_caps else ''}</li>" for c in caps_b) or "<li>—</li>"
     ioc_rows = "".join(f"<tr><td><code>{html.escape(v)}</code></td></tr>" for v in shared_iocs[:20])
     edge_rows = "".join(f"<tr><td>{html.escape(e['type'])}</td><td>{html.escape(e['confidence'])}</td><td><small>{html.escape(str(e['evidence'])[:120])}</small></td></tr>" for e in direct)
+    def diff_rows(diff):
+        if not diff["in_batch"]:
+            return "<tr><td colspan=3 class='empty'>artefactos no cubiertos por el batch-scan</td></tr>"
+        rows = "".join(f"<tr><td><code>{html.escape(v)}</code></td><td></td><td></td></tr>" for v in diff["shared"][:15])
+        rows += "".join(f"<tr><td></td><td><code>{html.escape(v)}</code></td><td></td></tr>" for v in diff["only_a"][:10])
+        rows += "".join(f"<tr><td></td><td></td><td><code>{html.escape(v)}</code></td></tr>" for v in diff["only_b"][:10])
+        return rows
+    str_diff_rows = diff_rows(cmp["strings"])
+    fn_diff_rows = diff_rows(cmp["functions"])
     evidence.append_event("exportacion", None, {"tipo-informe": "comparacion-artefactos", "formato": "html"})
     body = f"""<section><h2>Comparador de artefactos</h2>{form}
 <h3>Veredicto: {html.escape(verdict)}</h3>
@@ -1971,6 +2010,10 @@ def cmp_artifacts():
 <table>{ioc_rows or "<tr><td class='empty'>ninguno compartido</td></tr>"}</table>
 <h3>Aristas directas en el grafo ({len(direct)})</h3>
 <table><tr><th>tipo</th><th>confianza</th><th>evidencia</th></tr>{edge_rows or "<tr><td colspan=3 class='empty'>sin aristas directas</td></tr>"}</table>
+<h3>Diff de strings de interés (batch-scan)</h3>
+<table><tr><th>compartidos</th><th>solo A</th><th>solo B</th></tr>{str_diff_rows}</table>
+<h3>Diff de funciones (batch-scan)</h3>
+<table><tr><th>compartidas</th><th>solo A</th><th>solo B</th></tr>{fn_diff_rows}</table>
 </section>"""
     return page(body)
 

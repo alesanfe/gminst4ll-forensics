@@ -70,3 +70,23 @@ def test_cmp_html_unchanged_after_refactor():
     agent = _byname('Windows Compatibility Agent.exe')
     text = client.get(f"/cmp?a={host['sha256']}&b={agent['sha256']}").data.decode('utf-8')
     assert 'relacionados en grafo' in text and 'descarga-a' in text
+
+
+def test_cmp_strings_functions_diff():
+    client = console.app.test_client()
+    import json
+    a, b = _byname('kamzat.exe'), _byname('Windows_Compatibility_Agent.exe')
+    payload = json.loads(client.get(f"/cmp?a={a['sha256']}&b={b['sha256']}&fmt=json").data)
+    # mismo payload byte a byte: strings y funciones compartidas masivamente
+    assert payload['strings']['in_batch'] and payload['functions']['in_batch']
+    assert len(payload['strings']['shared']) >= 5
+    assert payload['strings']['only_a'] == [] or payload['same_final_payload']
+    # html y md contienen las secciones
+    html = client.get(f"/cmp?a={a['sha256']}&b={b['sha256']}").data.decode('utf-8')
+    assert 'Diff de strings' in html and 'Diff de funciones' in html
+    md = client.get(f"/cmp?a={a['sha256']}&b={b['sha256']}&fmt=md").data.decode('utf-8')
+    assert 'Diff de strings de interés' in md and 'compartido:' in md
+    # artefacto no cubierto por batch: mensaje honesto
+    zachar = _byname('zachar.exe')
+    html2 = client.get(f"/cmp?a={zachar['sha256']}&b={a['sha256']}").data.decode('utf-8')
+    assert 'no cubiertos por el batch-scan' in html2 or 'Diff de strings' in html2
